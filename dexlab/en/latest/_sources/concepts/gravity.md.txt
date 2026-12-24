@@ -1,0 +1,28 @@
+# Gravity
+
+<p class="concept-page-summary">Gravity is the generalized external force of a mass in a gravitational field.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: g / gravitational acceleration</p>
+
+Free-fall and support checks require the model’s effective gravity, units and clock.
+
+## A concrete distinction
+
+A no-floor negative should retain gravity-driven free fall rather than relabel missing support as zero friction.
+
+## Common confusion
+
+- Gravity compensation is neither gravity nor contact support.
+
+## Relations
+
+- **Depends on** · [Force](force.md)
+- **Related** · [Support](support.md)
+- **Related** · [Native readback](readback.md)
+- **Related** · [Force](force.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

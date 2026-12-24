@@ -1,0 +1,370 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>回调与插件：扩展逻辑由谁调用，状态由谁拥有 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/extensions-and-callbacks';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/extensions-and-callbacks">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/mujoco/docs/extensions-and-callbacks.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>回调与插件：扩展逻辑由谁调用，状态由谁拥有<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>本课覆盖B6扩展API，并为B7建立从声明到执行的追踪方法。先读<a class="reference internal" href="actuation-and-control.html"><span class="std std-doc">驱动与控制</span></a>、<a class="reference internal" href="sensors-and-sampling.html"><span class="std std-doc">传感采样</span></a>和<a class="reference internal" href="recording-and-replay.html"><span class="std std-doc">记录与回放</span></a>。以下均基于固定MuJoCo3.15.0源码；没有加载动态库、import原生引擎、编译模型或执行回调。</p>
+<section id="id2">
+<h2>1. 先区分四种扩展<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>机制</p></th>
+<th class="head"><p>改变哪一层</p></th>
+<th class="head"><p>状态/生命周期</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mjcb_*</span></code></p></td>
+<td><p>原生流水线中的全局函数指针</p></td>
+<td><p>进程级注册；Python闭包由应用管理</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mjpPlugin</span></code></p></td>
+<td><p>actuator、sensor、passive或SDF的原生扩展</p></td>
+<td><p>全局插件定义 + 模型实例 + 每份Data中的实例状态</p></td>
+</tr>
+<tr class="row-even"><td><p>decoder / encoder</p></td>
+<td><p>资源与<code class="docutils literal notranslate"><span class="pre">mjSpec</span></code>之间的解释/序列化</p></td>
+<td><p>返回对象和资源buffer有独立所有权</p></td>
+</tr>
+<tr class="row-odd"><td><p>resource provider</p></td>
+<td><p>资源的读取/写入/挂载</p></td>
+<td><p>URI前缀注册，open/read/close等回调</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>插件不是通用“任意位置插入一步”的钩子，也不等于一个外部RL环境。四种physics capability由<code class="docutils literal notranslate"><span class="pre">mjtPluginCapabilityBit</span></code>定义，不能注册一个不存在的“custom solver”位就替代原生接触求解器。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjplugin.h#L26-L180">接口头文件</a>。</p>
+</section>
+<section id="mjcb">
+<h2>2. mjcb是全局入口，调用次数由流水线决定<a class="headerlink" href="#mjcb" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mjcb_control/passive/sensor/contactfilter/act_dyn/act_gain/act_bias/time</span></code>均是全局变量。<code class="docutils literal notranslate"><span class="pre">mj_resetCallbacks</span></code>会清空这一组物理回调；它不是只清理当前模型的控制器。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_callback.c#L20-L42">定义与reset</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>入口</p></th>
+<th class="head"><p>所在阶段</p></th>
+<th class="head"><p>写入/返回的原生语义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>control</p></td>
+<td><p>forward的加速度相关阶段，在actuation之前</p></td>
+<td><p>常见写ctrl；输入单位取决于actuator，不统一是力矩</p></td>
+</tr>
+<tr class="row-odd"><td><p>passive</p></td>
+<td><p>内置被动力累加之后、passive plugins之前</p></td>
+<td><p>通常在<code class="docutils literal notranslate"><span class="pre">qfrc_passive</span></code>上累加广义力，避免覆盖内置项</p></td>
+</tr>
+<tr class="row-even"><td><p>sensor</p></td>
+<td><p>POS/VEL/ACC阶段按sensor定义调用</p></td>
+<td><p>写已分配sensor输出，遵守地址、维度和阶段</p></td>
+</tr>
+<tr class="row-odd"><td><p>act_dyn/gain/bias</p></td>
+<td><p>对应USER类型执行器分支</p></td>
+<td><p>分别是内态导数、增益或偏置；不是一次统一PD回调</p></td>
+</tr>
+<tr class="row-even"><td><p>contactfilter</p></td>
+<td><p>原生候选碰撞过滤</p></td>
+<td><p>影响是否进入后续碰撞，不定义接触力律</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>控制回调也会在<code class="docutils literal notranslate"><span class="pre">mj_forward</span></code>中执行；RK4可能多次计算子阶段；有限差分会反复扰动并评估。IPC还会重复计算加速度阶段sensor。因此回调中的“计数加一”“取下一条网络消息”“推进外部积分器”不能无条件被当作一物理步一次。需要演化的物理内态应放到引擎有明确积分时序的位置，或由应用在明确动作边界推进。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L1990-L2013">forward控制调用</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_passive.c#L1019-L1040">passive顺序</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L1261-L1281">IPC sensor重算</a>。</p>
+<p>Python设置器保留Python对象并安装trampoline；进入Python回调要重新取得GIL。释放GIL的原生batch调用不意味着Python回调可以免费并行。源码还对free-threaded Python使用mutex保护回调注册对象，但这不使用户闭包自动成为无共享状态的控制器。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/callbacks.cc#L209-L255">trampoline</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/callbacks.cc#L367-L397">设置与对象引用</a>。</p>
+<p>下面是<strong>单调用者、所有相关回调均由Python绑定管理、无并发推进</strong>时的最小示意；传入的model/data已经存在，函数若执行会运行forward，当前只做AST审查。它演示异常时恢复注册，不提供线程隔离，也不能保存其他代码直接写入的裸C函数指针。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mujoco</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">refresh_with_controller</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">controller</span><span class="p">):</span>
+    <span class="n">previous</span> <span class="o">=</span> <span class="n">mujoco</span><span class="o">.</span><span class="n">get_mjcb_control</span><span class="p">()</span>
+    <span class="n">mujoco</span><span class="o">.</span><span class="n">set_mjcb_control</span><span class="p">(</span><span class="n">controller</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">mujoco</span><span class="o">.</span><span class="n">mj_forward</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">mujoco</span><span class="o">.</span><span class="n">set_mjcb_control</span><span class="p">(</span><span class="n">previous</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/callbacks.cc#L487-L490">get/set绑定</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/callbacks.cc#L422-L427">get返回Python注册对象</a>。全局回调不适合让多个同进程任务轮流“临时安装”而不协调；Data隔离不能替它隔离闭包。</p>
+</section>
+<section id="data">
+<h2>3. 插件定义、实例、Data是三层<a class="headerlink" href="#data" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mjp_registerPlugin</span></code>把名称、属性名和函数指针注册到全局表。<code class="docutils literal notranslate"><span class="pre">mjModel.plugin[instance_id]</span></code>保存实例所用的注册slot；<code class="docutils literal notranslate"><span class="pre">nplugin</span></code>统计实例数，不是动态库数。一个实例可以被多个sensor/actuator引用，从而共享一次对象逻辑，而两个同名插件实例拥有不同状态。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_plugin.cc#L498-L536">注册</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/extension.rst#L28-L127">实例声明</a>。</p>
+<p>MJCF首先在<code class="docutils literal notranslate"><span class="pre">extension/plugin</span></code>声明依赖；共享实例需要显式<code class="docutils literal notranslate"><span class="pre">instance</span></code>，使用点引用该实例。config的key由插件声明，值以字符串配置交给插件解释；注册了key不等于任何字符串都已通过物理有效性检查。应读插件实际的解析、范围验证和错误返回。</p>
+<p>“插件实例线程局部”应具体理解为<strong>状态在相应MjData中</strong>：同一个model可为多个Data分配各自实例负载。引擎不会因为两个OS线程都拿同一个Data就自动克隆插件，也不会隔离插件内部私有的全局变量。纯逻辑/只读权重可共享，可变缓存要有明确所有者。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/extension.rst#L166-L200">状态契约</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>存储</p></th>
+<th class="head"><p>含义</p></th>
+<th class="head"><p>谁负责恢复</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plugin_state</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mjtNum</span></code>时间演化状态，长度由nstate决定</p></td>
+<td><p>引擎state mask可包含；插件按其语义读写</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plugin_data</span></code></p></td>
+<td><p>不透明指针/缓存/模型权重对象</p></td>
+<td><p>插件init/destroy/copy；必须能由配置与物理状态重建</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">act</span></code>/<code class="docutils literal notranslate"><span class="pre">act_dot</span></code></p></td>
+<td><p>actuator插件选择使用的内态及其导数</p></td>
+<td><p>引擎积分；与plugin_state不是同一数组</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>存温度在C++对象里而只保存<code class="docutils literal notranslate"><span class="pre">plugin_state</span></code>空数组，会破坏恢复语义；把一块GPU指针写入浮点状态也不会使它成为可移植checkpoint。插件数据应是可重建实现细节，物理记忆需要放在可恢复状态中。</p>
+</section>
+<section id="id3">
+<h2>4. 沿真实生命周期追踪<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>注册/编译</strong>：库加载后注册定义；编译根据实例与能力配置确定nstate、sensor维度等。<code class="docutils literal notranslate"><span class="pre">mj_loadPluginLibrary</span></code>是公开加载入口，不意味着库已经为当前设备/ABI构建并验证。</p></li>
+<li><p><strong>创建Data</strong>：<code class="docutils literal notranslate"><span class="pre">mj_makeData</span></code>建立buffer，调用实例init，随后reset；init可分配plugin_data。返回负值会使创建失败，不应把未完成分配留给一个并不存在的正常实例销毁流程。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_io.c#L1021-L1055">初始化</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_io.c#L1131-L1140">makeData</a>。</p></li>
+<li><p><strong>reset</strong>：引擎保留相应payload指针，再调用plugin reset处理状态；清零整个指针数组不是reset。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_io.c#L1560-L1578">reset分派</a>。</p></li>
+<li><p><strong>计算</strong>：按capability调用compute；actuator_act_dot先于actuator compute，sensor按needstage，passive在被动力阶段。compute可能被重复求值，应避免偷推进时间。</p></li>
+<li><p><strong>推进</strong>：积分器提交内态/端点后，<code class="docutils literal notranslate"><span class="pre">advanceFinish</span></code>先增加time再调用可选advance；所以advance读到的新time与pre-step compute不同。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L1442-L1461">提交顺序</a>。</p></li>
+<li><p><strong>复制</strong>：<code class="docutils literal notranslate"><span class="pre">mj_copyData</span></code>复制数值buffer并保持目的Data自己的plugin_data指针，然后调用可选copy；不能把裸指针memcpy当深复制。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_io.c#L1248-L1279">copy</a>。</p></li>
+<li><p><strong>销毁</strong>：每实例destroy释放自有资源，再释放Data buffer/arena；注册定义的生命周期与某个Data不同。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_io.c#L1039-L1055">destroy</a>。</p></li>
+</ol>
+<p>头文件用required/optional注释描述契约，而实际分派有空指针保护；例如现存无plugin_state的cable插件没有reset回调。读者应按自己使用的能力提供所需函数，而不能据一次成功注册推断所有生命周期路径都完整；注册入口主要检查名称/属性数量，不执行全套能力测试。</p>
+</section>
+<section id="id4">
+<h2>5. 用两个一方插件检验理解<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mujoco.pid</span></code>插件把积分误差与可选slew记忆放进<code class="docutils literal notranslate"><span class="pre">act</span></code>，<code class="docutils literal notranslate"><span class="pre">StateSize</span></code>返回0。<code class="docutils literal notranslate"><span class="pre">actuator_act_dot</span></code>写内态导数，compute读误差/速度并写actuator_force，advance为空，因为内态已由引擎积分。它与E2的内置PID类型是不同实现，不能交换参数后宣称行为相同。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/plugin/actuator/pid.cc#L167-L291">PID内态与注册</a>。</p>
+<p>还必须读适用范围：这个插件遍历<code class="docutils literal notranslate"><span class="pre">nu</span></code>并按旧的单输入actuator索引读取ctrl/ctrlrange；3.15核心已有多输入布局。因此不把它当作任意SO3/多输入actuator的通用PID。源码TODO也说明其隐式积分所需速度导数尚有接口缺口。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/plugin/actuator/pid.cc#L97-L163">PID解析与索引</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">mujoco.elasticity.cable</span></code>是passive插件，按相邻刚体的相对转动与参考曲率计算弯曲/扭转反力；它不是flex三角形/四面体有限元的别名。注册文件当前仅注册Cable，旧文档提到的Solid/Membrane/plate插件不能据名称直接当作本树可加载能力。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/plugin/elasticity/register.cc#L15-L22">cable注册</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/plugin/elasticity/cable.cc#L74-L109">曲率力</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/plugin/elasticity/cable.cc#L279-L318">生命周期</a>。</p>
+</section>
+<section id="sdfdecoderresource">
+<h2>6. SDF、decoder与resource的不同边界<a class="headerlink" href="#sdfdecoderresource" title="Link to this heading">#</a></h2>
+<p>SDF插件提供局部坐标的distance、gradient、编译期staticdistance/attributes与aabb。距离应以模型长度单位表达，梯度是对局部位置的导数；碰撞候选求解再负责坐标转换与接触输出。编译视觉mesh使用的是<code class="docutils literal notranslate"><span class="pre">sdf_staticdistance</span></code>，此时还没有运行Data实例；扩展文档一处写成distance，实际调用应以编译器为据。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjplugin.h#L158-L180">SDF接口</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_mesh.cc#L366-L400">编译调用</a>。</p>
+<p>SDF碰撞以多起点局部优化寻找接触，目标包含<code class="docutils literal notranslate"><span class="pre">A+B+abs(max(A,B))</span></code>；起点数和迭代数有限，因此非凸表示不自动给出所有接触或全局最优保证。视觉mesh的细分与原生隐式碰撞场也不是同一几何近似。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_sdf.c#L428-L450">目标</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_sdf.c#L1290-L1310">多起点配置</a>。</p>
+<p>decoder返回新<code class="docutils literal notranslate"><span class="pre">mjSpec</span></code>，调用者负责删除；encoder把spec/model写成资源；resource provider管理实际字节。当前头文件有mount/unmount/write，旧扩展说明仍列getdir，不能照旧结构体写插件。open失败时不会自动close，open必须清理失败前分配；read给出buffer和字节数，buffer的寿命必须覆盖读取使用。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjplugin.h#L26-L107">当前接口</a>。模型能被decoder读入只证明结构转换，不证明单位、惯量或接触配置已保真，仍需E1的导入审查。</p>
+</section>
+<section id="id5">
+<h2>7. 带答案阅读练习<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>一个plugin注册两次等于两个运行实例吗？</strong> 不等于；定义在全局表，运行实例由model声明并在每份Data中分配。</p></li>
+<li><p><strong>compute里每次让温度加h×导数，有什么问题？</strong> compute可能被forward/RK4/差分重复调用；应让状态推进对应明确积分/advance契约。</p></li>
+<li><p><strong>同一个Data给两个线程，插件自然线程安全吗？</strong> 不安全；实例负载跟随Data，不由线程访问自动克隆。</p></li>
+<li><p><strong>nstate=0说明PID插件无记忆吗？</strong> 不能；该插件把积分/slew记忆放在act，需沿actdim/act_dot阅读。</p></li>
+<li><p><strong>copyData后能直接让两个Data共享可变plugin_data吗？</strong> 不能无条件共享；需要copy处理或独立可重建缓存，避免互相修改及双重释放。</p></li>
+<li><p><strong>SDF视觉mesh生成时能依赖运行中的plugin_data吗？</strong> 不能，编译期用staticdistance和配置，实例尚未创建。</p></li>
+<li><p><strong>注册表成功返回slot意味着插件支持MJX吗？</strong> 不意味着；CPU注册和各设备后端有不同实现/拒绝条件，见后端课。</p></li>
+<li><p><strong>resource.open失败后谁清理部分资源？</strong> open自己清理；接口明确失败时不调用close。</p></li>
+</ol>
+<p>继续：<a class="reference internal" href="flex-and-elasticity.html"><span class="std std-doc">flex与弹性</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/extensions-and-callbacks.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="solvers-and-integration.html"><small>Previous</small>求解器、积分器与数值误差的边界</a>
+        
+        
+        <a class="next" href="flex-and-elasticity.html"><small>Next</small>Flex与弹性：从顶点归属到广义力与有效惯量 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">回调与插件：扩展逻辑由谁调用，状态由谁拥有</a><ul>
+<li><a class="reference internal" href="#id2">1. 先区分四种扩展</a></li>
+<li><a class="reference internal" href="#mjcb">2. mjcb是全局入口，调用次数由流水线决定</a></li>
+<li><a class="reference internal" href="#data">3. 插件定义、实例、Data是三层</a></li>
+<li><a class="reference internal" href="#id3">4. 沿真实生命周期追踪</a></li>
+<li><a class="reference internal" href="#id4">5. 用两个一方插件检验理解</a></li>
+<li><a class="reference internal" href="#sdfdecoderresource">6. SDF、decoder与resource的不同边界</a></li>
+<li><a class="reference internal" href="#id5">7. 带答案阅读练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

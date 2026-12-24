@@ -1,0 +1,44 @@
+# gap
+
+<p class="concept-page-summary">MuJoCo 3.9 起，gap 让接触更早被检测，同时保留原来的普通接触施力距离。</p>
+<p class="concept-page-meta">接触与约束 · 核心 · 别名：接触间隙 / 检测缓冲 / 非活动接触 / 有接触没力</p>
+
+想在碰到之前就让控制器知道两物体靠近，可增加 `gap`。想让普通接触更早推回物体，查 [`margin`](margin.md)。
+
+## 同一个球从远到近，会读到什么？
+
+假设有效 `margin=0.003`、`gap=0.004`，使用 MuJoCo 3.9 起的规则。以下是普通球与平面接触的三个位置。
+
+| 球与平面相距 | 目标接触读回 | 对控制器意味着什么 |
+| --- | --- | --- |
+| 8 mm | 无记录 | 还没进入 7 mm 检测区。 |
+| 5 mm | 有记录，`efc_address=-1` | 可以提前感知靠近。此时普通接触没有施力。 |
+| 2 mm | 有记录，`efc_address>=0` | 进入 3 mm 施力区。读取法向力确认是否正在承载。 |
+
+这两个阈值像门外的感应区和门的位置。感应区可以先报告有人靠近，这个报告本身没有施力。类比只对应检测与施力的先后，实际力的大小取决于运动、载荷和软约束。
+
+如果预期已经有支撑却没有力，先比 `dist` 和 `includemargin`。仍在缓冲区就检查 {ref}`margin 和版本规则 <contact-distance-thresholds>`。已经越过施力阈值但 `efc_address` 仍为负，则查 `exclude` 和自由度是否允许约束装配。有求解行时，用 `mj_contactForce` 确认实际产生了多少力。这里讲的是普通接触，使用黏附机制时需另查它的激活规则。
+
+{ref}`按现象查接触参数 <contact-tuning>`
+
+## 看一个具体差别
+
+球还离桌面 5 mm，接触对的 `margin` 是 3 mm、`gap` 是 4 mm。球进入 7 mm 检测区，因此可以有接触记录，而普通接触法向力仍为零。
+
+## 容易混淆
+
+- 正 `ncon` 只表示有记录。检查目标接触自己的 `efc_address`、`dist` 和 `includemargin`。
+
+## 概念关系
+
+- **属于** · [接触](contact.md)
+- **相关** · [margin](margin.md)
+- **相关** · [碰撞过滤](collision-filtering.md)
+- **相关** · [接触](contact.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 接触检测与施力距离](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#margin-and-gap)
+- [MuJoCo 3.9 接触距离参数迁移](https://mujoco.readthedocs.io/en/4.0.0/changelog.html#version-3-9-0-may-27-2026)
+
+[← 返回概念星图](index.md)

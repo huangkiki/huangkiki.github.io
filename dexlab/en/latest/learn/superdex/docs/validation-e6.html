@@ -1,0 +1,292 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E6 验证与范围记录 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/superdex/docs/validation-e6';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/superdex/docs/validation-e6">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/superdex/docs/validation-e6.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e6">
+<h1>E6 验证与范围记录<a class="headerlink" href="#e6" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">SuperDex contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>任务：<a class="reference external" href="https://github.com/huangkiki/superdex-atlas/issues/7">SuperDex E6 #7</a>。起点 actual main/origin/main 为 <code class="docutils literal notranslate"><span class="pre">28ce02a186d89fbf3cc4418aaa2dbdf4474c032c</span></code>，工作树干净、无在途 PR；E3 依赖 <code class="docutils literal notranslate"><span class="pre">5a58da78d3a44f189c7974d8630283b5aed614f7</span></code> 实际在 main。分支为 <code class="docutils literal notranslate"><span class="pre">docs/e6-extensions-boundaries</span></code>，检查日期2026-10-09。本记录与章节同一提交保存，精确提交由文件历史和交付记录定位。</p>
+<p>官方源码固定为 <code class="docutils literal notranslate"><span class="pre">facebookresearch/project_superdex&#64;1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6</span></code>。新增内容没有引入新的外部实现版本；E4 Polyscope、E5 Gymnasium 的独立来源继续保留。C++ 功能、Python 绑定、构建开关、包身份与实际运行能力分别记录。</p>
+<p><strong>未执行 native import、安装、模型编译、JIT、物理/反向求解、渲染、实验、训练、性能基准或独立评分器。</strong> 原生例子与上游测试均只阅读/做文本或语法核验，不将它们的存在写成运行通过。</p>
+<section id="id1">
+<h2>验收对应<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>范围</p></th>
+<th class="head"><p>交付位置</p></th>
+<th class="head"><p>核对内容与限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>B6 特色 Actor</p></td>
+<td><p><a class="reference internal" href="extensions-boundaries.html"><span class="std std-doc">专题</span></a>第1–4节</p></td>
+<td><p>soft四面体FEM、本构能量/量纲、公开NeoHookean到Smith的分派、per-element覆盖、PSD与Kelvin–Voigt阻尼；shell/rod材料量纲、状态、约束和tendon区别</p></td>
+</tr>
+<tr class="row-odd"><td><p>原生降阶与构建</p></td>
+<td><p>第4节</p></td>
+<td><p>skinning能量/frame、ROM残差/切线投影、hyper-reduction、NeuralNetCrom直接分支deprecated、Deep Flow形状映射；feature gate与Python缺失rom字段</p></td>
+</tr>
+<tr class="row-even"><td><p>几何与精度</p></td>
+<td><p>第5节</p></td>
+<td><p>colliding/collider方向、soft Auto/Sdf门限、PointCloud半径/积分量纲、自接触排除、FP64与采样/模型/步长误差分离、recentering</p></td>
+</tr>
+<tr class="row-odd"><td><p>B4 可微内部深化</p></td>
+<td><p>第6–7节</p></td>
+<td><p>rigid/articulated和skinning限制、make-differentiable配置改写、相邻step状态、adjoint符号与单位、derived-state传播、有限差分HVP/Lie transport、PCG/MINRES/Newton实际分支</p></td>
+</tr>
+<tr class="row-even"><td><p>查询导数和完整矩阵</p></td>
+<td><p>第7–8节</p></td>
+<td><p>力查询VJP关闭PSD/fitted近似、动作反作用与采样权重；full step Jacobian的rigid-only、三状态与column-major契约；reverse会修改Scene</p></td>
+</tr>
+<tr class="row-odd"><td><p>B7 综合源码链</p></td>
+<td><p>第9节</p></td>
+<td><p>soft字段→初始化/本构/接触/求解→节点与力输出；articulated target→link loss→adjoint→输入梯度；所有模块关联既有E1–E5</p></td>
+</tr>
+<tr class="row-even"><td><p>多物理和外部能力边界</p></td>
+<td><p>第4、10节</p></td>
+<td><p>active材料/pressure/Deep Flow不自动构成电生理/流体/热/电磁场求解；Physics/Robotics/Lab/Studio职责，未虚构插件、Torch graph或Python自定义材料API</p></td>
+</tr>
+<tr class="row-odd"><td><p>原创最小原生例子</p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/767bd8e00374f810029baa94370b381f3fee1861/examples/backward_one_force_step.py">backward_one_force_step.py</a>与第8节</p></td>
+<td><p>一对已有原生step快照的反向调用；7维COM梯度、唯一DoF indices、诊断开关与状态副作用；仅AST检查</p></td>
+</tr>
+<tr class="row-even"><td><p>易错点与阅读练习</p></td>
+<td><p>第11节</p></td>
+<td><p>12项易错点、20道带答案练习；不要求实验、不产生数值结果或分数阈值</p></td>
+</tr>
+<tr class="row-odd"><td><p>入口/课程/来源</p></td>
+<td><p>README中英、guide/curriculum/roadmap、source-map/sources.json</p></td>
+<td><p>保留Sim Atlas总仓入口；E7仍保留A0安装专题、全路线审校和DexLab完整复用索引</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id2">
+<h2>实际静态检查<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--check</span></code> 通过。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/check_docs.py</span></code> 通过，检查仓库内Markdown相对链接。</p></li>
+<li><p>全部182个SuperDex manifest文件逐一与固定Git tree的path/blob匹配，并对实际缓存字节重算Git blob SHA-1；本项新增34个文件。</p></li>
+<li><p>既有13个外部文件继续与各自固定Git tree/blob/字节核对，其中Polyscope相关6个、Gymnasium7个；未将外部身份混进SuperDex核心版本。未复制上游代码文件进入本仓。</p></li>
+<li><p>Markdown中4个上游的固定blob链接涉及195个文件，逐一检查manifest覆盖、固定commit、reference-style定义与5个既有行号锚点范围。</p></li>
+<li><p>全部7个仓库Python文件和3个完整Markdown Python块经 <code class="docutils literal notranslate"><span class="pre">ast.parse</span></code> 通过；没有执行语法检查对象，没有使用import或模型编译充当语法检查。</p></li>
+<li><p>新章节/验收及既有E5文件逐字节检查，不含TAB或其他非换行控制字符；全仓Markdown无异常控制字符。数学公式逐段复核，使用独立的 <code class="docutils literal notranslate"><span class="pre">$$</span></code> 展示公式，未以运行输出冒充推导。</p></li>
+<li><p>自审核对原生字段/工厂/装配实现、壳和杆的量纲、ROM与binding门限、diffsim调用顺序、7维输出与Lie梯度、反向状态副作用、有限差分尺度及PCG回退条件。材料身份由公开alias→枚举选择→类型factory→响应函数补成闭环，未停留在同名文件猜测。</p></li>
+<li><p>主审预读提出B4状态措辞应与E3验收一致，已改为“深化B4、补齐B6、提供B7两条追踪”；E7最终审校保持未完成。最终主审和远端集成由主任务独立执行，本记录不预先宣称通过。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>未验证项与交付边界<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>本阶段完成源码课程和静态检查，没有软体/壳/杆的数值精度、材料拟合、ROM误差或速度、Deep Flow资产/wheel可用性、所有feature组合、接触稳定性、完整梯度正确性或优化收敛结果。尤其 <code class="docutils literal notranslate"><span class="pre">finite_diff_valid</span></code> 检查的是HVP尺度一致性，关掉诊断时的默认true不构成梯度证明；前向/反向/预条件三个求解层的误差也不能合并成单个“通过”标记。</p>
+<p>原生例子假设已创建可微Scene、兼容动态独立rigid Actor、同Scene快照和收敛的恒定步长前向step。调用会实际求解并修改Scene/adjoint，未作事务性恢复，也不是多步训练wrapper。公开full Jacobian与reverse支持范围不同；当前证据不能用来证明软体、shell、rod、ROM或skinning可走这条反向链。</p>
+<p>多物理缺口按本章检查的公开创建接口、experimental头和初始化实现限定；未对整个软件生态作“永不支持”的推断。未审查外部Torch/流体/学习框架的具体实现，不补造API或宣称端到端autograd。当前源码不能回填DexLab历史二进制、求解配置或 #124 结果。</p>
+<p>下一项建议是E7：待E2–E6实际在main核实后，完成A0安装/版本身份课程、两条路线与最小例子的最终审校、DexLab已有材料复用索引。E6只本地交付；远端推送、Issue/Project、总仓及Obsidian均由主任务在主审后处理，当前未自行启动E7。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/767bd8e00374f810029baa94370b381f3fee1861/docs/validation-e6.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/e6014f64107f006d0a61aade22d9886d/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="validation-e5.html"><small>Previous</small>E5 验证与范围记录</a>
+        
+        
+        <a class="next" href="versions.html"><small>Next</small>版本与证据边界 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E6 验证与范围记录</a><ul>
+<li><a class="reference internal" href="#id1">验收对应</a></li>
+<li><a class="reference internal" href="#id2">实际静态检查</a></li>
+<li><a class="reference internal" href="#id3">未验证项与交付边界</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

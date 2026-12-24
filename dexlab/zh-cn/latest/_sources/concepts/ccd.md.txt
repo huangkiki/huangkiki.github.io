@@ -1,0 +1,27 @@
+# 连续碰撞检测
+
+<p class="concept-page-summary">连续碰撞检测在一步运动扫掠中寻找可能发生的首次碰撞。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：CCD</p>
+
+CCD 主要处理薄物体或高速运动漏碰，不是静态卡滞或错误接触律的通用修复。
+
+## 看一个具体差别
+
+RoboDojo 卡滞案例把 CCD 与迭代、去穿透速度和步长分别测试。
+
+## 容易混淆
+
+- 开启 CCD 不等于保证任意模型、任意步长不穿透。
+
+## 概念关系
+
+- **相关** · [非穿模](non-penetration.md)
+- **相关** · [步长](timestep.md)
+- **相关** · [预测接触](speculative-contact.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+
+[← 返回概念星图](index.md)

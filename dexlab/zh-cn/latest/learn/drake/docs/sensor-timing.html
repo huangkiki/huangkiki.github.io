@@ -1,0 +1,307 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E4：传感器的采样、延迟与 Context 所有权 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/sensor-timing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/sensor-timing">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/drake/docs/sensor-timing.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e4-context">
+<h1>E4：传感器的采样、延迟与 Context 所有权<a class="headerlink" href="#e4-context" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake 目录</span></a></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · <a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">相机与渲染</span></a> · <a class="reference internal" href="inertial-force-sensing.html"><span class="std std-doc">惯性与力传感</span></a></p>
+<p>本篇使用与相机篇相同的 Drake v1.57.0 固定源码；先修 <a class="reference internal" href="state-time.html"><span class="std std-doc">E1 事件与时间</span></a>。目标是能够回答“这份图像观察了哪个场景时刻，何时可供控制器使用”，而不是只知道调用 Eval。</p>
+<section id="id1">
+<h2>1. 四个时间不是一个字段<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>对采样传感器至少区分：仿真当前时间 t、捕获场景时间 t_capture、输出可用时间 t_output、宿主实际完成工作的墙钟时间。控制器也有自己的采样事件。即使所有频率都是 30 Hz，若 offset 或事件类别不同，它们也不自动同步。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>系统</p></th>
+<th class="head"><p>计算/更新时间</p></th>
+<th class="head"><p>读取结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RgbdSensor</span></code></p></td>
+<td><p>下游按需 Eval；图像反映输入 QueryObject 的当前场景</p></td>
+<td><p>连续输出模型，未内置相机采样事件、延迟或曝光</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RgbdSensorDiscrete</span></code></p></td>
+<td><p>给各输出包周期 ZeroOrderHold，默认 1/30 s</p></td>
+<td><p>在采样事件之间保持；本版 image_time 导出存在源码差异，见下节</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RgbdSensorAsync</span></code></p></td>
+<td><p>capture 与 output 两组周期 unrestricted update</p></td>
+<td><p>保持最近已交付图像，包含显式正延迟</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MeshcatVisualizer</span></code></p></td>
+<td><p>周期/强制 publish</p></td>
+<td><p>发给外部显示，不产生相机采样状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Accelerometer/Gyroscope</span></code></p></td>
+<td><p>直接根据输入计算</p></td>
+<td><p>无原生采样、噪声或时延；输入自身可能已经采样</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor.h#L48-L51">连续传感器合同</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor.cc#L284-L291">连续 image_time 实现</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_discrete.h#L17-L65">离散包装</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_async.cc#L246-L270">async 事件</a>。缓存可以避免对未失效的同一输出重复计算，但它不等于固定帧率。特别是 <code class="docutils literal notranslate"><span class="pre">CalcDepthImage16U</span></code> 内部直接重新调用 32F 渲染再转换；同时读取两个深度端口不能假定共用一次渲染。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor.cc#L244-L259">转换调用链</a>。</p>
+</section>
+<section id="zeroorderhold">
+<h2>2. ZeroOrderHold 真正保持了什么<a class="headerlink" href="#zeroorderhold" title="链接到此标题。">#</a></h2>
+<p>周期 T、offset δ≥0 时，更新时刻为 δ+kT；向量 ZOH 保存 discrete state，abstract ZOH 保存 abstract state，通过 unrestricted update 将输入复制进去。图像、RigidTransform 属于后者，时标 vector 属于前者。输出只读状态，不会因为你 Eval 而主动补采样。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/zero_order_hold.h#L13-L46">状态和初值</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/zero_order_hold.cc#L17-L36">两类事件实现</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/zero_order_hold.cc#L62-L78">复制输入</a>。</p>
+<p>图像 ZOH 的初值是给定 model image，通常是有尺寸的全零数组；向量默认零。尚未采过帧时的 <code class="docutils literal notranslate"><span class="pre">time=0</span></code> 不能证明已捕获 t=0 图像。只构建 Diagram/CreateDefaultContext 不会产生有效样本；要在后续获准运行时按事件历史区分初始化占位与真实样本。系统把图像存入状态后，相机上游的持续变化不会直接更新这份图像。</p>
+<p>离散包装器内部同时创建 color、32F depth、16U depth、可选 label、body pose 和时间的 ZOH。即使下游没读某个端口，ZOH 更新仍会读取相连输入，因此仍可能渲染。只需要一种图像时，原生 <code class="docutils literal notranslate"><span class="pre">RgbdSensor</span></code> 加该输出的单独 ZOH 更直接。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_discrete.cc#L26-L80">实现</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_discrete.h#L35-L41">官方提醒</a>。</p>
+<p><strong>本固定提交的 image_time 导出差异：</strong> header 宣称 <code class="docutils literal notranslate"><span class="pre">image_time_output_port()</span></code> 是长度 1 的向量；实现 L75–78 确实创建并连接了 zoh_image_time，但 L79–80 导出的是 <code class="docutils literal notranslate"><span class="pre">zoh_body_pose-&gt;get_output_port()</span></code>。据此，该名称实际连接 abstract RigidTransform 输出，不能照声明把它当作时间标量。这是固定 blob 的静态发现，未运行复现，也未宣称上游已修复。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_discrete.h#L103-L108">声明</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_discrete.cc#L68-L80">实际导出</a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/sampled_camera.py">原创示例</a>采用原生连续 RgbdSensor，将 <strong>depth32F、X_WB 和 image_time 分别连接同周期/offset 的 ZOH</strong>；显式导出正确的时标 ZOH。没有实现跨引擎包装类，也没有修改上游。示例使用锚定球体与世界固定相机，只用于读懂连接图；未构造或执行。真实移动相机还需保存 X_BD，保证后续重投影用的是捕获时的 X_WD，而不是控制器读取时的当前 pose。</p>
+</section>
+<section id="async-deadline">
+<h2>3. Async 延迟不是墙钟 deadline<a class="headerlink" href="#async-deadline" title="链接到此标题。">#</a></h2>
+<p>设频率 f、捕获偏移 δ、延迟 d：</p>
+<div class="math notranslate nohighlight">
+\[
+t_{capture,k}=\delta+k/f,\qquad t_{output,k}=t_{capture,k}+d,\qquad 0&lt;d&lt;1/f.
+\]</div>
+<p>初次输出前 image 为零尺寸，内部时间为 NaN；到 output 事件才交付对应 capture 的图像。例：f=20 Hz，δ=0.01 s，d=0.02 s，在 0.01/0.06/0.11 s 捕获，0.03/0.08/0.13 s 交付。在 t=0.07 s 读取的仍是 0.01 s 场景；图像年龄是 0.06 s，不是固定 d=0.02 s。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_async.h#L61-L95">时间合同及构造条件</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_async.h#L119-L151">参数约束</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_async.cc#L150-L164">初始结果</a>。</p>
+<p>实现有两组同频不同 offset 的更新：capture 启动 Worker，output 调 <code class="docutils literal notranslate"><span class="pre">Finish()</span></code>；后者实际 <code class="docutils literal notranslate"><span class="pre">future.wait()</span></code> 后 <code class="docutils literal notranslate"><span class="pre">future.get()</span></code>。所以 d 允许仿真时间在渲染期间推进，但不是“超过 d 墙钟秒就丢帧”的策略。若渲染没完成，交付事件会等待，仿真墙钟速度下降；不能凭使用 Async 宣称实时或吞吐提升。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_async.cc#L246-L270">事件声明</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_async.cc#L482-L502">交付</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_async.cc#L644-L683">worker 结果与 wait</a>。</p>
+<p>固定版还有三个明确边界：</p>
+<ul class="simple">
+<li><p>主要为 out-of-process glTF renderer 设计；官方警告 VTK/GL 在这里可能线程不安全或表现不佳，不能把普通 VTK 相机替换成 Async 就宣称加速。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_async.h#L37-L46">限制</a>。</p></li>
+<li><p>Worker 捕获的是 frame poses，不能据此认为支持 deformable configuration。形状/纹理等 perception version 改变会报错，需要重新 Initialize 建立 worker 的场景。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_async.cc#L600-L634">实际检查与捕获</a>。</p></li>
+<li><p>构造保留 SceneGraph 指针，SceneGraph 生命周期必须覆盖 sensor；时序参数和是否存在某类相机不能运行中任意修改，因为决定事件与端口结构。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor_async.h#L100-L151">生命周期/配置</a>。</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>4. 事件同刻不等于数据同龄<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>Systems 的 publish 与 update 有各自语义，不能只比较时间数字就假定“先更新再发布”。<code class="docutils literal notranslate"><span class="pre">ApplyCameraConfig</span></code> 甚至为 async LCM 发布把 offset 设为 <code class="docutils literal notranslate"><span class="pre">capture_offset+1.001*output_delay</span></code>，实现注释说明是在规避同刻 update/publish 的顺序问题。课程保留该实际行为，不把 0.1% 因子解释成传感器物理延迟。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/camera_config_functions.cc#L268-L282">配置实现</a>。</p>
+<p>此外该 helper 在 <code class="docutils literal notranslate"><span class="pre">output_delay==0</span></code> 时加入连续 RgbdSensor，非零时才加入 Async；<code class="docutils literal notranslate"><span class="pre">fps</span></code> 用于发布并不自动令你直接 Eval 连续 camera 的输出变成保持值。LCM 被禁用时 helper 仍可添加相机，但不添加有效传输路径。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/camera_config_functions.cc#L233-L265">分支和 LCM</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/sim_rgbd_sensor.cc#L43-L75">连续 camera 接线</a>。</p>
+<p>将来记录一帧至少需要：传感器与 renderer 配置身份、frame 约定、t_capture、t_available、实际消费时间、是否初始占位、图像 copy；移动相机还要捕获时外参。对接外部消息时核对消息时间戳究竟来自采样还是发布，不能把本地 <code class="docutils literal notranslate"><span class="pre">Context.get_time()</span></code> 直接重命名为所有模态的 capture_time。</p>
+</section>
+<section id="queryobject">
+<h2>5. QueryObject、参数与快照<a class="headerlink" href="#queryobject" title="链接到此标题。">#</a></h2>
+<p>从 SceneGraph 输出 Eval 得到的是与特定 Context 关联的 live QueryObject。应短作用域使用，每次计算重新 Eval；将对象复制会产生冻结场景的 baked 查询，代价较高，后续原 Context 变化不再更新它。它不是轻量的永久“scene handle”。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/query_object.h#L29-L60">live/baked 合同</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">RgbdSensor</span></code> 默认配置保存在 System，对已有 Context 的修改用 <code class="docutils literal notranslate"><span class="pre">SetX_PB(sensor_context,...)</span></code>、<code class="docutils literal notranslate"><span class="pre">SetColorRenderCamera</span></code> 等；改 <code class="docutils literal notranslate"><span class="pre">set_default_*</span></code> 不应当作修改已经存在的 Context。内部 setter 会 ValidateContext 并写 abstract parameter，输出计算随参数失效重算。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor.cc#L99-L168">参数访问</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rgbd_sensor.cc#L294-L298">默认参数复制</a>。</p>
+<p>SceneGraph 的模型添加 renderer/role 与 Context 重载也各有范围。应在创建 root Context 前完成基础场景；修改特定 root 的 scene_graph 子 Context 要明确只影响那个实例。Python AddRenderer 绑定引用复制重载；它不要求调用者长期持有最初 renderer 对象，也不能据此认为 GPU/窗口/线程资源可以任意跨 Context 共享使用。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/scene_graph.h#L713-L740">C++ 所有权</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/geometry/geometry_py_scene_graph.cc#L351-L359">Python 重载</a>。</p>
+<p>重置需要同时考虑 plant 状态、图像 ZOH 状态、Async worker、输出有效性和外部显示。只 SetPositions 或 SetTime 不会替你清空这些系统或重新安排历史；使用完整 Diagram 的 Context/事件合同处理。尤其不能把复制 Context 宣称为克隆正在运行的线程、网络服务或 Simulator 积分历史，参见 <a class="reference internal" href="state-time.html"><span class="std std-doc">E1 clone 边界</span></a>。</p>
+</section>
+<section id="id3">
+<h2>6. 阅读练习与答案<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>ZOH 输出仍是旧图像，多 Eval 几次能更新吗？</strong> 答：不能，输出取保持状态，需要采样更新事件；Eval 连续 RgbdSensor 是另一种语义。</p></li>
+<li><p><strong>本版离散 sensor 的 image_time 可直接 <code class="docutils literal notranslate"><span class="pre">Eval(...)[0]</span></code> 吗？</strong> 答：不能依赖声明；导出代码连了 body-pose ZOH。应明确暴露正确的时间 ZOH 或采用经核验的另一条路径，且记录版本差异。</p></li>
+<li><p><strong>20 Hz、δ=0.01、d=0.02，在 0.07 s 消费哪帧？</strong> 答：上次可用帧 0.03 s 交付，捕获于 0.01 s；下一帧 0.08 s 才交付。</p></li>
+<li><p><strong>Async d=20 ms 是否保证 20 ms 墙钟内得到图像？</strong> 答：不保证，output 事件可能等待 future；d 属于仿真时间模型。</p></li>
+<li><p><strong>保持了图像却直接接当前 X_WB 到点云转换器，有什么后果？</strong> 答：移动相机的旧图像会用新位姿变换，造成几何错位；应保持捕获时位姿且乘 X_BD。</p></li>
+<li><p><strong>把连续 camera 的 fps 配置改大是否改变碰撞精度？</strong> 答：不是。相机/发布/控制/plant 各有时间事件；更频繁渲染也不证明更准确的物理或成像。</p></li>
+<li><p><strong>修改默认相机内参后已有 Context 图像没变，原因是什么？</strong> 答：System 默认值与 Context 参数不同；对正确的 sensor 子 Context 用对应 Set API，注意输出尺寸改变与旧 NumPy 视图失效。</p></li>
+</ol>
+<p>本篇没有运行事件、相机、渲染线程或网络传输。静态示例与字段检查见 <a class="reference internal" href="evidence/e4-validation.html"><span class="std std-doc">E4 证据</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/sensor-timing.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="sensors-rendering.html"><small>上一篇</small>E4：相机、图像与渲染的原生数据路径</a>
+        
+        
+        <a class="next" href="inertial-force-sensing.html"><small>下一篇</small>E4：惯性、编码器与力观测 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E4：传感器的采样、延迟与 Context 所有权</a><ul>
+<li><a class="reference internal" href="#id1">1. 四个时间不是一个字段</a></li>
+<li><a class="reference internal" href="#zeroorderhold">2. ZeroOrderHold 真正保持了什么</a></li>
+<li><a class="reference internal" href="#async-deadline">3. Async 延迟不是墙钟 deadline</a></li>
+<li><a class="reference internal" href="#id2">4. 事件同刻不等于数据同龄</a></li>
+<li><a class="reference internal" href="#queryobject">5. QueryObject、参数与快照</a></li>
+<li><a class="reference internal" href="#id3">6. 阅读练习与答案</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

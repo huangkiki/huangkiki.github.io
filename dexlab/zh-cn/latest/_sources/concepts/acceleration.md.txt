@@ -1,0 +1,26 @@
+# 加速度
+
+<p class="concept-page-summary">加速度描述速度随时间的变化率。</p>
+<p class="concept-page-meta">运动与时间 · 核心 · 别名：qacc</p>
+
+`discrete` 积分器下的 `qacc` 可能表示一步速度差除以步长，而不是连续时间加速度。
+
+## 看一个具体差别
+
+同一状态在 4 ms 和 2 ms 下可能有不同的 qacc 数值，即使连续物理解释相同。
+
+## 容易混淆
+
+- 积分器字段名相同，不代表所有积分器拥有相同时间语义。
+
+## 概念关系
+
+- **依赖** · [速度](velocity.md)
+- **相关** · [积分器](integrator.md)
+- **相关** · [速度](velocity.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

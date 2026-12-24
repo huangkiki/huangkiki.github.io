@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "protocol": "assisted-single-panel-tshirt-half-fold-v1",
+  "checked_at": "2026-12-09",
+  "engines": {
+    "genesis": {
+      "version": "1.5.0",
+      "status": "unsupported_common_mesh",
+      "issue": 447,
+      "source": "https://github.com/Genesis-Embodied-AI/Genesis/blob/v1.5.0/genesis/engine/entities/pbd_entity.py",
+      "evidence": "Native PBD cloth remeshes at particle_size and assigns total mass uniformly across the resulting particles; it cannot preserve the frozen 217-vertex, 364-triangle scoring domain.",
+      "recovery": "A separately declared remeshed Genesis cohort, not the common comparison."
+    },
+    "physx": {
+      "version": "6.1.0-rc.26",
+      "status": "unsupported_physx_cloth_removed",
+      "issue": 448,
+      "source": "https://github.com/isaac-sim/IsaacSim/blob/7c206f75bdadd9e05fc457f19863ca4c3f0cb693/source/deprecated/isaacsim.core.prims/python/impl/cloth_prim.py",
+      "evidence": "The checked-in PhysX cloth/deformable implementation is an error stub because Omniverse PhysX removed the particle-based cloth features.",
+      "recovery": "A separate supported deformable backend, not relabelled as PhysX."
+    },
+    "chaos": {
+      "version": "UE 5.8.4",
+      "status": "blocked_runtime",
+      "issue": 449,
+      "source": "https://github.com/huangkiki/Dexlab/tree/main/demos/contact-benchmark/chaos-incline",
+      "evidence": "The current host has no Unreal Editor or UnrealEditor-Cmd executable and only a small UnrealTrace helper directory.",
+      "recovery": "A licensed UE 5.8.4 editor and generated project build environment."
+    },
+    "drake": {
+      "version": "1.59.0",
+      "status": "unsupported_open_surface",
+      "issue": 450,
+      "source": "https://github.com/RobotLocomotion/drake/blob/v1.59.0/multibody/plant/deformable_model.h",
+      "evidence": "DeformableModel registers fixed-topology volumetric FEM bodies; the current API does not provide the frozen single-layer open-triangle cloth domain.",
+      "recovery": "A separately declared volumetric Drake proxy, not the common comparison."
+    },
+    "libuipc": {
+      "source_version": "1.0.0",
+      "source_commit": "788cbecde93c0abfccb8ebc59df0f3a3f3e6dce6",
+      "package_version": "0.0.30",
+      "status": "qualified_source_cohort",
+      "issue": 451,
+      "source": "https://github.com/spiriMirror/libuipc/commit/788cbecde93c0abfccb8ebc59df0f3a3f3e6dce6",
+      "ledger": "docs/evidence/garment-fold/libuipc-v1.0.0.json",
+      "replay": "docs/evidence/garment-fold/ovrtx/libuipc-1.0.0/replay.mp4",
+      "evidence": "Built libuipc v1.0.0 from official main (commit 788cbecd) with CMake 3.29.6, CUDA 12.8.93, GCC 14.4.0 (sm_89) and vcpkg 2025.7.25, and ran fold, no-drive and no-release under the frozen 217-vertex protocol. Positive fold reaches 52.17 mm final planar RMS (0.0 m table penetration, 0 sampled crossings) and fails the 45 mm alignment bound; initial contact kappa is still clamped to 223.98 GPa and fold vs no-release still diverges >1 mm at 2.230 s before release. The pyuipc==0.0.30 wheel cohort remains preserved in expanded.json.",
+      "recovery": "Qualified as a separate v1.0.0 source cohort; official v1.0.0 wheel distribution can be added later without overwriting either cohort."
+    }
+  }
+}

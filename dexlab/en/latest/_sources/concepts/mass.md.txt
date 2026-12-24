@@ -1,0 +1,25 @@
+# Mass
+
+<p class="concept-page-summary">Mass sets resistance to linear acceleration and scales gravitational force.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: inertial mass</p>
+
+Simulation mass is a model parameter; its mesh, assembly or internal-component equivalent must be stated.
+
+## A concrete distinction
+
+With mass compensation, the same contact-stiffness fixture recovers its target response.
+
+## Common confusion
+
+- Equal volume does not imply equal mass or inertia.
+
+## Relations
+
+- **Related** · [Inertia](inertia.md)
+- **Related** · [Momentum](momentum.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

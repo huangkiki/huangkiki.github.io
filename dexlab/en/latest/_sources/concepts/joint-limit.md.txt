@@ -1,0 +1,28 @@
+# Joint limit
+
+<p class="concept-page-summary">A joint limit is a constraint that keeps a joint coordinate out of a disallowed region.</p>
+<p class="concept-page-meta">Contact and constraints · Core · Also: joint stop</p>
+
+Limit force is a solved constraint force and may become piecewise as the active set changes; it is not a smooth actuator output.
+
+## A concrete distinction
+
+Each G1 ankle joint can be in range while their combined pose lies beyond a mechanical stop.
+
+## Common confusion
+
+- A software joint range need not represent the hardware reachable set.
+
+## Relations
+
+- **Related** · [Active set](active-set.md)
+- **Related** · [Force](force.md)
+- **Related** · [Contact](contact.md)
+- **Related** · [Equality constraint](equality-constraint.md)
+
+## Sources and further reading
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [MuJoCo actuator force limits](https://mujoco.readthedocs.io/en/stable/modeling.html#force-limits)
+
+[← Back to concept atlas](index.md)

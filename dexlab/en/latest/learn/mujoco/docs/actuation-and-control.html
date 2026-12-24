@@ -1,0 +1,479 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E2 · 从控制输入到实际驱动力 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/actuation-and-control';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/actuation-and-control">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/mujoco/docs/actuation-and-control.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e2">
+<h1>E2 · 从控制输入到实际驱动力<a class="headerlink" href="#e2" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>基线为 <strong>MuJoCo 3.15.0 原生核心与官方 Python 绑定</strong>，固定提交 <code class="docutils literal notranslate"><span class="pre">9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5</span></code>。先修：<a class="reference internal" href="state-and-time.html"><span class="std std-doc">状态与时间</span></a>、基本反馈控制和功率/力矩单位。本篇完成 A3：能够从 ctrl 追到内部 activation、输出力、传动与广义力，并解释饱和、PD 和控制更新时机。机器人与任务分别见<a class="reference internal" href="robotics-and-kinematics.html"><span class="std std-doc">运动学</span></a>、<a class="reference internal" href="task-interfaces.html"><span class="std std-doc">任务接口</span></a>。</p>
+<p>这是源码课程，原生片段未编译或运行，不包含控制性能验证。此处的行为不能自动推广到 MJX、MuJoCo-Warp 或外部机器人驱动器；模型、核心、绑定、宿主控制器要各自记录版本。</p>
+<section id="id1">
+<h2>1. 三种写入，三种物理语义<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>写入</p></th>
+<th class="head"><p>做了什么</p></th>
+<th class="head"><p>没有做什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.qpos/qvel</span></code></p></td>
+<td><p>指定配置/速度，可用于初始化、恢复或运动学求解</p></td>
+<td><p>没有施力使机器人沿连续轨迹到达该状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data.ctrl</span></code></p></td>
+<td><p>给原生 actuator 的控制输入</p></td>
+<td><p>不普遍等于关节力矩、位置或电压</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data.qfrc_applied/xfrc_applied</span></code></p></td>
+<td><p>直接加入广义力/Cartesian 外力</p></td>
+<td><p>不经过 actuator 的输入/输出限幅，不代表真实电机可实现</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>把每步覆盖 qpos 当位置控制，会绕过执行器响应、力限额及真实到达过程。把期望末端力直接写进 ctrl，也只有在明确的 transmission/gain 下才有对应含义。<code class="docutils literal notranslate"><span class="pre">ctrl</span></code> 的物理单位属于 actuator 的输入契约，而不是数组自己的性质。</p>
+</section>
+<section id="id2">
+<h2>2. 3.15 的执行器是输入块、状态块和输出块<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>本版本不再能用一个 actuator ID 索引所有数组。PID 可以同时接收位置、速度和前馈；orientation 可以接收四元数并输出三维力矩。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>计数/地址</p></th>
+<th class="head"><p>尺寸</p></th>
+<th class="head"><p>解释</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nactuator</span></code></p></td>
+<td><p>一个整数</p></td>
+<td><p>actuator 对象数</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nu</span></code>、<code class="docutils literal notranslate"><span class="pre">actuator_ctrladr/ctrlnum</span></code></p></td>
+<td><p>ctrl 标量总数、每对象一项地址/长度</p></td>
+<td><p>输入块；<code class="docutils literal notranslate"><span class="pre">ctrlrange/ctrllimited</span></code> <strong>按 nu</strong> 存储</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">na</span></code>、<code class="docutils literal notranslate"><span class="pre">actuator_actadr/actnum</span></code></p></td>
+<td><p>activation 总数、每对象一项地址/长度</p></td>
+<td><p>内部状态块；无状态时 actadr=-1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nout</span></code>、<code class="docutils literal notranslate"><span class="pre">actuator_outadr/outnum</span></code></p></td>
+<td><p>力输出标量总数、每对象一项地址/长度</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">actuator_force/length/velocity</span></code> 按输出解释</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">actuator_gear</span></code></p></td>
+<td><p>nout × 6</p></td>
+<td><p>每个输出对应的传动比例/方向</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actuator_moment</span></code> 与 <code class="docutils literal notranslate"><span class="pre">moment_*</span></code></p></td>
+<td><p>稀疏 nout × nv 的存储</p></td>
+<td><p>输出力到广义力的映射，不可直接 reshape 为稠密矩阵</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>先 <code class="docutils literal notranslate"><span class="pre">aid=model.actuator(name).id</span></code>，再读取输入与输出地址。输入名称可用 <code class="docutils literal notranslate"><span class="pre">mj_actuatorInputName</span></code> 核对，但并非所有 actuator 都提供名称。<code class="docutils literal notranslate"><span class="pre">actuator_force[aid]</span></code> 对多输入多输出混合模型一般错误。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjmodel.h#L781">模型字段</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjdata.h#L263">稀疏 moment 字段</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mujoco.h#L609">输入名称 API</a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/examples/control-robotics/two_link.xml">原创双关节模型</a>只有两个 actuator，却有三个 ctrl：shoulder PID 是 <code class="docutils literal notranslate"><span class="pre">[pos,</span> <span class="pre">vel]</span></code>，elbow motor 是一个标量。<code class="docutils literal notranslate"><span class="pre">nactuator=2,</span> <span class="pre">nu=3,</span> <span class="pre">nout=2</span></code> 是源码推导，未运行验证。</p>
+</section>
+<section id="id3">
+<h2>3. 力生成链路：不要遗漏中间阶段<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<pre class="mermaid">flowchart LR
+    U[ctrl 请求] --&gt; H[延迟历史读取与局部副本限幅]
+    H --&gt; A[activation dynamics / act]
+    H --&gt; F[无状态或多输入力律]
+    A --&gt; F
+    F --&gt; C[输出力限制]
+    C --&gt; T[transmission moment 转置映射]
+    T --&gt; J[关节驱动力限制]
+    J --&gt; Q[qfrc_actuator]
+</pre><p>这是常见执行路径示意；tendon 合力限制、SO3 范数限制、DC motor 机械项和 gravity compensation 在下文单列。真实顺序读取 <code class="docutils literal notranslate"><span class="pre">mj_fwdActuation</span></code>，不能由 XML 中元素排布猜测。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L364">力生成实现</a>。</p>
+<ol class="arabic simple">
+<li><p>复制 ctrl 到局部缓冲；有 delay 时从带时间戳的 history 读取；按每个输入的范围限幅。</p></li>
+<li><p>用该局部输入计算 activation 导数。无状态 actuator 直接读控制；有状态 actuator 读 act，<code class="docutils literal notranslate"><span class="pre">actearly</span></code> 可使用本步预计更新值。</p></li>
+<li><p>按 gain/bias 或特定多输入力律得到输出，调用适用的 actuator plugin。</p></li>
+<li><p>应用 tendon 合力与 actuator 输出限制，做本类型额外处理。</p></li>
+<li><p>将输出通过 moment 转置累加成广义力，加入选择在 actuator 侧处理的重力补偿，再做标量 joint 的合力限制。</p></li>
+</ol>
+<p><strong>输入限幅只修改局部副本。</strong> 请求 <code class="docutils literal notranslate"><span class="pre">ctrl=10</span></code> 而范围为 <code class="docutils literal notranslate"><span class="pre">[-1,1]</span></code> 时，data.ctrl 仍可能读到 10；不能用它作为限幅后实际输入的日志。启用 delay 时即使自己对当前请求做 clip，也未必等于这一时刻从 history 读到的有效输入。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L387">局部副本与 delay</a>。</p>
+</section>
+<section id="transmission-gear">
+<h2>4. transmission：gear 同时改变速度、长度和力<a class="headerlink" href="#transmission-gear" title="Link to this heading">#</a></h2>
+<p>对有标量长度的普通传动，令 <span class="math notranslate nohighlight">\(l(q)\)</span> 为 actuator length，<span class="math notranslate nohighlight">\(B=\partial l/\partial q\)</span> 表示对配置切空间的映射，则 <span class="math notranslate nohighlight">\(\dot l=Bv\)</span>，虚功给出 <span class="math notranslate nohighlight">\(\tau_a=B^Tp\)</span>。多输出时 B 有 nout 行，p 为 nout 维输出。对于 free/site 推力器等没有有意义标量长度的路径，源码仍构造力映射，却将 length 设为零；不要由“length 恒零”错误推出它不能施力。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_smooth.c#L1273">mj_transmission</a>。</p>
+<p>对单一 hinge、gear=<span class="math notranslate nohighlight">\(g\)</span>：<span class="math notranslate nohighlight">\(l=gq\)</span>、<span class="math notranslate nohighlight">\(\dot l=g\dot q\)</span>、<span class="math notranslate nohighlight">\(\tau=gp\)</span>。motor 的单位 gain 下 p=u，因此 gear=2、u=0.8 的关节力矩为 1.6 N·m，尚需继续检查 joint 限制。position actuator 的 setpoint 是 l 的目标，q 目标为 <span class="math notranslate nohighlight">\(q_d\)</span> 时应给 <span class="math notranslate nohighlight">\(u=gq_d\)</span>。如果 <span class="math notranslate nohighlight">\(p=k_p(u-gq)-k_vg\dot q\)</span>，映射到关节后刚度与阻尼均含 <span class="math notranslate nohighlight">\(g^2\)</span>，改变 gear 不能只调整 torque 上限。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_smooth.c#L1327">joint transmission 实现</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>目标类型</p></th>
+<th class="head"><p>原生语义</p></th>
+<th class="head"><p>建模注意</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>hinge / slide joint</p></td>
+<td><p>gear[0] 缩放 q、速度和力映射</p></td>
+<td><p>gain 只影响力生成，不能代替 gear</p></td>
+</tr>
+<tr class="row-odd"><td><p>ball joint</p></td>
+<td><p>gear 选局部转轴；标量 length 来自旋转向量投影</p></td>
+<td><p>三个独立标量 servo 不等于完整 SO3 误差控制</p></td>
+</tr>
+<tr class="row-even"><td><p>free joint</p></td>
+<td><p>平移 gear 为世界轴、旋转 gear 为 child 轴，length=0</p></td>
+<td><p>不能靠普通 position servo 的长度误差设定自由体 pose</p></td>
+</tr>
+<tr class="row-odd"><td><p>jointinparent</p></td>
+<td><p>ball/free 的旋转 gear 改按父轴解释</p></td>
+<td><p>对 free 而言父轴就是世界轴</p></td>
+</tr>
+<tr class="row-even"><td><p>tendon</p></td>
+<td><p>沿 tendon length 与 moment 映射到多个 DOF</p></td>
+<td><p>一个力输出可以驱动多个关节，欠驱动性仍存在</p></td>
+</tr>
+<tr class="row-odd"><td><p>site，无 refsite</p></td>
+<td><p>site 坐标中的力/力矩方向，length=0</p></td>
+<td><p>更接近推力器接口</p></td>
+</tr>
+<tr class="row-even"><td><p>site + refsite</p></td>
+<td><p>相对 refsite 的位姿差投影与对应力映射</p></td>
+<td><p>控制参考坐标是 refsite；移动参考物也改变问题</p></td>
+</tr>
+<tr class="row-odd"><td><p>body</p></td>
+<td><p>adhesion 的接触法向力分配</p></td>
+<td><p>接触依赖，不是通用 body pose 控制</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>位置与角度混入同一 gear 投影时量纲容易混乱；本课程只采用纯平移或纯旋转方向。<code class="docutils literal notranslate"><span class="pre">armature</span></code> 与 actuator <code class="docutils literal notranslate"><span class="pre">damping</span></code> 会按 gear² 反射到 joint/tendon，不等于增益矩阵。多个 actuator 指向同一关节时这类参数可累加。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L5600">gear 与 armature</a>。</p>
+<p>标量 joint transmission 使用的是 qpos 本身乘 gear；FK 则使用 qpos−qpos0 表达相对参考运动。这意味着非零 ref 的模型在初始 pose 也可能有非零 actuator length，servo 的初始 setpoint 不能一律设成零。</p>
+</section>
+<section id="shortcut">
+<h2>5. 从常用 shortcut 到力律<a class="headerlink" href="#shortcut" title="Link to this heading">#</a></h2>
+<p>以下公式首先限于单一标量传动、无额外默认类污染、无 delay、无 saturation；q/l 的单位按传动确定。XML shortcut 会写 general 的参数，并非创建另一套运行时对象。默认类中混用 position/motor/general 可能遗留 bias 参数，需读回 <code class="docutils literal notranslate"><span class="pre">gaintype/biastype/dyntype/gainprm/biasprm</span></code>。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/xml/xml_native_reader.cc#L1195">XML 到 shortcut API</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_api.cc#L1221">参数写入实现</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>actuator</p></th>
+<th class="head"><p>输入含义</p></th>
+<th class="head"><p>典型输出与状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motor</span></code></p></td>
+<td><p>传动空间的直接输出请求</p></td>
+<td><p>p=u，unit gain、无 bias、无 activation；不含真实电机电气动态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">position</span></code></p></td>
+<td><p>目标 length</p></td>
+<td><p><span class="math notranslate nohighlight">\(p=k_p(u-l)-k_v\dot l\)</span>；timeconst&gt;0 时目标先经 filterexact</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">velocity</span></code></p></td>
+<td><p>目标 length 速度</p></td>
+<td><p><span class="math notranslate nohighlight">\(p=k_v(u-\dot l)\)</span>；保持零输入仍施加阻尼</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">intvelocity</span></code></p></td>
+<td><p>目标 length 的变化率</p></td>
+<td><p><span class="math notranslate nohighlight">\(\dot w=u\)</span>、<span class="math notranslate nohighlight">\(p=k_p(w-l)-k_v\dot l\)</span>；w 是位置目标，不是物体真实位置</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pid</span></code></p></td>
+<td><p>选定的 pos、vel、ff 输入块</p></td>
+<td><p><span class="math notranslate nohighlight">\(p=k_p(u_p-l)+k_v(u_v-\dot l)+u_f+k_i z\)</span>；按启用项分配 slew/integral 状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">orientation</span></code></p></td>
+<td><p>expmap 或四元数目标</p></td>
+<td><p>SO3 测地误差 PD，3 个输出，见下节</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>普通 SISO general 的输出可写为 <span class="math notranslate nohighlight">\(p=a(l,\dot l)z+b_0+b_1l+b_2\dot l\)</span>，其中无 activation 时 z=u，有 activation 时 z 由对应状态路径提供。fixed gain 使用常数，affine gain 可依赖 length/velocity，muscle 使用其长度/速度规律，user 路径可由原生 gain/bias/dynamics 回调提供；插件走插件计算入口。这个公式不是 PID/SO3/DC motor 的万能定义，要先识别类型再读分支。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L696">gain 与 bias 分派</a>。</p>
+<p>position 默认 kp=1、kv=0、timeconst=0；velocity 默认 kv=1；pid 默认输入 <code class="docutils literal notranslate"><span class="pre">pos</span> <span class="pre">vel</span></code>、kp=1、kv=ki=0。这些是 3.15 的未覆盖默认设置，不代表导入机器人或历史实验值。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L6017">position 参数</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L6066">pid 参数</a>。</p>
+<p>对 gear=1 的转动 servo，kp 单位为 N·m/rad，kv 为 N·m·s/rad；积分状态 z 的单位为 rad·s，ki 为 N·m/(rad·s)。slide 对应 N/m 等平移量纲。<code class="docutils literal notranslate"><span class="pre">dampratio</span></code> 用参考配置的反射质量/惯量计算阻尼，且不计同处已有被动 damping/frictionloss，不能保证整个耦合机器人所有姿态都临界阻尼。<code class="docutils literal notranslate"><span class="pre">kv</span></code> 与 dampratio 互斥。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L6028">阻尼比假设</a>。</p>
+<p>PID 输入按存在项以 pos、vel、ff 的标准顺序压紧，不是三个固定槽；缺失 setpoint 取零，缺失 ff 没有该输入。编译后 pos 使用 ctrlrange/posrange，vel/ff 用各自范围；二者只有下界小于上界才启用相应限制。使用 ctrladr 加偏移前先核对 ctrlspec/ctrlnum。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_objects.cc#L7161">编译输入块</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_objects.cc#L7436">逐输入范围</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">imax=0</span></code> 表示不限制积分积累，<code class="docutils literal notranslate"><span class="pre">slewmax=0</span></code> 表示不限制目标变化率。原生 imax 的状态限幅不是任意外部限幅下的完整 anti-windup 设计：若外层再限制力矩/速度，仍要考虑目标不可达与积分饱和。外部 PID 的积分器则属于应用状态，reset/快照必须一并管理。</p>
+<section id="activation">
+<h3>activation 与延迟<a class="headerlink" href="#activation" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">filter</span></code> 与 <code class="docutils literal notranslate"><span class="pre">filterexact</span></code> 描述相同一阶方程 <span class="math notranslate nohighlight">\(\dot w=(u-w)/\tau\)</span>，但后者对固定输入使用 <span class="math notranslate nohighlight">\(w^+=w+(u-w)(1-e^{-h/\tau})\)</span>。不能从这一个滤波器的稳定性推断整个有接触机器人稳定。intvelocity 要限制 act 的位置目标，限制 ctrl 只限制目标变化率，不能阻止长时间积分把目标推过关节界限。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L411">activation 实现</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">delay</span></code>/<code class="docutils literal notranslate"><span class="pre">nsample</span></code> 在控制链前使用 history；它们与上述动态状态是不同延迟来源。stateful actuator 的 <code class="docutils literal notranslate"><span class="pre">actearly</span></code> 改变力使用旧 act 还是预计新 act，但并未移除其内部状态。本版本同时存在多状态 PID/DC motor 和多维 SO3，不能沿用旧概述“每个有状态 actuator 恰好一个 act”的计数公式。</p>
+</section>
+</section>
+<section id="so3-dc-motor">
+<h2>6. 原生 SO3 与 DC motor 的边界<a class="headerlink" href="#so3-dc-motor" title="Link to this heading">#</a></h2>
+<p>orientation 用 <span class="math notranslate nohighlight">\(e=\log(Q^{-1}Q_d)\)</span>，在传动的 child frame 表达，输出 <span class="math notranslate nohighlight">\(p=k_pe-k_v\omega\)</span>（常规零 bias）。expmap 是 3 个输入，quat 是 wxyz 的 4 个输入，两者均输出 3 个力矩分量。quat 会归一化，符号相反的 Q 表示相同目标；输出 forcerange 限制向量范数并保留方向，要求下界为 0。逐分量裁剪 ctrl 四元数不是姿态角限制。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L640">SO3 力生成</a>。</p>
+<p>编译器限定 orientation 的目标为 ball joint 或带 refsite 的 site；quat 输入要求无 activation dynamics，积分型目标只能用 expmap。旋转误差在 π 附近仍有对数映射分支，不能据“测地误差”宣称全局光滑。3.15 对普通 ball/refsite 旋转 servo 还有环形 setpoint 包裹，但 filtered position 的匹配条件不同，不能套用到所有 servo；本例不用这些分支。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_objects.cc#L7017">兼容检查</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L311">wrapPeriod 条件</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">dcmotor</span></code> 与理想 motor 不同。在简化的无饱和、恒定 R/K、无温升/摩擦、固定传动条件下，电气方程为 <span class="math notranslate nohighlight">\(L\dot i=V-Ri-K\dot l\)</span>，电磁力矩为 <span class="math notranslate nohighlight">\(p=Ki\)</span>；L=0 时可代数求电流。R 的单位 Ω、L 为 H、K 为 N·m/A（兼作反电动势系数）。原生 input 可为 pos/vel/ff/voltage 的子集，纯 voltage 是默认；input=none 是无控制输入的被动装置，短路反电动势仍可制动。温度、电流、LuGre 和内部控制状态按启用项分配，不能假设只存一个电流值。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L6863">DC motor 参数契约</a>。</p>
+<p>DC motor 的控制器 Vmax 不限制下游直接 voltage 输入；cogging/LuGre 机械力在电磁力限幅后相加，因此 actuator_force 不一定落在那个电磁 forcerange 内。若目标是整条 joint 的总 actuator 力限制，要核对关节级限制。热/摩擦参数辨识、肌肉生理模型、插件完整生命周期属于 E6 的特色能力专题；这里已区分它们接入哪个输入/状态/力生成层。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L914">限制后的机械力</a>。</p>
+</section>
+<section id="id4">
+<h2>7. 四处限幅不能互换<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>限制</p></th>
+<th class="head"><p>限制对象</p></th>
+<th class="head"><p>不限制什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ctrlrange</p></td>
+<td><p>请求输入的有效局部副本</p></td>
+<td><p>不等于真实关节位置/速度范围</p></td>
+</tr>
+<tr class="row-odd"><td><p>actrange / PID imax</p></td>
+<td><p>相应内部状态</p></td>
+<td><p>不直接保证接触力或总关节力</p></td>
+</tr>
+<tr class="row-even"><td><p>actuator forcerange</p></td>
+<td><p>传动前的输出；orientation 为范数</p></td>
+<td><p>映射后可能乘 gear；DC motor 后加机械项另计</p></td>
+</tr>
+<tr class="row-odd"><td><p>joint actuatorfrcrange</p></td>
+<td><p>映射后多个 actuator 的总广义力</p></td>
+<td><p>不包含另写的 qfrc_applied、接触力等；本版本仅标量 hinge/slide 支持</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>tendon 还有自己的合力限制。关节 <code class="docutils literal notranslate"><span class="pre">range</span></code> 是位置约束，由约束求解器产生响应，不能替代以上任何一个 clamp。<code class="docutils literal notranslate"><span class="pre">actuatorgravcomp=true</span></code> 会把重力补偿并入 actuator 侧，从而受到 joint 力限制；否则其被动路径不同。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L2413">关节限制</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L975">最终映射/合力限制</a>。</p>
+<p>本例 elbow：请求 10 → ctrl 局部值 1 → motor 输出 1 → forcerange 限为 0.8 → gear=2 后为 1.6 → joint actuatorfrcrange 限为 1.2 N·m。<code class="docutils literal notranslate"><span class="pre">data.ctrl</span></code> 仍保存请求 10，<code class="docutils literal notranslate"><span class="pre">actuator_force</span></code> 表示传动前的 0.8，<code class="docutils literal notranslate"><span class="pre">qfrc_actuator</span></code> 的 elbow 分量表示最终 1.2；这是基于无其他控制/重力补偿条件的源码预测，不是实测。<code class="docutils literal notranslate"><span class="pre">qfrc_actuator</span></code> 也不是对象接触力。</p>
+</section>
+<section id="pd">
+<h2>8. 两种 PD 接法与回调生命周期<a class="headerlink" href="#pd" title="Link to this heading">#</a></h2>
+<p><strong>原生 servo：</strong> XML 声明 position/pid，应用写 setpoint。优点是参数与相关数值处理对引擎可见。用 position 的 kv 时，目标速度隐含为零；需要非零目标速度可用 pid 的 vel 输入。不要把一个外部算出的 torque 再写进 position 的 ctrl。</p>
+<p><strong>外部 PD + motor：</strong> 在关节空间算 <span class="math notranslate nohighlight">\(\tau_d=K_p(q_d-q)+K_d(v_d-v)+\tau_{ff}\)</span>，再依据传动求可实现输入。只对本例独立、非零 gear、unit-gain motor 有 <span class="math notranslate nohighlight">\(u=\tau_d/g\)</span>；耦合 tendon、欠驱动、多状态电机需要求分配问题。q_d-q 仅对标量关节是普通相减，球/自由姿态用切空间误差。传动前后限制都会改变期望闭环，不能把控制公式当执行结果。</p>
+<p>若用逆动力学前馈，<code class="docutils literal notranslate"><span class="pre">mj_inverse</span></code> 接收 qpos/qvel/qacc，输出 <code class="docutils literal notranslate"><span class="pre">qfrc_inverse</span></code> 是实现给定加速度所需的总外加广义力；它不是“填 ctrl 的向量”。实现会减掉 passive 和 constraint 贡献，还要扣除已由其他输入施加的广义力，并求 actuator 分配。离散模式的 inverse 语义也改变，见 E1/E3。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_inverse.c#L278">逆动力学实际合成</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">mjcb_control</span></code> 在前向位置/速度阶段后、actuation 前调用，可以读取更新过的运动学量。它是<strong>进程级全局函数指针</strong>，不是每份 MjData 的私有控制器；多环境要依据传入 model/data 识别对象并隔离应用状态。Python 用 <code class="docutils literal notranslate"><span class="pre">set_mjcb_control</span></code> 安装，在 finally 中恢复原回调；若现有回调不是经 Python 绑定安装，不应使用 Python getter 去猜指针。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_callback.c#L20">全局回调定义</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/python.rst#L462">绑定 setter/getter</a>。</p>
+<p>RK4 可多次调用反馈，额外 <code class="docutils literal notranslate"><span class="pre">mj_forward</span></code> 也可调用。回调内不推进 step、不递归 forward、不阻塞等待网络，不把“调用一次”当作一个控制周期。控制器的积分器/任务状态机应按明确的控制 tick 更新；需要积分器各阶段反馈时，将只读目标/控制状态与无副作用的反馈计算分开。<code class="docutils literal notranslate"><span class="pre">mj_step1/step2</span></code> 适用于已核对的积分分支，RK4 会退化为 Euler；sleep 的唤醒依赖也需保留。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L1994">前向回调时点</a>。</p>
+</section>
+<section id="id5">
+<h2>9. 易错诊断与阅读练习<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>先记录五项：带单位的请求、有效输入来源（当前 ctrl 或 history）、act 状态、actuator 输出、映射后的 qfrc_actuator；再记录采样时点。以下练习不要求跑仿真。</p>
+<p><strong>1.</strong> gear=3 的 position servo，希望关节停在 0.2 rad，ctrl 应是多少？kp=10、kv=1 时等效关节刚度/阻尼是多少？</p>
+<p>答案：无包裹等额外分支时 u=0.6；刚度 90 N·m/rad，阻尼 9 N·m·s/rad。若只写 u=0.2，目标变成约 0.0667 rad。</p>
+<p><strong>2.</strong> pid 的 input=<code class="docutils literal notranslate"><span class="pre">vel</span> <span class="pre">ff</span></code>，为何不能写 <code class="docutils literal notranslate"><span class="pre">ctrl[adr+2]=ff</span></code>？</p>
+<p>答案：存在项被压紧为两项 vel、ff，输入地址为 adr、adr+1；缺失 pos 意味其 setpoint 为零，不是保留空槽。</p>
+<p><strong>3.</strong> actuator_force 没超限，但 joint 总驱动力超出单个执行器的 forcerange，是否一定是 bug？</p>
+<p>答案：不一定。要经过 gear/moment 并合并多个 actuator；还需区分 DC motor 后加项与重力补偿。用 joint actuatorfrcrange 限制适用标量关节的最终 actuator 合力，不能拿它限制外加或接触力。</p>
+<p><strong>4.</strong> intvelocity 的 ctrl 已限制为 ±0.1，为何目标仍越界？</p>
+<p>答案：ctrl 限制位置目标的变化率，持续积分仍累积。应对 act 的目标位置设置合适范围，同时处理不可达目标、实际 joint 限位和超时。</p>
+<p><strong>5.</strong> 一个双输入 PID 和一个 quat orientation 有多少 actuator、ctrl 和输出？</p>
+<p>答案：2、6、4。PID 为 2/1，orientation 为 4/3；activation 个数还取决于各自启用功能，不能由前三个计数猜出。</p>
+<p><strong>6.</strong> 为什么“回调每调用一次就积分控制误差 h”会出错？</p>
+<p>答案：RK4 或额外 forward 可能在同一物理步内多次调用；会重复推进应用状态。必须定义实际控制更新时钟，与阶段反馈计算分开。</p>
+<p><a class="reference internal" href="validation/e2.html"><span class="std std-doc">E2 验证记录</span></a>保存源码覆盖、静态检查与未运行边界。下一篇把这些输入契约连接到<a class="reference internal" href="robotics-and-kinematics.html"><span class="std std-doc">机器人运动学</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/actuation-and-control.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="state-and-time.html"><small>Previous</small>E1 · 状态、所有权、快照与一步时间</a>
+        
+        
+        <a class="next" href="contact-models.html"><small>Next</small>接触几何、摩擦锥与材料组合 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E2 · 从控制输入到实际驱动力</a><ul>
+<li><a class="reference internal" href="#id1">1. 三种写入，三种物理语义</a></li>
+<li><a class="reference internal" href="#id2">2. 3.15 的执行器是输入块、状态块和输出块</a></li>
+<li><a class="reference internal" href="#id3">3. 力生成链路：不要遗漏中间阶段</a></li>
+<li><a class="reference internal" href="#transmission-gear">4. transmission：gear 同时改变速度、长度和力</a></li>
+<li><a class="reference internal" href="#shortcut">5. 从常用 shortcut 到力律</a><ul>
+<li><a class="reference internal" href="#activation">activation 与延迟</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#so3-dc-motor">6. 原生 SO3 与 DC motor 的边界</a></li>
+<li><a class="reference internal" href="#id4">7. 四处限幅不能互换</a></li>
+<li><a class="reference internal" href="#pd">8. 两种 PD 接法与回调生命周期</a></li>
+<li><a class="reference internal" href="#id5">9. 易错诊断与阅读练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

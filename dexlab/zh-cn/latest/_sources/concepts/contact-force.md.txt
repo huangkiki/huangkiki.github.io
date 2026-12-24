@@ -1,0 +1,38 @@
+# 接触力
+
+<p class="concept-page-summary">接触力是接触模型在当前求解时刻通过接触点交换的力。</p>
+<p class="concept-page-meta">接触与约束 · 核心 · 别名：法向力 / 摩擦力</p>
+
+逐接触记录还要保留标识、位置、法向、时间窗和符号约定。
+
+## 看一个具体差别
+
+采样间隔内十个物理子步的峰值法向力，不能直接代表整个 40 ms 的平均接触力。
+
+## 容易混淆
+
+- 接触数大于零不等于力方向正确或目标表面承担负载。
+
+## 概念关系
+
+- **依赖** · [接触](contact.md)
+- **相关** · [接触法向](contact-normal.md)
+- **相关** · [冲量](impulse.md)
+- **相关** · [接触求解收敛了，滑块为什么还会离开桌面？](../complementarity-contact-models.md)
+- **相关** · [NeuralActuator：执行器误差要单独建模，接触仍要交给物理](../neural-actuator.md)
+- **相关** · <a href="../_static/research/dexterous-simulation.html">当我们在讨论灵巧操作仿真时，我们在讨论什么？</a>
+- **相关** · [多求解器如何同步？preCICE 做什么？](../solver-coupling.md)
+- **相关** · [DONIC 的双手跟踪分，能看出交接成功吗？](../donic-bimanual-tracking.md)
+- **相关** · [mjbench 测到 MuJoCo 快了 9.34 倍，快在哪？](../mjbench-step-timing.md)
+- **相关** · [CFC：角色与流体怎么互相影响，训练为何快 3 倍和 8 倍？](../cfc-character-fluid-coupling.md)
+- **相关** · [RoboSimStudio：让场景改动和接触结果对得上](../robosimstudio-real2sim.md)
+- **相关** · [仿真里，怎么知道豆腐和香蕉真的切开了？](../cut-push.md)
+- **相关** · [接触](contact.md)
+
+## 依据与继续阅读
+
+- [DexLab 接触响应](../contact-response.md)
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,139 @@
+# B-IPC under scrutiny: an order-of-magnitude speedup for batched IPC, and which bottlenecks remain untouched
+
+> **Sharp verdict**: B-IPC is a strong piece of GPU physics systems engineering. It does not invent a new contact barrier or linear solver; instead, it separates read-only shared structure from per-environment numerical decisions, reaching **4.9–10.0×** strict-contract speedups on small-to-moderate, fixed-topology deformable rollouts on an H100. Yet single-environment slowdowns, a collapse to 1.0× on large self-contact meshes, rendering/inference dominance on visual policies, a hard fixed-topology wall, lack of gradients, and unreleased code mean it solves homogeneous batched IPC throughput—not DexLab's documented force-convergence, cutting/fracture, or differentiable-physics gaps.
+
+> **At a Glance**
+>
+> | Field | Details |
+> | --- | --- |
+> | **Full Title** | Sharing Structure, Not Decisions: Batched Incremental Potential Contact for Robot Rollouts (B-IPC) |
+> | **Org & Pinned Versions** | CMU & Genesis AI · [arXiv:2611.39802v1](https://arxiv.org/abs/2611.39802) (2026-12-01) · [Portfolio page](https://roushelfy.github.io/portfolio/bipc/) |
+> | **Core Problem** | Tiling multiple IPC environments into one GPU scene locks every environment to the slowest tail Newton solve and mixes MAS preconditioner subdomains; CUDA MPS multi-process execution duplicates static structure and hits VRAM limits |
+> | **Core Approach** | One read-only topology/sparsity template + environment-innermost (`i·B+e`) private arrays + hybrid fixed-BSR / low-rank contact Hessian + device-side Newton-round refill inside one CUDA graph |
+> | **Open-Source Status** | Not yet publicly released as of 2026-12-18; the paper states B-IPC, its Quadrants kernel compiler, benchmarks, and scripts will be released (baseline CGQIPC is also marked pending release) |
+> | **DexLab Verdict** | **`watch`** — No runnable verification slice is possible before code release; adopt B-IPC's four audit contracts (batch invariance, strict completion, tolerance envelope, and stage time accounting) now, and run a bounded check on DexLab's `libuipc` scenes and 24 GB GPU once code drops |
+
+![Figure 1. B-IPC ownership split: shared read-only template, environment-innermost private arrays, and private contact buffers with single-environment overflow rollback](../_static/research/bipc/architecture-ownership.png)
+
+*The authors' Figure 4. (a) Mesh connectivity, rest shapes, fixed BSR sparsity, BVH link structure, MAS hierarchy, and joint/affine maps live once in a read-only template; (b) private arrays interleave environments innermost (`address(i, e) = iB + e`) so one warp reads an index once and accesses consecutive environments in coalesced transactions; (c) contact buffers share one capacity $c$ across the batch, rolling back and replaying only an overflowing environment after $c$ doubles. Cropped from [arXiv v1 PDF](https://arxiv.org/pdf/2611.39802).*
+
+## 1. What this work actually does
+
+### Problem setup and I/O
+
+Policy evaluation, derivative-free trajectory optimization, and RL rollouts execute thousands of parallel instances of the same robot and deformable scene under different initial states, controls $\mathbf{u}_e(k)$, material parameters $\bm{\theta}_e$, and contact phases. Under implicit Euler Incremental Potential Contact (IPC), each environment $e$ minimizes its own potential over step $h$:
+
+$$
+\Phi_{e}(\mathbf{x}) = \tfrac{1}{2}\|\mathbf{x}-\widetilde{\mathbf{x}}_{e}\|_{\mathbf{M}_{e}}^{2} + h^{2}\bigl(\Psi(\mathbf{x};\bm{\theta}_{e}) + \kappa_{e}\,C_{e}(\mathbf{x}) + F_{e}(\mathbf{x})\bigr),
+$$
+
+where $\widetilde{\mathbf{x}}_{e}$ is the inertial prediction, $\Psi$ covers elastic energy (stable Neo-Hookean tetrahedra, Baraff–Witkin membrane/bending, affine bodies, discrete elastic rods, and joint drives), $\kappa_e C_e$ is the smooth contact barrier inside activation distance $\hat{d}$, and $F_e$ is lagged smooth Coulomb friction. Each environment terminates Newton when:
+
+$$
+\|\Delta \mathbf{x}_{e}\|_{\infty} < h\,\varepsilon_{v}.
+$$
+
+The bottleneck is **heavy-tailed per-step work**: across the three main benchmarks, 71%–92% of steps finish in exactly 2 Newton iterations, while rare contact-heavy tails require dozens to over a hundred. Tiling $K$ copies into one single-scene solver (`libuipc` or its CUDA-graph variant CGQIPC) forces converged environments to keep iterating or oversolve under a scene-wide test, and lets the Multilevel Additive Schwarz (MAS) preconditioner mix vertices across environments. Running multiple processes under CUDA MPS duplicates read-only structure and fixed runtime memory (~4.6 GB per `libuipc` instance), hitting OOM at 16–32 processes.
+
+B-IPC takes one read-only scene template $\mathcal{T}$, per-environment states $\mathbf{x}_e$, controls, and window lengths $K_e$, and outputs strictly converged, intersection-free rollout states plus step-failure/overflow counters. It is **forward-only** and does not compute gradients.
+
+### Four orthogonal systems primitives
+
+1. **Shared read-only template + environment-innermost layout**: connectivity, rest shapes, fixed BSR sparsity, BVH links, MAS hierarchy, and affine maps are stored once (1.2 MiB on Franka cloth fold), while private state is laid out at `address(i, e) = iB + e`. A 32-lane warp fetches item $i$'s indices once and reads/writes consecutive environments in coalesced DRAM transactions.
+2. **Hybrid Hessian operator (fixed BSR + low-rank contact factors)**: rather than re-sorting dynamic contact sparsity every Newton iteration, B-IPC applies:
+
+$$
+\mathbf{H}_{e}\,\mathbf{p} = \mathbf{A}_{e}\,\mathbf{p} + \sum_{c\in\mathcal{C}_{e}}\mathbf{U}_{e,c}\bigl(\mathbf{U}_{e,c}^{\mathsf{T}}\mathbf{p}\bigr),
+$$
+
+   where $\mathbf{A}_e$ keeps the template's fixed BSR pattern and changing contacts live as private low-rank Gauss–Newton factors $\mathbf{U}_{e,c}$ (rank 1 for standard barriers, $\le 2$ for mollified edge–edge and lagged friction; average rank 1.5). Compared with unmerged dense `12×12` contact blocks used in GIPC-lineage solvers, this is **2.0–2.8×** cheaper per Newton iteration and cuts contact-operator DRAM reads by **4.7–7.6×** (sorted merging only pays off above ~50 PCG iterations/Newton, whereas benchmarks average 10–27). The FP32 MAS preconditioner uses the exact same template/private split so subdomains never cross environments.
+3. **Per-environment collision forest and capacity rollback**: environments share BVH link structure, refit outward-rounded FP32 boxes privately, traverse from environment-local roots with FP64 distance checks, and compute private CCD bounds $\alpha_e$. Contact buffers share one capacity $c$ across the batch; if one environment overflows, only that environment rolls back while others proceed, and the host doubles $c$ between graph launches and replays the overflowed step.
+4. **Ownership rules (R0–R3) + Newton-round refill**: Newton stopping, line search, segmented PCG reductions, adaptive $\kappa_e$, and physical clocks are strictly per environment. Under lockstep stepping, the idealized round overhead
+
+$$
+\rho(B) = \mathbb{E}\bigl[\max_{e \le B} N_{e}\bigr]\,/\,\mathbb{E}[N]
+$$
+
+   reaches **3.1–8.4×** on the main benchmarks. B-IPC captures the entire window in one device-side conditional CUDA graph: after each Newton round, any finished environment immediately advances $k_e \leftarrow k_e + 1$ and refills the next Newton round, with one active-list compaction in PCG once $\le \max(64, B/4)$ environments remain active at $B \ge 256$.
+
+## 2. What the evidence supports
+
+The paper enforces three explicit audit contracts: **C1 batch invariance** (solo-vs-batched differences stay within solo rerun spread; bitwise equality in deterministic mode), **C2 strict completion** (only steps converging within budgets and verified intersection-free by an independent exact edge–triangle test count toward throughput), and **C3 reference equivalence** (B-IPC vs CGQIPC differences stay within CGQIPC's own 10× tolerance sensitivity $\varepsilon_v$ vs $\varepsilon_v/10$). Core benchmarks and RL/optimization run on **H100 (80 GB)**; visual evaluations and Taccel/Newton comparisons run on **RTX PRO 6000 (96 GB)**.
+
+| Benchmark / Application | Setup | B-IPC (author-reported) | Strongest baseline | Gain & key caveats |
+| --- | --- | ---: | ---: | --- |
+| Block press (Table 3) | 1,215-DOF tet block, $h=1/60$ s, H100 | **35,862** env-steps/s ($B=4096$) | CGQIPC 4,294 / libuipc 4,369 ($16\times 32$) | **8.4× / 8.2×**; drops to **5.9×** at matched error ($\varepsilon_v/5$) |
+| Cloth press (Table 3) | 2,883-DOF cloth, $h=1/60$ s, H100 | **14,960** env-steps/s ($B=2048$) | CGQIPC 1,495 / libuipc 2,056 ($16\times 8$) | **10.0× / 7.3×**; drops to **5.0×** at matched error ($\varepsilon_v/5$) |
+| Franka cloth fold (Table 3) | 12 affine bodies + 9 joints + 1,152-tri cloth, H100 | **6,562** env-steps/s ($B=2048$) | CGQIPC 1,356 ($16\times 16$) | **4.9×**; not ported to libuipc |
+| 8 held-out scenes (Fig. 15a) | 4 families × small/large (780–7,302 DOF), frozen rules | — | Best multi-process CGQIPC | **6.2–15.4×** (small) / **5.2–9.4×** (large) |
+| Taccel comparison (Fig. 8) | Peg insertion / block press, RTX PRO 6000 / H100 | 12.8 GiB @ $B=8192$ | Taccel OOM at $B=6144$ | **53.1× / 41.7×** (H100 **57.2× / 51.4×**); audits 8.5–21 mm batch dependence in Taccel |
+| Policy eval · no path tracing (Table 4) | Pick cube / peg / cable routing, H100 | 84–91 / 12.2–13.1 / 5.38 ep/s | CGQIPC 6.8–7.0 / 1.95 / 0.67 ep/s | **12.7× / 6.4× / 8.0×**; refill is 2× slower than lockstep on cable (**R/L = 0.46**) |
+| Policy eval · path-traced (Table 4) | ALOHA $\pi_0$ towel / LeHome ACT 43k-DOF garment | 0.54 / 0.036 ep/s | CGQIPC 0.30 / 0.039 ep/s | **1.8×** (75% render+inference) / **0.95×** (single env saturates GPU) |
+| Optimization & PPO (Table 4) | 3 CEM/CMA-ES + 2 PPO time-to-target, H100 | 31.9–52.5 min; 0.52 / 1.45 h | CGQIPC 193–240 min; 3.56 / 4.65 h | Opt **3.7–7.5×** (includes baseline CUDA error retries); PPO **6.9× / 3.2×** (5 seeds) |
+
+The strongest attribution result (Section 5.5 & Appendix I) is patching CGQIPC itself (~950 lines across 29 files) to add per-environment Newton/PCG/line-search termination: that alone gives only **1.05× / 1.20× / 1.09×**, because tiled collision detection, assembly, and preconditioner builds still run for the whole scene and MAS still mixes vertices across environments. Conversely, on identical synchronized inputs, B-IPC's shared template and environment-innermost layout cut DRAM traffic by **75.5%** and warp instructions by **74.9%** (switching to environment-outermost slows B-IPC by **1.29×**), while refill adds another **1.21–1.67×** on heterogeneous benchmarks (up to **2.50×** on randomized-phase periodic contact). The real gain comes from combining private numerical progress with wide structure-sharing execution.
+
+![Figure 2. B-IPC regime map and collapse boundary: held-out scenes, controlled cloth resolution sweep, and speedup versus per-environment DOF](../_static/research/bipc/regime-and-boundaries.png)
+
+*The authors' Figure 15. (a) Eight frozen-threshold held-out scenes achieve 5.2–15.4×; (b) sweeping cloth resolution from $16^2$ (768 DOF) to $128^2$ (49,152 DOF, ~129,000 self-contact pairs/env) drives randomized-contact speedup from 17.7× down to **1.03×**; (c) across all scenes, gains peak at hundreds to a few thousand DOF, while dense self-contact cloth drop (triangles) drops to 1.7–2.8×. Cropped from [arXiv v1 PDF](https://arxiv.org/pdf/2611.39802).*
+
+## 3. Critical boundaries and common misreadings
+
+### 1. Single-environment slowdown, large-DOF collapse, and sensitivity to synchronization
+
+- **Slower at $B=1$**: B-IPC runs at **0.69×** CGQIPC on Franka fold and **0.66×** on cloth drop at batch size 1; the gains come entirely from wide batch organization, not a faster single-environment solver.
+- **Collapse on large or self-contact-heavy scenes**: once a single environment saturates the GPU or carries heavy self-contact, the advantage evaporates—$128^2$ cloth (49,152 DOF) falls to **1.03×**, $65^2$ cloth drop (12,675 DOF, ~92 PCG iters/Newton, 1,300–1,500 self-contact pairs) falls to **1.73–1.77×** with refill slightly slower than lockstep (**0.97×**), and LeHome's 43,632-DOF long-sleeve garment is **0.95×** slower than CGQIPC end to end.
+- **Refill loses on synchronized physics and sparse rendering**: under synchronized contact, refill overhead costs **2%–8%** (R/L = 0.92–0.98); on rasterized-camera cable routing, rendering tiny active subsets makes refill more than 2× slower than lockstep (**R/L = 0.46**).
+
+### 2. Fixed-topology wall, contact VRAM footprint, and H100 FP64 hardware dependence
+
+- **No topology change and expensive per-template compilation**: every environment in a batch must share identical meshes—**remeshing, cutting, and tearing are outside the architecture**. Randomizing across dozens of distinct object meshes requires separate templates and **~3 minutes** (166–186 s) of compilation per template. 32-bit array indices cap batches near $\sim 10^4$ (Franka PPO cannot allocate preset contact arrays at $B=4{,}096$).
+- **VRAM and FP64 untested on consumer GPUs**: Franka fold at $B=2{,}048$ allocates **21.4 GiB** (22.3 GiB peak), of which preset contact capacity alone consumes **16.6 GiB**; switching to dynamic buffer growth trims contact memory to 4.0 GiB but cuts cloth-press and Franka throughput to **0.70× / 0.79×**. State, operator, and PCG all run in **FP64**, and every headline table was measured on an **H100 (80 GB)** with full datacenter FP64 throughput; actual speedups and memory ceilings on 24 GB consumer GPUs (1:64 FP64 ratio, such as RTX 4090) remain unmeasured.
+
+### 3. Matched-error shrinkage, determinism cost, and non-penetration ≠ physical accuracy
+
+- **Matched-error and oversolving shifts**: because CGQIPC's scene-wide test oversolves converged environments (39 µm / 0.22 mm vs B-IPC's 146 µm / 1.1 mm), tightening B-IPC to $\varepsilon_v/5$ to match CGQIPC's error reduces block/cloth speedups from **8.4× / 10.0×** to **5.9× / 5.0×**. On rope gathering, CGQIPC's oversolving shifts guide losses by 3.3%, and the authors explicitly warn that **a found optimization candidate is not a certificate**: re-simulated inside a different batch, the winning rope-gathering candidate fails on both backends (Appendix K).
+- **Non-deterministic default and steep determinism tax**: the default build exhibits **11 mm** median final-state RMS spread across runs on the chaotic Franka fold (up to 80.8 mm); turning on bitwise deterministic mode drops throughput to **0.571×** (Appendix H).
+- **Zero contact penetration does not stop element inversion**: because stable Neo-Hookean elasticity admits inversion, **83 of 256 hard block-press environments invert tetrahedra** across 1,429 steps (minimum volume ratio `-0.28`). Meanwhile, on visual $\pi_0$ towel evaluation, rendering and policy inference consume **75%** of wall time—diluting a 4.0× physics speedup to **1.8×** on a policy whose success rate is only **2.3% / 3.5%**.
+
+### 4. Against DexLab's own `libuipc` evidence: three gaps B-IPC does not fix
+
+DexLab already tested `libuipc` on a local RTX 4090 (`sm_89`) in three frozen diagnostics: the [libuipc rigid-FEM compression pilot](libuipc-fem-press.md), the [libuipc FEM mesh convergence check](libuipc-fem-convergence.md), and [garment folding](garment-fold.md). Because B-IPC intentionally reproduces `libuipc`/CGQIPC's single-environment numerics (C3), it does **not** resolve these recorded gaps:
+
+1. **Unconverged FEM normal load**: across 1→4 segments on `pyuipc 0.0.30`, displacement stays within `< 10%` while normal load jumps **175.5%** at 2→3 segments, and point-level contact impulses remain unexposed.
+2. **Non-penetration without task alignment**: source-built `libuipc 1.0.0` (`788cbecd`) achieves zero penetration and crossings on `garment-fold`, yet finishes with **52.17 mm** alignment error (`0/1`).
+3. **No gradients and no cutting**: the [compression pilot](libuipc-fem-press.md) exercised `pyuipc`'s native contact gradients, whereas B-IPC is forward-only; its fixed-topology template also excludes DexLab's [cutting and pushing](cut-push.md) and fracture-evolution paths.
+
+## 4. What DexLab should borrow
+
+### Adopt immediately (no B-IPC code required)
+
+The highest-value takeaway for DexLab's multi-engine evaluation stack is B-IPC's **four-part audit contract**:
+
+1. **C1 batch-invariance and poison tests**: whenever benchmarking GPU-batched engines (Genesis, Warp/Newton, MJX, or future B-IPC), test whether solo-vs-batched distributions stay inside solo rerun noise, and inject extreme/NaN neighbors to catch cross-environment coupling (which exposed Taccel's 8.5–21 mm batch dependence).
+2. **C2 strict completion + external intersection check**: count budget-exhausted steps as failures rather than silently admitting them into throughput, and verify zero penetration with a standalone exact edge–triangle checker sharing no solver code.
+3. **C3 tolerance-sensitivity envelope + matched-error throughput**: report both a solver's own 10× tolerance sensitivity and matched-error throughput ratios alongside raw fixed-parameter speedups.
+4. **End-to-end stage time accounting**: break visual-policy wall time into `physics / rendering / inference / other` so a 4× physics gain is never misreported as a 4× training gain.
+
+### Defer for now
+
+- Do not insert H100 author-reported numbers into DexLab's local 11-engine matrix before B-IPC, Quadrants, and CGQIPC are released and run under DexLab's frozen harness;
+- Do not expect batched IPC to resolve `libuipc` FEM load non-convergence (`#439`), `garment-fold` alignment (`#451`), contact gradients, or cutting/fracture;
+- Do not default to batched IPC on large self-contact meshes ($>10^4$ DOF) or render/inference-bound visual loops.
+
+### Conditional first verification slice (triggered upon code release)
+
+Once B-IPC and the Quadrants compiler are publicly released, run one bounded slice on DexLab's local 24 GB GPU (`sm_89`):
+
+- **Goal**: (1) port the [libuipc FEM convergence](libuipc-fem-convergence.md) and [garment-fold](garment-fold.md) scenes to verify whether 1–4 segment normal-load divergence persists identically and measure trajectory drift vs `libuipc 1.0.0` in default and deterministic modes; (2) sweep `B = 1 / 64 / 512 / 2048` on a 24 GB consumer GPU to measure dynamic-vs-preset VRAM ceilings, C1 poison isolation, and real FP64 throughput off H100.
+- **Advance if**: $B \ge 256$ runs cleanly within 24 GB VRAM, passes C1 poison and C2 independent intersection checks, and delivers $\ge 3\times$ matched-error speedup over local `libuipc 1.0.0` on moderate-DOF contact scenes.
+- **Stop if**: consumer-GPU FP64 or contact-VRAM ceilings cap gains below $2\times$, compilation/runtime stability fails, or force/alignment issues remain unaddressed without extra benefit.
+
+**Verdict stays `watch`.** No executable experiment issue is opened while source code remains unreleased; the four audit contracts and operating boundaries are recorded in the distillation catalog first.
+
+## 5. Evidence sources and verification scope
+
+- **Inspection date**: 2026-12-18.
+- **Primary sources**: full read of [arXiv:2611.39802v1](https://arxiv.org/abs/2611.39802) (Sections 1–7 and Appendices A–K), verifying all 18 figures, 8 tables, 4 numbered equations, and Algorithm 1; cross-checked [portfolio page](https://roushelfy.github.io/portfolio/bipc/) and [publication page](https://roushelfy.github.io/publications/bipc/).
+- **DexLab local references**: [libuipc rigid-FEM compression pilot](libuipc-fem-press.md), [libuipc FEM mesh convergence](libuipc-fem-convergence.md), [garment folding](garment-fold.md), and [NeDO under scrutiny](nedo-learned-cloth-solver.md).
+- **Not verified in this round**: B-IPC, Quadrants, and CGQIPC have not been publicly released yet, so no local compilation, RTX 4090 timing/VRAM profiling, or independent cross-backend reproduction was run; all B-IPC, CGQIPC, Taccel, and Newton numbers above are author-reported.

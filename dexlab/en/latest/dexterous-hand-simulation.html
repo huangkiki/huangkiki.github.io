@@ -1,0 +1,1221 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What are we discussing when we discuss dexterous-hand simulation? · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'dexterous-hand-simulation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="dexterous-hand-simulation">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="#" aria-current="page">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/dexterous-hand-simulation.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="what-are-we-discussing-when-we-discuss-dexterous-hand-simulation">
+<h1>What are we discussing when we discuss dexterous-hand simulation?<a class="headerlink" href="#what-are-we-discussing-when-we-discuss-dexterous-hand-simulation" title="Link to this heading">#</a></h1>
+<p><strong>2026-11-30 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/robot-world-models.html">Robot world models: from action prediction to trustworthy training environments</a>.</strong> The survey covers Cosmos branches, Uranus peers, model-based policy learning, structured states and evaluation. The <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/robot-world-model-catalogue.html">evidence catalogue</a> records interfaces, pinned sources, result denominators and release status, separating TensorOrbit code-policy revision from neural-policy RL.</p>
+<p><strong>2026-11-19 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/dexterous-hand-simulation.html#felis-policy-contract">Felis: a six-motor actuated spine is the mechanism; an event-triggered policy contract is the reusable lesson</a>.</strong> The project exposes inference code and three trained policies, not a training framework. DexLab should observe the underactuated mechanism while borrowing its explicit observation, reset, release and controller boundaries.</p>
+<p><strong>2026-11-18 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/_static/research/dexterous-simulation.html#raisim-physics-boundary">RaiSim: fast CPU training is not evidence of universal physical accuracy</a>.</strong> RaiSim’s publication footprint and hardware-transfer evidence come mainly from high-rate robot control, not from an all-task accuracy ranking. DexLab can use it as an independent solver probe without migrating every task.</p>
+<p><strong>2026-11-18 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation.html#robodojo-simulator-audit">RoboDojo simulator-integrity audit: read back parameters, test numerical behaviour and inspect scoring before blaming sim-to-real</a>.</strong> The technical blog checks parameter delivery, plausibility, solver conservation and evaluator semantics in one Isaac Sim benchmark. The transferable object is the four-gate preflight, not a global verdict that every failure is a Sim-to-Real Gap.</p>
+<p><strong>2026-11-17 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/_static/research/dexterous-simulation.html#closing-loop-transmission">Closing the Loop: validate hardware stops, closed-chain transmission and reset as separate layers</a>.</strong> A common Unitree G1 ankle model omits the crank-and-pushrod loops. The authors separately address measured stops, the transmission Jacobian, controller gains, consistent resets and integrator stability. The transferable lesson is that attribution order, not an immediate closed-loop rewrite of every asset.</p>
+<p><strong>2026-11-16 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation.html#capx-aspire">CaP-X and ASPIRE: validate feedback before promoting skills</a>.</strong> Both are Code-as-Policy systems. CaP-X turns API abstraction and feedback channels into controlled variables; ASPIRE admits a repair as reusable knowledge only after isolated reproduction. DexLab should borrow these evidence gates before migrating either agent stack.</p>
+<p><strong>2026-11-16 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation.html#coap">COAP: auditable state, task programs and first-failure layers</a>.</strong> The useful transfer is explicit state, a task/primitive boundary and controlled code changes, not a wholesale switch to code-only policies.</p>
+<p><strong>2026-11-15 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/dexterous-hand-simulation.html#throughput-cost-closed-loop">separate throughput, cost and the complete training loop</a>.</strong> In RaiSim’s vendor-authored CPU-MuJoCo and GPU-Newton comparisons, small batches, large batches, FP32/FP64, ray queries and different contact work do not collapse into one engine score.</p>
+<p><strong>2026-11-13 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/dexterous-hand-simulation.html#robocoliseum">RoboColiseum: command replay, simulation validity, and complete-task evaluation</a>.</strong> Discussion first, then transferable mechanisms and timing, reaction-force, and validation boundaries.</p>
+<p><strong>2026-11-12 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/_static/research/dexterous-simulation.html#corl-2026-dexlab-lessons">which CoRL 2026 papers DexLab should learn from first</a>.</strong> Screening the official accepted-paper list points to stochastic evaluation, layered contact-failure diagnosis and contact-event calibration before another large model or simulator backend.</p>
+<p><strong>2026-11-12 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation.html#benchmark-gaming-audit">from scorer exploits to leaderboard gaming</a>.</strong> A CoRL 2026 Oral Best Paper Award Finalist connects missing-capability probes, in-support resampling, data proximity and statistical detectability to DexLab’s current scoring audit.</p>
+<p><strong>2026-11-11 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/_static/research/dexterous-simulation.html#simulation-benchmarks-2026">simulation benchmarks and transfer priorities for DexLab</a>.</strong> Representative work is separated by physics error, task capability, repeatability and real-world predictive value, with source snapshots and implementation limits.</p>
+<p><strong><a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation.html">Open the original research page (Chinese): What are we discussing when we discuss dexterous manipulation simulation?</a></strong></p>
+<p>The original layout, six-layer framework, 38-paper explorer, 19-repository comparison and full report are preserved. Its <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation.html#october-2026">October supplement</a> adds 14 relevant works and one background reference. The <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation-2026-09-14.html">September snapshot</a> is byte-identical to the author’s local file. Original Obsidian links still open local notes; paper and repository sources remain public. This English page is a shorter reading companion.</p>
+<p><strong>2026-11-03 focused addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation.html#shared-dexterous-tracking">sharing policies and dynamics across demonstrations</a>.</strong> FlashDexRetarget, ReDexT, Dex-SuperMimic and the Weave integration extend the existing DONIC and SuperMimic coverage. These outside works do not change the original 38-paper or 19-repository counts and are not DexLab replications.</p>
+<p><strong>2026-11-11 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation.html#robodojo-astra">RoboDojo / Astra: model decisions, execution and scoring</a>.</strong></p>
+<p><strong>2026-11-12–13 failure diagnosis: <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/robodojo-bread-slip.html">bread loss and slot-contact escape in RoboDojo toast</a>.</strong></p>
+<section id="october-2026-additions">
+<h2>October 2026 additions<a class="headerlink" href="#october-2026-additions" title="Link to this heading">#</a></h2>
+<p>Start with <strong>DiffContact, RoboJEPA and Rollback</strong>, then use DiffGIPC for coupled derivatives, HandsOn for failure stages and SuperMimic for learned-model gradients. The entries below inherit the original six layers; they are research leads, not DexLab replications. They do not change the September screening counts. Relevance scores from the monthly review are 4/4 for these 14 works and 3/4 for the PDE reference, not quality or performance rankings. The first three have full-reading notes; the other three priorities received targeted text/figure checks, and eight supporting works received abstract/available-text screening.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Original layer</p></th>
+<th class="head"><p>October work and useful question</p></th>
+<th class="head"><p>Boundary to retain</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Task and contact</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2610.26765v1">HandsOn</a>, <a class="reference external" href="https://arxiv.org/abs/2610.25459v2">BiDex-100</a>: diagnose contact stages and expand task coverage.</p></td>
+<td><p>Task counts do not establish fair cross-body comparisons. HandsOn’s agent-protocol exceptions must remain explicit; its real-world clips are qualitative.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Body and actuation</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2610.36791v1">RynnWorld-Latent</a>: share a latent action representation across bodies.</p></td>
+<td><p>Target-body decoding, actuation limits and delays remain separate requirements; this is an action-interface contribution, not actuator calibration.</p></td>
+</tr>
+<tr class="row-even"><td><p>Physics and contact solving</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2610.35852v1">DiffContact</a>, <a class="reference external" href="https://arxiv.org/abs/2610.19091v1">DiffGIPC</a>: distinguish useful relaxed sensitivities from exact derivatives and preserve coupled contact responses.</p></td>
+<td><p>Check native-forward cost after updates. DiffGIPC’s directional checks cover declared points/windows; representation changes also affect reported speedups.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sensing and observation</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2610.30781v1">DeXplicit</a>, <a class="reference external" href="https://arxiv.org/abs/2610.28074v1">Slot-JEPA</a>, <a class="reference external" href="https://arxiv.org/abs/2610.36662v1">SWIM</a>: make prediction interfaces reflect objects and action-relevant state.</p></td>
+<td><p>Prediction metrics do not measure contact force or replace tactile-history calibration; SWIM needs state supervision.</p></td>
+</tr>
+<tr class="row-even"><td><p>Data and policy</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2610.10515v1">RoboJEPA</a>, <a class="reference external" href="https://arxiv.org/abs/2610.28480v1">SuperMimic</a>, <a class="reference external" href="https://arxiv.org/abs/2610.12818v1">LeWAM</a>, <a class="reference external" href="https://arxiv.org/abs/2610.12470v1">Dex-One2Many</a>, <a class="reference external" href="https://arxiv.org/abs/2610.29997v1">DONIC</a>: align prediction with planning, test learned gradients and expand demonstrations.</p></td>
+<td><p>Separate prediction, action response and native task benefit. RoboJEPA changes horizon and resolution together; tracking is not autonomous manipulation; one video still needs reconstruction and assets.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Calibration and real benefit</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2610.36068v1">Rollback</a>: compare alternative actions from the same decision context.</p></td>
+<td><p>Verify hidden-state restoration and repeat variability. Adaptation-used curling trajectories are not unseen validation; the 48-H200 system is not a minimal setup.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://arxiv.org/abs/2610.37333v1">diff-soup</a> remains a separate PDE engineering reference, without qualified contact/friction evidence. See the <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/293">full October discussion</a> for versioned claims and proposed DexLab comparisons. All selected works were first submitted in October; the review window was 2026-10-02 through 2026-11-02, and this supplement was published on 2026-11-03.</p>
+<p><strong>We are asking how a controlled virtual environment can help us study what a hand can do, why it fails, and which findings deserve validation on a real robot.</strong> The simulated system includes motion, actuation, contact, sensing, control clocks and task conditions. Engine names, images and throughput each answer only part of that question.</p>
+<p>This guide starts with picking up a bottle, rotating it within the hand and putting it down. It develops six layers of questions, five research approaches and three experimental starting points. Dexterous manipulation here includes multi-finger or bimanual grasping, finger transitions, tool use and deformable-object handling. Parallel-gripper research serves as adjacent evidence where its contact or sensing mechanisms are relevant.</p>
+</section>
+<section id="start-with-a-hand-rotating-a-bottle">
+<h2>Start with a hand rotating a bottle<a class="headerlink" href="#start-with-a-hand-rotating-a-bottle" title="Link to this heading">#</a></h2>
+<p>The apparently continuous motion contains different experimental requirements:</p>
+<ol class="arabic simple">
+<li><p><strong>Touch the bottle:</strong> collision geometry should place contact at the correct surfaces.</p></li>
+<li><p><strong>Hold it:</strong> fingers must provide supporting forces and resisting moments that the actuators can actually produce.</p></li>
+<li><p><strong>Rotate it within the hand:</strong> some contacts persist while others slide, roll or transfer between fingers. Object rotation relative to the palm must be distinguished from moving the whole wrist.</p></li>
+<li><p><strong>Put it down and release:</strong> new support should carry the object, and opening the fingers should end their attachment to it.</p></li>
+</ol>
+<p>“It did not fall,” “its orientation changed” and “in-hand manipulation succeeded” therefore need separate acceptance criteria. Initial table support, virtual attachment and independent hand support must also be disclosed. A failed trial identifies an unmet requirement; attributing its cause takes controlled comparisons.</p>
+</section>
+<section id="six-layers-decide-what-simulation-should-help-with">
+<h2>Six layers: decide what simulation should help with<a class="headerlink" href="#six-layers-decide-what-simulation-should-help-with" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Question</p></th>
+<th class="head"><p>Evidence to retain</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Task and contact</strong></p></td>
+<td><p>Is the goal grasping, finger transfer, tightening or a specified process tolerance?</p></td>
+<td><p>Initial conditions, contact stages, success windows, disturbances and failure types.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Body and actuation</strong></p></td>
+<td><p>Where can the hand move, and what forces can it produce?</p></td>
+<td><p>Collision geometry, mass and inertia, joint/actuator coupling, torque limits, gains and delays.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Physical evolution</strong></p></td>
+<td><p>How do contact, friction and deformation affect the next state?</p></td>
+<td><p>Contact positions and normals, forces and moments, penetration, slip, timestep and solver budget.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Sensing and observation</strong></p></td>
+<td><p>What does the policy know, and can hardware supply it?</p></td>
+<td><p>Camera/tactile generation, occlusion, noise, calibration, sampling rates and timestamps.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Data and policy</strong></p></td>
+<td><p>Does simulation plan, train, augment demonstrations or reject failed actions?</p></td>
+<td><p>Valid-trajectory yield, object/contact coverage, training inputs, interaction counts and total cost.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Calibration and validation</strong></p></td>
+<td><p>Which predictions survive independent checks, and which transfer to hardware?</p></td>
+<td><p>Numerical references, held-out conditions, real measurements, failures and uncertainty.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These layers organize this guide; they are not a unified algorithm proposed by a particular paper. They connect through a loop: <strong>the policy selects an action from observations, the controller and actuators turn it into physical input, and the evolving environment produces the next observation.</strong> The task and scorer define success for the entire loop.</p>
+<p>For example, a joint-position target becomes torque through a controller responding to tracking error. It differs from commanding torque or directly writing joint positions. Changing gains, limits or update rates can change contact even with the same target sequence. Record physics steps, control updates and sensor samples separately. The <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html#actuation-model">MuJoCo actuation model</a> illustrates the distinction between actuator input and output.</p>
+</section>
+<section id="contact-detection-contact-response-and-numerical-solution">
+<h2>Contact detection, contact response and numerical solution<a class="headerlink" href="#contact-detection-contact-response-and-numerical-solution" title="Link to this heading">#</a></h2>
+<p>Make “good contact simulation” into three inspectable questions:</p>
+<ul class="simple">
+<li><p><strong>Detection:</strong> which surfaces meet, and what are the contact positions, normals and distances? Inspect visual meshes and collision shapes separately.</p></li>
+<li><p><strong>Response:</strong> what normal forces, sliding friction, torsional moments or deformation can these contacts support?</p></li>
+<li><p><strong>Numerical solution and time integration:</strong> how are coupled motion and contact responses computed and advanced to the next state? What timestep, stopping tolerances and computational budgets apply?</p></li>
+</ul>
+<p>This is a functional distinction; an implementation may couple these operations. MuJoCo documents <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html#collision-detection">collision detection</a>, the <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html#contact">contact model</a> and the <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html#constraint-solver">constraint solver</a> separately. Software comparisons should also distinguish engines, task frameworks, solver algorithms and integrators; see <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/solver-taxonomy.html">DexLab’s configuration taxonomy</a>.</p>
+<p><strong>A more thorough solve first establishes a more thorough solution of the selected model.</strong> If that model lacks a moment direction needed by the task, additional iterations alone cannot supply it. Numerical sensitivity to timestep and accuracy for real materials also require separate checks.</p>
+<section id="which-part-is-differentiable">
+<h3>Which part is differentiable?<a class="headerlink" href="#which-part-is-differentiable" title="Link to this heading">#</a></h3>
+<p>A gradient answers a local question: <strong>how would a small action or parameter change affect the next state or task loss?</strong> A differentiability claim should identify the differentiation variables, the modules involved and the treatment of contact transitions.</p>
+<p>Before a finger reaches the bottle, a small motion may leave the bottle unaffected. A larger motion enters contact and starts pushing it. A local derivative along the current branch does not automatically describe the effect of crossing that boundary.</p>
+<p>An <code class="docutils literal notranslate"><span class="pre">if/else</span></code> does not make every calculation inside its branches non-differentiable. Conversely, a contact solver that supplies gradients does not establish smooth contact-pair selection, collision-feature changes or arbitrary long trajectories. Smoothing, fixing a contact branch and defining custom derivatives can also produce gradients with different meanings.</p>
+<p>Evaluate <strong>forward motion, local derivatives and the benefit of updating actions with those derivatives</strong> separately. Finite differences provide a local check; perturbation scale matters near nonsmooth boundaries, and one check cannot certify every contact mode. <a class="reference external" href="https://nvidia.github.io/warp/latest/user_guide/differentiability.html">Warp’s differentiation documentation</a> describes automatic-differentiation limitations and Jacobian, finite-difference and gradient-checking tools. Engine- and version-specific coverage still requires its own verification.</p>
+</section>
+</section>
+<section id="validate-touch-images-and-physical-state-separately">
+<h2>Validate touch, images and physical state separately<a class="headerlink" href="#validate-touch-images-and-physical-state-separately" title="Link to this heading">#</a></h2>
+<p>A fingertip resultant force, pressure distribution, gel deformation and optical tactile image describe different levels of information. A contact-force array does not automatically constitute a calibrated tactile sensor. Attractive camera images do not establish that a policy used vision in a closed loop.</p>
+<p>Choose observations by asking what the task needs to know: holding may require slip detection, insertion may require the direction of misalignment, and finger transitions may require contact history. <strong>The same current pose need not imply the same internal tactile state.</strong> <a class="reference external" href="https://arxiv.org/abs/2603.00446v2">HydroShear</a> models stick-slip and path-dependent shear. Results reported with grippers and GelSight Minis do not directly establish multi-finger contact-transfer capability.</p>
+<p><a class="reference external" href="https://arxiv.org/abs/2504.12908v2">Taccel</a>, in contrast, includes robots, objects and tactile sensors in rigid/deformable contact simulation. These approaches invest in different parts of the model. Compare task-relevant signals and computational costs, alongside their images.</p>
+<p>Disclose whether object ground truth is training-only, whether deployment uses estimates or direct ground truth, and whether the tactile model feeds back into physical motion. Restoring an intermediate state also requires the sensor, controller and physical history states that the implementation depends on.</p>
+</section>
+<section id="how-researchers-use-simulation">
+<h2>How researchers use simulation<a class="headerlink" href="#how-researchers-use-simulation" title="Link to this heading">#</a></h2>
+<p>Simulation supports repeated attempts, failure replay and controlled interventions; it can also predict a short action horizon online. A comparable benchmark freezes task distributions, interfaces, budgets and scoring rules. The five approaches below can be combined, with their costs counted together.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Approach</p></th>
+<th class="head"><p>Simulation’s main role</p></th>
+<th class="head"><p>What remains to be established</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Detailed contact and deformation</strong></p></td>
+<td><p>Compute task-critical contact, gel or object deformation.</p></td>
+<td><p>Material/sensor calibration and whether extra computation improves useful outcomes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Aligned observation representations</strong></p></td>
+<td><p>Generate force, depth or shear representations that can be aligned with real signals.</p></td>
+<td><p>The real-sensor mapping and whether discarded information matters.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Data generation and filtering</strong></p></td>
+<td><p>Transform demonstrations, execute new trajectories and reject failures.</p></td>
+<td><p>Whether data adds contact strategies and recovery opportunities rather than only frames.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Retargeting and curricula</strong></p></td>
+<td><p>Turn human motion into executable robot behavior and gradually remove assistance.</p></td>
+<td><p>Actuation constraints, performance after assistance removal and deployment observations.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Simplified simulation plus real data</strong></p></td>
+<td><p>Learn reusable coarse skills.</p></td>
+<td><p>Real touch, fine control, recovery, and the required real data and human time.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This table synthesizes the papers below. It is neither a list of five implemented DexLab capabilities nor a method ranking. Added simulation complexity earns its cost by improving a measurable failure.</p>
+</section>
+<section id="sharing-policies-and-dynamics-across-demonstrations">
+<h2>Sharing policies and dynamics across demonstrations<a class="headerlink" href="#sharing-policies-and-dynamics-across-demonstrations" title="Link to this heading">#</a></h2>
+<p>Picking up, rotating and putting down a bottle can reuse control experience on one hand. Different references may share dynamics, while changes in geometry, mass, friction or articulation require suitable conditioning and state representations. This connects the data/policy, physics and validation layers.</p>
+<p>A <strong>shared policy</strong> selects actions from execution state and reference motion. A <strong>shared world model</strong> learns transitions from state and actual actions; differentiating imagined rollouts can then train the policy. Shared policy training also works with model-free FlashSAC or PPO. Simulator throughput, experience reuse and differentiable optimization are separate possible gains.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Work and checked source</p></th>
+<th class="head"><p>What is shared</p></th>
+<th class="head"><p>Evidence boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/2610.01849v2">FlashDexRetarget, v2</a></p></td>
+<td><p>Multi-reference FlashSAC; each hand’s actor–critic shares parameters across demonstrations, conditioned on geometry, distances and future references.</p></td>
+<td><p>A joint-training precedent without a SuperMimic-style differentiable WM. Its CHORD comparison uses PPO, not the current FlashCHORD recipe.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/html/2610.29997v1">DONIC, v1</a></p></td>
+<td><p>A shared bimanual tracker using PPO, BC, contact-role rewards and successful-execution recycling.</p></td>
+<td><p>The public pool has 1,845 references, rising to 3,420 with BiHOI. A frozen policy is evaluated on unseen trajectories and held-out objects. <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/donic-bimanual-tracking.html">Tracking and handoff evaluation</a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://aim-uofa.github.io/ReDexT/">ReDexT, official project</a></p></td>
+<td><p>A feedback residual policy corrects IK commands, with frozen execution or optional shared adaptation.</p></td>
+<td><p>Each hand has its own policy shared over trajectories. Target-collection adaptation is not zero-shot generalization.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/CumulusAlpha/Dex-Supermimic/blob/2becb7380fed86171056f9bf4338b2a6a0c14b01/README.md">Dex-SuperMimic, fixed snapshot</a></p></td>
+<td><p>Learned-model rollouts and policy updates for Wuji cube reorientation and pen spinning.</p></td>
+<td><p>Three task configurations do not establish one jointly trained checkpoint or CHORD-scale reference coverage.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/btx0424/rethinking-supermimic/blob/c2b1126e1de9990354290c2c231481b29bc265db/README.md">rethinking-supermimic, fixed snapshot</a></p></td>
+<td><p>Weave / Weave XHand references and policy updates through a learned model.</p></td>
+<td><p>Implemented data/training entry points; the checked README gives no success-rate or speed benchmark for the added hand–object tasks.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <a class="reference external" href="https://holiday-robot.github.io/FlashDexRetarget/">FlashDexRetarget project</a> reports 90% conversion on 50 XHand references in 29 GPU-hours and over 600 of 1,000 converted within 60 GPU-hours. These are author-reported cumulative conversions, not final frozen-checkpoint success. Different hands, resets, thresholds and cost accounting prevent a direct ranking.</p>
+<section id="a-possible-superchord-research-question">
+<h3>A possible SuperCHORD research question<a class="headerlink" href="#a-possible-superchord-research-question" title="Link to this heading">#</a></h3>
+<p>Multi-reference policies already have precedents. Combining CHORD wrench-space guidance with a shared hand–object WM and reference-conditioned policy is a proposal; this targeted search establishes neither priority nor a DexLab training result.</p>
+<p>Compare independent per-reference training, joint FlashSAC and joint training with model-gradient policy updates. Match rewards before separately testing contact guidance. One hand with compatible object representations and uniform reference sampling is a reasonable starting point, not a frozen or executed protocol.</p>
+<p>Record total GPU-hours, simulator transitions, cumulative conversions, final-checkpoint training coverage, unseen-trajectory performance and unseen-object performance separately. Check forward prediction, action response near contact and native-simulator benefit after updates; low prediction error alone does not establish useful gradients. Read FlashDexRetarget first, DONIC/ReDexT for generalization, then the two SuperMimic implementations for model-based optimization.</p>
+<p>Checked on 2026-11-03 against the linked papers, official project pages and fixed repository snapshots. This was targeted reading, not a new full-paper review or reproduction campaign.</p>
+</section>
+</section>
+<section id="seven-representative-works-and-their-questions">
+<h2>Seven representative works and their questions<a class="headerlink" href="#seven-representative-works-and-their-questions" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Work and source</p></th>
+<th class="head"><p>Main contribution</p></th>
+<th class="head"><p>Questions to follow while reading</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2412.16490v3">BODex · v3</a></p></td>
+<td><p>Bilevel optimization for dexterous grasp synthesis, evaluated in simulation and real grasping.</p></td>
+<td><p>Which loads and objects define stability? Does evaluation extend to finger transfers and continuous manipulation?</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2504.12908v2">Taccel · v2</a></p></td>
+<td><p>High-performance rigid/deformable contact and visual tactile simulation.</p></td>
+<td><p>Which sensor counts, meshes, parallelism and hardware underlie throughput?</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2603.00446v2">HydroShear · v2</a></p></td>
+<td><p>History-dependent shear and stick-slip tactile observations.</p></td>
+<td><p>What real data calibrates it? Is the task a gripper or multi-finger task, and how is its initial state prepared?</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2410.24185v2">DexMimicGen · v2</a></p></td>
+<td><p>Bimanual dexterous trajectory generation from a small set of human demonstrations.</p></td>
+<td><p>How much new object, contact-mode and recovery coverage results? What real-data cost remains?</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2505.24853v1">DexMachina · v1</a></p></td>
+<td><p>Virtual object controllers of decreasing strength teach policies to reproduce demonstrated object effects.</p></td>
+<td><p>When is assistance removed? What actuation and wrist conditions govern hand comparisons?</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2512.02011v2">DexScrew · v2</a></p></td>
+<td><p>Finger gaits learned in simplified simulation support real demonstration collection and tactile-policy learning.</p></td>
+<td><p>How are progress and complete success distinguished? Who performs real collection and initial assembly?</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.07747v3">Dex-X · v3</a></p></td>
+<td><p>Simulated interaction supplies tactile supervision missing from human videos for visual tactile policies.</p></td>
+<td><p>Which tasks test the simulated teacher and real deployment? What observations, motion references and generalization conditions apply?</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These works address grasp generation, contact and touch, demonstration augmentation or policy transfer. They are not seven directly rankable physics engines. The summaries use the linked versions’ official abstracts and existing research notes. The questions identify conditions to inspect when reading or reproducing, without claiming that the papers omit them.</p>
+<p>Keep units and denominators attached to numbers: task progress is not complete-task success; frames are not independent demonstrations; aggregate parallel steps are not a single environment’s real-time rate; a real success rate for one task does not cover every task. Paper experiments, released code and actual reproduction supply different evidence.</p>
+</section>
+<section id="test-these-distinctions-against-three-dexlab-cases">
+<h2>Test these distinctions against three DexLab cases<a class="headerlink" href="#test-these-distinctions-against-three-dexlab-cases" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Existing evidence</p></th>
+<th class="head"><p>Interpretation boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/wuji-contact.html">Wuji two-finger sphere pinch</a></p></td>
+<td><p>Under the same controller, changing point contact to synthetic torsional contact reduced maximum displacement in a two-second hold from <strong>2.734 mm</strong> to <strong>1.025 mm</strong>, passing the original 2 mm threshold.</p></td>
+<td><p>The contact model changed acceptance for this configuration. Parameters are not measured fingertip materials; slow drift remains, and neither solver failure nor in-hand rotation success was established.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/rss-wiping.html">Sponge wiping</a></p></td>
+<td><p>In the fixed configuration, assisted holding passed <strong>3/3</strong> trials; removing assistance passed <strong>0/3</strong>.</p></td>
+<td><p>This supports assistance dependence under those conditions, without establishing general failure of the underlying solver.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/cloth-comparison.html">Cloth manipulation</a></p></td>
+<td><p>Single-hand pinch, lift and release passed. The complete folding record reached <strong>12.55%</strong> maximum edge strain against a predeclared <strong>5%</strong> limit.</p></td>
+<td><p>Executable local actions and complete-task acceptance are separate. Other folding requirements also remain unmet.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Report separately whether records are trustworthy, computation agrees with the selected model, physical references hold, the task succeeds and hardware validates the result. See the <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/solver-failure-audit.html">failure audit</a> for detailed attribution and the <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/model-evaluation.html">model-evaluation protocol</a> for policy/backend acceptance.</p>
+</section>
+<section id="where-to-start-experimentally">
+<h2>Where to start experimentally<a class="headerlink" href="#where-to-start-experimentally" title="Link to this heading">#</a></h2>
+<p><strong>First check holding and release.</strong> Choose one hand, a simple object and a fixed wrist; specify load and holding window. Qualify the positive control, then add interpretable controls such as open fingers, disabled contact or low friction. Record native contact, object motion and actuator saturation. Diagnose failed basic support before interpreting a finger-transition failure. The <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/wuji-contact.html">existing Wuji case</a> provides an offline-rescorable starting point.</p>
+<p><strong>Then ask which tactile information helps.</strong> Under matched task conditions, compare no touch, fingertip forces, geometric/shear representations and more detailed tactile models. Check signals and event timing before comparing policy benefits at matched budgets; retain rendering, learning and real-calibration costs. This is a proposed study, not a completed tactile comparison on this site.</p>
+<p><strong>Finally ask which real cost simulation reduces.</strong> When comparing demonstration augmentation, functional retargeting and real-data completion, fix test objects and task requirements. Record real demonstration counts, collection time, simulated interactions and held-out performance separately. Without hardware tests, numerical and task checks can proceed while transfer benefits remain unvalidated.</p>
+<p>For any route, write an experiment card before running: <strong>goal and initial state, models and versions, action/observation interfaces, clocks, success/failure criteria, controls, budget and raw-record location.</strong> Changes to tasks, parameters or acceptance need a new condition record. Continue with the <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/newton-reading-guide.html">Newton topic guide</a>, <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/experiments.html">experiment directory</a> and <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/diagnosis.html">diagnostic method</a>.</p>
+</section>
+<section id="precision-insertion-rlt-and-cap-are-not-substitutes">
+<h2>Precision insertion: RLT and CAP are not substitutes<a class="headerlink" href="#precision-insertion-rlt-and-cap-are-not-substitutes" title="Link to this heading">#</a></h2>
+<p>Ethernet insertion contains at least three different questions: whether the target port and contact location are unambiguous, whether the robot can complete the contact phase after reaching the port, and whether geometry, compliance, force control and scoring permit a real insertion. Calling all three “1 mm precision” conflates mechanical clearance, pose error, control resolution and the task-success window.</p>
+<p><a class="reference external" href="https://arxiv.org/abs/2604.23073">RL Token (RLT)</a> addresses the second layer. A base VLA handles broad motion; after adaptation, a frozen VLA supplies an RL token and reference action chunks to a small online actor–critic that improves the final 5–20 s critical phase. The paper’s 400–1,000 figures are task-dependent <strong>online-training episodes</strong>, not demonstration counts, and follow 1–10 h of teleoperated data per task. The authors separately report roughly 15 min to 5 h of robot-motion data, while resets, human rewards, interventions, phase switching and wall time remain real costs. The Ethernet base policy was already near ceiling in success; RLT mainly reduced probing and improved critical-phase throughput rather than learning insertion from scratch.</p>
+<p><a class="reference external" href="https://arxiv.org/abs/2602.09017">Contact-Anchored Policies (CAP)</a> addresses the first layer by conditioning a policy on a 3D contact anchor and tracking that anchor through forward kinematics. In the Close-task ablation, RGB-only achieved 58% and CAP 96%, supporting the value of contact conditioning under that evaluation. Its 20,365 demonstrations (about 23.1 h) cover Pick, Open and Close. Neither the paper nor the released <a class="reference external" href="https://github.com/omarrayyann/EgoGym">EgoGym</a> checkpoints report Ethernet, peg-in-hole or 1 mm insertion, so CAP is not an established lower-data or higher-precision replacement for RLT.</p>
+<p>The transferable lesson for DexLab is a four-layer acceptance record: <strong>target anchoring</strong> with frames, depth and calibration error; a <strong>critical contact phase</strong> with entry/exit, local actions, contact and force; an <strong>interaction budget</strong> covering demonstrations, episodes, robot-motion time, wall time, resets, interventions, failures and wear; and a <strong>full task</strong> that locates the first failure from grasp and transport through alignment and insertion/locking. Evaluate critical-phase resets separately from home-position full tasks, and do not collapse success, completion time, retries and contact forces into one score.</p>
+<p>RLT-style local online refinement is a candidate only when the base policy reliably reaches the target and fails in the final contact phase. CAP-style anchoring should be prioritized only when the main ambiguity is where to interact. Combining them is plausible but unverified. See <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/309">Discussion #309</a> for the evidence, cost decomposition and scorer counterexamples. This section adds no DexLab insertion implementation or experiment.</p>
+</section>
+<section id="existing-simulation-benchmarks-what-they-measure-and-what-dexlab-should-borrow">
+<h2>Existing simulation benchmarks: what they measure and what DexLab should borrow<a class="headerlink" href="#existing-simulation-benchmarks-what-they-measure-and-what-dexlab-should-borrow" title="Link to this heading">#</a></h2>
+<p><strong>Research conclusion, 2026-11-11: borrow evaluation methods first, and report contact-model error, computational repeatability, task completion and real-world predictive value separately.</strong> SimBenchmark, ContactBench, GPUSimBench and GAUGE are closest to DexLab’s physics diagnosis. DexGraspBench, ContactBench 1.0 and HandsOn inform manipulation-task design. SIMPLER asks whether simulated evaluation helps select policies for a real robot. More tasks, higher success and higher FPS each support a different claim.</p>
+<p>This representative survey covers robotic manipulation and contact simulation, with deformables, task generalization and GPU performance. It does not combine navigation, driving and all video-generation benchmarks into one ranking or claim exhaustive coverage. These are external findings and transfer proposals, not new DexLab physics results or changes to existing acceptance and work ordering.</p>
+<section id="one-example-pick-up-a-bottle-rotate-it-then-put-it-down">
+<h3>One example: pick up a bottle, rotate it, then put it down<a class="headerlink" href="#one-example-pick-up-a-bottle-rotate-it-then-put-it-down" title="Link to this heading">#</a></h3>
+<p>This is an illustrative example, not an experiment from the cited papers. A bottle may stay in the hand because contact supports it, or because wrist motion, an auxiliary constraint or the scoring window hides a problem. Reaching its target orientation may reflect wrist rotation rather than the intended finger exchange. Scoring immediately upon entering a target region can accept a moving object or one still held by the hand.</p>
+<p>The sequence therefore needs distinct observations: object pose relative to the palm, load bearing and contact transitions, stability after release, termination reasons and computational cost. Using simulation to select real policies additionally requires paired simulated and real evaluations of multiple policies. No single score establishes all of these properties.</p>
+</section>
+<section id="a-map-of-representative-benchmarks">
+<h3>A map of representative benchmarks<a class="headerlink" href="#a-map-of-representative-benchmarks" title="Link to this heading">#</a></h3>
+<p>The proposed transfers below are our analysis, not implemented integrations. Paper coverage, released implementation coverage and leaderboard subsets can differ.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Evaluated object</p></th>
+<th class="head"><p>Work and mechanism</p></th>
+<th class="head"><p>What DexLab can borrow</p></th>
+<th class="head"><p>Interpretation boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Engine numerics and cost</p></td>
+<td><p><a class="reference external" href="https://leggedrobotics.github.io/SimBenchmark/about/methodology.html">SimBenchmark</a>: primitive geometry, contact/multibody scenes, error and real-time factor.</p></td>
+<td><p>Error–cost curves for a fixed physical problem, with control, timestep and budget declared.</p></td>
+<td><p>Historical CPU/software settings cannot rank current GPU engines.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact models and algorithms</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2304.06372v3">ContactBench / Contact Models in Robotics</a>: common implementations and complementarity, friction and self-consistency diagnostics.</p></td>
+<td><p>Separate a changed physical model from insufficient solution accuracy within that model.</p></td>
+<td><p>Reimplemented algorithms are not complete official engines; the paper describes implementation differences.</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU scaling and repeatability</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2607.13059v1">GPUSimBench</a>: throughput, memory, within-batch and between-run variability, real inclined-collision distributions.</p></td>
+<td><p>Treat environment count as an experimental variable.</p></td>
+<td><p>Two scaling scenes and one real-world comparison on one stack; not comprehensive contact, deformable or visual coverage.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Measured dynamics</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2608.05948v1">GAUGE</a>: real trajectories, physical metadata and uncertainty across rigid bodies, cables, textiles and volumetric deformables.</p></td>
+<td><p>Measurement repeatability, parameter provenance and mechanism-relevant error.</p></td>
+<td><p>Its 22 task families are not 22 completed engine evaluations; the engine study uses 14. Release limits are discussed below.</p></td>
+</tr>
+<tr class="row-even"><td><p>Grasp stability</p></td>
+<td><p><a class="reference external" href="https://github.com/JYChen18/DexGraspBench">DexGraspBench</a>: tabletop lifting, external disturbances, analytic grasp metrics and penetration checks in MuJoCo.</p></td>
+<td><p>Separate initial geometry, grasp execution, disturbance retention and analytic metrics.</p></td>
+<td><p>Current main differs from the paper’s baseline branch; stable grasping does not establish finger exchange or long-horizon manipulation.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Everyday contact skills</p></td>
+<td><p><a class="reference external" href="https://jingyi-xiang.github.io/contactbench/">ContactBench 1.0</a>: eight skills, 36 reference tasks, printable mechanisms and resistance variations.</p></td>
+<td><p>Define difficulty through behavioral demands; report progress and force as well as success.</p></td>
+<td><p>Unrelated to the solver ContactBench above. Count paper tasks, released implementations and evaluated subsets separately.</p></td>
+</tr>
+<tr class="row-even"><td><p>Dexterous transfer</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2610.26765">HandsOn</a>: Core-50 and Transfer-16 without target-task demonstrations, including composition and deformables.</p></td>
+<td><p>Locate the first failed stage: contact establishment, coordination or maintaining an achieved goal.</p></td>
+<td><p>Qualitative hardware examples do not establish quantitative transfer across the suite; later code extensions are separate from the paper corpus.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Learning and sampling</p></td>
+<td><p><a class="reference external" href="https://github.com/mani-skill/ManiSkill">ManiSkill3</a>: SAPIEN manipulation tasks and GPU physics/visual sampling.</p></td>
+<td><p>Fixed interfaces and separate timing with and without vision and recording.</p></td>
+<td><p>Framework throughput is not training throughput; frameworks sharing a physics core are not independent engines.</p></td>
+</tr>
+<tr class="row-even"><td><p>Multitask/meta-learning</p></td>
+<td><p><a class="reference external" href="https://github.com/Farama-Foundation/Metaworld">Meta-World</a>: related manipulation tasks for multitask and meta-RL.</p></td>
+<td><p>Separate training and unseen tasks, learning budgets and adaptation.</p></td>
+<td><p>A learning benchmark does not independently calibrate contact forces or materials.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Visual manipulation and demonstrations</p></td>
+<td><p><a class="reference external" href="https://github.com/stepjam/RLBench">RLBench</a>: task variations, demonstration generation, observation/action modes.</p></td>
+<td><p>Freeze variants, cameras and control modes before comparing policies.</p></td>
+<td><p>Planned demonstrations and success predicates do not independently establish physical fidelity.</p></td>
+</tr>
+<tr class="row-even"><td><p>Knowledge transfer</p></td>
+<td><p><a class="reference external" href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO</a>: spatial, object, goal and combined knowledge transfer.</p></td>
+<td><p>Controlled distribution shifts that preserve attribution.</p></td>
+<td><p>LIBERO-10 and the full 130-task collection have different denominators; success does not measure material fidelity.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Consecutive task chains</p></td>
+<td><p><a class="reference external" href="https://github.com/mees/calvin">CALVIN</a>: language sequences, success through the first 1–5 tasks and average chain length.</p></td>
+<td><p>Carry physical state and identify where failure accumulates.</p></td>
+<td><p>The original script resets the environment at sequence start and the model at every subtask; physical continuity and policy-memory continuity differ.</p></td>
+</tr>
+<tr class="row-even"><td><p>Bimanual robustness</p></td>
+<td><p><a class="reference external" href="https://robotwin-platform.github.io/leaderboard.html">RoboTwin 2.0</a>: clean and randomized evaluation.</p></td>
+<td><p>Measure degradation with training data held fixed.</p></td>
+<td><p>Robustness to randomization does not automatically establish real-world transfer; declare training settings and randomization axes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scene/compositional generalization</p></td>
+<td><p><a class="reference external" href="https://github.com/robocasa-benchmark/leaderboard">RoboCasa365</a>: Atomic-Seen, Composite-Seen and Composite-Unseen.</p></td>
+<td><p>Separate known basic skills from unseen compositions.</p></td>
+<td><p>The 365-task library and current 50-target-task leaderboard have different denominators.</p></td>
+</tr>
+<tr class="row-even"><td><p>Household activity semantics</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2403.09227">BEHAVIOR-1K</a>: BDDL initial/goal conditions and OmniGibson object states.</p></td>
+<td><p>Explicit task intent, object states and required events.</p></td>
+<td><p>Some activities involve explicit state-transition rules; semantic completion does not validate every continuous physical mechanism.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Deformable-object policies</p></td>
+<td><p><a class="reference external" href="https://proceedings.mlr.press/v155/lin21a.html">SoftGym</a>: high-dimensional, partially observed cloth, rope and fluid manipulation.</p></td>
+<td><p>Shape-dependent task goals and observation comparisons.</p></td>
+<td><p>Primarily a policy-learning comparison; material validation needs measured references.</p></td>
+</tr>
+<tr class="row-even"><td><p>Predicting real policy performance</p></td>
+<td><p><a class="reference external" href="https://simpler-env.github.io/">SIMPLER</a>: control/visual alignment and paired sim/real evaluation.</p></td>
+<td><p>Policy-order agreement alongside absolute success-rate error.</p></td>
+<td><p>Results depend on tested robots, tasks and policies; correlation does not validate contact parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Persistent jobs</p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/302">HolidayFactory / existing DexLab analysis</a>: job events and state carried across jobs.</p></td>
+<td><p>Audit scoring, then consider a short hold–unload/re-establish–release sequence.</p></td>
+<td><p>Still a DexLab proposal; state propagation, recovery and run-level statistics are not delivered by this survey.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Recent <a class="reference external" href="https://github.com/NVlabs/RoboLab">RoboLab</a> and <a class="reference external" href="https://arxiv.org/abs/2607.04434">RoboDojo</a> are additional large-scale evaluation references. They were surveyed for breadth, without a complete scorer audit. Their catalogs may inform future task selection; current priority remains interpretable criteria and failure diagnosis for existing contact experiments.</p>
+</section>
+<section id="five-mechanisms-worth-transferring">
+<h3>Five mechanisms worth transferring<a class="headerlink" href="#five-mechanisms-worth-transferring" title="Link to this heading">#</a></h3>
+<p><strong>1. Test both solution accuracy and model choice.</strong> SimBenchmark’s rolling scene compares velocity with an analytic reference. ContactBench separates contact-law deviations, solver accuracy and timestep sensitivity. For a bottle grasp, extra iterations cannot necessarily compensate for a missing torsional effect. DexLab’s synthetic Wuji pinch already demonstrates that changing torsional contact changes retention, without establishing measured fingertip parameters or solver failure. Use existing incline and pinch records to distinguish reference error, within-model residual, timestep/tolerance sensitivity and cost. Ideal rigid Coulomb relations apply under their stated assumptions; they should not indiscriminately disqualify intentionally compliant models. <a class="reference external" href="https://arxiv.org/html/2304.06372v3#S4">ContactBench §IV</a> · <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/wuji-contact.html">DexLab Wuji evidence</a></p>
+<p><strong>2. Compare with repeated real measurements while retaining task-relevant signals.</strong> GAUGE combines geometry, physical metadata, measured trajectories and experimental variability rather than treating a finer simulation as truth. Its §3.2 rigid-body generalized trajectory uses position, while textiles and volumetric bodies use deformation representations. DexLab’s bottle rotation also needs orientation, palm-relative rotation and contact events. Time-aligned trajectory error should remain separate from error on the original clock so delays remain visible. Borrow the measurement/provenance structure first; material-accuracy claims still require appropriate real data. <a class="reference external" href="https://arxiv.org/html/2608.05948v1#S3.SS2">GAUGE §3.2 and Appendix B</a></p>
+<p><strong>3. Test scaling and independent repetitions.</strong> GPUSimBench distinguishes variability across environments within a batch from variability between runs. If DexLab needs GPU contact batches, vary environment count with initial state, input and timing boundaries fixed; inspect pose error, contact loss and verdict changes alongside throughput and memory. The inspected MuJoCo Warp script computes environment-steps per wall-clock second with explicit synchronization. This is not a single environment’s control rate. Report cold-start/compilation, steady-state stepping, observations/rendering and recording separately. These are proposed checks, not a presumption that a particular engine is nondeterministic. <a class="reference external" href="https://arxiv.org/html/2607.13059v1#S3">GPUSimBench §§III–VII</a></p>
+<p><strong>4. Put completion, force and scorer counterexamples together.</strong> DexGraspBench contributes retention/disturbance protocols; ContactBench 1.0 varies mechanism resistance; HandsOn reports task stages. For DexLab, first reuse pinch, release and LIBERO records to test whether target-region entry, continued grasping, hidden support, wrong event order or direct score-state injection can masquerade as completion, and whether valid successes are rejected. Then design contact-stage tasks. ContactBench 1.0 reports success, progress and peak force, but its force threshold is not automatically a safety threshold for another hand. <a class="reference external" href="https://jingyi-xiang.github.io/contactbench/">ContactBench 1.0 experiments</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/4867a8637b5999f4169a6dd8a36ecf6ffdede989/docs/current-work.md">DexLab current design order</a></p>
+<p><strong>5. Ultimately test whether simulation supports the right decision.</strong> SIMPLER compares the same policies in simulation and reality. Its metrics include Pearson correlation and mean maximum rank violation (MMRV), which measures the real-performance gap involved when simulation reverses policy order. With paired hardware conditions, DexLab should evaluate absolute success-rate bias, ordering errors and uncertainty on held-out conditions. Present physics diagnostics and scripted replay do not establish this policy-evaluation capability. CALVIN’s chain statistics can describe sequential reliability, provided policy-memory and environment resets are declared separately. <a class="reference external" href="https://github.com/simpler-env/SimplerEnv/blob/eddb5690749a1e34267807c0f7b5eede323918d7/simpler_env/utils/metrics.py#L134">SIMPLER metrics</a> · <a class="reference external" href="https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/evaluate_policy.py#L124">CALVIN sequence implementation</a></p>
+<p><a id="throughput-cost-closed-loop"></a></p>
+</section>
+<section id="throughput-cost-and-the-complete-training-loop-fps-measures-only-one-segment">
+<h3>Throughput, cost and the complete training loop: FPS measures only one segment<a class="headerlink" href="#throughput-cost-and-the-complete-training-loop-fps-measures-only-one-segment" title="Link to this heading">#</a></h3>
+<blockquote>
+<div><p><strong>TL;DR:</strong> The useful lesson from RaiSim’s comparison is not that CPU engines universally beat GPUs. It is that small-batch latency, large-batch throughput, cost per dollar and the complete training loop are separate decisions. Faster physics becomes faster training only when physics dominates end-to-end time.</p>
+</div></blockquote>
+<p>Consider a batched Wuji cycle: contact state → policy action → physics advance → new observation/reward. If the cycle takes 100 ms and physics takes 20 ms, making physics 10× faster would ideally reduce the cycle to 82 ms, not accelerate the whole task by 10×. The 100/20 ms example illustrates arithmetic only and is not a measurement of either platform. Under the author-selected hardware and prices, the <a class="reference external" href="https://raisim.com/sections/BenchmarkNewton.html">random-action report</a> reports 95.77× (ANYmal) and 13.43× (Strandbeest) throughput at one world, with FPS/USD still at 3.40×/2.04× at 4,096 worlds. Random targets change every ten steps; timing includes target generation and physics but excludes policy inference, observations, rewards, episode resets, rendering and recording. <a class="reference external" href="https://github.com/raisimTech/raisim2Lib/blob/f256e315b4c6196f55d15f27a9a16a776213db8b/docs/sections/BenchmarkNewton.md">Fixed document snapshot</a> · <a class="reference external" href="https://github.com/raisimTech/raisim2Lib/blob/f256e315b4c6196f55d15f27a9a16a776213db8b/docs/public/raisim_newton_random_actions.json">Raw measurements</a></p>
+<p>This also compares different numerical work. RaiSim uses FP64 on CPU, while Newton SolverMuJoCo / MuJoCo Warp uses FP32; solver, constraints, trajectories and mean contact counts also differ. Bit-identical action targets establish identical input, not identical contact computation or contact accuracy. For the next authorized batched-learning experiment, DexLab should record five clocks separately: steady-state physics, observation/reward, inference and transfer, reset/recovery, and recording/rendering. It should then derive cost per useful transition while freezing parallel scale, action sequence and task criteria, and retaining contact events and first-failure layers at each scale.</p>
+<p>Use existing logs first to estimate whether physics dominates end-to-end time. Only then compare one world, a small number of worlds and a device-saturating batch; this review started no performance run. A backend migration moves forward only if physics is the bottleneck and the small-batch candidate preserves contact/task outcomes. If reset, observation or policy work dominates, replacing the physics engine does not address the main cost. See <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/334">Discussion #334</a> for the full trade-offs and evidence limits.</p>
+<p><a id="mujoco-workload-spectrum"></a></p>
+</section>
+<section id="single-thread-cpu-comparison-2-36147-16-is-a-bottleneck-spectrum">
+<h3>Single-thread CPU comparison: 2.36–147.16× is a bottleneck spectrum<a class="headerlink" href="#single-thread-cpu-comparison-2-36147-16-is-a-bottleneck-spectrum" title="Link to this heading">#</a></h3>
+<p>RaiSim’s MuJoCo page adds a single-thread CPU view: across ten valid workloads, median wall-clock ratios span 2.36–147.16×. Contact-heavy cases are about 2.4–4.8×, Strandbeest closed loops are 2.74×, cloth is 11.92×, and heightmap LiDAR and primitive rays are 25.71× and 147.16×. These numbers support workload-dependent ratios, not one global engine coefficient that can be moved across tasks. <a class="reference external" href="https://github.com/raisimTech/raisim2Lib/blob/7cddae549d59f4ff3cbe05236f6c101fbab4894/docs/sections/Benchmark.md">Fixed document</a> · <a class="reference external" href="https://github.com/raisimTech/raisim2Lib/blob/7cddae549d59f4ff3cbe05236f6c101fbab4894/docs/public/benchmark_results.json">Raw results</a></p>
+<p>One <code class="docutils literal notranslate"><span class="pre">primitive_ray_scaling</span></code> workload shows why the timing boundary matters: the complete launcher takes 0.016 s in RaiSim and 2.427 s in MuJoCo (147.16×); the JSON separates median scene construction at about 7.31 ms versus 1,535.95 ms (about 210×), while a pure 10,000-ray query takes about 2.803 ms versus 836.698 ms (about 299×). If a task builds once and scans repeatedly, construction and query costs should drive different optimizations; construction joins the hot path only when it recurs after reset.</p>
+<p>The MuJoCo eight-cube deformable row must be excluded: the recorded variants use different particles, masses and collision radii, and QACC becomes <code class="docutils literal notranslate"><span class="pre">NaN/Inf/huge</span></code> at 0.020 s, roughly step 20. Although the launcher exits 0, the authors do not turn 9.17 s versus 0.445 s into a speedup. The evidence locates a first failure layer—deformable contact/deformation loses numerical finiteness within 20 ms—but not a unique material, geometry, iteration or solver cause. A causal test needs matched parameters and steps 0–20 of QACC, particle spacing, penetration, contact force, constraint residual and energy.</p>
+<p>For DexLab, the next step remains to decompose scene construction, steady physics, contact queries, LiDAR/rays, observations, policies, resets and recording before choosing an optimization layer. This MuJoCo 3.13.0 single-thread result also cannot be combined into a total ranking with the Newton page’s MuJoCo Warp 3.17.0 FP32 GPU batches. See the <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/334#discussioncomment-19645295">Discussion #334 supplement</a> for the full failure-analysis gate and limits.</p>
+<p><a id="raisim-physics-boundary"></a></p>
+</section>
+<section id="raisim-a-cpu-physics-stack-built-around-high-rate-robot-control">
+<h3>RaiSim: a CPU physics stack built around high-rate robot control<a class="headerlink" href="#raisim-a-cpu-physics-stack-built-around-high-rate-robot-control" title="Link to this heading">#</a></h3>
+<blockquote>
+<div><p><strong>TL;DR:</strong> RaiSim’s publication footprint comes from sufficiently fast dynamic contact, a usable training stack and hardware-transfer evidence, not from proof that every contact is more accurate. For DexLab, it warrants an independent solver probe, not immediate promotion to the main backend for every task.</p>
+<p><strong>Example:</strong> A quadruped policy emits joint targets; RaiSim advances articulated dynamics and ground-contact impulses; PPO consumes the next state. If that loop is fast enough, policies can be collected in parallel on ordinary CPUs. Transfer also depends on the actuator model, domain randomization, observations, control and calibration. Their joint success cannot be attributed to the contact law alone.</p>
+<p><strong>It establishes</strong> that RaiSim can support influential robot-learning work. <strong>It does not establish</strong> that its friction, deformation, penetration or energy dissipation is best for every DexLab task.</p>
+</div></blockquote>
+<p>RaiSim is not a wrapper over another physics engine; it is a proprietary multibody stack. The public documentation and headers expose articulated dynamics, an AABB broadphase, analytic/SAT/MPR/GJK-EPA narrowphase, and a contact solve that sweeps constraint rows and uses bisection for frictional contacts. Ordinary rigid contacts warm-start from the previous impulse. Contact output is an impulse; dividing by the timestep gives force. <a class="reference external" href="https://raisim.com/sections/Contact.html">Contact and Collision</a> · <a class="reference external" href="https://raisim.com/sections/CollisionDetection.html">Collision Detection</a></p>
+<p>The public workspace provides RaiSim and rayrai binaries, headers, examples and wrappers, but not the engine source or complete internal tests. This review can establish public APIs, configuration and observability semantics; it cannot audit the solver kernel. The papers also span RaiSim v1, v2 and forks. Reproduction must use each paper repository’s pinned dependency and settings rather than backfilling old results with the current release.</p>
+<p>Its physics runs natively on CPU. <code class="docutils literal notranslate"><span class="pre">raisimGymTorch</span></code> creates one <code class="docutils literal notranslate"><span class="pre">raisim::World</span></code> per environment and uses OpenMP to step, reset and observe worlds in parallel. PyTorch policy training may run on CPU or GPU; the GPU is not the physics backend. <a class="reference external" href="https://github.com/raisimTech/raisim2Lib/tree/v2.16.0/raisimGymTorch">raisimGymTorch</a></p>
+<section id="why-a-cluster-of-papers-keeps-using-it">
+<h4>Why a cluster of papers keeps using it<a class="headerlink" href="#why-a-cluster-of-papers-keeps-using-it" title="Link to this heading">#</a></h4>
+<ol class="arabic simple">
+<li><p><strong>Historical speed.</strong> The 2018 per-contact paper reports less than 20 µs per simulated step for an 18-DOF quadruped with multiple contacts on one CPU core, and a larger advantage over PGS in complex scenes. The 2019 ANYmal paper reports nearly 500K steps/s for the complete rigid-body-plus-actuator-network simulator, with every training run under 11 hours on one CPU and one GPU. <a class="reference external" href="https://doi.org/10.1109/LRA.2018.2792536">Per-Contact Iteration</a> · <a class="reference external" href="https://arxiv.org/html/1901.08652">ANYmal 2019</a></p></li>
+<li><p><strong>Contact observability.</strong> Native contact position, normal, frame and impulse can feed rewards, teacher observations and failure records directly.</p></li>
+<li><p><strong>A reusable training and asset path.</strong> URDF support, terrain generation, the C++ vector environment and <code class="docutils literal notranslate"><span class="pre">raisimGymTorch</span></code> reduce the distance from a robot model to a PPO experiment. Later projects often reuse robots, configurations and code.</p></li>
+<li><p><strong>A feedback loop from visible hardware results.</strong> Once an engine has supported dynamic quadrupeds and long field deployments, following that stack can be less risky than rebuilding the full loop. This is an ecosystem advantage, not isolated proof of physical accuracy.</p></li>
+</ol>
+</section>
+<section id="representative-paper-map">
+<h4>Representative paper map<a class="headerlink" href="#representative-paper-map" title="Link to this heading">#</a></h4>
+<p>This is a representative sample, not a paper census and not an independent review of a vendor-maintained list. Each paper’s success belongs first to its task, control, learning and hardware system.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Work</p></th>
+<th class="head"><p>Role of RaiSim</p></th>
+<th class="head"><p>Reading boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/1901.08652">Hwangbo et al., 2019</a></p></td>
+<td><p>ANYmal dynamic locomotion and recovery; rigid/contact stepping with an actuator network</p></td>
+<td><p>The fast hybrid loop is not a pure engine-speed or accuracy measurement</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/html/2010.11251v1">Lee et al., 2020</a> · <a class="reference external" href="https://arxiv.org/html/2201.08117">Miki et al., 2022</a> · <a class="reference external" href="https://doi.org/10.1126/scirobotics.ade2256">Choi et al., 2023</a></p></td>
+<td><p>Quadruped policies trained for wild, snow, vegetation, mud and sand conditions</p></td>
+<td><p>Several difficult terrains are deployment conditions; the actual simulated terrain and material model still require separate checks</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/2107.04034v1">RMA, 2021</a></p></td>
+<td><p>Base policy and adaptation module for A1 trained entirely in RaiSim</p></td>
+<td><p>Supports fast simulation, randomization and online adaptation; it does not prove automatic contact-parameter accuracy</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2011.08811v2">Circus ANYmal, 2021</a></p></td>
+<td><p>Four limbs manipulate a yoga ball and transfer zero-shot</p></td>
+<td><p>The authors explicitly state that the simulator then lacked ball deformation and used normal-contact-velocity penalties to work around it</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/2202.05481v2">Concurrent policy/state estimator, 2022</a></p></td>
+<td><p>Policy, value and estimator trained jointly</p></td>
+<td><p>Hardware speed depends on the estimator, controller and complete robot, not one engine metric</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/html/2308.16820">Whole-body manipulation, 2023</a></p></td>
+<td><p>300 environments, Ryzen 9 5950X plus RTX 3070, about 15 hours of training</p></td>
+<td><p>Simulation success and real heavy-object operation are different conditions; no engine-accuracy ablation was performed</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2112.03028">D-Grasp, 2022</a> · <a class="reference external" href="https://arxiv.org/abs/2309.03891">ArtiGrasp, 2024</a> · <a class="reference external" href="https://arxiv.org/abs/2504.05287">RobustDexGrasp, 2025</a></p></td>
+<td><p>Hand-object policies, articulated objects and dexterous grasping; official implementations use RaiSim</p></td>
+<td><p>Shows that multi-finger and object contact impulses can support training, not that materials are accurate across engines</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://doi.org/10.1038/s41586-026-11102-5">RAIBO2, Nature 2026</a></p></td>
+<td><p>One part of the low-consumption gait training chain</p></td>
+<td><p>The marathon is a joint hardware-loss, motor, mechanism and policy result</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/2610.35852v1">DiffContact, 2026</a></p></td>
+<td><p>Fast 1 ms forward rollouts with a custom backward contact gradient</p></td>
+<td><p>The paper also notes that standard RaiSim can depart from maximum dissipation during sliding</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="why-adoption-cannot-be-rewritten-as-an-accuracy-ranking">
+<h4>Why adoption cannot be rewritten as an accuracy ranking<a class="headerlink" href="#why-adoption-cannot-be-rewritten-as-an-accuracy-ranking" title="Link to this heading">#</a></h4>
+<p>Independent contact work shows that standard RaiSim does not strictly satisfy the maximum-dissipation principle during sliding and can under-dissipate energy; the paper also supplies a correction. <a class="reference external" href="https://doi.org/10.1109/TRO.2024.3430711">Reconciling RaiSim</a> and <a class="reference external" href="https://arxiv.org/html/2304.06372v3">Contact Models in Robotics</a> further show that complementarity conditions, friction cones, tolerances and timesteps all change trajectories.</p>
+<p>“More accurate” therefore has to name the measured quantity: contact position, normal force, tangential impulse, slip, energy dissipation, penetration or task success. Without equivalent contact parameters, no cross-engine number is an accuracy ranking. RaiSim’s defensible advantage is narrower: <strong>for dynamic rigid and articulated systems, it can produce sufficiently fast, transferable rollouts on CPU at modest engineering cost.</strong></p>
+</section>
+<section id="dexlab-integration-boundary">
+<h4>DexLab integration boundary<a class="headerlink" href="#dexlab-integration-boundary" title="Link to this heading">#</a></h4>
+<p>RaiSim should not become the primary backend for every contact, cloth, apple and dexterous-hand task now. The informative first step is an optional adapter on the existing <code class="docutils literal notranslate"><span class="pre">ContactPlane</span></code> rest, sliding and zero-friction cases, freezing:</p>
+<ul class="simple">
+<li><p>the exact RaiSim and <code class="docutils literal notranslate"><span class="pre">raisim2Lib</span></code> tag, native-library hash and FP64 configuration;</p></li>
+<li><p>rigid-body mass, inertia, collision shape, initial state, gravity, friction and timestep matched to the record;</p></li>
+<li><p>integration scheme, maximum iterations, per-row threshold and solver warm-start reset between episodes;</p></li>
+<li><p>contact position, normal, frame, <code class="docutils literal notranslate"><span class="pre">impulse</span> <span class="pre">/</span> <span class="pre">dt</span></code>, solver loop count, stall status and finiteness.</p></li>
+</ul>
+<p>RaiSim earns promotion only if it produces a reproducible solver-sensitive difference and exposes a first failure layer absent from existing records. If only trajectories differ slightly, retain this paper map and evidence boundary without taking on a full backend.</p>
+<p><a id="benchmark-gaming-audit"></a></p>
+</section>
+</section>
+<section id="from-scorer-exploits-to-leaderboard-gaming-what-does-a-high-score-identify">
+<h3>From scorer exploits to leaderboard gaming: what does a high score identify?<a class="headerlink" href="#from-scorer-exploits-to-leaderboard-gaming-what-does-a-high-score-identify" title="Link to this heading">#</a></h3>
+<blockquote>
+<div><p><strong>TL;DR:</strong> A robot leaderboard can be “hacked” without altering its scorer: a model may ignore the capability the benchmark claims to test and exploit task IDs, a fixed test distribution or training data close to the test instead.</p>
+<p><strong>Example:</strong> LIBERO is commonly read as testing whether a robot can understand an instruction and execute it. Yet a roughly 0.09B DINOv2+MLP that reads no language and only looks up a task ID reaches 99.0%/100.0%/98.8% on Spatial/Object/Goal. This is like a reading-comprehension exam where a student ignores the passage, memorizes “question 3 is B,” and still receives full marks.</p>
+<p><strong>This shows</strong> that the LIBERO total alone cannot establish language understanding. <strong>It does not show</strong> that a high-scoring VLA necessarily lacks language ability or that every benchmark is invalid. For DexLab, audit the scorer first, then run a missing-capability probe and an in-training-support resampling before extending a persistent contact sequence.</p>
+</div></blockquote>
+<p>Jiang et al.’s <a class="reference external" href="https://arxiv.org/abs/2606.04233">What Are We Actually Benchmarking in Robot Manipulation?</a> (CoRL 2026 Oral, Best Paper Award Finalist) does not show that every leaderboard is fraudulent. Its narrower and more consequential conclusion is that <strong>a total score can mix the target capability with shortcuts, adaptation to a narrow public test distribution, training-data proximity and statistical noise, so the score need not uniquely identify the claimed capability.</strong> Direct scorer manipulation is one layer; protocol gaming remains possible even when the evaluator is implemented as intended.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Diagnostic</p></th>
+<th class="head"><p>Smallest falsifying result</p></th>
+<th class="head"><p>Leaderboard interpretation it breaks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Missing-capability probe</p></td>
+<td><p>On LIBERO, a roughly 0.09B DINOv2+MLP reads task-ID embeddings rather than language and reaches 99.0%/100.0%/98.8% on Spatial/Object/Goal.</p></td>
+<td><p>A high score alone does not prove language understanding, model scale or broad generalization. It also does not prove that a high-scoring VLA lacks those capabilities.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Detectability and paired statistics</p></td>
+<td><p>With only top-line scores, paired-Wald variance envelopes separate comparisons that must reject, cannot reject, or remain indeterminate.</p></td>
+<td><p>A slightly higher score is not automatically progress; indeterminate is not evidence of no effect.</p></td>
+</tr>
+<tr class="row-even"><td><p>In-training-support resampling</p></td>
+<td><p>CALVIN keeps the 1,000-sequence manifest but resamples block poses within training support. X-VLA/GR-1/RoboFlamingo ATC falls by 1.027/0.749/0.498, with 95% CIs excluding zero.</p></td>
+<td><p>Long-term tuning may fit a narrow test distribution. Fresh sequence manifests move ATC only slightly, so the evidence does not support strong sample memorization.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Data-source dependence</p></td>
+<td><p>In SimplerEnv, four 22M task-specific policies trained on 120 scripted simulation demonstrations per task near the official grid score 91/96; X-VLA reports 92/96.</p></td>
+<td><p>The same score need not demonstrate transfer from real BridgeData V2 to the simulated test. This deliberately test-proximal existence result is not a controlled model ranking.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>DexLab should not answer these findings with another aggregate metric. The minimum sequence added to <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/302#discussioncomment-19558057">Discussion #302</a> is:</p>
+<ol class="arabic simple">
+<li><p>Keep the region/tolerance, event-order, idle, hidden-support and state-injection <strong>scorer mutation audit</strong> to establish scoring semantics.</p></li>
+<li><p>For each claimed language, vision, tactile or in-hand capability, remove the corresponding signal or replace it with task IDs, fixed actions or privileged state. Near-original performance supports only completion on the tested distribution.</p></li>
+<li><p>Resample object pose, support height, camera, contact initialization and semantically symmetric conditions within declared training support. Keep this distinct from deliberately out-of-distribution stress tests.</p></li>
+<li><p>Disclose shared assets, scene templates, seeds/grids, simulators and generators between train and test. Freeze instances, denominators and independent statistical units in advance, then publish paired episode/run outcomes rather than only totals.</p></li>
+</ol>
+<p>These are one-way falsification tests. Finding a shortcut can refute “the score necessarily proves the capability”; failing to find this shortcut does not complete a benchmark-validity proof. The simple probes remain far below the best reported RoboCasa and RoboTwin 2.0 scores, which means only that these probes did not break those benchmarks. This is an adopted design input, not a new DexLab experiment or result.</p>
+</section>
+<section id="concrete-choices-for-dexlab">
+<h3>Concrete choices for DexLab<a class="headerlink" href="#concrete-choices-for-dexlab" title="Link to this heading">#</a></h3>
+<p>DexLab already has independent scoring, analytic incline cases, retention records and separate task/numerical diagnostics. The survey adds comparison axes and evidence that could change the next decision, rather than repackaging that work as a new platform.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Priority</p></th>
+<th class="head"><p>Gap and minimum proposed check</p></th>
+<th class="head"><p>Supported claim and remaining limit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Audit scoring and capability identifiability first</strong></p></td>
+<td><p>Build valid positives and false-completion cases from current Wuji/LIBERO records; then remove one claimed capability and run one in-support resampling, retaining paired instance outcomes.</p></td>
+<td><p>Criteria match intent for checked counterexamples and the current minimal shortcut was not reproduced; this neither exhausts exploits nor fully identifies the capability.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Build contact error–cost comparisons</strong></p></td>
+<td><p>Independently vary model, timestep or tolerance in qualified existing cases; retain absolute errors, sensitivity, cost and failures.</p></td>
+<td><p>Conditional numerical/task trade-offs, not universal engine or material rankings.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Check parallelism when batching is needed</strong></p></td>
+<td><p>Freeze stack/input/randomness, vary batch size and repeat independent runs; control recording on/off.</p></td>
+<td><p>Stability bounds for the tested scene/stack; final-state differences alone do not identify a responsible GPU kernel.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Try a short sequence after scoring is reliable</strong></p></td>
+<td><p>Hold → unload/re-establish → release; declare environment, controller, policy and sensor-history resets; count whole runs.</p></td>
+<td><p>Tests error accumulation, without replacing existing in-hand rolling/finger-exchange acceptance.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Test decision value when real references exist</strong></p></td>
+<td><p>Separate GAUGE-style repeated measurements from SIMPLER-style policy pairing; hold out conditions and report uncertainty.</p></td>
+<td><p>Conditional physical or policy-order generalization; unverified without real records.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These are candidate designs. Execution still follows the frozen applicable-engine matrix, resource budgets and complete acceptance; a small case does not shrink existing obligations. Defer importing a full household-task library, replacing all backends or collapsing the metrics into one score. If scoring withstands meaningful counterexamples and the dominant error is instead deformable dynamics or real-policy ordering, shift priority to corresponding material measurements or sim/real pairs.</p>
+</section>
+<section id="release-status-source-checks-and-evidence-limits">
+<h3>Release status, source checks and evidence limits<a class="headerlink" href="#release-status-source-checks-and-evidence-limits" title="Link to this heading">#</a></h3>
+<p>The earlier breadth review covered relevant paper sections, official documents and the fixed files below without installing or running those external benchmarks, reproducing leaderboards, training policies or performing hardware experiments. The 2026-11-12 addition separately read the full Manipulation Benchmark Audit paper and appendices and recomputed its current public CPU statistical artifacts; it did not rerun policies, simulator rollouts or hardware. Most breadth entries were checked against official descriptions rather than complete implementations. Visible source is not a passed runtime test.</p>
+<p>GAUGE’s <a class="reference external" href="https://huggingface.co/datasets/InternRobotics/GAUGE-Dataset/tree/main">Hugging Face repository</a> exposes asset, trajectory and metadata directories. We checked the listing, without downloading or validating the full dataset. Its inspected GitHub tree contains documentation, license and media; the README still lists the evaluation toolkit as forthcoming. The protocol and data organization are useful references, but a complete runnable toolkit was not verified. ContactBench 1.0 has a simulation repository linked from its official project page: its README lists 22 base tasks as 73 runnable rows plus one scene-only task, and explicitly excludes policy learning/evaluation pipelines. Those release descriptions are not a reproduction and cannot be equated with the paper’s 36 reference tasks.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Fixed snapshot</p></th>
+<th class="head"><p>Inspected location and purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/leggedrobotics/SimBenchmark/tree/3fd17646352f4c1c2c3108f93dae00f2a2d60097">SimBenchmark <code class="docutils literal notranslate"><span class="pre">3fd1764635</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">benchmark/include/RollingBenchmark.hpp</span></code> and MuJoCo rolling implementation: analytic velocity error and timing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Simple-Robotics/ContactBench/tree/76fd04b8149fbc9360ff3a4fd2454c0fc7011c02">ContactBench <code class="docutils literal notranslate"><span class="pre">76fd04b814</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">contact-problem.hxx</span></code>, <code class="docutils literal notranslate"><span class="pre">examples/cube.py</span></code>: complementarity quantities and scene entry; paper v3, 2024-07-21.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/zhanghuzhenyu/gpu_sim_bench/tree/7d39254e6642bef924166ac74e7c6940c713a471">GPUSimBench <code class="docutils literal notranslate"><span class="pre">7d39254e66</span></code></a></p></td>
+<td><p>Shared defaults, MuJoCo Warp timing and Genesis slope script; paper v1. This does not establish equivalent defaults across every backend.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/InternRobotics/GAUGE/tree/5a6207c22d1dc0bf321369875963e7fa259bcbfb">GAUGE <code class="docutils literal notranslate"><span class="pre">5a6207c22d</span></code></a></p></td>
+<td><p>Tree, README, paper v1 §3 and Appendix B: release scope, observations and error definitions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/JYChen18/DexGraspBench/tree/d9ea6cf282de1f463c20fa54b4f68d7025bad40e">DexGraspBench <code class="docutils literal notranslate"><span class="pre">d9ea6cf282</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">eval.yaml</span></code>, <code class="docutils literal notranslate"><span class="pre">fc_mocap.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tabletop_mocap.py</span></code>: current-main thresholds, six force directions and tabletop evaluation entry.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Michaelwyx/contactbench-sim/tree/f51f6aab24ac72c8b4435643efe058c07d73c735">ContactBench 1.0 simulation <code class="docutils literal notranslate"><span class="pre">f51f6aab24</span></code></a></p></td>
+<td><p>Tree and README: task/variant counts, parameter provenance and policy-pipeline limits; not a full mechanism audit.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/TsinghuaC3I/HandsOn/tree/fee28452fa50d3ee906445f1717ce2449cc83798">HandsOn <code class="docutils literal notranslate"><span class="pre">fee28452fa</span></code></a></p></td>
+<td><p>README and evaluation boundary file: paper tasks, PhysX/Wuji1 demonstrations and later Newton/Wuji2 additions remain separate. Stage findings are paper-reported.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/simpler-env/SimplerEnv/tree/eddb5690749a1e34267807c0f7b5eede323918d7">SIMPLER <code class="docutils literal notranslate"><span class="pre">eddb569074</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simpler_env/utils/metrics.py</span></code>: Pearson and MMRV, without treating correlation as parameter calibration.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/mees/calvin/tree/fa03f01f19c65920e18cf37398a9ce859274af76">CALVIN <code class="docutils literal notranslate"><span class="pre">fa03f01f19</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">evaluate_policy.py</span></code>: default 1,000 sequences, up to five subtasks, distinct environment/model reset locations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/ripl/ManipulationBenchmarkAudit/tree/a5ad04ab0f26d46680c4d1c24911c728d37f7d16">Manipulation Benchmark Audit <code class="docutils literal notranslate"><span class="pre">a5ad04ab0f</span></code></a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CLAIMS.md</span></code>, claim-to-artifact map, per-episode/sequence summaries and statistical code. This review passed <code class="docutils literal notranslate"><span class="pre">recompute_claims.py</span></code> and <code class="docutils literal notranslate"><span class="pre">validate_release.py</span> <span class="pre">--skip-exact-inputs</span></code>. Cite arXiv v1’s LIBERO 19.8% separately from the camera-ready artifact’s 144/789 = 18.3%.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The directly relevant DexLab baseline is <a class="reference external" href="https://github.com/huangkiki/Dexlab/tree/4867a8637b5999f4169a6dd8a36ecf6ffdede989"><code class="docutils literal notranslate"><span class="pre">4867a8637b</span></code></a>: <code class="docutils literal notranslate"><span class="pre">docs/current-work.md</span></code>, <code class="docutils literal notranslate"><span class="pre">incline_score.py</span></code>, <code class="docutils literal notranslate"><span class="pre">pinch_score.py</span></code> and <code class="docutils literal notranslate"><span class="pre">libero_score_v2.py</span></code>. LIBERO v2 explicitly separates record/numerical diagnostics from physical validity and learned-policy evaluation. This addition preserves those limits and the historical counts of 38 papers and 19 repositories.</p>
+<p><a id="corl-2026-dexlab-lessons"></a></p>
+</section>
+</section>
+<section id="corl-2026-accepted-papers-what-dexlab-should-learn-first">
+<h2>CoRL 2026 accepted papers: what DexLab should learn first<a class="headerlink" href="#corl-2026-accepted-papers-what-dexlab-should-learn-first" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p><strong>TL;DR:</strong> The highest-value transfers are not another large VLA or GPU backend. They are three mechanisms that make current results more trustworthy: <strong>use seed distributions and variance decomposition to budget evaluation; diagnose low-amplitude precision separately from sustained contact force; calibrate contact-event timing and false positives before dense tactile rendering or richer deformables.</strong></p>
+<p><strong>One connected example:</strong> For Ethernet insertion, let a seed freeze initial misalignment, clearance, support and friction band. Log contact entry/exit, small action deltas, force history and the first failing layer; score reach → align → insert → seat; then use between-seed and within-seed variance to decide whether to add configurations or repetitions.</p>
+<p><strong>Evidence boundary:</strong> This is a static review of papers and official project pages. This pass did not rerun author code, hardware trials or a new DexLab experiment.</p>
+</div></blockquote>
+<section id="screening-method">
+<h3>Screening method<a class="headerlink" href="#screening-method" title="Link to this heading">#</a></h3>
+<p>On 2026-11-12, the <a class="reference external" href="https://2026.corl.org/program/accepted-papers">official CoRL 2026 accepted-paper page</a> was screened paper by paper (687 accepted papers). Candidates were first mapped to DexLab’s six layers—task/contact, embodiment/actuation, physics, observation, data/policy and real validation—then the papers closest to current gaps were read in depth. Manipulation Benchmark Audit, SuperMimic and RLT/CAP already have dedicated sections and were not reused to inflate this shortlist. Priority reflects improvement to failure attribution, benchmark identifiability or sim/real evidence, not presentation status or model scale.</p>
+</section>
+<section id="five-mechanisms-to-borrow-first">
+<h3>Five mechanisms to borrow first<a class="headerlink" href="#five-mechanisms-to-borrow-first" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Priority</p></th>
+<th class="head"><p>Work and author-reported evidence</p></th>
+<th class="head"><p>What DexLab should borrow</p></th>
+<th class="head"><p>What it does not establish</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1. Stochastic evaluation challenges</strong></p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2611.12804v1">Benchmarking Real-World Robotic Manipulation through Stochastic Challenges</a>: two labs, Spot/Stretch and 568 real trials; separates seed-difficulty variance from repeated-trial variance.</p></td>
+<td><p>Store <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">→</span> <span class="pre">task</span> <span class="pre">→</span> <span class="pre">repeat</span> <span class="pre">→</span> <span class="pre">outcome</span></code>; declare the smallest important effect, significance and power before evaluation; preserve paired seeds across methods.</p></td>
+<td><p>KALLAX is not a calibration of dexterous contact physics. Cross-team reconstruction variance is unmeasured and success labels still need an audit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2. Separate precision failure from force failure</strong></p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2608.01402v2">Demystifying When and Why VLAs Fail in Contact-Rich Tasks and How to Fix Them</a> (FACT, Spotlight): five real tasks and about 2,500 rollouts; FACT reports 66% mean success versus about 40.5% for the strongest comparator.</p></td>
+<td><p>Log low-amplitude action distributions, contact entry/exit, current force and force history. Use the first failing layer to distinguish “not aligned” from “aligned but failed to sustain the right force.”</p></td>
+<td><p>The evidence uses one robot/F-T sensor; low-noise sampling and force injection are architecture-specific. It does not show that simply adding force channels always helps.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3. Calibrate contact events before dense tactile simulation</strong></p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2606.11767v2">Blind Dexterous Grasping via Real2Sim2Real Tactile Policy Learning</a>: calibrates SDF/penalty contact using real onset/offset; onset error drops 426 ms→96 ms and FPR 4.2%→2.2%.</p></td>
+<td><p>On existing pinch/hold records, align contact onset/offset and report timing, F1 and FPR while retaining empty-grasp, slip and drop failures.</p></td>
+<td><p>Real grasp success is only 27% over 20 objects and five trials/object. Better event agreement does not establish robust grasping.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4. Parameterized deformable tasks and staged scoring</strong></p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2606.18097v3">WireCraft</a> (Spotlight): connector insertion, clip routing and channel seating with articulated/FEM cable models and simulation plus selected UR5 data.</p></td>
+<td><p>Borrow reach-versus-insert/seat metrics and freeze geometry, difficulty axes and failure types for cutting/rope/wire tasks; add load and damage proxies.</p></td>
+<td><p>Neither cable model is quantitatively calibrated to the real wire, forces are unvalidated and hardware covers selected settings on one UR5.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>5. Ablate broad play priors against precise task fine-tuning</strong></p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2606.26428v4">Play2Perfect</a> (Oral): task-agnostic dexterous play followed by sparse-reward assembly; authors report 33× sample efficiency over scratch.</p></td>
+<td><p>Borrow the symmetric ablations: object/contact diversity in pretraining, precision-contact fine-tuning, and separate tolerances/stage success.</p></td>
+<td><p>The main success tolerance is 1 cm; tight-clearance tests use separate mechanics, few real trials, pose tracking and external skill sequencing. This is not a complete autonomous assembly pipeline.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="conditional-transfers-not-the-present-first-step">
+<h3>Conditional transfers, not the present first step<a class="headerlink" href="#conditional-transfers-not-the-present-first-step" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Candidate work</p></th>
+<th class="head"><p>Trigger for DexLab</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Temporal roles for tactile policies</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2610.16308v1">PACE</a> (Oral) separates persistent contact state, abrupt events and predicted future contact consequences.</p></td>
+<td><p>When DexLab actually trains chunk policies. Logs can adopt these temporal roles now without copying the network.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Low-cost external-force estimation</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2606.12406v2">FACTR 2</a> (Oral) subtracts learned free-space inverse dynamics from motor torque.</p></td>
+<td><p>For HIL/hardware collection without an F/T sensor; absolute force scale still needs external calibration.</p></td>
+</tr>
+<tr class="row-even"><td><p>Unified tactile representations</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2602.10093v1">UniVTAC</a> covers three sensors and eight tasks, reporting +17.1% mean in simulation and 43.3%→68.3% on three real tasks.</p></td>
+<td><p>When two or more real tactile sensors share a task. Sixty real rollouts and human scoring do not replace physics calibration.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Deformable prediction and uncertainty</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2607.13451v1">PGRD</a> (Spotlight) adds learned residual velocity to an optimizable spring-mass model; <a class="reference external" href="https://arxiv.org/html/2606.14188v1">CORD-SLS</a> (Spotlight) combines smoothed-contact differentiable simulation with conformal uncertainty for rope/cloth MPC.</p></td>
+<td><p>When cutting/rope/cloth becomes the active line. Better residual trajectories do not imply identifiable material/force parameters, and smoothed-contact gradients are not raw rigid-contact gradients.</p></td>
+</tr>
+<tr class="row-even"><td><p>Engines and toolchains</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2603.16536v2">Kamino</a> (Spotlight) targets GPU-parallel multibodies with closed loops; <a class="reference external" href="https://github.com/OpenRoboKit/RoboKit">RoboKit</a> offers batched differentiable kinematics and optimizers.</p></td>
+<td><p>Audit only when closed-loop/mimic joints or shared batched kinematic objectives are an observed bottleneck; neither addresses current scorer/contact-evidence gaps directly.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="effect-on-dexlab-s-current-ordering">
+<h3>Effect on DexLab’s current ordering<a class="headerlink" href="#effect-on-dexlab-s-current-ordering" title="Link to this heading">#</a></h3>
+<p>CoRL 2026 reinforces rather than replaces the current order:</p>
+<ol class="arabic simple">
+<li><p><strong>Scorer semantics audit remains first.</strong> If pseudo-completion passes, a larger <span class="math notranslate nohighlight">\(K\)</span> estimates the wrong quantity more precisely.</p></li>
+<li><p><strong>After it passes, retain hierarchical paired raw outcomes immediately.</strong> Estimate between-seed and within-seed variance on a small pilot, then freeze the budget. This is a design proposal, not approval or completion of a new experiment.</p></li>
+<li><p><strong>Use the same contract for the short persistent sequence.</strong> Hold → unload/re-establish → release is one run-level statistical unit; frames, contacts and stages within it are not independent samples.</p></li>
+<li><p><strong>Do not add a large engine or task suite yet.</strong> Start a targeted Kamino, PGRD/CORD-SLS or UniVTAC reproduction only when a reliable scorer and first-failing-layer evidence identify closed loops, deformables or tactile representation as the actual bottleneck.</p></li>
+</ol>
+<p>This section is an official-list screen and full-text audit of priority papers. Numbers in the tables are author-reported, not DexLab measurements. Except for public project pages/repositories, no external system was installed or run. The complete derivation, three figures and two tables for Stochastic Challenges are separately preserved in the Obsidian note <code class="docutils literal notranslate"><span class="pre">StochasticChallenges</span></code>.</p>
+<p><a id="robodojo-astra"></a></p>
+</section>
+</section>
+<section id="robodojo-astra-separate-model-decisions-execution-and-scoring">
+<h2>RoboDojo / Astra: separate model decisions, execution and scoring<a class="headerlink" href="#robodojo-astra-separate-model-decisions-execution-and-scoring" title="Link to this heading">#</a></h2>
+<p><strong>2026-11-11 addition: <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation.html#robodojo-astra">full Chinese analysis and audit entry</a>.</strong> The useful transfer is an observable action loop and controlled failure probes. This work supports investigating a language model that selects motion targets; it does not establish a replacement for fast, continuous contact control.</p>
+<p>Consider picking up scissors as a teaching example. The model estimates a grasp location from images, requests an end-effector motion, then uses the achieved pose and new images to correct, close and lift. A non-learned harness validates and converts targets into interpolated joint paths. The inspected <a class="reference external" href="https://github.com/RoboProbe/RoboProbe/blob/3c0bc68383a75bf3fa2d7bfc5ab1d1241c7e171e/policy/RoboDojo_Agent_L3_Inspect_EEF/policy.py#L545">implementation</a> also synchronizes arms and changes the gripper after arm travel. These choices contribute control knowledge. Its 25 Hz trajectory execution is not the model’s observation-and-decision rate. Diagnose action expressiveness, observation timing, inference delay and tracking separately before attributing every failure to physical reasoning.</p>
+<p>Recomputing the published <a class="reference external" href="https://github.com/RoboProbe/RoboProbe/blob/3c0bc68383a75bf3fa2d7bfc5ab1d1241c7e171e/results/l3_inspect_eef_official_2100/astra_task_layouts.json">layout JSON</a> gives 472 successes in 2,100 slots across 42 tasks, a five-axis macro SR of 22.48% and process Score of 28.97. Precision SR is 4%, Long-Horizon 8.25%, and sixteen tasks have no successes. Partial progress and full success answer different questions. The <a class="reference external" href="https://robodojo-benchmark.com/report/gpt-6-astra-eval#zero-shot-real">report</a> says unsafe actions and hardware damage stopped real testing before completion of the official 18-task protocol. Other embodiments and piano controllers are separate case studies.</p>
+<p>Three boundaries materially affect interpretation:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://arxiv.org/html/2609.24170v1#S3">Paper §3 and Appendix H</a> disclose extra wiki-derived task and scoring-stage text for LLMs; public VLAs were not rerun with equivalent inputs. The main LLM results use one seed.</p></li>
+<li><p>The paper states a default 100-call budget; the current <a class="reference external" href="https://github.com/RoboProbe/RoboProbe/blob/3c0bc68383a75bf3fa2d7bfc5ab1d1241c7e171e/results/l3_inspect_eef_official_2100/README.md">result README</a> and code say 170 and disclose targeted reruns for two tasks. Recover actual per-task settings before reproducing the comparison. This version discrepancy does not by itself establish misconduct or incorrect scores.</p></li>
+<li><p><a class="reference external" href="https://arxiv.org/html/2609.24170v1#A3">Appendices C/D</a> do not establish that few-shot learning generally fails, or that observed corrections are uniquely learned adaptation. The perturbation layouts were eight baseline successes, with no history ablation or matched VLA control; transformed coordinate bounds supply a cue.</p></li>
+</ul>
+<section id="toast-case-study-a-close-command-is-not-contact-retention">
+<h3>Toast case study: a close command is not contact retention<a class="headerlink" href="#toast-case-study-a-close-command-is-not-contact-retention" title="Link to this heading">#</a></h3>
+<p>A 2026-11-12 offline Code-as-Policy batch covers 100 distinct seed/layout cases and succeeds in 19. Episode-level attribution assigns 79 of 81 failures to policy execution and two to policy mechanics; two local drop clips must not be used to relabel the whole batch as simulator failure. Both local events nevertheless expose the same observable mechanism: the close command remains <code class="docutils literal notranslate"><span class="pre">0</span></code>, while bilateral normal impulse falls from about 0.25 N·s to near zero and the empty gripper closes farther.</p>
+<p>The <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/robodojo-bread-slip.html">synchronized videos, contact curves and energy boundary</a> separate two mechanisms. In layout 002, neighbor and shelf interaction amplify an upper-edge pinch and the slice rolls out; layout 011 has no measured pre-release external impact and drops from a contact about 4.42 cm above its center of mass. The first intervention is deeper grasping, rejection of narrow pinches and a slow test lift. Simulation A/B tests should then read back the resolved finger–bread material pair, combine mode, tangential impulse and contact patch, comparing the rigid thin-slice model against a compliant proxy. The current 0.07 kg rigid bread omits compression, roughness and fingertip compliance, which can amplify edge-contact discontinuity; it does not yet establish a PhysX solver defect, real-bread calibration or an engine ranking.</p>
+<p>The separate 2026-11-13 v67 batch succeeds in 65/100 trials and contains three slot-contact escapes among 35 failures. Transport does not lose the slice first. The anomaly starts at a slot jam: <code class="docutils literal notranslate"><span class="pre">s1/l026</span></code> and <code class="docutils literal notranslate"><span class="pre">s1/l049</span></code> stop 19/28 mm above target, then observed-joint FK places TCP 10.6–28.3 cm higher over the next 40–44 ms downward command; <code class="docutils literal notranslate"><span class="pre">s0/l025</span></code> escapes during its first deep press. The pinned implementation establishes actual simulated state motion rather than IK fallback. A stiff active drive is itself an energy source, however, and the batch lacks per-step drive effort, contact impulse and penetration telemetry. The supported diagnosis is therefore unstable active-control/rigid-contact coupling after a slot jam; the internal A/C/N attribution remains U, not a claim that the solver created all excess energy from nowhere.</p>
+<p>DexLab’s <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/4867a8637b5999f4169a6dd8a36ecf6ffdede989/docs/roboapi-poke.md">Poke adapter</a> already maintains sessions and tool receipts, while task-specific observations and action mappings still need integration. Following the <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/4867a8637b5999f4169a6dd8a36ecf6ffdede989/docs/current-work.md">current scoring-audit direction</a>, first record one qualified task from observation through request, tool handling, actual execution and independent score. Preserve requested versus executed targets, chunk duration, arrival error and stop reason. An accepted API request is not physical success.</p>
+<p>Next, a candidate comparison could hold prompts, conversion, model-call and environment-step budgets fixed, compare full history with current-observation-only control, and introduce one coordinate bias. Score semantic choice, arrival, contact retention and release separately; retain failures, timeouts, abandonment, infrastructure errors and missing cost records. This is an unexecuted proposal. Defer a larger leaderboard and a new agent framework until repeated matched comparisons justify them. Evidence of contact-control gains and transfer to another simulator or hardware would change that priority.</p>
+<p>Checked on 2026-11-11 against paper v1, the live report and RoboProbe commit <code class="docutils literal notranslate"><span class="pre">3c0bc68383a75bf3fa2d7bfc5ab1d1241c7e171e</span></code>. This was static inspection and arithmetic recomputation, not a model or physics rerun. Slots retain actual layout IDs, including thirteen IDs ≥ 50; 134 scored Astra episodes lack cost transcripts. Original collection, budget-version correspondence and transfer remain unverified here. The historical 38-paper and 19-repository counts are unchanged.</p>
+</section>
+</section>
+<section id="robodojo-simulator-integrity-audit-prove-that-the-simulator-received-the-parameters-before-discussing-sim-to-real">
+<span id="robodojo-simulator-audit"></span><h2>RoboDojo simulator-integrity audit: prove that the simulator received the parameters before discussing Sim-to-Real<a class="headerlink" href="#robodojo-simulator-integrity-audit-prove-that-the-simulator-received-the-parameters-before-discussing-sim-to-real" title="Link to this heading">#</a></h2>
+<p><strong>2026-11-18 distillation: <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/388">full discussion and minimum validation gates</a>.</strong> <a class="reference external" href="https://p-b-p-b.github.io/blog/2026/what-does-robodojo-really-simulate/">What does RoboDojo really simulate?</a> by Bo Peng, Wenhao Chai and Zhifei Li examines the Isaac Sim side of RoboDojo without starting from a model comparison. It follows four links that can fail independently:</p>
+<p><code class="docutils literal notranslate"><span class="pre">real</span> <span class="pre">object/hardware</span> <span class="pre">specification</span> <span class="pre">→</span> <span class="pre">task</span> <span class="pre">parameters</span> <span class="pre">and</span> <span class="pre">assets</span> <span class="pre">→</span> <span class="pre">runtime</span> <span class="pre">engine</span> <span class="pre">readback</span> <span class="pre">→</span> <span class="pre">numerical</span> <span class="pre">and</span> <span class="pre">solver</span> <span class="pre">checks</span> <span class="pre">→</span> <span class="pre">contact/object</span> <span class="pre">response</span> <span class="pre">→</span> <span class="pre">task</span> <span class="pre">score</span></code></p>
+<p>The central lesson is that a YAML value, an error-free script, a convincing image and a nonzero score each answer different questions. If a parameter never reaches the engine, or an evaluator accepts a proxy rather than the task, changing the policy or adding a transfer algorithm acts on a downstream error.</p>
+<section id="one-xylophone-example-exposes-the-scoring-gap">
+<h3>One xylophone example exposes the scoring gap<a class="headerlink" href="#one-xylophone-example-exposes-the-scoring-gap" title="Link to this heading">#</a></h3>
+<p>The task text requires the mallet to strike every key. The current score mainly checks whether the mallet’s <code class="docutils literal notranslate"><span class="pre">beat</span></code> point lies above each key with <code class="docutils literal notranslate"><span class="pre">z</span></code> in <code class="docutils literal notranslate"><span class="pre">0.01–0.036</span> <span class="pre">m</span></code>; it does not require a contact event or impulse. <a class="reference external" href="https://github.com/RoboDojo-Benchmark/RoboDojo/blob/fbfbbcb3801397fa00dcffaef3ca64d97c3fe76f/task/RoboDojo/tasks/play_Xylophone.py#L19">Source L19</a></p>
+<p>The <a class="reference external" href="https://p-b-p-b.github.io/blog/2026/what-does-robodojo-really-simulate/#scoring">author-run negative case</a> can therefore pass every strike while hovering above the keys with zero contact. The first failure is in evaluator semantics, before any question about tool-use policy. The bottle task has a similar proxy: its score checks a bottle’s vertical relation to the bin, not whether a grasp occurred. <a class="reference external" href="https://github.com/RoboDojo-Benchmark/RoboDojo/blob/fbfbbcb3801397fa00dcffaef3ca64d97c3fe76f/task/RoboDojo/tasks/put_bottles_into_dustbin.py#L26">Source L26</a></p>
+</section>
+<section id="four-preflight-gates">
+<h3>Four preflight gates<a class="headerlink" href="#four-preflight-gates" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Gate</p></th>
+<th class="head"><p>Question</p></th>
+<th class="head"><p>Minimum evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Parameter delivery</p></td>
+<td><p>Did friction, mass, inertia, limits and control parameters reach the engine?</p></td>
+<td><p>Configured values, imported asset values, runtime readback, activation time and one observable response to changing the value</p></td>
+</tr>
+<tr class="row-odd"><td><p>Physical plausibility</p></td>
+<td><p>Could these values describe the real object or robot?</p></td>
+<td><p>Dimensions, density, mass, inertia, joint ranges, drive force and controller limits</p></td>
+</tr>
+<tr class="row-even"><td><p>Numerical invariance and conservation</p></td>
+<td><p>Does the response survive changes that should not alter the answer?</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dt</span></code>/<code class="docutils literal notranslate"><span class="pre">dt/2</span></code>, repeated and batched runs, penetration, impulses, velocities and an energy account</p></td>
+</tr>
+<tr class="row-odd"><td><p>Evaluator semantics</p></td>
+<td><p>Does the score inspect the task rather than a proximity proxy?</p></td>
+<td><p>Positive control for honest completion; idle, no-contact, hidden-support, carry/reset and early-exit negative controls</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The blog also follows a nonphysical rebound from initial condition to task consequence. A steel bottle is released at <code class="docutils literal notranslate"><span class="pre">0.92</span> <span class="pre">m</span></code>, falls at about <code class="docutils literal notranslate"><span class="pre">3.0</span> <span class="pre">m/s</span></code>, and first contacts a light bottle pinned against the bin floor after already penetrating it. In one <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">ms</span></code> step, its velocity reverses to about <code class="docutils literal notranslate"><span class="pre">3.5</span> <span class="pre">m/s</span></code> upward; it reaches <code class="docutils literal notranslate"><span class="pre">1.06</span> <span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">0.14</span> <span class="pre">m</span></code> above release, then leaves the bin. The supported first-failure layer is the contact/solver computation. Mass, inertia and missing friction are possible amplifiers, but the rebound remained after corrected settings, so the author does not establish default friction as the sole cause. Per-step separation, normal impulse, velocity correction, solver iterations and time-step comparisons are the next discriminating measurements.</p>
+</section>
+<section id="dexlab-order">
+<h3>DexLab order<a class="headerlink" href="#dexlab-order" title="Link to this heading">#</a></h3>
+<p>Do not expand a leaderboard, swap engines or rerank models first. Add four short tables to one existing qualified bread-slip or slot-contact record: parameter request/readback, physical plausibility, <code class="docutils literal notranslate"><span class="pre">dt</span></code> and energy checks, and evaluator positive/negative controls. Collect only the missing quantities.</p>
+<p>If delivery fails, repair scene/data lifetime; if the value is physically impossible, repair assets and body parameters; if equivalent numerical settings disagree, inspect contact and solver behaviour; if scoring accepts false completion, repair the evaluator. Only after the simulation chain and hardware measurements are both credible should residual differences be attributed to materials, sensing or Sim-to-Real transfer.</p>
+<p>The authors deeply inspect three tasks and lightly check the other 51. Their references come from specifications and physical objects, not measurements of the actual benchmark hardware; repair comparisons use 20 layouts and hand-written solutions. The evidence supports reproducible gaps in the evaluation chain, not a claim that all 54 tasks are invalid or that one engine parameter explains every failure. This review statically checked part of RoboDojo <code class="docutils literal notranslate"><span class="pre">fbfbbcb3801397fa00dcffaef3ca64d97c3fe76f</span></code>; it did not rerun Isaac Sim, the author repairs or task policies.</p>
+<p><a id="robocoliseum"></a></p>
+</section>
+</section>
+<section id="robocoliseum-replay-commands-validate-responses-then-compare-complete-tasks">
+<h2>RoboColiseum: replay commands, validate responses, then compare complete tasks<a class="headerlink" href="#robocoliseum-replay-commands-validate-responses-then-compare-complete-tasks" title="Link to this heading">#</a></h2>
+<p><strong>The useful contribution is a connection between simulation validity and model evaluation.</strong> Freeze issued commands, let dynamics produce robot and object responses, validate fitted behavior on independent conditions, and compare complete tasks under explicit budgets. Scene scale and leaderboard scores cannot replace this chain. <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/329">Discussion and trade-offs</a></p>
+<p>Consider picking up a cup, turning it, and placing it down: retain joint/gripper targets together with measured arrival, contact establishment, retention, and release. Writing the cup pose every frame reproduces images; letting contact dynamics move it tests the response to a fixed input. This is a teaching example, not an additional author experiment. The <a class="reference external" href="https://robocoliseum.ai/techreport/robocoliseum#en-sub-1-1">platform report, §1</a>, describes approximately 100 Hz command replay with 1 ms physics substeps, separating source fitting, frozen-parameter transfer, and target-backend adaptation.</p>
+<section id="three-distinctions-worth-transferring">
+<h3>Three distinctions worth transferring<a class="headerlink" href="#three-distinctions-worth-transferring" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Distinction</p></th>
+<th class="head"><p>Why it changes interpretation</p></th>
+<th class="head"><p>What DexLab should retain</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Control, contact, and observation residuals</p></td>
+<td><p>Strong position feedback can hide plant error; pixel error can come from cameras</p></td>
+<td><p>Requested/measured responses, contact events, valid-observation masks; effective fitted parameters separate from measured material properties</p></td>
+</tr>
+<tr class="row-odd"><td><p>Physical state and rendering</p></td>
+<td><p>Appearance can change independently of contact; shared interfaces do not establish equivalent dynamics</p></td>
+<td><p>State ownership, frames, clocks, controller/solver settings, parameter conversion, and any backend-specific refitting</p></td>
+</tr>
+<tr class="row-even"><td><p>Progress, full success, and cost</p></td>
+<td><p>Substep scores, complete tasks, and resource consumption answer different questions</p></td>
+<td><p>Native scores, full success, inference calls, issued/completed steps, simulation/wall time, and original failure/timeout denominators</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The platform’s <a class="reference external" href="https://robocoliseum.ai/techreport/robocoliseum#en-sub-1-4">§1.4</a> reports Pearson <code class="docutils literal notranslate"><span class="pre">r=0.9686</span></code> across 22 robot–task pairs spanning 16 tasks. Its <a class="reference external" href="https://sim-challenge-frontend.ks3-cn-beijing.ksyuncs.com/reports/robocoliseum/figure-fa13c3bb2eab.png">paired-score figure</a> fits <code class="docutils literal notranslate"><span class="pre">sim=0.913×real+0.054</span></code>. This supports score association in those configurations, not a universal per-case error below 10%, reliable within-task model ranking, or prediction on new tasks. Those uses require independent held-out conditions, individual errors, and uncertainty. Calibrating a scale at one weight does not validate its entire range; the analogy only illustrates separating fitting from validation.</p>
+</section>
+<section id="trace-reaction-forces-and-timing-beyond-the-shared-interface">
+<h3>Trace reaction forces and timing beyond the shared interface<a class="headerlink" href="#trace-reaction-forces-and-timing-beyond-the-shared-interface" title="Link to this heading">#</a></h3>
+<p>The report’s <a class="reference external" href="https://robocoliseum.ai/techreport/robocoliseum#en-sub-2-3">§2.3</a> describes CPU MuJoCo advancing the robot while link states drive libuipc objects/deformable contact, without returning IPC contact forces to the CPU robot. The checked Genie Sim <code class="docutils literal notranslate"><span class="pre">083793f23876</span></code> <a class="reference external" href="https://github.com/AgibotTech/genie_sim/blob/083793f238762d336ce8570d22118a60a6830875/source/geniesim_ros/src/ros_ws/src/genie_sim_engine_libuipc/genie_sim_engine_libuipc/driver.py#L309">driver</a> also supports optional barrier synchronization and rigid proxies: the previous completed object state seeds CPU proxies, local proxy contacts can affect the robot, and robot state then drives IPC. This is neither native IPC reaction-force feedback nor a same-step joint solve. Default asynchronous <code class="docutils literal notranslate"><span class="pre">latest</span></code> and explicit <code class="docutils literal notranslate"><span class="pre">barrier</span></code> modes also have different clock semantics.</p>
+<p>A cloth-shape demonstration can therefore be useful, while predicting how cloth tension slows the hand, changes wrist torque, or causes grasp loss requires additional evidence about reaction forces entering robot dynamics. More substeps, shared interfaces, and convincing images cannot supply that evidence.</p>
+</section>
+<section id="preserve-historical-protocols-as-evaluation-changes">
+<h3>Preserve historical protocols as evaluation changes<a class="headerlink" href="#preserve-historical-protocols-as-evaluation-changes" title="Link to this heading">#</a></h3>
+<p>Season II <a class="reference external" href="https://robocoliseum.ai/techreport/robocoliseum#en-sub-3-3">§3.3</a> describes separate Agent and VLA/WAM boards, fixed official and dynamic checking sets, execution/inference budgets, and a full-completion reward. The dynamic set does not contribute to the total score. This is a useful direction beyond progress alone; exact server thresholds, raw results, and scoring versions remain necessary for reproduction. Season I and II are different evaluation protocols, not one interchangeable ranking.</p>
+<p><a class="reference external" href="https://arxiv.org/html/2610.27865v1#S3.SS1">Agent2Act v1, §III-A</a>, aggregates native substep scores with equal task weights and runs each case once. This does not measure full success or repeated-run stability. Its <a class="reference external" href="https://github.com/AgibotTech/genie_sim/blob/083793f238762d336ce8570d22118a60a6830875/source/agent2act/docs/architecture.md#a-pure-motion-request">execution layer</a> validates and converts model actions, uses subsequent observations for feedback, and leaves scoring to the environment. Acceptance by a tool, issuing a command, and physical completion remain separate events.</p>
+<p><strong>DexLab should retain its scorer-audit priority, organize the input–response–contact–score chain for one existing qualified record, then design independent conditions and both budgets.</strong> Without hardware data, internal consistency remains useful but is not Real2Sim calibration. Defer a wholesale platform migration until the first failing layer establishes a need for new material/contact capability; production integration retains the existing UniSim boundary. This November 13, 2026 review checked reports, figures, and pinned source only. It ran no external model/physics experiment, changed no DexLab physics implementation, and leaves the original paper/repository screening counts unchanged.</p>
+</section>
+</section>
+<section id="coap-auditable-state-task-programs-and-first-failure-layers">
+<span id="coap"></span><h2>COAP: auditable state, task programs and first-failure layers<a class="headerlink" href="#coap-auditable-state-task-programs-and-first-failure-layers" title="Link to this heading">#</a></h2>
+<p><strong>2026-11-16 distillation: <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/335">full discussion and validation gates</a>.</strong> The durable lesson from <a class="reference external" href="https://arxiv.org/abs/2610.12369">Code-Only-as-Policy</a> is not that a code policy reports 70.24% on one RoboDojo version. It is that robot/environment/task state, task logic and diagnostic changes can be made inspectable and versioned. This does not justify replacing DexLab’s physics backend or acceptance contract.</p>
+<p>Use the existing toast-slip case. The close command stayed at <code class="docutils literal notranslate"><span class="pre">0</span></code>, bilateral normal impulse decayed, and the slice escaped a shallow pinch. A COAP-style record would connect task stage, requested motion, achieved pose, finger–object relative pose, contact establishment/loss, hold check, carry speed, object response and score. “Deepen the grasp”, “reject a narrow pinch”, “lower carry speed” and “contact parameters are mismatched” then become competing explanations with a shared evidence chain. This is an explanatory example, not an additional author experiment.</p>
+<p>Three mechanisms transfer:</p>
+<ol class="arabic simple">
+<li><p><strong>Explicit state makes decision premises auditable.</strong> Robot, environment and task state are distinct; measurements retain source, error and time rather than remaining implicit in weights or context.</p></li>
+<li><p><strong>Task logic and shared primitives are separated.</strong> Task programs specify ordering, parameters, recovery and termination; shared perception, motion and manipulation code defines how operations execute. DexLab does not need the library, but should preserve state ownership across task, controller, contact readback and scoring.</p></li>
+<li><p><strong>Changes require compatibility and held-out evidence.</strong> The authors report runnable code branches, numeric/kinematic checks, validation margins above rerun noise, and default-off shared-code extensions that keep old call paths unchanged.</p></li>
+</ol>
+<p>On 42 simulated bimanual RoboDojo tasks, the paper reports 70.24% SR, versus 29.64% for the strongest WAM and 27.96% for the strongest VLA; about 83% of code run by new tasks comes from the shared library. Its failure labels assign 62% to state measurement and 37% to code logic using the smallest preventing change. These are author-reported results under one public benchmark configuration, not cross-embodiment or hardware constants.</p>
+<p>Boundaries matter: all results are simulated; camera calibration, meshes, object dimensions and table height come from benchmark constants; every task still needs code and offline development; the failure labels are diagnostic categories rather than independent physical root-cause shares; and no author code release was found in the checked version and public GitHub search. Inputs, budgets, model versions and evaluators differ from the current RoboDojo/Astra record, so total scores alone do not establish a matched policy ranking.</p>
+<p><strong>First DexLab step:</strong> retain one qualified toast-slip or slot-contact record, then add the chain <code class="docutils literal notranslate"><span class="pre">task</span> <span class="pre">stage</span> <span class="pre">→</span> <span class="pre">requested</span> <span class="pre">action</span> <span class="pre">→</span> <span class="pre">achieved</span> <span class="pre">pose</span> <span class="pre">→</span> <span class="pre">contact/hold</span> <span class="pre">state</span> <span class="pre">→</span> <span class="pre">object</span> <span class="pre">6D</span> <span class="pre">response</span> <span class="pre">→</span> <span class="pre">score</span></code>, with <code class="docutils literal notranslate"><span class="pre">value</span> <span class="pre">/</span> <span class="pre">source</span> <span class="pre">/</span> <span class="pre">time</span> <span class="pre">/</span> <span class="pre">uncertainty</span></code> and commanded, measured, estimated and scored values kept distinct. Change only grasp depth or carry speed under the same initial condition. Acceptance is a clearer first-failure layer, a reproducible state chain, complete failure denominators and an unchanged legacy path—not merely a higher success rate.</p>
+<p>If this chain does not improve attribution or reproducibility, do not build a shared policy library. If the dominant error remains scoring or physical response, retain the scorer-audit or contact-calibration priority. Defer automated RSI, a general task library and code success as a substitute for physical/hardware acceptance. Checked on 2026-11-16 against paper <code class="docutils literal notranslate"><span class="pre">2610.12369v1</span></code>; no code reproduction, model run, physics rerun or hardware experiment was performed here.</p>
+</section>
+<section id="cap-x-and-aspire-validate-feedback-before-promoting-skills">
+<span id="capx-aspire"></span><h2>CaP-X and ASPIRE: validate feedback before promoting skills<a class="headerlink" href="#cap-x-and-aspire-validate-feedback-before-promoting-skills" title="Link to this heading">#</a></h2>
+<p><strong>2026-11-16 distillation: <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/341">full CaP-X discussion</a> and <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/342">full ASPIRE discussion</a>.</strong> Both are Code-as-Policy systems, but they affect DexLab differently: CaP-X is an experimental-design template, while ASPIRE is an admission contract for reusable skill memory.</p>
+<p>Return to the toast-slip record. A terminal score says only that the task failed; structured visual differencing can say that the object moved and then left the gripper; a primitive trace connects close-command state, measured finger width, relative pose, contact impulse and the first slip on one timeline. A proposal such as “increase grasp depth and lift slowly” remains a candidate until a verifier, without the proposer’s solution, can reproduce it from the failure signature, trigger and repair instructions on held-out scenes.</p>
+<p><a class="reference external" href="https://arxiv.org/abs/2603.22435">CaP-X</a> contributes controlled variables: human macros versus low-level primitives, single- versus multi-turn interaction, and terminal text, raw RGB or structured visual feedback, with model and compute budgets recorded. Its authors report that high-level abstractions raise scores and removing them lowers scores; structured visual descriptions tend to help code repair more than interleaving raw images. A comparison therefore cannot report only success: abstraction, interaction turns and feedback representation are part of the condition. Its fixed source primarily extracts helper functions from successful trials, so an evaluator that accepts false success can also fossilize bad skills.</p>
+<p><a class="reference external" href="https://arxiv.org/abs/2607.00272">ASPIRE</a> connects primitive traces, repairs, independent verification and held-out evaluation. The current implementation hides the proposer’s final program from a fresh verifier and promotes after at least 4/5 successes on five development seeds within two attempts. Its own documentation states that this proves the written skill can transmit a repair, not that it generalizes. The authors also report a larger main gain from fine-grained execution evidence than from adding evolutionary search; search should address an explicit plateau rather than become the default cost.</p>
+<p><strong>DexLab order:</strong> establish a feedback contract on one existing failure and compare a terminal/visual-progress pack against a primitive/contact-state pack; then convert one root cause into <code class="docutils literal notranslate"><span class="pre">failure</span> <span class="pre">signature</span> <span class="pre">→</span> <span class="pre">trigger</span> <span class="pre">→</span> <span class="pre">repair</span> <span class="pre">→</span> <span class="pre">applicability</span> <span class="pre">→</span> <span class="pre">evidence</span> <span class="pre">→</span> <span class="pre">counterexample/unmeasured</span> <span class="pre">range</span></code>; only then evaluate skill admission, evolutionary search or backward reruns. Generated policies must not read reward, success or privileged state. Development and held-out seeds remain separate, and <code class="docutils literal notranslate"><span class="pre">verified_once</span></code>, <code class="docutils literal notranslate"><span class="pre">transferred</span></code> and <code class="docutils literal notranslate"><span class="pre">refuted</span></code> remain distinct states.</p>
+<p>Acceptance is a clearer first-failure layer, an independently reproducible proposal, a counterexample that blocks a bad trigger, unchanged failure denominators and no held-out feedback into tuning—not merely a higher average success rate. If richer feedback does not improve attribution, improve measurement selectivity; if scoring or physics dominates, return to scorer audit or contact calibration. Checked on 2026-11-16 against CaP-X <code class="docutils literal notranslate"><span class="pre">2603.22435v2</span></code> and source <code class="docutils literal notranslate"><span class="pre">53e9966d</span></code>, plus ASPIRE <code class="docutils literal notranslate"><span class="pre">2607.00272v2</span></code> and source <code class="docutils literal notranslate"><span class="pre">fa00f0ef</span></code>. No external agent, simulation, physics rerun or hardware experiment was run here; all performance figures are author-reported.</p>
+</section>
+<section id="hardware-stops-closed-chain-transmission-and-reset-fidelity-is-not-one-switch">
+<span id="closing-loop-transmission"></span><h2>Hardware stops, closed-chain transmission and reset: fidelity is not one switch<a class="headerlink" href="#hardware-stops-closed-chain-transmission-and-reset-fidelity-is-not-one-switch" title="Link to this heading">#</a></h2>
+<p><strong>2026-11-17 distillation: <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/372">full Closing the Loop discussion</a>.</strong> The <a class="reference external" href="https://kzakka.com/closing-the-loop/">source article</a> examines the Unitree G1 ankle. A common serial model treats pitch and roll as independent joints, while the hardware drives the foot through two crank-and-pushrod loops.</p>
+<p><strong>The useful order is consequence-driven: hardware stops → transmission coupling → controller mapping → reset → integrator/constraint solve.</strong> A serial joint range can accept a pitch–roll combination that the physical stops reject. After a closed chain is restored, a reset that writes only ankle angles leaves the rod lengths inconsistent; the constraint solver then creates corrective forces and pose transients. Even with a consistent reset, ankle-space position actuators plus <code class="docutils literal notranslate"><span class="pre">implicitfast</span></code> at a 4 ms timestep can let loop-closure error grow. Each stage introduces a different hidden state and first-failure layer.</p>
+<p><strong>Do not turn that result into “2 ms is safe.”</strong> The authors report that loop-closure error began growing at approximately 2 ms and above in their MuJoCo 4.0.1 experiment; <code class="docutils literal notranslate"><span class="pre">discrete</span></code> restored stability for that model by using the same effective inertia in the constraint solve and state update. Under <code class="docutils literal notranslate"><span class="pre">discrete</span></code>, <code class="docutils literal notranslate"><span class="pre">qacc</span></code> is the step map <code class="docutils literal notranslate"><span class="pre">(v⁺</span> <span class="pre">-</span> <span class="pre">v)</span> <span class="pre">/</span> <span class="pre">h</span></code>, not a continuous-time acceleration. Limit switching, <code class="docutils literal notranslate"><span class="pre">forcerange</span></code>/<code class="docutils literal notranslate"><span class="pre">actuatorfrcrange</span></code> saturation, armature/damping and contact regularization therefore remain separate observables. Read the exact runtime version first: MuJoCo 4.0.1 fixes a 4.0.0 sparse-Cholesky defect that could slow Newton convergence, produce wrong accelerations or diverge on sparse constraint Jacobians.</p>
+<p>Adjacent DexLab timestep studies impose a useful guardrail rather than reproducing the G1 ankle. LIBERO’s 2→1 ms counterexample reduced held-out physical diagnostics from 5/10 to 3/10 while native stepping cost approximately doubled. The frozen grasp baseline’s h, h/2 and h/4 runs passed 2/3 with no monotonic convergence claim. Smaller steps can reduce some discretization errors while changing contact sampling, active sets and cost. A G1 experiment should therefore fix actuator placement, force limits and contact/limit parameters, then compare timesteps while recording loop residual, actual forces, <code class="docutils literal notranslate"><span class="pre">qacc/qvel</span></code>, wall clocks and a separate conservation ledger.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Body model</p></th>
+<th class="head"><p>What it adds</p></th>
+<th class="head"><p>When it earns its cost</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Serial joints + measured corner stops</p></td>
+<td><p>An approximate reachable set, with no motor/rod loop state</p></td>
+<td><p>Retargeting or initial training; establish the simple baseline first</p></td>
+</tr>
+<tr class="row-odd"><td><p>Spatial tendon + equality</p></td>
+<td><p>Ideal rod length, pose-dependent transmission and motor state</p></td>
+<td><p>Torque, inertia or controller gains can change the conclusion</p></td>
+</tr>
+<tr class="row-even"><td><p>Explicit rod body + connect</p></td>
+<td><p>Rod mass, inertia, collisions and end-joint DOFs</p></td>
+<td><p>Those factors enter the task or failure being studied</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The authors report that 1.5% of planted-foot samples in their LAFAN1 retargets lay more than 1° beyond the mechanical stops. Among load-bearing samples, fewer than 0.1% required more than 25 N·m at either motor, making the stopped serial model a conditional choice for initial training rather than a universal approximation. With the closed chain restored, the transmission Jacobian <code class="docutils literal notranslate"><span class="pre">G</span></code> makes ankle torque and reflected inertia pose-dependent. The authors also report that direct 14.25 N·m/rad gains at each motor produced roughly 62 N·m/rad effective pitch stiffness and 19 N·m/rad roll stiffness at nominal stance, versus the 28.5 N·m/rad per-ankle training convention. Failure in 256 paired rollouts of one six-second dance clip rose from about 16% to 20%. This establishes a controller-mapping effect under one policy and clip, not a general ranking.</p>
+<p><strong>DexLab order:</strong> audit existing assets for <code class="docutils literal notranslate"><span class="pre">joints</span> <span class="pre">/</span> <span class="pre">tendons</span> <span class="pre">/</span> <span class="pre">equality</span> <span class="pre">/</span> <span class="pre">actuator</span> <span class="pre">placement</span> <span class="pre">/</span> <span class="pre">integrator</span> <span class="pre">/</span> <span class="pre">reset</span> <span class="pre">/</span> <span class="pre">soft-limit</span></code>; only when a failure points to combined limits, drive coupling or controller mapping should it compare a corner-limited serial baseline with a consistently initialized tendon loop. Reset and integrator remain independent variables. Whether a rollout falls or its final error shrinks does not by itself establish that closed-chain fidelity is worth the added cost. Scorer semantics and <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/302">Discussion #302</a> remain earlier attribution layers. Here “closed loop” means a kinematic closed chain, not the complete training loop in <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/334">#334</a>.</p>
+<p>Checked on 2026-11-17 against the article, equations, tables, downloadable model archive and the official MuJoCo 4.0.1 release. All five MJCF files declare <code class="docutils literal notranslate"><span class="pre">discrete</span></code> and provide serial, tendon or rod-body variants with actuators at either the ankle or motors. The archive SHA-256 is <code class="docutils literal notranslate"><span class="pre">32eb7206e4996b7d76956590544039377fe3ec67e9387a7a2df2f7334f3529d5</span></code>. The local environment has MuJoCo 3.12, below the models’ 3.16 requirement. No hardware limit measurement, 256-rollout policy test or integrator sweep was rerun; all performance and success figures remain author-reported. DexLab’s cited timestep counterexamples are separate contact tasks, not a G1 replication.</p>
+</section>
+<section id="event-triggered-policies-are-more-than-a-checkpoint-felis-s-actuated-spine-contract">
+<span id="felis-policy-contract"></span><h2>Event-triggered policies are more than a checkpoint: Felis’s actuated-spine contract<a class="headerlink" href="#event-triggered-policies-are-more-than-a-checkpoint-felis-s-actuated-spine-contract" title="Link to this heading">#</a></h2>
+<p><strong>2026-11-19 distillation: <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/416">full Felis discussion</a>.</strong> <a class="reference external" href="https://frank-zy-dou.github.io/blog/felis/">Felis</a> is a small cat-inspired quadruped with a two-axis active spine: two motors drive waist yaw and pitch, while each leg has one hip motor, for six motors total. The project page reports that its simulated robot turns from an upside-down release to a landing pose in about 0.66 s and uses the same mechanism for walking and jumping. The mechanism is interesting, but the more immediately transferable object is the policy contract around it.</p>
+<p>Use the belly-up release as the concrete case. At a stated 2.5–3.5 m release height, the policy reads attitude, angular velocity, six joint positions and velocities, time and drop height every 20 ms, then outputs six joint-position targets for per-axis PD loops. The action history and gait clock reset at release. Running the policy while the robot is still held, or starting it 100 ms late, changes the physical episode even if the network and physics are otherwise identical.</p>
+<p>The motion itself is not passive compliance. The active two-axis waist changes body shape; in the falling frame, a sequence of internal bends and turns can change attitude without contact, a tail or a reaction wheel. The page’s reading list also records earlier falling-cat and active-spine robots, so the defensible contribution is a compact system integration rather than the first discovery of mid-air righting.</p>
+<p>The public evidence supports a real robot build, a documented sim-to-policy interface and animated simulated demonstrations. It does not establish hardware success rates: release conditions, repeats, failure denominators, latency, torque tracking, energy and sim-to-real error are not published. The checked repository contains inference code, three small actor networks and parity fixtures, but explicitly excludes training code, simulation assets and 3D models; no visible license was found in the checked tree. Parity checks exported actions against recorded rollouts, not physical task success.</p>
+<p><strong>DexLab decision: watch.</strong> Do not add an active-spine locomotion task before a concrete manipulation failure shows that proximal body or wrist motion can replace distal finger motion and that changing the mechanism distinguishes explanations. Do borrow the event-triggered contract when an existing policy depends on release, contact onset, release-to-loose or reset: log event time, observation time, model output, applied target and controller mode separately. A reset should also clear action history and timing state rather than only overwrite an initial pose.</p>
+<p>This was checked on 2026-11-19 against the rendered project page and repository commit <code class="docutils literal notranslate"><span class="pre">605e9f6d07d8e4ce166ddd1988578a345dec665d</span></code>. PyTorch was unavailable in the local environment, so the parity and policy examples were not run. No DexLab task, training run, physics sweep or hardware experiment was added.</p>
+</section>
+<section id="sources-and-maintenance-scope">
+<h2>Sources and maintenance scope<a class="headerlink" href="#sources-and-maintenance-scope" title="Link to this heading">#</a></h2>
+<p>This public guide adapts the research note “What are we discussing when we discuss dexterous manipulation simulation?”, created on 2026-09-10 and supplemented on 2026-09-14. It preserves the six-layer framework, research approaches and evidence boundaries. On <strong>2026-11-02</strong>, the cited official abstracts, documentation and published DexLab cases were checked; HydroShear and Dex-X links were updated to v2 and v3 respectively. This did not repeat the original note’s complete literature screening or carry old-version details into newer versions without verification.</p>
+<p>On 2026-11-03, the author’s original self-contained HTML was published at their request, retaining its September sources and verification scope, with October work appended separately. This page remains the shorter companion. Outside papers are not DexLab replications; proposed studies still require separately frozen protocols. The original snapshot SHA-256 is <code class="docutils literal notranslate"><span class="pre">2c41d2ee32f8094298d2398e3950d5b749a3030a62a07e25128df6d709823c00</span></code>.</p>
+<p>On 2026-11-12, the RLT/CAP precision-insertion boundary was added after static review of the papers, official project page and public repository entry points. No policy, checkpoint, simulator or hardware experiment was run. The Discussion records the full reasoning first; this guide retains only the durable conclusion.</p>
+<p>On 2026-11-16, the COAP state-evidence and code-change gates were added without changing the current scorer-audit priority or claiming an external reproduction. The full reasoning and version boundaries are in <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/335">Discussion #335</a>.</p>
+<p>On 2026-11-16, the CaP-X and ASPIRE feedback and skill-admission gates were added. They affect future evaluation design but do not constitute adoption of a coding agent, automatic skill library or evolutionary search. Full reasoning is in <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/341">Discussion #341</a> and <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/342">Discussion #342</a>.</p>
+<p>On 2026-11-17, the body-model boundaries for closed-chain ankle transmission were added. The section separates hardware stops, transmission state, controller mapping, reset and integration; it does not claim that DexLab has migrated closed-chain assets or reproduced the authors’ experiments. Full reasoning is in <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/372">Discussion #372</a>.</p>
+<p>On 2026-11-18, we added the RoboDojo parameter-delivery, plausibility, solver-conservation and evaluator-control audit. External run results come from the author’s blog; DexLab performed only a partial static source check. This is not a DexLab reproduction, physics rerun or hardware validation. Full discussion: <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/388">Discussion #388</a>.</p>
+<p>On 2026-11-19, the Felis policy-contract boundary was added after checking the rendered project page and the fixed inference repository. The underactuated active-spine mechanism remains a watch item; the reusable event/reset boundary belongs to future policy evaluation. No training, physics or hardware result is claimed. Full discussion: <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/416">Discussion #416</a>.</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="references.html"><small>Previous</small>Research guides and references</a>
+        
+        
+        <a class="next" href="newton-reading-guide.html"><small>Next</small>Newton reading guide: what do the 35 papers study? <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">What are we discussing when we discuss dexterous-hand simulation?</a><ul>
+<li><a class="reference internal" href="#october-2026-additions">October 2026 additions</a></li>
+<li><a class="reference internal" href="#start-with-a-hand-rotating-a-bottle">Start with a hand rotating a bottle</a></li>
+<li><a class="reference internal" href="#six-layers-decide-what-simulation-should-help-with">Six layers: decide what simulation should help with</a></li>
+<li><a class="reference internal" href="#contact-detection-contact-response-and-numerical-solution">Contact detection, contact response and numerical solution</a><ul>
+<li><a class="reference internal" href="#which-part-is-differentiable">Which part is differentiable?</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#validate-touch-images-and-physical-state-separately">Validate touch, images and physical state separately</a></li>
+<li><a class="reference internal" href="#how-researchers-use-simulation">How researchers use simulation</a></li>
+<li><a class="reference internal" href="#sharing-policies-and-dynamics-across-demonstrations">Sharing policies and dynamics across demonstrations</a><ul>
+<li><a class="reference internal" href="#a-possible-superchord-research-question">A possible SuperCHORD research question</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#seven-representative-works-and-their-questions">Seven representative works and their questions</a></li>
+<li><a class="reference internal" href="#test-these-distinctions-against-three-dexlab-cases">Test these distinctions against three DexLab cases</a></li>
+<li><a class="reference internal" href="#where-to-start-experimentally">Where to start experimentally</a></li>
+<li><a class="reference internal" href="#precision-insertion-rlt-and-cap-are-not-substitutes">Precision insertion: RLT and CAP are not substitutes</a></li>
+<li><a class="reference internal" href="#existing-simulation-benchmarks-what-they-measure-and-what-dexlab-should-borrow">Existing simulation benchmarks: what they measure and what DexLab should borrow</a><ul>
+<li><a class="reference internal" href="#one-example-pick-up-a-bottle-rotate-it-then-put-it-down">One example: pick up a bottle, rotate it, then put it down</a></li>
+<li><a class="reference internal" href="#a-map-of-representative-benchmarks">A map of representative benchmarks</a></li>
+<li><a class="reference internal" href="#five-mechanisms-worth-transferring">Five mechanisms worth transferring</a></li>
+<li><a class="reference internal" href="#throughput-cost-and-the-complete-training-loop-fps-measures-only-one-segment">Throughput, cost and the complete training loop: FPS measures only one segment</a></li>
+<li><a class="reference internal" href="#single-thread-cpu-comparison-2-36147-16-is-a-bottleneck-spectrum">Single-thread CPU comparison: 2.36–147.16× is a bottleneck spectrum</a></li>
+<li><a class="reference internal" href="#raisim-a-cpu-physics-stack-built-around-high-rate-robot-control">RaiSim: a CPU physics stack built around high-rate robot control</a><ul>
+<li><a class="reference internal" href="#why-a-cluster-of-papers-keeps-using-it">Why a cluster of papers keeps using it</a></li>
+<li><a class="reference internal" href="#representative-paper-map">Representative paper map</a></li>
+<li><a class="reference internal" href="#why-adoption-cannot-be-rewritten-as-an-accuracy-ranking">Why adoption cannot be rewritten as an accuracy ranking</a></li>
+<li><a class="reference internal" href="#dexlab-integration-boundary">DexLab integration boundary</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#from-scorer-exploits-to-leaderboard-gaming-what-does-a-high-score-identify">From scorer exploits to leaderboard gaming: what does a high score identify?</a></li>
+<li><a class="reference internal" href="#concrete-choices-for-dexlab">Concrete choices for DexLab</a></li>
+<li><a class="reference internal" href="#release-status-source-checks-and-evidence-limits">Release status, source checks and evidence limits</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#corl-2026-accepted-papers-what-dexlab-should-learn-first">CoRL 2026 accepted papers: what DexLab should learn first</a><ul>
+<li><a class="reference internal" href="#screening-method">Screening method</a></li>
+<li><a class="reference internal" href="#five-mechanisms-to-borrow-first">Five mechanisms to borrow first</a></li>
+<li><a class="reference internal" href="#conditional-transfers-not-the-present-first-step">Conditional transfers, not the present first step</a></li>
+<li><a class="reference internal" href="#effect-on-dexlab-s-current-ordering">Effect on DexLab’s current ordering</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#robodojo-astra-separate-model-decisions-execution-and-scoring">RoboDojo / Astra: separate model decisions, execution and scoring</a><ul>
+<li><a class="reference internal" href="#toast-case-study-a-close-command-is-not-contact-retention">Toast case study: a close command is not contact retention</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#robodojo-simulator-integrity-audit-prove-that-the-simulator-received-the-parameters-before-discussing-sim-to-real">RoboDojo simulator-integrity audit: prove that the simulator received the parameters before discussing Sim-to-Real</a><ul>
+<li><a class="reference internal" href="#one-xylophone-example-exposes-the-scoring-gap">One xylophone example exposes the scoring gap</a></li>
+<li><a class="reference internal" href="#four-preflight-gates">Four preflight gates</a></li>
+<li><a class="reference internal" href="#dexlab-order">DexLab order</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#robocoliseum-replay-commands-validate-responses-then-compare-complete-tasks">RoboColiseum: replay commands, validate responses, then compare complete tasks</a><ul>
+<li><a class="reference internal" href="#three-distinctions-worth-transferring">Three distinctions worth transferring</a></li>
+<li><a class="reference internal" href="#trace-reaction-forces-and-timing-beyond-the-shared-interface">Trace reaction forces and timing beyond the shared interface</a></li>
+<li><a class="reference internal" href="#preserve-historical-protocols-as-evaluation-changes">Preserve historical protocols as evaluation changes</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#coap-auditable-state-task-programs-and-first-failure-layers">COAP: auditable state, task programs and first-failure layers</a></li>
+<li><a class="reference internal" href="#cap-x-and-aspire-validate-feedback-before-promoting-skills">CaP-X and ASPIRE: validate feedback before promoting skills</a></li>
+<li><a class="reference internal" href="#hardware-stops-closed-chain-transmission-and-reset-fidelity-is-not-one-switch">Hardware stops, closed-chain transmission and reset: fidelity is not one switch</a></li>
+<li><a class="reference internal" href="#event-triggered-policies-are-more-than-a-checkpoint-felis-s-actuated-spine-contract">Event-triggered policies are more than a checkpoint: Felis’s actuated-spine contract</a></li>
+<li><a class="reference internal" href="#sources-and-maintenance-scope">Sources and maintenance scope</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

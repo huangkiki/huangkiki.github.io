@@ -1,0 +1,254 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drake 从 Systems 到接触求解 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/guide';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/guide">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/drake/docs/guide.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="drake-systems">
+<h1>Drake 从 Systems 到接触求解<a class="headerlink" href="#drake-systems" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake 目录</span></a></p>
+<p>阅读基线：<code class="docutils literal notranslate"><span class="pre">1e1466ba466e7ce8fa9fcca4e086ce1383e5427d</span></code>，来源为官方固定源码。本篇是对象与关键机制导读，完整专题仍在开发；本轮仅做源码/文档核对，没有运行仿真实验。</p>
+<section id="id1">
+<h2>1. 系统拓扑与运行上下文<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/diagram.h">Diagram</a> 连接系统和端口；<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/context.h">Context</a> 保存运行时状态、参数、时间和缓存相关数据。一个系统对象与它的 Context 不可混为一体。读取子系统状态时要取得对应子 Context，不能随意把根 Diagram 的 Context 交给子系统接口。</p>
+<p><a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/analysis/simulator.h">Simulator</a> 推进系统的时间与事件；用户的控制器也是系统图的一部分。理解端口依赖、连续/离散状态、缓存和事件后，才能解释一次数据更新究竟发生在哪个阶段。</p>
+</section>
+<section id="plantscenegraph">
+<h2>2. Plant、SceneGraph 与模型导入<a class="headerlink" href="#plantscenegraph" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h">MultibodyPlant</a> 描述多体动力学，<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/scene_graph.h">SceneGraph</a> 组织几何与查询；<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/parsing/parser.h">Parser</a> 导入模型。视觉、碰撞/接近查询与动力学惯量分别解释。</p>
+<p>Finalize 是模型拓扑构建的重要边界；建模、端口连接、Context 创建与运行应按原生生命周期组织。关节、body/frame/model instance 的索引具有不同含义；资产导入后先核对坐标、惯量、限位和模型实例归属。</p>
+</section>
+<section id="id2">
+<h2>3. 连续与离散不是显示选项<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>Plant 的 time_step 控制离散或连续建模路径；本版本 C++ 与 Python 构造器均要求显式传值，只有 <a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant_config.h">MultibodyPlantConfig</a> 提供 0.001 s 的默认配置。教程应显式说明所用构造入口和 time_step，详见<a class="reference internal" href="state-time.html"><span class="std std-doc">E1 状态与时间</span></a>。</p>
+<p>连续动力学通常从加速度层解释；离散接触从时间步内的速度更新与约束问题解释。Simulator 的推进目标时间不等同于所有系统使用同一内部积分步长，离散更新与连续积分也要分开。</p>
+</section>
+<section id="solver">
+<h2>4. 接触几何、近似和 solver<a class="headerlink" href="#solver" title="链接到此标题。">#</a></h2>
+<p>本版本 ContactModel 列出 hydroelastic、point 和 hydroelastic-with-fallback 等接触表示；DiscreteContactSolver 枚举为 SAP；DiscreteContactApproximation 还区分 SAP、Similar、Lagged。它们回答不同问题，不能用一项取代另外两项。</p>
+<p>从 <a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/contact_model_doxygen.h">contact model 说明</a> 读几何与材料假设，再读 <a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/compliant_contact_manager.cc">compliant contact manager</a> 和 <a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/contact_solvers/sap/sap_solver.h">SAP solver</a>。追踪材料参数如何生成接触问题、正则化和时间离散如何进入求解、结果怎样回到 Plant。</p>
+<p>此版本离散接触模型对摩擦系数的处理有具体限制，文档说明忽略静摩擦系数而使用动摩擦系数。不能以填入了一对静/动摩擦系数，就推断离散算法实现了同样的静动转换。</p>
+</section>
+<section id="id3">
+<h2>5. 控制、标量与优化边界<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>力输入端口、驱动器、状态反馈与直接状态设置分别解释。控制器的计算时刻和输出保持方式应与 Plant/Simulator 的离散时序一起理解。优化和运动学工具不代表得到的轨迹自动满足某个动态接触模型。</p>
+<p>Drake 的 double、AutoDiff 和 symbolic 标量支持按组件与配置区分。E3 核对了 SAP 的 AutoDiff 隐函数实现与旧注释之间的差异，见<a class="reference internal" href="contact-solvers.html"><span class="std std-doc">可微边界</span></a>；不能把内部梯度路径写成所有接触仿真都可微。阅读相应函数的前置条件比只看模板类型更重要。</p>
+</section>
+<section id="id4">
+<h2>6. 可视化与下一步<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/meshcat_visualizer.h">MeshcatVisualizer</a> 消费几何与位姿用于显示；它不负责求解多体动力学。相机/深度传感、几何查询、接触结果与外部数据接口各自有坐标和更新周期，后续专题分别展开。</p>
+<p>阅读练习：画出 Plant、SceneGraph、控制器、Visualizer 的端口关系；指出每个状态由谁的 Context 保存；从一个接触参数追到 manager 与 SAP；说明选用的近似和不支持的标量路径。本仓源码学习不代表 DexLab Drake 运行资格已验收，完整课程见<a class="reference internal" href="curriculum.html"><span class="std std-doc">路线</span></a>。</p>
+<p>实验最终复用 <a class="reference internal" href="../../../index.html"><span class="std std-doc">DexLab</span></a> 并保留原版本、配置和工况；当前不另建实验批次或评分器。</p>
+<p>完整接触专题：<a class="reference internal" href="contact-models.html"><span class="std std-doc">几何与材料</span></a> → <a class="reference internal" href="contact-solvers.html"><span class="std std-doc">SAP、时间离散与终止</span></a> → <a class="reference internal" href="contact-observation.html"><span class="std std-doc">力与采样</span></a>。</p>
+<p>E4 继续追踪<a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">相机、图像与渲染</span></a>、<a class="reference internal" href="sensor-timing.html"><span class="std std-doc">采样、延迟与所有权</span></a>和<a class="reference internal" href="inertial-force-sensing.html"><span class="std std-doc">惯性/编码器/力观测</span></a>。显示事件与物理步进、图像深度与射线距离、加速度与比力分别解释；保持固定源码及未运行边界。</p>
+<p>E5 将这些系统组成<a class="reference internal" href="batch-lifecycle.html"><span class="std std-doc">独立环境与执行生命周期</span></a>，再解释<a class="reference internal" href="randomness-learning.html"><span class="std std-doc">随机化、MonteCarlo 与官方学习接口</span></a>及<a class="reference internal" href="data-replay.html"><span class="std std-doc">数据记录/回放</span></a>。Context 隔离、线程、RNG、日志缓存和 GPU 边界各自核对固定实现，不能从多实例或学习接口名称推断性能与训练能力。</p>
+<p>E6 展开<a class="reference internal" href="systems-extensions.html"><span class="std std-doc">原生 System 扩展</span></a>、<a class="reference internal" href="scalar-capabilities.html"><span class="std std-doc">AutoDiff/symbolic 的实际方法边界</span></a>与<a class="reference internal" href="engine-boundaries.html"><span class="std std-doc">优化、柔性体和综合源码链</span></a>。转换能力、方法实现和物理导数分开核对，固定 FEM/MPM/气动力模型的归属也与公开绑定、运行资格分别记录。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/guide.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="curriculum.html"><small>上一篇</small>Drake 两条学习路线</a>
+        
+        
+        <a class="next" href="source-map.html"><small>下一篇</small>drake-atlas 固定版本源码入口 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">Drake 从 Systems 到接触求解</a><ul>
+<li><a class="reference internal" href="#id1">1. 系统拓扑与运行上下文</a></li>
+<li><a class="reference internal" href="#plantscenegraph">2. Plant、SceneGraph 与模型导入</a></li>
+<li><a class="reference internal" href="#id2">3. 连续与离散不是显示选项</a></li>
+<li><a class="reference internal" href="#solver">4. 接触几何、近似和 solver</a></li>
+<li><a class="reference internal" href="#id3">5. 控制、标量与优化边界</a></li>
+<li><a class="reference internal" href="#id4">6. 可视化与下一步</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,341 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E3 · 力读回：对象、作用点、表达系和采样 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/contact-observation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/contact-observation">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/drake/docs/contact-observation.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e3">
+<h1>E3 · 力读回：对象、作用点、表达系和采样<a class="headerlink" href="#e3" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake 目录</span></a></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · 先读<a class="reference internal" href="contact-models.html"><span class="std std-doc">材料与几何</span></a>、<a class="reference internal" href="contact-solvers.html"><span class="std std-doc">求解与时间</span></a></p>
+<p>本篇回答 E2 状态机的 normal_force/slip 输入应从哪里来，什么情况下仍然不能直接使用。固定源码版本仍是 Drake 1.57.0；没有执行读回、接触、传感或 DexLab 评测。</p>
+<section id="id1">
+<h2>1. 先选择要观察的物理量<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>原生读回</p></th>
+<th class="head"><p>对象、单位、排列</p></th>
+<th class="head"><p>不可替代的另一量</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_net_actuation_output_port()</span></code></p></td>
+<td><p>actuator 坐标下总驱动，N 或 N·m</p></td>
+<td><p>物体接触力、传感器 wrench</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_generalized_contact_forces_output_port(instance)</span></code></p></td>
+<td><p>对应该实例 v 的广义接触力，N 或 N·m</p></td>
+<td><p>任意指定点的三维力</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PointPairContactInfo.contact_force()</span></code></p></td>
+<td><p><strong>B</strong> 受到的力，作用在 C，world 表达，N</p></td>
+<td><p>A 的力、body frame 分量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HydroelasticContactInfo.F_Ac_W()</span></code></p></td>
+<td><p><strong>A</strong> 受到的 <code class="docutils literal notranslate"><span class="pre">[τ;f]</span></code>，surface centroid C，world 表达，N·m / N</p></td>
+<td><p>point 结果的 B 侧约定</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_reaction_forces_output_port()</span></code></p></td>
+<td><p>joint child C 在 Jc 处、Jc 表达的 wrench，按 JointIndex</p></td>
+<td><p>只由接触产生的力</p></td>
+</tr>
+<tr class="row-odd"><td><p>solver 内部 γ</p></td>
+<td><p>每项 constraint 的冲量，接触为 N·s</p></td>
+<td><p>已除 h 的公开报告力</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>joint reaction 可以包含为实现机构运动而传递的重力、惯性、驱动和其它作用；不能将其绝对值直接称作手指夹持力。generalized contact force 是投影后的 <code class="docutils literal notranslate"><span class="pre">Jᵀf</span></code>，一般不可唯一反推全部接触点力。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L1261-L1310">广义/反力端口</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/point_pair_contact_info.h#L35-L98">point 合同</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/hydroelastic_contact_info.h#L39-L64">hydro 合同</a></p>
+</section>
+<section id="contactresults">
+<h2>2. ContactResults 的两类结果必须分别遍历<a class="headerlink" href="#contactresults" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">get_contact_results_output_port().Eval(plant_context)</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">ContactResults</span></code>。分别遍历 <code class="docutils literal notranslate"><span class="pre">num_point_pair_contacts()/point_pair_contact_info(i)</span></code> 和 <code class="docutils literal notranslate"><span class="pre">num_hydroelastic_contacts()/hydroelastic_contact_info(i)</span></code>；fallback 场景只遍历一个集合会漏掉另一种接触。另有 deformable contacts，本文例子无 deformable body，不能把该范围默默推广为所有形变体观测。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/contact_results.h#L30-L108">集合接口</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/multibody/plant_py.cc#L135-L155">Python 绑定</a></p>
+<section id="point-slip">
+<h3>2.1 Point 的正法向与 slip<a class="headerlink" href="#point-slip" title="链接到此标题。">#</a></h3>
+<p>point 结果给 BodyIndex，内部 <code class="docutils literal notranslate"><span class="pre">point_pair()</span></code> 给 GeometryId。其 normal <code class="docutils literal notranslate"><span class="pre">n_BA</span></code> 指 B→A，但 <code class="docutils literal notranslate"><span class="pre">contact_force()</span></code> 是 B 受到的力，因此压缩法向幅值应按本约定取</p>
+<div class="math notranslate nohighlight">
+\[f_n=-n_{BA}^{T}f_B,\qquad f_{t,B}=f_B+f_n n_{BA}.\]</div>
+<p>理想有效压缩结果 fn≥0；诊断时应保留带符号的值及原始向量，不能先 abs/clip 把 A/B 错置掩盖。若关心 A，先取 fA=−fB。<code class="docutils literal notranslate"><span class="pre">slip_speed()</span></code> 是接触点相对切向速度的<strong>非负范数</strong>，<code class="docutils literal notranslate"><span class="pre">separation_speed()</span></code> 是带符号的法向分离速度；不要用 world 中某个 body 的 x 速度代替。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/point_pair_contact_info.h#L75-L105">结果字段</a></p>
+<p>离散实现先从 contact frame 的 <code class="docutils literal notranslate"><span class="pre">[ft1,ft2,fn]</span></code> 旋转为 world 的 fB；slip 取 solver 接触切向速度的 norm。不同步的 body pose 与这个力记录拼在一起，会产生错误力臂。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/discrete_update_manager.cc#L443-L498">离散读回装配</a></p>
+</section>
+<section id="hydro-wrench">
+<h3>2.2 Hydro 的压力、wrench 和实体映射<a class="headerlink" href="#hydro-wrench" title="链接到此标题。">#</a></h3>
+<p>surface 的 <code class="docutils literal notranslate"><span class="pre">id_M()/id_N()</span></code> 分别对应 HydroelasticContactInfo 中的 A/B 侧。它们是<strong>GeometryId</strong>，不是 BodyIndex；用 inspector 的 geometry→FrameId，再用 Plant 的 <code class="docutils literal notranslate"><span class="pre">GetBodyFromFrameId</span></code> 找到实际 body。一个 body 上多个几何的结果可以分开，也可在相同参考点与表达系下求和。</p>
+<p><code class="docutils literal notranslate"><span class="pre">F_Ac_W()</span></code> 已是积分后的 A 侧空间力，排列 <code class="docutils literal notranslate"><span class="pre">[τx,τy,τz,fx,fy,fz]</span></code>。surface 的 <code class="docutils literal notranslate"><span class="pre">tri_e_MN()/poly_e_MN()</span></code> 是弹性压力场；在离散输出中它与旧几何关联，而最终 wrench 来自各面片的求解力累加。不要把 <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">pressure</span> <span class="pre">×</span> <span class="pre">total</span> <span class="pre">area</span></code> 当成总法向力，也不能用单一 surface normal 代表曲面所有局部法向。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/query_results/contact_surface.h#L25-L108">surface 身份与场</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/discrete_update_manager.cc#L533-L581">离散积分读回</a></p>
+<p>公开 HydroelasticContactInfo 没有与 point 完全同义的单个 <code class="docutils literal notranslate"><span class="pre">slip_speed()</span></code> 字段。若任务需要 hydro slip，应指定位置/面片、两物体相对运动及表面速度，再定义最大值、面积/压力加权统计等观测合同；不同定义不能混成同一个阈值。该观测设计不由总 wrench 自动确定，也不是本例已实现的触觉传感器。</p>
+</section>
+</section>
+<section id="id2">
+<h2>3. 换参考点与换表达系是两步<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>已知作用在 C、world 表达的 wrench <code class="docutils literal notranslate"><span class="pre">[τC;f]</span></code>，想改到 O，且不改变物理受力对象：</p>
+<div class="math notranslate nohighlight">
+\[\tau_O=\tau_C+(p_{WC}-p_{WO})\times f,\qquad f_O=f.\]</div>
+<p>原生 <code class="docutils literal notranslate"><span class="pre">SpatialForce.Shift(p_CO_W)</span></code> 的参数从<strong>旧作用点 C 指向新作用点 O</strong>，即 <code class="docutils literal notranslate"><span class="pre">p_WO−p_WC</span></code>。源码对应 <code class="docutils literal notranslate"><span class="pre">τO=τC−p_CO×f</span></code>，与上式相同。之后以 <code class="docutils literal notranslate"><span class="pre">R_SW=R_WSᵀ</span></code> 将 torque 和 force 都旋转到 sensor frame S；只旋转力而不处理力矩/作用点，会得到错误 wrench。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/math/spatial_force.h#L92-L147">Shift 合同</a></p>
+<p>例如 C=(1,0,0) m，O=(0,0,0)，f=(0,2,0) N，τC=0，则 τO=(0,0,2) N·m。这个解析算例只检查符号与单位，没有执行 Drake。</p>
+<p>point 是 C 处无附加偶矩的力；转换到传感器原点时通常有力矩。hydro 可因分布式 traction 在 centroid 自带非零力矩，不能将它先降成三维力再重建。A/B 作用反作用只有在<strong>同一点、同表达系</strong>时六维向量才直接互为负；两 body 原点不同的 wrench 要先 shift 对齐。</p>
+<p>两个对向手指给物体的净力可以近零，同时每侧压紧力都很大。故“合力 norm”不是夹持力，<code class="docutils literal notranslate"><span class="pre">||τ_contact||</span></code> 也不是。任务接口要明确观测的是左指法向和、右指法向和、两者最小值、还是传感器特定轴；对应坐标、符号和过滤对象必须一并记录。</p>
+</section>
+<section id="forceimpulse">
+<h2>4. force、impulse 与时间窗口<a class="headerlink" href="#forceimpulse" title="链接到此标题。">#</a></h2>
+<section id="h">
+<h3>4.1 离散输出的力等于冲量除以 h<a class="headerlink" href="#h" title="链接到此标题。">#</a></h3>
+<p>SAP 首先求 γ；<code class="docutils literal notranslate"><span class="pre">PackContactSolverResults</span></code> 按 contact 范围提取 γn/γt，再分别除以 Plant h 得 <code class="docutils literal notranslate"><span class="pre">fn/ft</span></code>；广义接触力为 <code class="docutils literal notranslate"><span class="pre">ΣJᵀγ/h</span></code>。这是该离散更新所对应的等效步平均力，不是无限时间分辨率下的瞬时撞击峰值。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/sap_driver.cc#L973-L1021">实际除 h</a></p>
+<p>例如 γn=.02 N·s、h=.001 s，报告 fn=20 N；这个单位换算不证明真实峰值就是20 N，也不意味着把 h 减半后 γ不变。对长时间窗求冲量，应对每个<strong>不同物理更新</strong>的力乘其 h 后累加，不能按日志行数重复积分同一个 hold/sample。内部 <code class="docutils literal notranslate"><span class="pre">ContactSolverResults.ft</span></code> 旁的遗留注释误称 tangential velocities；数据赋值与除 h 的路径明确表明它存力，真正速度字段是 vt。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/contact_solvers/contact_solver_results.h#L27-L49">内部字段对照</a></p>
+<p>连续模型的 contact force 是当前状态下的正则化力；连续冲量需要对时间积分。两类值都以 N 表示，不代表具有相同时间窗口，不能直接比较逐帧最大值。</p>
+</section>
+<section id="sampled-contact">
+<h3>4.2 默认 sampled contact 属于上一次已计算更新<a class="headerlink" href="#sampled-contact" title="链接到此标题。">#</a></h3>
+<p>离散 Plant 默认将 dynamics 输出保存在 step memory。状态 x[n+1] 已更新时，contact geometry 来自该步起始配置 q[n]，力来自为这一步求出的冲量，接触速度由 J(q[n])v[n+1] 等定义。当前读回时间、几何时间和力对应的更新区间必须区分。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L404-L440">采样方程</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/discrete_update_manager.cc#L42-L55">memory 保存</a></p>
+<p>在<strong>第一次物理更新前</strong>，sampled ContactResults 为空；这不证明几何不相交，也不证明 SceneGraph 失效。直接 SetPositions 改了 live q，旧 sampled 输出也不会立刻变成新配置的接触。启用 live 输出会在当前状态计算下一步离散动力学相关结果，可能触发一次求解；它仍不是连续模型瞬时力。<code class="docutils literal notranslate"><span class="pre">ExecuteForcedEvents</span></code> 会推进物理状态，不能当作无副作用的“刷新力缓存”。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L488-L533">输出合同</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L1313-L1322">未采样时为空</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">ContactResults</span></code> 本身不是附带完整实验时间元数据的日志。例子只记录 <code class="docutils literal notranslate"><span class="pre">query_time_s</span></code>，没有把它伪装成 <code class="docutils literal notranslate"><span class="pre">sample_time_s</span></code>。正式复用 DexLab 时应沿用其真实事件时序记录，而不是事后假设 <code class="docutils literal notranslate"><span class="pre">query_time−h</span></code> 必为采样时刻；初始化、强制事件、事件左/右极限和异步记录都会使这种猜测不可靠。</p>
+</section>
+</section>
+<section id="e2">
+<h2>5. 把读回接到 E2 任务之前<a class="headerlink" href="#e2" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/contact_inspection.py">contact_inspection.py</a> 的 <code class="docutils literal notranslate"><span class="pre">read_contact_fields</span></code> 明确输出 point 的 B 侧 force 和 hydro 的 A 侧 wrench，保留 geometry/body 身份和作用点；对 NumPy 数值做副本，不把 cache-backed 引用保存为长期快照。构造函数没有调用该 reader，整个文件在本阶段也没有执行。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/multibody/plant_py.cc#L73-L130">Python point/hydro 绑定</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/geometry/geometry_py_scene_graph.cc#L752-L788">surface 几何字段绑定</a></p>
+<p>接入 E2 的 normal_force/slip guard 至少要落实：过滤指定指尖/目标物体、统一受力侧、确定法向/作用点、处理多个 contact、定义时间窗口和空样本语义、保留有效性。空结果可能表示未采样、无接触或该类别没有 contact，不应无条件变成一条“可靠零力”观测。过期数据即便力超过阈值，也不满足 E2 的新鲜度合同。</p>
+<p>这些是原生数据到任务观测的明确映射；本轮没有新建跨引擎传感框架，也没有给 DexLab 的 Drake <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/117">Issue #117</a> 补记运行验收。源码阅读版本、候选 wheel 和已验收实验版本继续分开。</p>
+</section>
+<section id="id3">
+<h2>6. 阅读练习与答案<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p>point 的 normal 为 B→A，结果 force 是 B 所受，直接 <code class="docutils literal notranslate"><span class="pre">normal·force</span></code> 为何通常是负？</p></li>
+<li><p>hydro <code class="docutils literal notranslate"><span class="pre">F_Ac_W</span></code> 与 point <code class="docutils literal notranslate"><span class="pre">contact_force()</span></code> 可以直接用相同符号求和吗？</p></li>
+<li><p>10 N 的离散报告力每隔 0.1 ms 记录一行，Plant h=1 ms；可否每行乘 1 ms 求冲量？</p></li>
+<li><p>创建 Context 后看到空 contact results，是否足够证明 sphere 与地面没有穿透？</p></li>
+<li><p>为什么左、右指的接触合力为零不表示没夹紧？</p></li>
+<li><p>hydro 只有总 wrench，是否足够构造唯一的局部 slip_speed？</p></li>
+<li><p>将 C 点力矩换到 O 点，Shift 应传 <code class="docutils literal notranslate"><span class="pre">p_WC−p_WO</span></code> 还是相反？</p></li>
+</ol>
+<details><summary>答案</summary>
+<ol class="arabic simple">
+<li><p>压缩力将 B 推向 A→B，而 normal 指 B→A；按本约定 fn=−normal·force。</p></li>
+<li><p>不可。前者作用于 A，后者作用于 B；先统一对象、表达系和作用点。</p></li>
+<li><p>不可，会重复积分同一物理更新的 sampled 力。先按更新身份去重，再乘对应 h。</p></li>
+<li><p>不够。默认 sampled 输出首次步进前为空；也须检查几何与采样状态。</p></li>
+<li><p>两个大而相反的内夹力可抵消，净合力不能刻画两侧压紧水平。</p></li>
+<li><p>不够。需要指定局部位置、相对速度及统计方法；总 wrench 不唯一决定分布。</p></li>
+<li><p>传从旧点 C 指向新点 O 的 <code class="docutils literal notranslate"><span class="pre">p_WO−p_WC</span></code>，对应 τO=τC+(pWC−pWO)×f。</p></li>
+</ol>
+</details>
+<p>本专题的来源、静态核验和未运行范围见<a class="reference internal" href="evidence/e3-validation.html"><span class="std std-doc">E3 验证记录</span></a>。下一项建议 E4：传感器、渲染和可视化，在相同坐标/采样合同上继续展开。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/contact-observation.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="contact-solvers.html"><small>上一篇</small>E3 · 从动力学装配到 SAP 终止</a>
+        
+        
+        <a class="next" href="systems-extensions.html"><small>下一篇</small>E6：原生 System 扩展、依赖与标量转换 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E3 · 力读回：对象、作用点、表达系和采样</a><ul>
+<li><a class="reference internal" href="#id1">1. 先选择要观察的物理量</a></li>
+<li><a class="reference internal" href="#contactresults">2. ContactResults 的两类结果必须分别遍历</a><ul>
+<li><a class="reference internal" href="#point-slip">2.1 Point 的正法向与 slip</a></li>
+<li><a class="reference internal" href="#hydro-wrench">2.2 Hydro 的压力、wrench 和实体映射</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">3. 换参考点与换表达系是两步</a></li>
+<li><a class="reference internal" href="#forceimpulse">4. force、impulse 与时间窗口</a><ul>
+<li><a class="reference internal" href="#h">4.1 离散输出的力等于冲量除以 h</a></li>
+<li><a class="reference internal" href="#sampled-contact">4.2 默认 sampled contact 属于上一次已计算更新</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#e2">5. 把读回接到 E2 任务之前</a></li>
+<li><a class="reference internal" href="#id3">6. 阅读练习与答案</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

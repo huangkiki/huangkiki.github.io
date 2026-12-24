@@ -1,0 +1,32 @@
+# SR1
+
+<p class="concept-page-summary">SR1 updates a second-order approximation with a symmetric rank-one formula.</p>
+<p class="concept-page-meta">Solver and numerical options · Advanced · Also: sr1</p>
+
+This concept treats `SR1` as an independent token. It is currently registered in SuperDex (Outer nonlinear); shared naming does not imply shared semantics, implementation, precision or computational budget.
+
+## Registered contexts
+
+- **SuperDex** · Outer nonlinear
+
+## A concrete distinction
+
+Read the full profile, actual runtime path and role before claiming that `SR1` executed or that two occurrences are equivalent.
+
+## Common confusion
+
+- Equal token names do not guarantee equal semantics, and an engine registration does not define the token by itself.
+
+## Relations
+
+- **Related** · [Solver iteration](solver-iteration.md)
+- **Related** · [Residual](residual.md)
+
+## Sources and further reading
+
+- [DexLab SuperDex record](https://github.com/huangkiki/Dexlab/blob/main/docs/superdex-incline-results.md)
+- [DexLab SuperDex record](https://github.com/huangkiki/Dexlab/blob/main/docs/superdex-solver-audit.md)
+- [DexLab SuperDex record](https://github.com/huangkiki/Dexlab/blob/main/docs/sdf-backends.md)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

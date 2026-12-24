@@ -1,0 +1,471 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E1 · 模型、坐标、状态与时间 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/modeling-state-time';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/modeling-state-time">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/drake/docs/modeling-state-time.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e1">
+<h1>E1 · 模型、坐标、状态与时间<a class="headerlink" href="#e1" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>读完本专题，应能把一份模型文件解释成 Drake 的拓扑和运行状态，给每个向量补齐坐标与单位，并说明一次读取发生在什么时刻。</p>
+<p>先修：<a class="reference internal" href="guide.html"><span class="std std-doc">对象导读</span></a>、线性代数、刚体位姿与牛顿力学。阅读基线为 <strong>Drake 1.57.0</strong>，固定提交 <code class="docutils literal notranslate"><span class="pre">1e1466ba466e7ce8fa9fcca4e086ce1383e5427d</span></code>；C++ 核心及 <code class="docutils literal notranslate"><span class="pre">pydrake</span></code> 绑定均按此提交阅读。未运行候选 Python 二进制，不声明它与源码构建一致；本课不需要 Isaac、ROS 或其他仿真宿主，也不把这些宿主的版本当成 Drake 版本。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>路线</p></th>
+<th class="head"><p>阅读顺序</p></th>
+<th class="head"><p>本课交付边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A1 应用：建模</p></td>
+<td><p>本页第 1–4 节 → 原创例子的建模部分</p></td>
+<td><p>导入、资产、坐标、姿态、惯量、几何角色与 Finalize</p></td>
+</tr>
+<tr class="row-odd"><td><p>A2 应用：状态</p></td>
+<td><p><a class="reference internal" href="state-time.html"><span class="std std-doc">状态与时间</span></a>第 1–6 节 → 例子的 Context 部分</p></td>
+<td><p>索引、状态所有权、重置、快照、缓存、时钟与输出采样</p></td>
+</tr>
+<tr class="row-even"><td><p>B0 原理</p></td>
+<td><p>本页第 3–4 节 → 状态页第 2 节</p></td>
+<td><p>空间向量、惯量与 <code class="docutils literal notranslate"><span class="pre">q̇=N(q)v</span></code> 基础；完整约束与动力学装配留在 E3</p></td>
+</tr>
+<tr class="row-odd"><td><p>B4 原理</p></td>
+<td><p>状态页第 5–6 节</p></td>
+<td><p>连续/离散模型、Simulator 事件、积分器与求解器的区别；稳定性、接触离散与容差分析留在 E3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>本专题是源码教学交付。例子仅做语法检查，没有执行模型构建、步进、接触、训练或性能实验。阅读练习带推导答案，均不要求运行引擎。验收范围见<a class="reference internal" href="evidence/e1-validation.html"><span class="std std-doc">记录</span></a>。</p>
+<section id="id1">
+<h2>1. 先构建系统，再分配它的运行状态<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Drake 把“系统是什么”和“此刻系统处于什么条件”分开。<code class="docutils literal notranslate"><span class="pre">MultibodyPlant</span></code> 保存 bodies、joints、frames、force elements、模型实例及端口定义；同一个系统可以有多个兼容的 <code class="docutils literal notranslate"><span class="pre">Context</span></code>。<code class="docutils literal notranslate"><span class="pre">SceneGraph</span></code> 保存几何拓扑并提供几何查询。它们不是两份互相竞争的刚体状态。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>原生对象</p></th>
+<th class="head"><p>职责</p></th>
+<th class="head"><p>不应混淆的对象</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RigidBody</span></code></p></td>
+<td><p>刚体的身份、body frame、默认惯性参数入口</p></td>
+<td><p>运行中的 <code class="docutils literal notranslate"><span class="pre">q/v</span></code> 存在 Context</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Frame</span></code></p></td>
+<td><p>附着于刚体的坐标系；body frame 只是其中一种</p></td>
+<td><p>frame 原点不一定是质心，也不一定是关节原点</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Joint</span></code></p></td>
+<td><p>parent frame 与 child frame 之间允许的相对运动</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">JointIndex</span></code> 不是它在 <code class="docutils literal notranslate"><span class="pre">q</span></code> 中的位置</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ModelInstanceIndex</span></code></p></td>
+<td><p>为一组模型元素和相应状态/端口建立命名范围</p></td>
+<td><p>不是独立的物理世界或单独的 Simulator</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Parser</span></code></p></td>
+<td><p>把文件内容加入现有 Plant，可向 SceneGraph 注册几何</p></td>
+<td><p>不是运行期求解器，也不冻结模型</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DiagramBuilder</span></code> / <code class="docutils literal notranslate"><span class="pre">Diagram</span></code></p></td>
+<td><p>组装/持有子系统与端口连接</p></td>
+<td><p>与并行结构的 Context 树不同</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Simulator</span></code></p></td>
+<td><p>调度事件和连续积分，推进 Context</p></td>
+<td><p>不负责把无效资产修成正确物理模型</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>同一 Plant 中的不同模型实例可以互相接触；按实例读写状态仅是数据选择。固定源码中 <code class="docutils literal notranslate"><span class="pre">world</span></code> 为模型实例 0，未显式分组的默认实例为 1，Parser 按需创建后续实例。业务代码应保存导入返回值或按名字查询，避免硬编码编号。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L328-L362">模型实例接口</a></p>
+<p>典型构建顺序：</p>
+<ol class="arabic simple">
+<li><p>建 <code class="docutils literal notranslate"><span class="pre">DiagramBuilder</span></code>，用 <code class="docutils literal notranslate"><span class="pre">AddMultibodyPlantSceneGraph(builder,</span> <span class="pre">time_step=...)</span></code> 添加并连接 Plant 与 SceneGraph。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Parser(plant)</span></code> 导入模型；配置 <code class="docutils literal notranslate"><span class="pre">package_map</span></code>、添加刚体/关节/驱动器、设置固定连接和默认参数。</p></li>
+<li><p>明确哪些根刚体应固定到 world；需要固定基座时，在 Finalize 前用 <code class="docutils literal notranslate"><span class="pre">WeldFrames</span></code> 等建模 API 表达。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">plant.Finalize()</span></code> 固定多体拓扑、声明状态与端口，并建立相应碰撞过滤。</p></li>
+<li><p>使用已声明的端口连接控制、观测等系统，再 <code class="docutils literal notranslate"><span class="pre">builder.Build()</span></code> 得到 Diagram。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">diagram.CreateDefaultContext()</span></code> 创建整棵 Context 树；通过 Plant 取得属于它的子 Context，初始化运行状态。</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">Finalize()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Build()</span></code> 是两个边界：前者结束 Plant 的拓扑建模，后者结束 Diagram 的组装。Finalize 不会推进时间，也不会自动解决初始穿透或保证动力学可行。Builder 单次使用，Build 后其子系统所有权交给 Diagram。不要保留一个已销毁 Diagram 中的 body/frame/plant 引用。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L930-L949">Finalize 职责</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/diagram_builder.h#L23-L34">Builder 生命周期</a></p>
+<p>默认情况下，Finalize 为尚未连到 world 的基体选用 quaternion floating joint：一个浮动基体多出 7 个位置参数和 6 个速度自由度。1.57.0 还允许选择 RPY floating 或 weld base joint；RPY 有姿态奇异点。不要用“成功加载了 URDF”推断基座固定，也不要认为所有导入模型必然采用四元数基座。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L1757-L1788">基体关节策略</a></p>
+</section>
+<section id="id2">
+<h2>2. 模型导入是语义转换，不是文件能打开就结束<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="parser">
+<h3>2.1 Parser、实例和资源路径<a class="headerlink" href="#parser" title="Link to this heading">#</a></h3>
+<p>本版本 <code class="docutils literal notranslate"><span class="pre">Parser</span></code> 列出 URDF、SDFormat、MJCF、Drake Model Directives 和 OBJ。URDF 的一个 robot 对应一个模型实例；MJCF 的多个 body 通常归入一个实例；SDFormat 和 directives 可能产生多个/嵌套实例。保留 <code class="docutils literal notranslate"><span class="pre">AddModels(...)</span></code> 返回的实例列表，随后核对名称、根刚体、关节和自由度。格式受支持不等于其所有扩展、控制器或其他引擎求解语义都被保留。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/parsing/parser.h#L27-L86">格式与实例约定</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>入口</p></th>
+<th class="head"><p>输入与用途</p></th>
+<th class="head"><p>容易漏掉的条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Parser.AddModels(file_name)</span></code></p></td>
+<td><p>根据文件后缀加载本地文件，可返回多个实例</p></td>
+<td><p>文件中的引用资源也要能解析</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AddModelsFromUrl(url)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">file://</span></code>、<code class="docutils literal notranslate"><span class="pre">package://</span></code> 或 <code class="docutils literal notranslate"><span class="pre">model://</span></code></p></td>
+<td><p>package/model 名称必须在该 Parser 的 PackageMap 中解析</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AddModelsFromString(text,</span> <span class="pre">&quot;urdf&quot;)</span></code></p></td>
+<td><p>原创内嵌小模型，格式参数不带点</p></td>
+<td><p>本版本不支持传入 OBJ 正文</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">parser.package_map().Add(name,</span> <span class="pre">path)</span></code></p></td>
+<td><p>把一个明确的包名映射到已有目录</p></td>
+<td><p>映射本身不会修正错误的网格尺寸</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AddPackageXml(...)</span></code> / <code class="docutils literal notranslate"><span class="pre">PopulateFromFolder(...)</span></code></p></td>
+<td><p>从包声明/目录建立映射</p></td>
+<td><p>应知道扫描的是哪个资产集合</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SetStrictParsing()</span></code></p></td>
+<td><p>把 Parser 警告升级成错误</p></td>
+<td><p>不能证明源资产物理正确或许可完整</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SetAutoRenaming(True)</span></code></p></td>
+<td><p>重复加载时解决实例重名</p></td>
+<td><p>自动改名后不能继续硬编码旧名字</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>例子的所有资产均内嵌原创，不依赖网络；真实模型建议记录包名、源仓库提交、资源文件哈希及许可。<code class="docutils literal notranslate"><span class="pre">PackageMap</span></code> 也有远程包功能，不能把“第一次下载到了”当成长期可复现的资产定位。离线/联网策略、缓存和包版本需要单独记录。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/parsing/parser.h#L210-L269">Parser 方法</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/parsing/package_map.h#L48-L166">PackageMap 本地与远程资源</a></p>
+</section>
+<section id="id3">
+<h3>2.2 单位与资产审查顺序<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>Parser 在格式没有另行声明时按 SI 单位和弧度解释字面量：米、千克、秒、弧度；速度分别是 m/s、rad/s；力和力矩分别是 N、N·m；转动惯量是 kg·m²。角度的“无量纲”不表示可以把 degree 数字直接当 radians 输入。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/parsing/parser.h#L83-L89">单位约定</a></p>
+<p>资产审查按以下顺序进行，避免看到网格大小合适就停止：</p>
+<ol class="arabic simple">
+<li><p><strong>长度和姿态</strong>：网格原点/比例、link frame、joint frame、inertial frame 是否各有依据。</p></li>
+<li><p><strong>连接</strong>：父子关节、运动轴、基座固定/浮动、关节类型；名称存在不证明对应关系正确。</p></li>
+<li><p><strong>质量属性</strong>：质量、质心、惯量参考点和表达坐标系；不要把中心惯量当成绕 link 原点的惯量。</p></li>
+<li><p><strong>几何角色</strong>：视觉形状、接近查询/接触形状是否存在并对齐；不能从一张渲染图推断接触网格。</p></li>
+<li><p><strong>导入边界</strong>：检查 Parser 警告、被忽略字段、重复名字和显式设置；后续接触材料/过滤在 E3 深入。</p></li>
+<li><p><strong>来源与许可</strong>：代码仓库许可不必然覆盖其中的 CAD、纹理或外部下载模型。记录每项许可，不复制未经确认的资产。</p></li>
+</ol>
+<p>单位缩放有可推导的影响。几何长度乘 <code class="docutils literal notranslate"><span class="pre">s</span></code> 时，若密度固定，则质量乘 <code class="docutils literal notranslate"><span class="pre">s³</span></code>，中心转动惯量乘 <code class="docutils literal notranslate"><span class="pre">s⁵</span></code>；若人为固定质量，则惯量乘 <code class="docutils literal notranslate"><span class="pre">s²</span></code>。这是按均匀几何缩放推得的量纲关系，不表示 Parser 自动替你执行这些修正。</p>
+<p>OBJ 直接导入尤其要小心：本版本按封闭体积中的均匀材料、约 1000 kg/m³ 的密度推断质量属性，顶点按米读取；非闭合网格可能产生意外结果。若 SceneGraph 已注册，还会赋予 illustration、perception 和 proximity 角色。这是此导入入口的规则，不能套用到“URDF 引用一个 OBJ 作为视觉网格”的情形。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/parsing/parser.h#L59-L81">OBJ 导入合同</a></p>
+</section>
+<section id="id4">
+<h3>2.3 视觉、感知、接触与惯量是四件事<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">RegisterCollisionGeometry</span></code> 把几何赋予 proximity 角色；<code class="docutils literal notranslate"><span class="pre">RegisterVisualGeometry</span></code> 按重载和属性赋予 illustration/perception 角色。刚体惯性参数属于 Plant 的刚体模型，几何角色属于 SceneGraph。程序化添加一个外观漂亮的 box 不会自动等价于“质量、接触形状和相机可见性都已定义”。反过来，一个没有视觉角色的刚体仍可以有有效动力学模型。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L2435-L2507">几何注册与角色</a></p>
+</section>
+</section>
+<section id="id5">
+<h2>3. 让坐标名承担检查工作<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="x-ab">
+<h3>3.1 位姿 <code class="docutils literal notranslate"><span class="pre">X_AB</span></code> 的方向<a class="headerlink" href="#x-ab" title="Link to this heading">#</a></h3>
+<p>约定 <code class="docutils literal notranslate"><span class="pre">W</span></code> 为 world，<code class="docutils literal notranslate"><span class="pre">B</span></code> 为 body，<code class="docutils literal notranslate"><span class="pre">Bo</span></code> 为 body frame 原点，<code class="docutils literal notranslate"><span class="pre">Bcm</span></code> 为质心。<code class="docutils literal notranslate"><span class="pre">X_AB</span></code> 表示 <strong>B 在 A 中的位姿</strong>，包含 <code class="docutils literal notranslate"><span class="pre">R_AB</span></code> 和从 <code class="docutils literal notranslate"><span class="pre">Ao</span></code> 指向 <code class="docutils literal notranslate"><span class="pre">Bo</span></code>、在 A 中表达的 <code class="docutils literal notranslate"><span class="pre">p_AoBo_A</span></code>。对于同一点 Q：</p>
+<div class="math notranslate nohighlight">
+\[p_{AoQ}^{A}=R_{AB}p_{BoQ}^{B}+p_{AoBo}^{A},\qquad X_{AC}=X_{AB}X_{BC}.\]</div>
+<p>Drake 中可写 <code class="docutils literal notranslate"><span class="pre">X_AB</span> <span class="pre">&#64;</span> <span class="pre">X_BC</span></code>，用 <code class="docutils literal notranslate"><span class="pre">inverse()</span></code> 反向。方向向量仅做旋转，点坐标要加平移；不能把速度向量作为点交给完整位姿变换。<code class="docutils literal notranslate"><span class="pre">RigidTransform</span></code> 自身不存 A/B 的语义标记，因此 <code class="docutils literal notranslate"><span class="pre">X_AB</span> <span class="pre">&#64;</span> <span class="pre">X_CB</span></code> 可能数值可乘却没有所需物理含义。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/math/rigid_transform.h#L19-L58">类型与坐标合同</a></p>
+<p>两 frame 可以附着在同一刚体不同点。例如 body frame 在安装孔、inertial frame 在质心、camera frame 在镜头、joint frame 在铰链；刚体相同不意味着它们的平移为零。比较导入器、FK 和传感器输出时，先写清 frame 再比较矩阵。</p>
+</section>
+<section id="rpy">
+<h3>3.2 四元数、RPY 与广义位置<a class="headerlink" href="#rpy" title="Link to this heading">#</a></h3>
+<p>Quaternion floating joint 的位置顺序为 <code class="docutils literal notranslate"><span class="pre">[qw,</span> <span class="pre">qx,</span> <span class="pre">qy,</span> <span class="pre">qz,</span> <span class="pre">px,</span> <span class="pre">py,</span> <span class="pre">pz]</span></code>，前四项为 child joint frame M 在 parent joint frame F 中的方向，后三项为从 F 原点指向 M 原点、在 F 中表达的位置。四元数使用 scalar-first 的 <strong>wxyz</strong>；不要把其他库常用的 xyzw 直接拷贝进来。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/quaternion_floating_joint.h#L20-L33">关节配置布局</a></p>
+<p>单位四元数满足 <code class="docutils literal notranslate"><span class="pre">qᵀq=1</span></code>，<code class="docutils literal notranslate"><span class="pre">q</span></code> 与 <code class="docutils literal notranslate"><span class="pre">−q</span></code> 表示同一方向。因而姿态误差不能直接等同于两四元数分量的欧氏差；用于插值或角速度转换时也要处理符号与归一化。<code class="docutils literal notranslate"><span class="pre">RigidTransform</span></code> 的四元数构造路径允许非零有限四元数再生成旋转，但这不意味着任意 <code class="docutils literal notranslate"><span class="pre">SetPositions</span></code> 数组都自动满足配置约束；该 setter 的公开检查主要是 Context、长度和有限性。保持有效配置是调用者的责任。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/math/rigid_transform.h#L92-L114">位姿构造</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L3126-L3144">位置 setter</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">RollPitchYaw</span></code> 对应外禀 XYZ，等价于内禀 ZYX 的反向参数叙述。它适合表达模型姿态，但在 pitch 接近 ±π/2 时会遇到参数化奇异；角速度也不是三个 RPY 角的逐项导数。选择显示姿态参数和选择积分用的配置参数是两个决定。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/math/rigid_transform.h#L98-L106">RPY 构造定义</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L1770-L1778">基座参数化限制</a></p>
+</section>
+<section id="frame">
+<h3>3.3 空间速度需要三个 frame 和一个参考点<a class="headerlink" href="#frame" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">SpatialVelocity</span></code> 的六项是 <strong>角速度在前、线速度在后</strong>。写 <code class="docutils literal notranslate"><span class="pre">V_MB_E=[ω_MB_E;</span> <span class="pre">v_MBo_E]</span></code> 时，B 是运动 frame，M 是测量运动所相对的 frame，E 是分量表达的 frame；线速度对应 B 的原点 Bo。对象只保存数值，不替你存储这些字母。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/math/spatial_velocity.h#L20-L37">空间速度约定</a></p>
+<p>仅旋转表达坐标系时，ω 和 v 都乘相同旋转矩阵。改参考点则不同：若 B、C 刚性连接、<code class="docutils literal notranslate"><span class="pre">r=p_BoCo_E</span></code>，则</p>
+<div class="math notranslate nohighlight">
+\[\omega_{MC}^{E}=\omega_{MB}^{E},\qquad v_{MCo}^{E}=v_{MBo}^{E}+\omega_{MB}^{E}\times r.\]</div>
+<p>这对应 <code class="docutils literal notranslate"><span class="pre">V_MB_E.Shift(r)</span></code>。例：ω=(0,0,2) rad/s、Bo 的线速度为零、Co 在 Bo 的 +x 方向 0.3 m，则 Co 的线速度为 (0,0.6,0) m/s。只旋转原点速度不会得到这个结果。若 C 相对 B 也在动，还要加相对运动项，不能再用刚性 Shift 代替速度合成。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/math/spatial_velocity.h#L73-L116">Shift 实现与条件</a></p>
+<p>相应地空间力按 <code class="docutils literal notranslate"><span class="pre">[τ;</span> <span class="pre">f]</span></code> 排列，力矩必须注明计算点。同一点、同一表达系下 <code class="docutils literal notranslate"><span class="pre">FᵀV=τ·ω+f·v</span></code> 是功率（W）。改点必须一起变换力矩与线速度，才能保持功率不变；不能随意调换前后三项来“适配六维数组”。详细力/冲量观测在 E3。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/math/spatial_force.h#L20-L48">空间力定义</a></p>
+</section>
+</section>
+<section id="id6">
+<h2>4. 惯量：质量之外还要问“绕哪一点、在哪个系”<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>记 <code class="docutils literal notranslate"><span class="pre">I_BP_E</span></code> 为刚体 B 绕 P 点、在 E 中表达的 3×3 转动惯量。令 <code class="docutils literal notranslate"><span class="pre">c=p_PBcm_E</span></code>，<code class="docutils literal notranslate"><span class="pre">[c]×</span></code> 为叉乘矩阵，则空间惯量为</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}M_{BP}^{E}=\begin{bmatrix}I_{BP}^{E}&amp;m[c]_{\times}\\-m[c]_{\times}&amp;mI_3\end{bmatrix}.\end{split}\]</div>
+<p>它与 <code class="docutils literal notranslate"><span class="pre">[ω;</span> <span class="pre">v_P]</span></code> 的排列一致，且各块单位不同：左上 kg·m²、交叉块 kg·m、右下 kg。不能把整个 6×6 当成六个相同单位的独立惯量，也不能把它与整个关节系统的广义质量矩阵 <code class="docutils literal notranslate"><span class="pre">M(q)∈R^{nv×nv}</span></code> 混淆。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/spatial_inertia.h#L26-L76">空间惯量块结构</a></p>
+<p>给定中心惯量 <code class="docutils literal notranslate"><span class="pre">I_BBcm_E</span></code> 时，平行轴定理是</p>
+<div class="math notranslate nohighlight">
+\[I_{BP}^{E}=I_{BBcm}^{E}+m((c^{T}c)I_3-cc^{T}).\]</div>
+<p>这是同一刚体、同一表达坐标系的平移；换表达坐标系还需 <code class="docutils literal notranslate"><span class="pre">I_A=R_AE</span> <span class="pre">I_E</span> <span class="pre">R_AEᵀ</span></code>。Drake 将这两步分别表达为 <code class="docutils literal notranslate"><span class="pre">SpatialInertia.Shift(p_PQ_E)</span></code>（从原参考点 P 移到 Q）和 <code class="docutils literal notranslate"><span class="pre">ReExpress(R_AE)</span></code>（更换表达系）。注意 Shift 的向量是 P→Q，不是质心位置的反复复用。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/spatial_inertia.h#L743-L814">ReExpress 与 Shift</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>API / 量</p></th>
+<th class="head"><p>参数含义</p></th>
+<th class="head"><p>常见误用</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RotationalInertia</span></code></p></td>
+<td><p>3×3 转动惯量，kg·m²，需自己记录参考点/表达系</p></td>
+<td><p>只复制三个对角项而忽略有依据的惯性积</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UnitInertia</span></code></p></td>
+<td><p>单位质量转动惯量 <code class="docutils literal notranslate"><span class="pre">G=I/m</span></code>，单位 m²</p></td>
+<td><p>误以为是单位阵，或直接放入 kg·m² 的 I</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SpatialInertia(mass,</span> <span class="pre">p_PScm_E,</span> <span class="pre">G_SP_E)</span></code></p></td>
+<td><p>第三项是<strong>绕 P 的 UnitInertia</strong></p></td>
+<td><p>把中心转动惯量传进去，再由构造器“自动平移”</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MakeFromCentralInertia(mass,</span> <span class="pre">p_PScm_E,</span> <span class="pre">I_SScm_E)</span></code></p></td>
+<td><p>第三项是<strong>绕质心的 RotationalInertia</strong></p></td>
+<td><p>将已经平移过的惯量再次平移</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SolidBoxWithMass(m,</span> <span class="pre">lx,</span> <span class="pre">ly,</span> <span class="pre">lz)</span></code></p></td>
+<td><p>均匀实心盒，三边为完整长度，惯量绕几何中心</p></td>
+<td><p>把半长当作全长，或套用到非均匀真实零件</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>默认保持惯性有效性检查，不能靠 <code class="docutils literal notranslate"><span class="pre">skip_validity_check=True</span></code> 修好不物理的资产。非负主惯量只是必要条件的一部分，真实质量分布还满足三角不等式；若报错，应追查单位、参考点、符号和几何假设。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/spatial_inertia.h#L116-L169">工厂方法</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/spatial_inertia.h#L475-L507">构造器语义与检查</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/spatial_inertia.h#L572-L589">物理有效性条件</a></p>
+<p>原创例子取 m=2 kg、边长 (0.2,0.4,0.6) m 的均匀盒，body frame 恰在质心、惯性主轴与盒轴对齐：<code class="docutils literal notranslate"><span class="pre">Ixx=m(ly²+lz²)/12≈0.0866667</span></code>、<code class="docutils literal notranslate"><span class="pre">Iyy≈0.0666667</span></code>、<code class="docutils literal notranslate"><span class="pre">Izz≈0.0333333</span></code> kg·m²。URDF 的 inertial origin 为零，因此无需平移。若 body 原点距质心沿 x 为 0.1 m，绕 body 原点的 Iyy/Izz 各增加 <code class="docutils literal notranslate"><span class="pre">m×0.1²=0.02</span></code>，Ixx 不变；这不是质量变化，而是力矩参考点变化。</p>
+</section>
+<section id="id7">
+<h2>5. 原创模型与阅读练习<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/model_state.py">model_state.py</a> 内嵌一个均匀盒 URDF，显式设置 <code class="docutils literal notranslate"><span class="pre">time_step=0.001</span></code>，保留导入的模型实例，Finalize 后设置浮动基座姿态/速度，并展示 Context 克隆和位置副本。无远程资产、无隐藏封装、无 <code class="docutils literal notranslate"><span class="pre">AdvanceTo</span></code>；本轮未执行它。继续阅读<a class="reference internal" href="state-time.html"><span class="std std-doc">状态与时间</span></a>，再逐行对照例子。</p>
+<ol class="arabic simple">
+<li><p><strong>为什么先 Finalize，再 Build？</strong> 写出两者各自冻结的内容，以及哪一步可获得 Plant 的最终状态尺寸。</p></li>
+<li><p><strong>同一个 link 的 inertial origin 平移了 0.1 m，视觉 origin 不动，是否应该移动整条 link？</strong> 说明两个 frame 的职责。</p></li>
+<li><p><strong>把毫米资产直接按米读取，保持密度不变，质量和惯量分别误差多少倍？</strong> 不运行，按量纲推导。</p></li>
+<li><p><strong>相机原点相对 body 原点偏置 0.3 m，body 纯转动时，相机线速度为什么可能非零？</strong> 使用第 3.3 节数值。</p></li>
+<li><p><strong>给 <code class="docutils literal notranslate"><span class="pre">SpatialInertia</span></code> 传入中心惯量和非零质心偏置，为什么可能得到错误结果？</strong> 区分它的普通构造器与工厂方法。</p></li>
+</ol>
+<details>
+<summary>答案与推理</summary>
+<ol class="arabic simple">
+<li><p>Finalize 建立多体拓扑并声明状态/端口；Build 完成包含 Plant 等子系统的 Diagram 组装。状态尺寸与关节在状态中的最终偏移需在 Finalize 后查询；Build 不能替代 Finalize。</p></li>
+<li><p>不应机械地移动 link。inertial origin 描述质量属性所用的参考 frame，visual origin 描述外观相对 link frame 的位姿；只有源资产确实错误时才分别修正。</p></li>
+<li><p>长度放大 1000 倍，密度不变时质量为 10⁹ 倍、惯量为 10¹⁵ 倍。若已经强制固定质量，惯量的几何尺度效应为 10⁶ 倍；必须先写清假设。</p></li>
+<li><p>相机点线速度包含 <code class="docutils literal notranslate"><span class="pre">ω×r</span></code>，本例为 (0,0.6,0) m/s。相同刚体上各点共享角速度，不共享线速度。</p></li>
+<li><p>普通构造器需要绕指定 P 的单位质量惯量；从中心数据出发应使用 <code class="docutils literal notranslate"><span class="pre">MakeFromCentralInertia</span></code> 或先正确应用平行轴定理，再按其所需单位构造。</p></li>
+</ol>
+</details>
+<p>下一页：<a class="reference internal" href="state-time.html"><span class="std std-doc">状态、Context 与时间</span></a>。后续 E2 接驱动/机器人，E3 解释约束、接触与数值求解；本课本身只覆盖 B0/B4 基础；现可继续读<a class="reference internal" href="contact-solvers.html"><span class="std std-doc">E3 动力学与求解</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/modeling-state-time.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="source-map.html"><small>Previous</small>drake-atlas 固定版本源码入口</a>
+        
+        
+        <a class="next" href="state-time.html"><small>Next</small>E1 · 状态、Context 与时间 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E1 · 模型、坐标、状态与时间</a><ul>
+<li><a class="reference internal" href="#id1">1. 先构建系统，再分配它的运行状态</a></li>
+<li><a class="reference internal" href="#id2">2. 模型导入是语义转换，不是文件能打开就结束</a><ul>
+<li><a class="reference internal" href="#parser">2.1 Parser、实例和资源路径</a></li>
+<li><a class="reference internal" href="#id3">2.2 单位与资产审查顺序</a></li>
+<li><a class="reference internal" href="#id4">2.3 视觉、感知、接触与惯量是四件事</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">3. 让坐标名承担检查工作</a><ul>
+<li><a class="reference internal" href="#x-ab">3.1 位姿 <code class="docutils literal notranslate"><span class="pre">X_AB</span></code> 的方向</a></li>
+<li><a class="reference internal" href="#rpy">3.2 四元数、RPY 与广义位置</a></li>
+<li><a class="reference internal" href="#frame">3.3 空间速度需要三个 frame 和一个参考点</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">4. 惯量：质量之外还要问“绕哪一点、在哪个系”</a></li>
+<li><a class="reference internal" href="#id7">5. 原创模型与阅读练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

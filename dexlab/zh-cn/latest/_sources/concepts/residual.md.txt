@@ -1,0 +1,45 @@
+# 残差
+
+<p class="concept-page-summary">残差衡量当前数值结果偏离方程或记录一致性的程度。</p>
+<p class="concept-page-meta">数值推进 · 核心 · 别名：约束残差 / 力残差</p>
+
+不同残差有不同单位与时刻，不能混成一个总误差。
+
+## 看一个具体差别
+
+动量残差、接触力账残差和闭链杆长残差回答不同问题。
+
+## 容易混淆
+
+- 低残差不证明模型接近真实材料。
+
+## 概念关系
+
+- **相关** · [数值一致性](numerical-consistency.md)
+- **相关** · [容差](tolerance.md)
+- **相关** · [求解迭代](solver-iteration.md)
+- **相关** · [精度](precision.md)
+- **相关** · [求解状态](solver-status.md)
+- **相关** · [Newton](solver-newton.md)
+- **相关** · [CG](solver-cg.md)
+- **相关** · [BFGS](solver-bfgs.md)
+- **相关** · [SR1](solver-sr1.md)
+- **相关** · [GMRES](solver-gmres.md)
+- **相关** · [LDLT](solver-ldlt.md)
+- **相关** · [LU](solver-lu.md)
+- **相关** · [MINRES](solver-minres.md)
+- **相关** · [ASYNC_CG](solver-async-cg.md)
+- **相关** · [AUGMENTED_CG](solver-augmented-cg.md)
+- **相关** · [PARALLEL_CG](solver-parallel-cg.md)
+- **相关** · [CUDA_CG](solver-cuda-cg.md)
+- **相关** · [CUDA_GMRES](solver-cuda-gmres.md)
+- **相关** · [EXPERIMENTAL_CUDA_SPARSE_CHOLESKY](solver-experimental-cuda-sparse-cholesky.md)
+- **相关** · [EXPERIMENTAL_CUDA_SPARSE_LDLT](solver-experimental-cuda-sparse-ldlt.md)
+- **相关** · [EXPERIMENTAL_CUDA_SPARSE_LU](solver-experimental-cuda-sparse-lu.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

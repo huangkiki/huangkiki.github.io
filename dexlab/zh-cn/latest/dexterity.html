@@ -1,0 +1,392 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灵巧操作：从研究到可运行任务 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'dexterity';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="dexterity">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/dexterity.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>灵巧操作：从研究到可运行任务<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="research-ledger.html"><span class="std std-doc">新版证据账本</span></a>更新了下文的入口快照：38篇论文身份、19个仓库入口，并区分审查深度、借鉴/暂缓决策和未知项。可选执行任务为<a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/52">#52</a>、<a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/53">#53</a>。</p>
+<p><strong>当前缺口是任务与机制覆盖，而不只是增加引擎。</strong> 苹果抓梗主要验证保持接触；它不能替代手内旋转、换指、双手交接、工具接触或柔性物体操作。</p>
+<p>本页把六层框架落实为任务。新版证据账本覆盖38篇论文身份及19个仓库入口，明确区分定向源码审查和仅摘要筛选。暂缓实现项保留求解器、输入及资产条款未知项，不声称新增运行复现。</p>
+<section id="id2">
+<h2>六层实验契约<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>要回答的问题</p></th>
+<th class="head"><p>必须保存的证据</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>任务与接触</p></td>
+<td><p>保持、滑动、滚动、换指还是释放？</p></td>
+<td><p>接触阶段、成功首次发生与保持时长、失败时刻</p></td>
+</tr>
+<tr class="row-odd"><td><p>本体与执行器</p></td>
+<td><p>目标动作是否由真实状态执行？</p></td>
+<td><p>关节耦合、实际/目标关节、限幅、控制周期、延迟、腕部约束</p></td>
+</tr>
+<tr class="row-even"><td><p>物理</p></td>
+<td><p>哪个误差改变任务行为？</p></td>
+<td><p>几何侵入、支撑力、滑移起点、步长/空间分辨率敏感性</p></td>
+</tr>
+<tr class="row-odd"><td><p>传感</p></td>
+<td><p>哪些输入在部署时能取得？</p></td>
+<td><p>真值权限、遮挡、噪声、标定、触觉历史与重置状态</p></td>
+</tr>
+<tr class="row-even"><td><p>数据与策略</p></td>
+<td><p>新数据是否增加接触策略？</p></td>
+<td><p>生成/执行/有效率、过滤失败、对象划分、总计算成本</p></td>
+</tr>
+<tr class="row-odd"><td><p>校准与迁移</p></td>
+<td><p>仿真是否预测真实失败？</p></td>
+<td><p>独立实测、参数辨识误差、留出对象、排序一致性</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id3">
+<h2>首轮借鉴决策<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>下表是 DexLab 提议的实验，不是上游已经完成的统一对照，也不是新功能支持声明。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>工作</p></th>
+<th class="head"><p>借鉴内容</p></th>
+<th class="head"><p>可证伪的最小实验</p></th>
+<th class="head"><p>限制</p></th>
+<th class="head"><p>任务</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/README.md">ManiSkill 1/2/3</a></p></td>
+<td><p>任务卡、泛化划分、原生运行与动作回放</p></td>
+<td><p>PushCube 接入→PickCube 保持/释放→手内旋转；分别验重置和失败</p></td>
+<td><p>MS2 MPM 不等于 MS3 薄布；先用上游手型</p></td>
+<td><p>#47 / #48</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/JYChen18/BODex/blob/06b9a3c90870d33bde9d6c665d4ed2819471407e/README.md">BODex</a></p></td>
+<td><p>抓取可行性与加载协议</p></td>
+<td><p>对同一抓取施加冻结的多方向载荷，记录首次滑落</p></td>
+<td><p>非商业及 cuRobo 条款分开；不直接复制百万生成管线</p></td>
+<td><p>#10</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/README.md">DexGraspBench</a></p></td>
+<td><p>抓取评价与控制参数敏感性</p></td>
+<td><p>冻结物体与抓取，对比质量/增益变化后的保留率</p></td>
+<td><p>历史 baseline 与 main 不混用；不是手内技能评测</p></td>
+<td><p>#3 / #10</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/MandiZhao/dexmachina/blob/adae5bf620c57723d185b2757ee3ce9656927c20/README.md">DexMachina</a></p></td>
+<td><p>本体与功能重定向实验设计</p></td>
+<td><p>固定物体目标，分开改变腕部约束与驱动力限幅</p></td>
+<td><p>定制依赖需审查；不能把悬浮腕结果解释为机械臂性能</p></td>
+<td><p>#48</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Taccel-Simulator/Taccel/blob/cb23bc251b531ba6908a3788c2f91423cd543149/README.md">Taccel</a></p></td>
+<td><p>刚柔接触与触觉成本分解</p></td>
+<td><p>按压/切向移动/卸载：对照净力、形变和各阶段耗时</p></td>
+<td><p>凝胶模型与刚体 solver 分开验；不直接接入主排行榜</p></td>
+<td><p>#53</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/DH-Ng/TacEx/blob/adceed41afb7cb48f9ec1f66a662fb8e5a06627f/README.md">TacEx</a></p></td>
+<td><p>触觉模块接口与观测层级</p></td>
+<td><p>相同轨迹对比净力、几何深度、触觉图像的观测差异</p></td>
+<td><p>README 固定旧 Isaac 版本且为预览；仅参考，不越过稳定版规则</p></td>
+<td><p>暂缓 / deferred</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/MMintLab/hydroshear/blob/f815b82fdf3451852acd918933020a82cede1f3b/README.md">HydroShear</a></p></td>
+<td><p>有历史的触觉与重置协议</p></td>
+<td><p>相同终态比较直接到达、滑动返回、脱离重接触</p></td>
+<td><p>先验观测模型；不当作替换底层动力学的证据</p></td>
+<td><p>#53</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVlabs/dexmimicgen/blob/940e8a1b3ad70eb1925ada6b364b197de6bb2af9/README.md">DexMimicGen</a></p></td>
+<td><p>示范扩增与失败过滤审计</p></td>
+<td><p>小批示范分别计生成、执行、物理有效率和接触类型</p></td>
+<td><p>源码、数据许可分开；数量增加不证明新接触策略</p></td>
+<td><p>#52</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/wayrise/DexGarmentLab/blob/e4e298e696bae5d866ded3b31e0ae27becea5376/README.md">DexGarmentLab</a></p></td>
+<td><p>衣物任务分解与柔性接触失败</p></td>
+<td><p>先验单层抓持释放与自碰撞，再考虑双手折叠</p></td>
+<td><p>旧 Isaac 依赖不自动移植；视觉折叠不代表无穿透</p></td>
+<td><p>#28 / #32</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/x-robotics-lab/dexscrew/blob/3bde4e3a4d973743921c75719ca88167de144e83/README.md">DexScrew</a></p></td>
+<td><p>技能与真实闭环的边界</p></td>
+<td><p>声明预插入初态，记录旋转进度、载荷与退出原因</p></td>
+<td><p>旧 IsaacGym 路径为历史参考；进度比不当成功率</p></td>
+<td><p>#6 / future tool task</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id4">
+<h2>任务支持矩阵<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>“计划”与“参考”均不能使用已支持徽章；每个实现都要另验官方最新稳定版本与实际底层 solver。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>任务族</p></th>
+<th class="head"><p>当前状态</p></th>
+<th class="head"><p>下一验收</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>苹果梗静态保持</p></td>
+<td><p>原生 MuJoCo/SuperDex 已有历史证据</p></td>
+<td><p>最新候选与历史配置分列；见引擎准入</p></td>
+</tr>
+<tr class="row-odd"><td><p>布料抓持/折叠</p></td>
+<td><p>已有诊断，物理有效性未整体通过</p></td>
+<td><p>#32 修复碰撞，不能以动画成功代替验收</p></td>
+</tr>
+<tr class="row-even"><td><p>ManiSkill 推/抓方块</p></td>
+<td><p>计划，尚无运行支持</p></td>
+<td><p>#47 原生运行、记录、重置隔离与独立验收</p></td>
+</tr>
+<tr class="row-odd"><td><p>多指手内旋转</p></td>
+<td><p>计划，尚无运行支持</p></td>
+<td><p>#48 旋转、掉落、接触切换与手腕转动负例</p></td>
+</tr>
+<tr class="row-even"><td><p>插入/关节工具/双手交接</p></td>
+<td><p>研究候选</p></td>
+<td><p>确定初态、自由度、载荷与失败判据后拆任务</p></td>
+</tr>
+<tr class="row-odd"><td><p>触觉历史/示范扩增/衣物</p></td>
+<td><p>参考与候选</p></td>
+<td><p>小探针先验，不能直接承诺训练或真机表现</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="maniskill">
+<h2>ManiSkill 系列如何进入代码<a class="headerlink" href="#maniskill" title="链接到此标题。">#</a></h2>
+<p>ManiSkill 1 的物体泛化、ManiSkill2 的任务多样性和 ManiSkill3 的并行任务管理是不同参考维度。先以其支持的机器人运行原生任务，记录 ManiSkill、SAPIEN 和实际 PhysX 身份；再由现有 UniLab 管理实验，避免新增调度框架。</p>
+<p><a class="reference external" href="https://maniskill.readthedocs.io/en/latest/tasks/index.html">官方任务文档</a>将软体任务保留在 MS2，尚未完整移入 MS3。MPM 体材料也不等于现有三角形薄布。</p>
+<ol class="arabic simple">
+<li><p><strong>M1 / #47：</strong> PushCube 检查接入与重置，PickCube 检查抓持、支撑、保持和释放。上游 reward/success 与独立物理评分分别保存；接触数据不可得则标缺测。</p></li>
+<li><p><strong>M2 / #48：</strong> 核实官方手内旋转任务 ID 和支持手型。先复现可用控制轨迹；没有可用策略时明确阻塞，不用随机动作冒充任务成功。Wuji 移植另验驱动和资产。</p></li>
+<li><p><strong>冻结后评测：</strong> 调试与留出分开；预先登记 10 个留出工况，所有失败入表。动作重跑不同于逐帧状态注入，同 seed 不保证相同初态。持续录像展示接触细节。</p></li>
+</ol>
+<p>实验优先使用通过资源准入的本机，远端作为可选执行位置。实测并强制限制内存、CPU、进程数和运行时限，禁用实验 swap，保留桌面余量，大输出使用已配置数据盘；先单卡验证隔离再扩到可用 GPU。准备、步进、渲染和总耗时分别记账，测速期间停止传输。真机数据不应阻塞仿真接入，但没有实测就不能宣称真实精度。</p>
+</section>
+<section id="id5">
+<h2>候选决策与执行准入<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p>账本已逐项记录借鉴或暂缓决定及可证伪探针，运行时源码和资产检查仍是接入前提。仅摘要筛选可以支持暂缓决定，不能证明实现等价或运行复现。</p>
+<p>动作回放 #52 与触觉历史 #53 已明确依赖、每批最多10例/30分钟、最多3批，不训练或下载大资产。当前顺序是 <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/46">#46</a> → <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/47">#47</a> → <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/48">#48</a>；既有布料与接触修复继续保留。</p>
+</section>
+<section id="v0-17-1">
+<h2>已发布 v0.17.1 的历史验证边界<a class="headerlink" href="#v0-17-1" title="链接到此标题。">#</a></h2>
+<p>严格中英文网站构建通过。基础 <code class="docutils literal notranslate"><span class="pre">setup.sh</span></code> 环境运行 309 项测试时，PhysX 接触明细测试因缺少可选 UniSim 适配补丁报错；失败日志保留。安装与仓库 <code class="docutils literal notranslate"><span class="pre">scripts/patches/unisim-1.7.10-physx-adapter.patch</span></code> 完全一致的已披露适配源码后，309 项测试通过。该补丁修改适配层，不修改官方物理引擎；不能将带补丁环境的结果声称为基础安装全套通过。本页不包含 ManiSkill 运行结果。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="unicross.html"><small>上一篇</small>UniCross：参考调研与 DexLab 的增量问题</a>
+        
+        
+        <a class="next" href="paper-sharing.html"><small>下一篇</small>Paper sharing：论文分享 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">灵巧操作：从研究到可运行任务</a><ul>
+<li><a class="reference internal" href="#id2">六层实验契约</a></li>
+<li><a class="reference internal" href="#id3">首轮借鉴决策</a></li>
+<li><a class="reference internal" href="#id4">任务支持矩阵</a></li>
+<li><a class="reference internal" href="#maniskill">ManiSkill 系列如何进入代码</a></li>
+<li><a class="reference internal" href="#id5">候选决策与执行准入</a></li>
+<li><a class="reference internal" href="#v0-17-1">已发布 v0.17.1 的历史验证边界</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

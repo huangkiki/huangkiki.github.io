@@ -1,0 +1,27 @@
+# Slip
+
+<p class="concept-page-summary">Slip is sustained relative tangential motion between contact surfaces.</p>
+<p class="concept-page-meta">Contact and constraints · Core · Also: sliding / relative slip</p>
+
+Object displacement relative to the wrist is not equivalent to material-point slip when hand and object move together.
+
+## A concrete distinction
+
+The low-slip apple study reports both object drift and contact-point tangential speed.
+
+## Common confusion
+
+- A 2 mm displacement threshold cannot distinguish rolling, sticking and material-point slip.
+
+## Relations
+
+- **Depends on** · [Friction](friction.md)
+- **Related** · [Velocity](velocity.md)
+- **Related** · [Friction](friction.md)
+
+## Sources and further reading
+
+- [DexLab contact response](../contact-response.md)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

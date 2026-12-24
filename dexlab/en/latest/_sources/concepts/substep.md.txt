@@ -1,0 +1,26 @@
+# Substep
+
+<p class="concept-page-summary">An outer control or exchange period may contain several internal physics substeps.</p>
+<p class="concept-page-meta">Motion and time · Advanced · Also: physics substep</p>
+
+More internal substeps do not automatically increase cross-solver exchanges; record the clocks separately.
+
+## A concrete distinction
+
+Ten 2 ms physics steps fit inside one 50 Hz control period; the controller still updates at 50 Hz.
+
+## Common confusion
+
+- Substeps are neither control frequency nor wall-clock frame rate.
+
+## Relations
+
+- **Depends on** · [Timestep](timestep.md)
+- **Related** · [Control period](control-period.md)
+- **Related** · [Timestep](timestep.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

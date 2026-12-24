@@ -1,0 +1,25 @@
+# Speculative contact
+
+<p class="concept-page-summary">Speculative contact adds a possible within-step constraint before surfaces actually overlap.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: speculative contacts</p>
+
+It can prevent fast thin objects from tunneling, while response strength and supported geometry require model-specific checks.
+
+## A concrete distinction
+
+MuJoCo 4 speculative contact does not cover every mesh and contact mode.
+
+## Common confusion
+
+- Speculative contact is not a complete continuous-time non-penetration proof.
+
+## Relations
+
+- **Related** · [Continuous collision detection](ccd.md)
+- **Related** · [Contact](contact.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

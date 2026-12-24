@@ -1,0 +1,670 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>genesis-atlas 固定版本源码入口 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/genesis/docs/source-map';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/genesis/docs/source-map">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/genesis/docs/source-map.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="genesis-atlas">
+<h1>genesis-atlas 固定版本源码入口<a class="headerlink" href="#genesis-atlas" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Genesis 目录</span></a></p>
+<p>阅读基线：<code class="docutils literal notranslate"><span class="pre">216a708e06124595521a9d36a51fae5393fd4ff8</span></code>。以下入口已核对官方 Git 树与文件内容身份；不是全仓审查或运行验收记录。</p>
+<p>本阶段先理解引擎架构、建模、步进、控制、接触/求解、传感器/渲染、性能与扩展。独立实验、基准、训练和评分暂不开展，后续复用 DexLab。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/__init__.py">genesis/<strong>init</strong>.py</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py">genesis/engine/scene.py</a></p></td>
+<td><p>追踪构建、步进、数据更新与生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/simulator.py">genesis/engine/simulator.py</a></p></td>
+<td><p>追踪构建、步进、数据更新与生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/solvers.py">genesis/options/solvers.py</a></p></td>
+<td><p>识别算法、输入状态、配置与限制</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py">genesis/engine/entities/rigid_entity/rigid_entity.py</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/constraint/solver.py">genesis/engine/solvers/rigid/constraint/solver.py</a></p></td>
+<td><p>识别算法、输入状态、配置与限制</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/constraint/noslip.py">genesis/engine/solvers/rigid/constraint/noslip.py</a></p></td>
+<td><p>识别算法、输入状态、配置与限制</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py">genesis/engine/solvers/rigid/rigid_solver.py</a></p></td>
+<td><p>识别算法、输入状态、配置与限制</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/vis/camera.py">genesis/vis/camera.py</a></p></td>
+<td><p>区分传感数据、可视化与物理状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/sensors/tactile.py">genesis/options/sensors/tactile.py</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/tutorials/hello_genesis.py">examples/tutorials/hello_genesis.py</a></p></td>
+<td><p>理解官方最小使用顺序；本轮不执行</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="e1">
+<h2>E1 新增阅读入口<a class="headerlink" href="#e1" title="链接到此标题。">#</a></h2>
+<p>下面的文件身份已核对；阅读重点限定为最后一列，不代表完整算法均已审查。专题内给出固定行链接。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/morphs.py">genesis/options/morphs.py</a></p></td>
+<td><p>姿态校验、offset/align、文件导入、固定 link 合并与几何选项</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/geom.py">genesis/utils/geom.py</a></p></td>
+<td><p>四元数乘法、旋转/平移变换与惯量换系</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/urdf.py">genesis/utils/urdf.py</a></p></td>
+<td><p>URDF惯量读取、尺寸/质量/惯量缩放与固定关节合并</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/mjcf.py">genesis/utils/mjcf.py</a></p></td>
+<td><p>joint维度映射、解析器来源和不支持项的警告</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/states/solvers.py">genesis/engine/states/solvers.py</a></p></td>
+<td><p>各solver查询状态、基础SimState与完整checkpoint类型</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/states/entities.py">genesis/engine/states/entities.py</a></p></td>
+<td><p>实体查询状态与粒子/顶点布局</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/states/cache.py">genesis/engine/states/cache.py</a></p></td>
+<td><p>查询状态缓存与梯度生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/base_solver.py">genesis/engine/solvers/base_solver.py</a></p></td>
+<td><p>checkpoint数组复制、data默认能力边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/base_entity.py">genesis/engine/entities/base_entity.py</a></p></td>
+<td><p>Entity基类生命周期和归属</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/particle_entity.py">genesis/engine/entities/particle_entity.py</a></p></td>
+<td><p>粒子实体与solver状态范围</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/mpm_solver.py">genesis/engine/solvers/mpm_solver.py</a></p></td>
+<td><p>多物理get_state/set_state的字段与envs_idx消费情况；完整checkpoint能力边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/sph_solver.py">genesis/engine/solvers/sph_solver.py</a></p></td>
+<td><p>多物理get_state/set_state的字段与envs_idx消费情况；完整checkpoint能力边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/pbd_solver.py">genesis/engine/solvers/pbd_solver.py</a></p></td>
+<td><p>多物理get_state/set_state的字段与envs_idx消费情况；完整checkpoint能力边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/fem_solver.py">genesis/engine/solvers/fem_solver.py</a></p></td>
+<td><p>多物理get_state/set_state的字段与envs_idx消费情况；完整checkpoint能力边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/sf_solver.py">genesis/engine/solvers/sf_solver.py</a></p></td>
+<td><p>多物理get_state/set_state的字段与envs_idx消费情况；完整checkpoint能力边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/tool_solver.py">genesis/engine/solvers/tool_solver.py</a></p></td>
+<td><p>多物理get_state/set_state的字段与envs_idx消费情况；完整checkpoint能力边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/rigid.py">genesis/engine/materials/rigid.py</a></p></td>
+<td><p>密度来源和材质职责</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/inertial.py">genesis/engine/entities/rigid_entity/inertial.py</a></p></td>
+<td><p>质量/COM/惯量的几何估计、组合和显式值解析</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_joint.py">genesis/engine/entities/rigid_entity/rigid_joint.py</a></p></td>
+<td><p>配置与DOF索引、局部/全局地址</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_link.py">genesis/engine/entities/rigid_entity/rigid_link.py</a></p></td>
+<td><p>link与inertial属性的表示入口</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/forward_dynamics.py">genesis/engine/solvers/rigid/abd/forward_dynamics.py</a></p></td>
+<td><p>速度/位置积分、局部四元数增量、中点分支和隐式阻尼</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/forward_kinematics.py">genesis/engine/solvers/rigid/abd/forward_kinematics.py</a></p></td>
+<td><p>配置到世界link姿态、DOF位置、空间速度的转换</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/kinematic_solver.py">genesis/engine/solvers/kinematic_solver.py</a></p></td>
+<td><p>公共getter的复制/转置和默认坐标语义</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/array_class.py">genesis/utils/array_class.py</a></p></td>
+<td><p>内部数组分类、STATE/WARMSTART/DERIVED与checkpoint集合</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="e2">
+<h2>E2 新增阅读入口<a class="headerlink" href="#e2" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="control-robotics-tasks.html"><span class="std std-doc">驱动与机器人专题</span></a>以派生实体→solver→kernel核对接口，以下文件只声明表中范围的源码阅读。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/accessor.py">genesis/engine/solvers/rigid/abd/accessor.py</a></p></td>
+<td><p>追踪控制模式/目标写入与当前控制力重算、限幅</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/inverse_kinematics.py">genesis/engine/solvers/rigid/abd/inverse_kinematics.py</a></p></td>
+<td><p>Jacobian行/列与frame，DLS/候选/限位分支，FK查询的临时写入恢复</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/misc.py">genesis/utils/misc.py</a></p></td>
+<td><p>目标shape广播和环境×DOF矩形写入</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/path_planning.py">genesis/utils/path_planning.py</a></p></td>
+<td><p>原生RRT/RRTConnect的关节限制、接触排除、有效性及状态恢复</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/tutorials/control_your_robot.py">examples/tutorials/control_your_robot.py</a></p></td>
+<td><p>官方名字映射及模式切换示例；仅阅读，不执行</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/tutorials/IK_motion_planning_grasp.py">examples/tutorials/IK_motion_planning_grasp.py</a></p></td>
+<td><p>官方IK→规划→驱动调用顺序；不将示例当抓取验收</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/tutorials/batched_IK.py">examples/tutorials/batched_IK.py</a></p></td>
+<td><p>官方批量IK调用入口；不执行</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="e3">
+<h2>E3 新增阅读入口<a class="headerlink" href="#e3" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="contact-solvers-forces.html"><span class="std std-doc">接触、求解器与力观测</span></a>继续使用已冻结的RigidSolver、ConstraintSolver、forward_dynamics、材料与配置文件，并加入以下入口。刚体内核展开至终止与读回；耦合器仅声明下表的分派/响应边界，专门推导留E6。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/constraint/linesearch.py">genesis/engine/solvers/rigid/constraint/linesearch.py</a></p></td>
+<td><p>逐岛线搜索、Hager–Zhang系数、实际退出与warmstart证书</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/constraint/solver_breakdown.py">genesis/engine/solvers/rigid/constraint/solver_breakdown.py</a></p></td>
+<td><p>decomposed graph执行臂及主迭代早停</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/constraint/island.py">genesis/engine/solvers/rigid/constraint/island.py</a></p></td>
+<td><p>接触/约束岛与每岛质量trace尺度</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/collider/collider.py">genesis/engine/solvers/rigid/collider/collider.py</a></p></td>
+<td><p>过滤、检测分派、容量和contact读回所有权</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/collider/contact.py">genesis/engine/solvers/rigid/collider/contact.py</a></p></td>
+<td><p>摩擦/sol_params组合与休眠接触保留</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/collider/narrowphase.py">genesis/engine/solvers/rigid/collider/narrowphase.py</a></p></td>
+<td><p>凸体/非凸/terrain/可微几何分支入口</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/collider/broadphase.py">genesis/engine/solvers/rigid/collider/broadphase.py</a></p></td>
+<td><p>sweep-and-prune/全对遍历及运行期过滤</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/misc.py">genesis/engine/solvers/rigid/abd/misc.py</a></p></td>
+<td><p>休眠/唤醒、耦合wrench与施力frame</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/couplers/legacy_coupler.py">genesis/engine/couplers/legacy_coupler.py</a></p></td>
+<td><p>刚体–粒子的SDF/速度响应与动量反作用</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/couplers/sap_coupler.py">genesis/engine/couplers/sap_coupler.py</a></p></td>
+<td><p>独立SAP/PCG/线搜索与收敛字段</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/couplers/ipc_coupler/coupler.py">genesis/engine/couplers/ipc_coupler/coupler.py</a></p></td>
+<td><p>外部IPC world推进与状态/控制权边界</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="e4">
+<h2>E4 新增阅读入口<a class="headerlink" href="#e4" title="链接到此标题。">#</a></h2>
+<p>范围是<a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">A6专题</span></a>的传感器/渲染执行链，未运行上游例子或测试。渲染外部核心的二进制与平台资格未验收。已有Camera、Scene、Simulator、RigidSolver与tactile选项继续复用上方固定来源。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/base_sensor.py">genesis/engine/sensors/base_sensor.py</a></p></td>
+<td><p>普通/派生read、shape与误差流水线、delay/jitter、copy边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/camera.py">genesis/engine/sensors/camera.py</a></p></td>
+<td><p>RGB sensor派生实现、lazy cache、挂载和renderer分支</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/contact_force.py">genesis/engine/sensors/contact_force.py</a></p></td>
+<td><p>接触计数、排除filter、A/B符号、link系力与每轴钳位</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/depth_camera.py">genesis/engine/sensors/depth_camera.py</a></p></td>
+<td><p>read_image只是range reshape及history限制</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/imu.py">genesis/engine/sensors/imu.py</a></p></td>
+<td><p>proper acceleration、杠杆臂、轴对齐和三字段输出</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/joint_torque.py">genesis/engine/sensors/joint_torque.py</a></p></td>
+<td><p>DOF选择与actuator output effort getter调用</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/kinematic_tactile.py">genesis/engine/sensors/kinematic_tactile.py</a></p></td>
+<td><p>solver候选门控、probe深度、taxel力/力矩估计与容量</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/point_cloud_tactile.py">genesis/engine/sensors/point_cloud_tactile.py</a></p></td>
+<td><p>Proximity/Elastomer输出、点云归一化、FFT资格与模型边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/raycaster.py">genesis/engine/sensors/raycaster.py</a></p></td>
+<td><p>pattern坐标/射线或BVH几何来源、range输出与min_range调用缺口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/sensor_manager.py">genesis/engine/sensors/sensor_manager.py</a></p></td>
+<td><p>按类更新、return ring与history、reset及批读路径</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/surface_distance_probe.py">genesis/engine/sensors/surface_distance_probe.py</a></p></td>
+<td><p>刚体tracked mesh最近距离BVH与nearest_points</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/sensors/temperature.py">genesis/engine/sensors/temperature.py</a></p></td>
+<td><p>格点温度输出/单位与RC测量响应入口，专项推导及量纲边界见E6</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/ext/pyrender/jit_render.py">genesis/ext/pyrender/jit_render.py</a></p></td>
+<td><p>NumPy RGB/depth dtype及z-buffer反投影</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/ext/pyrender/offscreen.py">genesis/ext/pyrender/offscreen.py</a></p></td>
+<td><p>normal通道实际shader读回路径</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/ext/pyrender/shaders/mesh_normal.frag">genesis/ext/pyrender/shaders/mesh_normal.frag</a></p></td>
+<td><p>法向到RGB编码</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/ext/pyrender/shaders/mesh_normal.vert">genesis/ext/pyrender/shaders/mesh_normal.vert</a></p></td>
+<td><p>世界系法向变换</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/renderers.py">genesis/options/renderers.py</a></p></td>
+<td><p>主renderer选项身份及BatchRenderer默认分支</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/sensors/__init__.py">genesis/options/sensors/<strong>init</strong>.py</a></p></td>
+<td><p>原生sensor namespace、Lidar别名与类型tag</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/sensors/camera.py">genesis/options/sensors/camera.py</a></p></td>
+<td><p>三种RGB camera选项、分辨率/外参、history限制与Batch默认值</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/sensors/options.py">genesis/options/sensors/options.py</a></p></td>
+<td><p>传感器选项、挂载/过滤/误差、射线/IMU/温度原生字段</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/sensors/raycaster.py">genesis/options/sensors/raycaster.py</a></p></td>
+<td><p>Grid/Spherical/DepthCamera pattern、起点方向与针孔内参</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/raycast_qd.py">genesis/utils/raycast_qd.py</a></p></td>
+<td><p>raycast传入字段、world/local点定义与no-hit哨兵</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/vis/batch_renderer.py">genesis/vis/batch_renderer.py</a></p></td>
+<td><p>Madrona边界、rigid视觉几何、批量缓存和depth后处理</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/vis/rasterizer.py">genesis/vis/rasterizer.py</a></p></td>
+<td><p>headless GL路径、split_envs和输出通道分派</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/vis/rasterizer_context.py">genesis/vis/rasterizer_context.py</a></p></td>
+<td><p>压缩segmentation ID、背景和几何key映射</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/vis/raytracer.py">genesis/vis/raytracer.py</a></p></td>
+<td><p>Luisa接口与RGB字节读回，非运行验收</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/vis/visualizer.py">genesis/vis/visualizer.py</a></p></td>
+<td><p>viewer与camera renderer分离、segmentation字典、可视状态更新</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/tests/sensors/test_api.py">tests/sensors/test_api.py</a></p></td>
+<td><p>上游history绕过delay与jitter预期；只阅读未执行</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="e5">
+<h2>E5 新增阅读入口<a class="headerlink" href="#e5" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="batch-learning-data.html"><span class="std std-doc">批量、学习接口与数据</span></a>沿用已冻结 Scene/Simulator、刚体 getter/setter、初始化、misc 与 DataKind；新增下列实际引用文件。仅分析 Genesis 侧学习调用，外部 RSL-RL/TensorDict 的精确实现未固定、未安装或执行，不据此声称训练器内部已验收。所有文件均核对固定 tree/blob。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/drone/hover_env.py">examples/drone/hover_env.py</a></p></td>
+<td><p>对照另一官方任务的 reset/reward 与 latency 使用，非统一 Env 契约</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_env.py">examples/locomotion/go2_env.py</a></p></td>
+<td><p>batch buffer、四返回、自动 reset、终止观测缺失、动作延迟/索引/配置所有权</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_eval.py">examples/locomotion/go2_eval.py</a></p></td>
+<td><p>外部 checkpoint 加载和推理调用；不审计外部算法内部</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_train.py">examples/locomotion/go2_train.py</a></p></td>
+<td><p>外部训练器身份与下界版本、任务配置、初始化与调用边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/rigid/domain_randomization.py">examples/rigid/domain_randomization.py</a></p></td>
+<td><p>质量/惯量/COM/摩擦的原生随机化入口，仅阅读</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/description.py">genesis/engine/entities/rigid_entity/description.py</a></p></td>
+<td><p>异构形态类型、单根及 joint/link/DOF 检查，与 Scene 过时注释区分</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/profiling.py">genesis/options/profiling.py</a></p></td>
+<td><p>阶段窗口/FPS选项</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/recorders.py">genesis/options/recorders.py</a></p></td>
+<td><p>采样、队列、CSV/NPZ/轨迹选项与默认值</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/__init__.py">genesis/recorders/<strong>init</strong>.py</a></p></td>
+<td><p>options重导出和记录器注册入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/base_recorder.py">genesis/recorders/base_recorder.py</a></p></td>
+<td><p>采样量化、CPU数据所有权、队列丢旧、错误和flush生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/file_writers.py">genesis/recorders/file_writers.py</a></p></td>
+<td><p>CSV展开、NPZ全量内存缓冲与cleanup</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/recorder_manager.py">genesis/recorders/recorder_manager.py</a></p></td>
+<td><p>注册/build/reset/stop和自定义recording分派</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/trajectory.py">genesis/recorders/trajectory.py</a></p></td>
+<td><p>数据类别、exact/compressed、分块、末帧、seek/play和头部身份</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/serialization.py">genesis/utils/serialization.py</a></p></td>
+<td><p>source_digest范围、场景包load与来源差异警告</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/tools.py">genesis/utils/tools.py</a></p></td>
+<td><p>FPSTracker主机计时、窗口平均与并行吞吐口径</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="e6">
+<h2>E6 新增阅读入口<a class="headerlink" href="#e6" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="extensions-boundaries.html"><span class="std std-doc">多物理、可微与扩展边界</span></a>继续逐函数复核既有 Simulator、全部 solver、Legacy/SAP/IPC、温度及触觉源文件；新增下表实际引用文件。所有条目仍为固定 Genesis 源码，外部 pyuipc/libuipc、Quadrants、Madrona/Luisa 与 RL 依赖的精确实现和运行资格不由此验收。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/deformable/differentiable_push.py">examples/deformable/differentiable_push.py</a></p></td>
+<td><p>官方 Tool输入→MPM状态损失→backward 的阅读样例；不执行或据此认定梯度正确</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/fem_entity.py">genesis/engine/entities/fem_entity.py</a></p></td>
+<td><p>体/面网格分支、顶点约束资格、输入及状态桥</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/hybrid_entity.py">genesis/engine/entities/hybrid_entity.py</a></p></td>
+<td><p>Rigid+MPM真实组合、构造包装与额外更新的反向缺口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/mpm_entity.py">genesis/engine/entities/mpm_entity.py</a></p></td>
+<td><p>查询状态到adjoint、原生位置/速度/actuation输入及粒子约束</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/tool_entity/tool_entity.py">genesis/engine/entities/tool_entity/tool_entity.py</a></p></td>
+<td><p>规定轨迹、速度/姿态推进及MPM SDF接口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/FEM/base.py">genesis/engine/materials/FEM/base.py</a></p></td>
+<td><p>原生本构接口与零stress/未实现回退</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/FEM/cloth.py">genesis/engine/materials/FEM/cloth.py</a></p></td>
+<td><p>布料参数/docstring与实际IPC消费者的差异</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/FEM/elastic.py">genesis/engine/materials/FEM/elastic.py</a></p></td>
+<td><p>显式stress与隐式energy/gradient/Hessian的不同支持集合</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/FEM/muscle.py">genesis/engine/materials/FEM/muscle.py</a></p></td>
+<td><p>主动应力仅覆盖显式stress函数</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/MPM/base.py">genesis/engine/materials/MPM/base.py</a></p></td>
+<td><p>E/ν到Lamé参数、密度与本构回调</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/MPM/elastic.py">genesis/engine/materials/MPM/elastic.py</a></p></td>
+<td><p>corotation/neohooken与SVD资格</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/MPM/elasto_plastic.py">genesis/engine/materials/MPM/elasto_plastic.py</a></p></td>
+<td><p>屈服/奇异值投影的分段映射</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/MPM/liquid.py">genesis/engine/materials/MPM/liquid.py</a></p></td>
+<td><p>体积投影及viscous分支</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/MPM/muscle.py">genesis/engine/materials/MPM/muscle.py</a></p></td>
+<td><p>方向与actuation主动项</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/MPM/sand.py">genesis/engine/materials/MPM/sand.py</a></p></td>
+<td><p>摩擦角单位与塑性投影</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/MPM/snow.py">genesis/engine/materials/MPM/snow.py</a></p></td>
+<td><p>Jp历史与指数硬化</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/PBD/elastic.py">genesis/engine/materials/PBD/elastic.py</a></p></td>
+<td><p>compliance声明与实际volume kernel的表达式区别</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/SPH/liquid.py">genesis/engine/materials/SPH/liquid.py</a></p></td>
+<td><p>rho/stiffness/exponent与粒子材料参数</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/hybrid.py">genesis/engine/materials/hybrid.py</a></p></td>
+<td><p>原生association回调与默认耦合模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/materials/kinematic.py">genesis/engine/materials/kinematic.py</a></p></td>
+<td><p>ghost material与Rigid继承关系</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/constraint/backward.py">genesis/engine/solvers/rigid/constraint/backward.py</a></p></td>
+<td><p>active-set伴随系统、Newton Cholesky/CG分支与梯度传播</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/grad/creation_ops.py">genesis/grad/creation_ops.py</a></p></td>
+<td><p>gs.tensor/from_torch的detach/device/dtype与clone语义</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/grad/tensor.py">genesis/grad/tensor.py</a></p></td>
+<td><p>Scene身份、detach/sceneless、Torch到Scene backward桥</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/87b7da902a18663fb24993f0148f765efc3a643d/docs/source-map.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2f5337fefb82299f68750049e7f89a6f/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="extensions-boundaries.html"><small>上一篇</small>E6 多物理、可微与扩展边界</a>
+        
+        
+        <a class="next" href="../CONTRIBUTING.html"><small>下一篇</small>贡献与维护 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">genesis-atlas 固定版本源码入口</a><ul>
+<li><a class="reference internal" href="#e1">E1 新增阅读入口</a></li>
+<li><a class="reference internal" href="#e2">E2 新增阅读入口</a></li>
+<li><a class="reference internal" href="#e3">E3 新增阅读入口</a></li>
+<li><a class="reference internal" href="#e4">E4 新增阅读入口</a></li>
+<li><a class="reference internal" href="#e5">E5 新增阅读入口</a></li>
+<li><a class="reference internal" href="#e6">E6 新增阅读入口</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

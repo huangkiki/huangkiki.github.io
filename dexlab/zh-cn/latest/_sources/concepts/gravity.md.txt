@@ -1,0 +1,28 @@
+# 重力
+
+<p class="concept-page-summary">重力是质量在引力场中受到的一般化外力。</p>
+<p class="concept-page-meta">动力学与守恒 · 核心 · 别名：g / 重力加速度</p>
+
+自由落体和支撑检查需要与模型实际重力、单位和时钟一致。
+
+## 看一个具体差别
+
+无地板负例应保留重力驱动自由落体，而不是把缺失支撑改写成零摩擦。
+
+## 容易混淆
+
+- 重力补偿力不是重力本身，也不是接触支撑力。
+
+## 概念关系
+
+- **依赖** · [力](force.md)
+- **相关** · [支撑](support.md)
+- **相关** · [原生读回](readback.md)
+- **相关** · [力](force.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

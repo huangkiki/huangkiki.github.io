@@ -1,0 +1,414 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysicsNeMo: does accurate position prediction get contact events right? · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'physicsnemo-contact-surrogates';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="physicsnemo-contact-surrogates">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/physicsnemo-contact-surrogates.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">Last updated <time datetime="2026-11-26">2026-11-26</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="physicsnemo-does-accurate-position-prediction-get-contact-events-right">
+<h1>PhysicsNeMo: does accurate position prediction get contact events right?<a class="headerlink" href="#physicsnemo-does-accurate-position-prediction-get-contact-events-right" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><p><strong>At a Glance</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Details</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Works Covered</strong></p></td>
+<td><p>1. <em>PhysicsNeMo-Mesh: GPU-Native Meshes and Simulation Cases for Physics AI</em> (NVIDIA, <a class="reference external" href="https://arxiv.org/abs/2610.39072v1">arXiv:2610.39072v1</a>, 2026-10-29)<br>2. Separate official recipe: <a class="reference external" href="https://docs.nvidia.com/physicsnemo/26.11/physicsnemo/examples/structural_mechanics/crash/README.html#deformer-recipes-data-preparation-training-and-evaluation">PhysicsNeMo 26.11 DeFormer Crash Corrector</a> (non-paper evidence, kept distinct)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Pinned Sources</strong></p></td>
+<td><p>Paper baseline <a class="reference external" href="https://github.com/NVIDIA/physicsnemo/tree/a0de974ed18599c10a4ffaecaaa8819cbb29dc30"><code class="docutils literal notranslate"><span class="pre">a0de974</span></code></a> · <code class="docutils literal notranslate"><span class="pre">v2.3.0</span></code> <a class="reference external" href="https://github.com/NVIDIA/physicsnemo/blob/84ffe103a9e228335ca59987ed3674c0c2715195/physicsnemo/mesh/domain_mesh.py"><code class="docutils literal notranslate"><span class="pre">domain_mesh.py</span></code></a> · <a class="reference external" href="https://github.com/NVIDIA/physicsnemo/blob/84ffe103a9e228335ca59987ed3674c0c2715195/physicsnemo/experimental/models/deformer/corrector.py"><code class="docutils literal notranslate"><span class="pre">corrector.py</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Core Problem</strong></p></td>
+<td><p>Conventional physics-AI pipelines pre-bake solver outputs into model-specific flat arrays—creating I/O bottlenecks and stripping out solution-determining boundary conditions and physical field types—while global position RMSE hides local shell penetrations and contact misses.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Core Approach</strong></p></td>
+<td><p>PhysicsNeMo-Mesh stores complete GPU-native simulation cases (<code class="docutils literal notranslate"><span class="pre">Mesh[n,m]</span></code> + <code class="docutils literal notranslate"><span class="pre">DomainMesh</span></code>) and derives model features on demand; DeFormer freezes a deformation backbone and adds a local node-to-facet graph corrector on the predicted shell.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Open-Source Status</strong></p></td>
+<td><p>Library, aerospace, and crash recipes are public; paper benchmark scripts are noted as available upon request from the authors.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DexLab Verdict</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">pilot</span></code> (borrow the data contract and contact-probe diagnostics; do not replace simulators)</strong> — fix missing action conditions and contact-probe blind spots before considering learned correctors.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></blockquote>
+<hr class="docutils" />
+<section id="what-these-two-works-actually-do">
+<h2>1. What These Two Works Actually Do<a class="headerlink" href="#what-these-two-works-actually-do" title="Link to this heading">#</a></h2>
+<p>NVIDIA PhysicsNeMo is a PyTorch toolkit for training <strong>physical surrogate models</strong>—predictors scoped to specific simulation outputs, not a general-purpose physics engine. Below we unpack both the <strong>PhysicsNeMo-Mesh</strong> paper and the separate <strong>DeFormer</strong> crash recipe before connecting them to DexLab.</p>
+<section id="problem-setup-i-o">
+<h3>Problem Setup &amp; I/O<a class="headerlink" href="#problem-setup-i-o" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Pipeline bottleneck</strong>: CFD and structural solvers produce multi-million-element surface or volume meshes. Traditional ML pipelines flatten each run into static, model-specific arrays offline, losing named boundaries and physical tensor types. Switching model architectures requires re-running preprocessing, and whenever two cases share the same geometry under different boundary conditions, a geometry-only surrogate cannot distinguish their solutions.</p></li>
+<li><p><strong>PhysicsNeMo-Mesh I/O</strong>:</p>
+<ul>
+<li><p><strong>Inputs</strong>: raw solver vertex/cell connectivity, fields attached to named boundaries (inlet flow, wall temperature/flux), and global case parameters (reference freestream velocity, Reynolds number).</p></li>
+<li><p><strong>Outputs</strong>: PyTorch/GPU-ready named tensor objects plus on-demand model features (normals, areas, sampled surface points, SDFs) tailored to architectures such as Transolver, GeoTransolver, and GLOBE.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="four-core-modules-of-physicsnemo-mesh">
+<h3>Four Core Modules of PhysicsNeMo-Mesh<a class="headerlink" href="#four-core-modules-of-physicsnemo-mesh" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Unified simplex mesh <code class="docutils literal notranslate"><span class="pre">Mesh[n,m]</span></code> (§2)</strong>: decouples spatial dimension <span class="math notranslate nohighlight">\(m\)</span> from cell simplex dimension <span class="math notranslate nohighlight">\(n\)</span> (each cell has <span class="math notranslate nohighlight">\(n+1\)</span> vertices, so points, edges, triangles, and tetrahedra share uniform rectangular connectivity arrays). Fields attach to points, cells, or the full mesh with trailing shapes <span class="math notranslate nohighlight">\(()\)</span>, <span class="math notranslate nohighlight">\((3,)\)</span>, and <span class="math notranslate nohighlight">\((3,3)\)</span>. Tradeoff: hexahedra must be split into 5–6 tetrahedra (falling back to cell centers or dual graphs loses local geometry).</p></li>
+<li><p><strong>Self-contained case container <code class="docutils literal notranslate"><span class="pre">DomainMesh</span></code> (§3)</strong>: packs domain interior, <strong>named boundaries</strong> with their boundary conditions, and global case metadata into one memory-mapped object. The library validates tensor structure and indexing, but cannot verify physical completeness or unit consistency.</p></li>
+<li><p><strong>Pipeline inversion — on-demand feature derivation (§4–5)</strong>: store the physics-preserving case once, memory-map only needed tensors, and derive normals, curvature, or SDFs on GPU at training time. In the DrivAerML surface recipes, Transolver, GeoTransolver, and GLOBE all pull different inputs from the same <code class="docutils literal notranslate"><span class="pre">DomainMesh</span></code> archive without storing duplicate preprocessed datasets.</p></li>
+<li><p><strong>Physical field types <code class="docutils literal notranslate"><span class="pre">FieldSchema</span></code> and frame transforms (§6)</strong>: tracks tensor rank and parity (scalars, polar vectors, pseudovectors, normals). Rotating a coordinate frame rotates mesh, velocity field, and reference velocity together (preserving angle of attack), whereas rotating only the airfoil changes the physical case. Units are not enforced, and this GLOBE implementation accepts only scalars and polar vectors.</p></li>
+</ol>
+<p><img alt="Figure 2: AirfRANS DomainMesh case structure" src="https://arxiv.org/html/2610.39072v1/domainmesh_case.png" /></p>
+<p><em>Figure 1 (from <a class="reference external" href="https://arxiv.org/html/2610.39072v1#S3.F2">Paper Figure 2</a>): <code class="docutils literal notranslate"><span class="pre">DomainMesh</span></code> keeps the interior domain, named boundaries (airfoil, farfield), and global reference quantities together instead of flattening them into untyped feature columns.</em></p>
+</section>
+<section id="core-mechanism-load-bearing-equation-why-missing-conditions-cap-any-backbone">
+<h3>Core Mechanism &amp; Load-Bearing Equation: Why Missing Conditions Cap Any Backbone<a class="headerlink" href="#core-mechanism-load-bearing-equation-why-missing-conditions-cap-any-backbone" title="Link to this heading">#</a></h3>
+<p>In Appendix B, the authors construct a 2D steady mixed-boundary heat-conduction problem (<span class="math notranslate nohighlight">\(\Delta T = 0\)</span>, prescribed Dirichlet temperature on one wall arc and normal flux on another), decomposing temperature into a nominal harmonic field plus random boundary variation: <span class="math notranslate nohighlight">\(T = u_{\mathrm{nom}} + \sigma u_{\mathrm{var}}\)</span>, with <span class="math notranslate nohighlight">\(\sigma \in \{0, 0.1, 0.25, 0.5, 1, 2\}\)</span>.</p>
+<p>For any predictor <span class="math notranslate nohighlight">\(v(g)\)</span> that observes only geometry and query locations <span class="math notranslate nohighlight">\(g\)</span>, the prediction cannot vary with the random boundary coefficients <span class="math notranslate nohighlight">\(c\)</span>, yielding an irreducible <strong>conditional risk lower bound</strong> (Appendix B.3):</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}[\mathrm{rel}\text{-}L_{2}(v)\mid g]
+\ge R_{\sigma}(g)=\min_{v}\,\mathbb{E}_{c}\!\left[
+\frac{\left\lVert u_{\mathrm{nom}}+\sigma Vc-v\right\rVert_{2}}
+     {\left\lVert u_{\mathrm{nom}}+\sigma Vc\right\rVert_{2}}
+\right]
+\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(g\)</span>: geometry and interior query coordinates;</p></li>
+<li><p><span class="math notranslate nohighlight">\(u_{\mathrm{nom}}\)</span>: nominal harmonic temperature field determined by the baseline wall profile;</p></li>
+<li><p><span class="math notranslate nohighlight">\(V\)</span>: query evaluations of 17 harmonic basis modes (constant plus <span class="math notranslate nohighlight">\(\operatorname{Re}z^k, \operatorname{Im}z^k\)</span> for <span class="math notranslate nohighlight">\(k \le 8\)</span>);</p></li>
+<li><p><span class="math notranslate nohighlight">\(c\)</span>: random boundary coefficients independent of <span class="math notranslate nohighlight">\(g\)</span>, scaled by variation strength <span class="math notranslate nohighlight">\(\sigma\)</span>;</p></li>
+<li><p><strong>Intuition</strong>: like pouring hot water into one mug and cold water into an identical mug while showing the model only the mug shape—no larger backbone can break through the geometric-median error floor fixed by <span class="math notranslate nohighlight">\(\sigma\)</span>.</p></li>
+</ul>
+<p><img alt="Figure 7: Boundary-condition dose response" src="https://arxiv.org/html/2610.39072v1/bc_dose_response.svg" /></p>
+<p><em>Figure 2 (from <a class="reference external" href="https://arxiv.org/html/2610.39072v1#S5.F7">Paper Figure 7</a>): as boundary variation <span class="math notranslate nohighlight">\(\sigma\)</span> grows, all three backbones with geometry-only inputs hug the conditional risk lower bound (86.6% at <span class="math notranslate nohighlight">\(\sigma=1\)</span>); attaching per-boundary conditions cuts error to 5.5–9.4%.</em></p>
+</section>
+<section id="separate-official-recipe-how-the-deformer-local-corrector-works">
+<h3>Separate Official Recipe: How the DeFormer Local Corrector Works<a class="headerlink" href="#separate-official-recipe-how-the-deformer-local-corrector-works" title="Link to this heading">#</a></h3>
+<p>In the NVIDIA 26.11 structural crash recipe, <strong>DeFormer</strong> tackles thin-shell crash deformation in two stages:</p>
+<ol class="arabic simple">
+<li><p><strong>Direct time-queried deformation backbone</strong>: takes the initial vehicle shell, shell thickness, and query time <span class="math notranslate nohighlight">\(t\)</span> to predict deformed nodal coordinates directly (it does <strong>not</strong> roll forward frame by frame and does not produce reliable contact forces).</p></li>
+<li><p><strong>Frozen backbone + local graph corrector</strong>: finds candidate node-to-facet pairs within a search band on the <strong>predicted</strong> deformed shell and applies a graph neural network to predict local position corrections that reduce shell self-crossings. At evaluation time, the Yaris recipe also applies an independent wall clamp.</p></li>
+</ol>
+</section>
+<section id="main-experiments-results-and-built-in-counterexamples">
+<h3>Main Experiments, Results, and Built-in Counterexamples<a class="headerlink" href="#main-experiments-results-and-built-in-counterexamples" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Experiment / Source</p></th>
+<th class="head"><p>Setup &amp; Budget</p></th>
+<th class="head"><p>Key Numbers (Author-Reported)</p></th>
+<th class="head"><p>What This Proves / Counterexample</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Cold-read I/O</strong> (Paper Table 2)</p></td>
+<td><p>Local NVMe, median of 3 cold reads</p></td>
+<td><p>DrivAerML: 388.7 → <strong>4.44 s</strong> (88×); HiLiftAeroML matched fields: 113.7 → <strong>14.23 s</strong> (8×); car boundary only: 5.2 → <strong>0.70 s</strong></p></td>
+<td><p>Memory mapping and selective field loading cut I/O sharply; the 88× headline includes extra fields read by VTK</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GPU geometry ops</strong> (Paper Tables 1/3/4)</p></td>
+<td><p>GB200 vs 72-thread Grace CPU, 17.68M-tri car, best timing</p></td>
+<td><p>Median <strong>198×</strong> across 18 surface ops; <strong>counterexample: field interpolation with cached locators is 0.96×</strong></p></td>
+<td><p>Large standalone geometry ops benefit hugely on GPU, but not every op speeds up</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Online preprocessing overlap</strong> (Paper Table 5)</p></td>
+<td><p>8.8M-tri synthetic mesh across step sizes</p></td>
+<td><p>127 ms step costs <strong>2.1%</strong> throughput; <strong>counterexample: 23 ms step costs 35.1% pipelined</strong> (worse than 28.9% serial)</p></td>
+<td><p>Heavy steps hide preprocessing; <strong>short-step models stall on host-launch contention—do not blindly copy CFD prefetching</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Mixed-BC heat conduction</strong> (Paper Table 6)</p></td>
+<td><p>4,000 train / 200 held-out shapes, 3 backbones × 3 inputs × 6 <span class="math notranslate nohighlight">\(\sigma\)</span> × 8 seeds (432 GB300 runs, fp32 no TF32)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\sigma=1\)</span> median rel-<span class="math notranslate nohighlight">\(L_2\)</span>: geometry-only <strong>86.6%</strong> → 5-D global summary <strong>42.5–45.7%</strong> → per-boundary BCs <strong>5.5–9.4%</strong>; at <span class="math notranslate nohighlight">\(\sigma=2\)</span>, Transolver seed spread widens to <strong>7.9–19.4%</strong></p></td>
+<td><p><strong>Missing boundary inputs dominate error</strong>; report seed spread, not medians alone, under strong variation</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>DeFormer crash corrector</strong> (26.11 recipe)</p></td>
+<td><p>Yaris 20 validation designs, 5 mm vs 15 mm search band</p></td>
+<td><p>Whole-car RMSE: <strong>7.6 → 7.5 mm</strong>; additional crossings <strong>61,930 → 9,091</strong> node-frames at 5 mm (~6.8×) vs <strong>75,342 → 15,111</strong> at 15 mm (~5.0×)</p></td>
+<td><p>Global RMSE barely moves (0.1 mm) despite tens of thousands of penetrations; <strong>a narrow probe misses deep crossings</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="counterexamples-hidden-switches-and-evidence-boundaries">
+<h2>2. Counterexamples, Hidden Switches, and Evidence Boundaries<a class="headerlink" href="#counterexamples-hidden-switches-and-evidence-boundaries" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Storage format does not buy accuracy—and small models hit a throughput reversal</strong>: the 86.6% → 5.5% drop comes from giving the model boundary conditions, not from switching containers. Meanwhile, Table 5 directly shows that at ~23 ms training steps, online GPU preprocessing degrades throughput more than serial execution (35.1% vs 28.9%).</p></li>
+<li><p><strong>Smooth operator differentiability ≠ contact-dynamics gradients</strong>: §5.1 verifies integrated surface-pressure forces via central differences (<span class="math notranslate nohighlight">\(4.0\times 10^{-7}\)</span> relative error), which validates that smooth operator path only—not gradients across contact switching or changing neighborhoods.</p></li>
+<li><p><strong>Three DeFormer limits that matter for manipulation</strong>:</p>
+<ul class="simple">
+<li><p>Direct time queries do not step dynamics forward and do not supply contact forces or friction;</p></li>
+<li><p>The Yaris recipe applies an evaluation-time wall clamp separately from the neural corrector;</p></li>
+<li><p>Widening the search band from 5 mm to 15 mm shrinks the reported reduction from ~6.8× to ~5.0×, proving that <strong>nodes passing far through a thin shell escape narrow candidate matching</strong>—a probe-coverage blind spot. Reference solutions also contain crossings, and node-frames are not independent impact counts.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="what-dexlab-should-borrow-first-minimal-validation-slice">
+<h2>3. What DexLab Should Borrow &amp; First Minimal Validation Slice<a class="headerlink" href="#what-dexlab-should-borrow-first-minimal-validation-slice" title="Link to this heading">#</a></h2>
+<p>In DexLab’s <a class="reference internal" href="contact-response.html"><span class="std std-doc">existing Wuji offline diagnostic</span></a>, constant-velocity prediction achieved <strong>0.018–0.023 mm</strong> 100 ms position RMSE across three qualified-grasp episodes, yet both contact-persistence baselines missed <strong>every</strong> recorded contact-loss window during release or unloading. An object can barely move after one finger unloads. PhysicsNeMo cleanly splits what is missing into <strong>giving the model the right action inputs</strong> and <strong>measuring contact probes together with their blind spots</strong>.</p>
+<ul class="simple">
+<li><p><strong>Adopt directly</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Action-conditioned case contract</strong>: from the same grasp prefix, “keep holding” and “unload index finger” must be distinct inputs. Keep prefix state, last completed observation, action sequence, frame/units/model version strictly separate from future per-finger contact labels; never feed scorer readbacks back into the predictor.</p></li>
+<li><p><strong>Separate contact-load vs geometric-gap diagnostics</strong>: log “finger normal load dropped below threshold” (native contact event) separately from “surfaces separated” (independent geometry check). Zero candidate pairs within a search radius cannot be treated as a measured positive gap.</p></li>
+</ol>
+</li>
+<li><p><strong>Validate after adaptation</strong>:</p>
+<ul>
+<li><p>Only after a simple action-aware baseline is in place, test whether a local contact corrector reduces held-out whole-episode per-finger misses without inventing spurious contact in free space.</p></li>
+</ul>
+</li>
+<li><p><strong>Defer or reject</strong>:</p>
+<ul>
+<li><p>Do not replace native physics engines or independent scorers with PhysicsNeMo surrogates;</p></li>
+<li><p>Do not copy 8.8M-triangle CFD online prefetching into small contact models (contradicted by Table 5 at 23 ms steps);</p></li>
+<li><p>Do not treat a time-queried displacement corrector as a contact-force or friction solver.</p></li>
+</ul>
+</li>
+</ul>
+<section id="first-minimal-falsifiable-slice">
+<h3>First Minimal Falsifiable Slice<a class="headerlink" href="#first-minimal-falsifiable-slice" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Question</strong>: when branching an identical qualified grasp prefix into hold vs index-finger unload, does a simple action-aware baseline catch per-finger contact-loss windows, and does a local corrector add signal beyond repeat variability?</p></li>
+<li><p><strong>Controlled comparison</strong>: once <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/261">#261</a> has compatible inputs and qualified native repeats, split train/held-out by <strong>whole episodes and conditions</strong> (overlapping windows inside one episode are not independent repeats). Keep native simulation and independent scoring, and report event timing error, pose RMSE, probe coverage across search radii, and end-to-end cost together.</p></li>
+<li><p><strong>Pass / stop criteria</strong>: stop and avoid more complex surrogate architectures if the simple action-aware baseline already closes the event-recall gap, or if a local corrector fails to beat repeat variability without raising free-space false positives.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="verifiable-sources-inspection-scope">
+<h2>4. Verifiable Sources &amp; Inspection Scope<a class="headerlink" href="#verifiable-sources-inspection-scope" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Paper: <a class="reference external" href="https://arxiv.org/abs/2610.39072v1">PhysicsNeMo-Mesh (arXiv:2610.39072v1)</a> (full text and Appendices A/B)</p></li>
+<li><p>Pinned code: <a class="reference external" href="https://github.com/NVIDIA/physicsnemo/tree/a0de974ed18599c10a4ffaecaaa8819cbb29dc30">Paper baseline <code class="docutils literal notranslate"><span class="pre">a0de974</span></code></a> · <a class="reference external" href="https://github.com/NVIDIA/physicsnemo/blob/84ffe103a9e228335ca59987ed3674c0c2715195/physicsnemo/mesh/domain_mesh.py"><code class="docutils literal notranslate"><span class="pre">v2.3.0</span> <span class="pre">DomainMesh</span></code></a> · <a class="reference external" href="https://github.com/NVIDIA/physicsnemo/blob/84ffe103a9e228335ca59987ed3674c0c2715195/physicsnemo/experimental/models/deformer/corrector.py"><code class="docutils literal notranslate"><span class="pre">DeFormer</span> <span class="pre">corrector.py</span></code></a></p></li>
+<li><p>Separate crash recipe: <a class="reference external" href="https://docs.nvidia.com/physicsnemo/26.11/physicsnemo/examples/structural_mechanics/crash/README.html#deformer-recipes-data-preparation-training-and-evaluation">PhysicsNeMo 26.11 DeFormer Crash Recipe</a> · <a class="reference external" href="https://docs.nvidia.com/physicsnemo/26.11/physicsnemo/examples/structural_mechanics/crash/README.html#evaluate">Evaluation definition &amp; search limit</a></p></li>
+<li><p>Related discussion: <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/425">DexLab Discussion #425</a></p></li>
+<li><p><strong>Inspection scope (2026-11-26)</strong>: synthesized from arXiv <code class="docutils literal notranslate"><span class="pre">2610.39072v1</span></code>, static review of pinned source commits, the official NVIDIA 26.11 DeFormer recipe, and existing DexLab Wuji offline records. All PhysicsNeMo and DeFormer metrics are author-reported; no NVIDIA operator/crash benchmarks were re-run, and no new DexLab surrogates, solver replacements, or hardware experiments were executed.</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="dexmimicanything-in-hand.html"><small>Previous</small>How does DMA use one controller to turn unfamiliar tools in hand?</a>
+        
+        
+        <a class="next" href="roboagentlab-episode-evidence.html"><small>Next</small>RoboAgentLab: can you trace an agent’s command to the robot’s outcome? <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">PhysicsNeMo: does accurate position prediction get contact events right?</a><ul>
+<li><a class="reference internal" href="#what-these-two-works-actually-do">1. What These Two Works Actually Do</a><ul>
+<li><a class="reference internal" href="#problem-setup-i-o">Problem Setup &amp; I/O</a></li>
+<li><a class="reference internal" href="#four-core-modules-of-physicsnemo-mesh">Four Core Modules of PhysicsNeMo-Mesh</a></li>
+<li><a class="reference internal" href="#core-mechanism-load-bearing-equation-why-missing-conditions-cap-any-backbone">Core Mechanism &amp; Load-Bearing Equation: Why Missing Conditions Cap Any Backbone</a></li>
+<li><a class="reference internal" href="#separate-official-recipe-how-the-deformer-local-corrector-works">Separate Official Recipe: How the DeFormer Local Corrector Works</a></li>
+<li><a class="reference internal" href="#main-experiments-results-and-built-in-counterexamples">Main Experiments, Results, and Built-in Counterexamples</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#counterexamples-hidden-switches-and-evidence-boundaries">2. Counterexamples, Hidden Switches, and Evidence Boundaries</a></li>
+<li><a class="reference internal" href="#what-dexlab-should-borrow-first-minimal-validation-slice">3. What DexLab Should Borrow &amp; First Minimal Validation Slice</a><ul>
+<li><a class="reference internal" href="#first-minimal-falsifiable-slice">First Minimal Falsifiable Slice</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#verifiable-sources-inspection-scope">4. Verifiable Sources &amp; Inspection Scope</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

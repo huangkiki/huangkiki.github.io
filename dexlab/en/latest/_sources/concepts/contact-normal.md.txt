@@ -1,0 +1,31 @@
+# Contact normal
+
+<p class="concept-page-summary">The contact normal defines the geometric positive direction for normal force and separation velocity.</p>
+<p class="concept-page-meta">Contact and constraints · Core · Also: normal</p>
+
+A flipped normal changes force sign, friction plane and torque direction.
+
+## A concrete distinction
+
+Both engines can report positive force while the opposite normal convention means the bodies are still approaching.
+
+## Common confusion
+
+- The same normal_force label does not guarantee the same direction convention.
+
+## Relations
+
+- **Depends on** · [Coordinate frame](coordinate-frame.md)
+- **Related** · [Friction](friction.md)
+- **Related** · [Coordinate frame](coordinate-frame.md)
+- **Related** · [Contact](contact.md)
+- **Related** · [Contact depth](contact-depth.md)
+- **Related** · [Force](force.md)
+- **Related** · [Contact force](contact-force.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab six-engine incline](https://huangkiki.github.io/Dexlab/zh-cn/latest/visual-comparisons.html#incline)
+
+[← Back to concept atlas](index.md)

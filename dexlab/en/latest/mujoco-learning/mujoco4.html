@@ -1,0 +1,252 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn MuJoCo through stepping, contact and control, explore version 4, and connect concepts to simulation diagnosis.">
+  <title>MuJoCo 4: which problems do the changes address? · DexLab</title>
+  <link rel="stylesheet" href="../_static/simulation-learning.css">
+  <link rel="stylesheet" href="../_static/site-chrome.css">
+  <script src="../_static/simulation-learning.js" defer></script>
+  <script src="../_static/documentation_options.js"></script>
+  <script src="../_static/doctools.js"></script>
+  <script src="../_static/sphinx_highlight.js"></script>
+  <script src="../_static/translations.js"></script>
+  <link rel="stylesheet" href="../_static/site-search.css">
+<script src="../_static/language_data.js"></script>
+<script src="../_static/searchtools.js"></script>
+<script src="../_static/site-search.js"></script>
+</head>
+<body data-lesson="mujoco-learning/mujoco4">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../dexterous-hand-simulation.html">Guide</a>
+  <a href="../concepts/index.html">Concepts</a>
+  <a href="../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../distillation.html">All distillations</a></li>
+          
+          <li><a href="../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="contact.html">Contact, friction and solving</a></li>
+            <li><a href="../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../about.html">Project and architecture</a></li>
+            <li><a href="../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../zh-cn/latest/mujoco-learning/mujoco4.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout">
+    <aside class="lesson-rail">
+      <details class="chapter-menu" open>
+        <summary>MuJoCo learning route</summary>
+        <div class="progress-info" data-enhanced hidden><span id="read-count" aria-live="polite"></span><progress id="read-progress" max="7" value="0" aria-label="Reading progress"></progress></div>
+        <nav aria-label="Course contents"><ol>
+          
+          <li><a href="../learning.html" data-lesson-link="learning"><span class="lesson-number">1</span><span>Start with a question<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="step.html" data-lesson-link="mujoco-learning/step"><span class="lesson-number">2</span><span>One step, several clocks<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="contact.html" data-lesson-link="mujoco-learning/contact"><span class="lesson-number">3</span><span>Contact, friction and solving<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="#" data-lesson-link="mujoco-learning/mujoco4" aria-current="page"><span class="lesson-number">4</span><span>Understand MuJoCo 4<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="sleeping.html" data-lesson-link="mujoco-learning/sleeping"><span class="lesson-number">5</span><span>Native island sleeping (bilingual)<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="performance.html" data-lesson-link="mujoco-learning/performance"><span class="lesson-number">6</span><span>Performance and execution<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="diagnosis.html" data-lesson-link="mujoco-learning/diagnosis"><span class="lesson-number">7</span><span>From failure to improvement<small class="read-state" hidden>Read</small></span></a></li>
+          
+        </ol></nav>
+        <a class="resume-link" id="resume-learning" hidden></a>
+        <div class="rail-links"><a href="../learn/mujoco/docs/curriculum.html">MuJoCo detailed courses</a><a href="../learning.html#all-courses">All engines and foundations</a></div>
+      </details>
+    </aside>
+    <main id="main-content" role="main" class="lesson-article">
+      <div class="reading-controls" data-enhanced hidden><button type="button" id="detail-mode" aria-pressed="false">Expand explanations</button><span>Lesson 4 / 7 </span></div>
+      <section class="tex2jax_ignore mathjax_ignore" id="mujoco-4-which-problems-do-the-changes-address">
+<h1>MuJoCo 4: which problems do the changes address?<a class="headerlink" href="#mujoco-4-which-problems-do-the-changes-address" title="Link to this heading">#</a></h1>
+<p><strong>Ask what the current model lacks before choosing a new capability.</strong> This lesson follows official releases, checked on 2026-11-13. The current stable release is <a class="reference external" href="https://github.com/google-deepmind/mujoco/releases/tag/4.0.1">4.0.1</a>. These are upstream capabilities, not a validated DexLab or MATRiX migration.</p>
+<section id="fast-objects-can-cross-thin-obstacles">
+<h2>Fast objects can cross thin obstacles<a class="headerlink" href="#fast-objects-can-cross-thin-obstacles" title="Link to this heading">#</a></h2>
+<p>Version 4.0.0 adds <strong>speculative contacts</strong> for fast convex geoms that could cross a thin obstacle within one step. Compare motion per step with obstacle size before studying candidate contacts and conservative advancement.</p>
+<p>Distinguish missed detection, contact response, numerical convergence and time discretization. The feature does not establish non-penetration for every model and timestep. <a class="reference external" href="https://mujoco.readthedocs.io/en/4.0.0/computation/speculative.html">Official mechanism and scope</a></p>
+<details class="explanation"><summary>A scale check you can do by hand</summary>
+<p>At a constant 1 m/s and a 20 ms step, an object travels 20 mm. Against a 2 mm obstacle, checking positions only at step endpoints can miss a crossing. This illustrates a sampling problem; it is not a reproduction or measurement of MuJoCo's collision algorithm.</p>
+<p>A concrete evaluation would compare the feature on and off under matched geometry, initial state and inputs, retaining native contacts and trajectories. Examine the resulting contact response as well as penetration.</p>
+</details>
+</section>
+<section id="materials-can-remember-deformation">
+<h2>Materials can remember deformation<a class="headerlink" href="#materials-can-remember-deformation" title="Link to this heading">#</a></h2>
+<p>Version 4.0.0 adds elasto-plasticity to joint/tendon springs and 2D/3D flexes. Plastic state lives in <code class="docutils literal notranslate"><span class="pre">mjData.plastic</span></code>, identified by <code class="docutils literal notranslate"><span class="pre">mjSTATE_PLASTIC</span></code>. Residual deformation after unloading therefore involves internal material state, not only positions and velocities. <a class="reference external" href="https://mujoco.readthedocs.io/en/4.0.0/changelog.html#version-4-0-0-november-6-2026">4.0.0 changelog</a></p>
+<p>For recovery and persistent tasks, identify exactly which states are saved and reset. Supporting plasticity does not calibrate a model to a real material.</p>
+</section>
+<section id="inspect-simulation-beyond-its-appearance">
+<h2>Inspect simulation beyond its appearance<a class="headerlink" href="#inspect-simulation-beyond-its-appearance" title="Link to this heading">#</a></h2>
+<p>In MuJoCo 4, <strong>Studio</strong> leaves experimental status, bringing Filament rendering, composable inspection tools and browser viewing. Python distributions separate <code class="docutils literal notranslate"><span class="pre">mujoco-core</span></code> and <code class="docutils literal notranslate"><span class="pre">mujoco-studio</span></code>; <code class="docutils literal notranslate"><span class="pre">mujoco</span></code> installs both by default. Explore the <a class="reference external" href="https://mujoco.org/">official browser demos</a> or <a class="reference external" href="https://live.mujoco.org/">online viewer</a> without installing an environment for this lesson. <a class="reference external" href="https://github.com/google-deepmind/mujoco/discussions/3773">Official announcement</a></p>
+<p>Inspection tools help reveal state. Rendering quality alone does not validate contact physics or control.</p>
+</section>
+<section id="separate-the-4-0-delta-from-the-3-x-journey">
+<h2>Separate the 4.0 delta from the 3.x journey<a class="headerlink" href="#separate-the-4-0-delta-from-the-3-x-journey" title="Link to this heading">#</a></h2>
+<p>The new <code class="docutils literal notranslate"><span class="pre">mujoco.batch</span></code> API arrived in <strong>3.17.0</strong>. MJX, MuJoCo Warp, multi-point contacts and <a class="reference internal" href="sleeping.html"><span class="std std-doc">native island sleeping (introduced in 3.4.0; bilingual reader)</span></a> also have their own 3.x histories. A “3.0 to 4.0” overview does not mean every capability debuted in 4.0.0. The <a class="reference internal" href="performance.html"><span class="std std-doc">performance lesson</span></a> separates batch throughput from single-instance latency. <a class="reference external" href="https://mujoco.readthedocs.io/en/4.0.0/changelog.html">Per-release changelog</a></p>
+<details class="explanation"><summary>Compatibility changes worth reading before migration</summary>
+<p>Python 3.10 is no longer supported. Upgrading the old monolithic package involves moved files; follow official installation instructions. Flexcomp replaces the old composite/cable path, and Studio import paths changed. Version 4.0.0 also corrected RK4 orientation integration for ball/free joints and changed tendon sidesite semantics, potentially changing existing trajectories.</p>
+<p>Version 4.0.1 fixes a sparse Cholesky defect introduced in 4.0.0. With sparse constraint Jacobians, it could give Newton an incorrect Hessian factor, affecting accelerations and convergence. This is a specific implementation-path fix, not evidence that Newton methods are generally unreliable.</p>
+<p>Source: the <a href="https://github.com/google-deepmind/mujoco/blob/4.0.1/doc/changelog.rst">official changelog pinned to 4.0.1</a>. This lesson performs no upgrade; historical experiments retain their frozen version.</p>
+</details>
+</section>
+<section id="self-check-choose-the-problem-first">
+<h2>Self-check: choose the problem first<a class="headerlink" href="#self-check-choose-the-problem-first" title="Link to this heading">#</a></h2>
+<details><summary>If the current problem is delayed control messages, should speculative contacts be the first change?</summary><p>There is no direct basis for that choice. Measure message timing, control updates and physics steps first. Speculative contacts becomes relevant when evidence points to within-step crossings or its corresponding collision mechanism. Connect a new feature to the actual bottleneck.</p></details>
+<p>Read more: <a class="reference internal" href="sleeping.html"><span class="std std-doc">Native island sleeping (bilingual reader)</span></a> · <a class="reference internal" href="../learn/mujoco/docs/versions.html"><span class="std std-doc">Version and evidence baseline</span></a> · <a class="reference internal" href="../learn/mujoco/docs/flex-and-elasticity.html"><span class="std std-doc">Flex and elasticity</span></a> · <a class="reference internal" href="../learn/mujoco/docs/recording-and-replay.html"><span class="std std-doc">Recording and replay</span></a></p>
+</section>
+</section>
+
+      <div class="completion" data-enhanced hidden>
+        <button type="button" id="mark-read" aria-pressed="false">Mark as read</button>
+        <p id="save-status" role="status">Progress stays in this browser. You can unmark a lesson.</p>
+      </div>
+      <nav class="lesson-pagination" aria-label="Adjacent lessons">
+      <a href="contact.html"><small>Previous</small>Contact, friction and solving</a>
+      <a class="next" href="sleeping.html"><small>Next</small>Native island sleeping (bilingual) <span aria-hidden="true">→</span></a>
+      </nav>
+      <footer class="lesson-footer"><a href="https://rl-robotics.github.io/#/learn/intro">Learning interaction reference: RL × Robotics</a><p>Detailed courses retain their original version and evidence limits. Version 4 updates have separate sources.</p></footer>
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">MuJoCo 4: which problems do the changes address?</a><ul>
+<li><a class="reference internal" href="#fast-objects-can-cross-thin-obstacles">Fast objects can cross thin obstacles</a></li>
+<li><a class="reference internal" href="#materials-can-remember-deformation">Materials can remember deformation</a></li>
+<li><a class="reference internal" href="#inspect-simulation-beyond-its-appearance">Inspect simulation beyond its appearance</a></li>
+<li><a class="reference internal" href="#separate-the-4-0-delta-from-the-3-x-journey">Separate the 4.0 delta from the 3.x journey</a></li>
+<li><a class="reference internal" href="#self-check-choose-the-problem-first">Self-check: choose the problem first</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../index.html#experiments">Findings</a>
+        <a href="../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

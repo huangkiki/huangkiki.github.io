@@ -1,0 +1,347 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>先学 Physics-Based Simulation，再读引擎配置 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/sim/docs/physics-based-simulation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/sim/docs/physics-based-simulation">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/sim/docs/physics-based-simulation.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="physics-based-simulation">
+<h1>先学 Physics-Based Simulation，再读引擎配置<a class="headerlink" href="#physics-based-simulation" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="../README.html"><span class="std std-doc">Sim Learning contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p><a class="reference internal" href="../README.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="solver-guide/README.html"><span class="std std-doc">Solver 教程</span></a> · <a class="reference internal" href="learning-paths.html"><span class="std std-doc">引擎双路线</span></a></p>
+<p>本系列以 <strong><a class="reference external" href="https://phys-sim-book.github.io/">Physics-Based Simulation</a></strong> 作为物理仿真先修主线。这是 Chenfanfu Jiang、Minchen Li 等人合著的开放在线教材；<a class="reference external" href="https://www.math.ucla.edu/~cffjiang/index.html">Jiang 的个人主页</a>直接链接此书，完整作者名单见<a class="reference external" href="https://phys-sim-book.github.io/">前言</a>。2026-10-14 核对时，在线前言标注版本 1.0.3（2026/3）。</p>
+<p>面向已有 VLA、WAM、RL 经验的工程师与硕博，建议先建立“状态和方程怎样变成计算”的理解，再进入 solver 名称和引擎参数。<strong>本页提供中文学习路线、原创自测与课程衔接；正文阅读使用原书。</strong> 书中的优化式固体仿真与 IPC 是重要主线，六引擎仍需按各自模型和源码解释。</p>
+<section id="id1">
+<h2>第一轮：先把一步仿真读懂<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>按书中前四章顺序阅读；每次读完一个环节，再用本系列样章检查能否解释机器人场景。无需先安装六个引擎。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>顺序</p></th>
+<th class="head"><p>原书入口</p></th>
+<th class="head"><p>阅读时抓住的问题</p></th>
+<th class="head"><p>本系列衔接</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><a class="reference external" href="https://phys-sim-book.github.io/simulation-with-optimization/discrete-space-and-time/discrete_space_time.html">第 1 章：空间与时间的离散化</a></p></td>
+<td><p>几何、位置和速度怎样表示？连续运动如何变成一次更新？显式和隐式的未知量在哪里？</p></td>
+<td><p><a class="reference internal" href="solver-guide/01-simulation-step.html"><span class="std std-doc">仿真一步</span></a>，再看引擎 A1/A2、B0/B1/B4</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><a class="reference external" href="https://phys-sim-book.github.io/simulation-with-optimization/optimization-framework/opt_framework.html">第 2 章：优化框架</a></p></td>
+<td><p>惯性、势能、边界与接触怎样进入所研究的离散问题？目标函数的变量是什么？</p></td>
+<td><p>标注模型、离散化和求解方法各自负责什么</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><a class="reference external" href="https://phys-sim-book.github.io/simulation-with-optimization/projected-newton/projected_Newton.html">第 3 章：Projected Newton</a></p></td>
+<td><p>为什么不能只写一个 Newton 更新式？局部矩阵和线搜索分别处理什么问题？</p></td>
+<td><p><a class="reference internal" href="solver-guide/05-nonlinear-and-linear.html"><span class="std std-doc">外层非线性与内层线性</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><a class="reference external" href="https://phys-sim-book.github.io/simulation-with-optimization/case-study-2d-mass-spring/2d_mass_spring.html">第 4 章：二维质点弹簧</a></p></td>
+<td><p>沿一个小模型追踪能量、梯度、矩阵、状态写回与显示</p></td>
+<td><p>阅读官方实现；画出一步的数据流</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>碰到线性系统不熟时，按需穿插<a class="reference external" href="https://phys-sim-book.github.io/special-topics/linear-system/linear_sys.html">第 37 章</a>，再返回第 3–4 章。这里把它作为数学补充，是本系列为机器人学习读者安排的顺序；原书目录仍保留它在 Special Topics 中的位置。</p>
+<p>本阶段的交付是可解释的方程、源码调用链和纸面算例。原书提供 CPU Python 与 GPU 实现入口，但本轮不把下载、阅读或语法检查记录为运行成功。运行教程示例和各引擎原生验收留在后续执行阶段。</p>
+</section>
+<section id="id2">
+<h2>第二轮：接触与摩擦<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>沿原书第 5–11 章的边界处理顺序阅读，重点串起：约束边界 → <a class="reference external" href="https://phys-sim-book.github.io/boundary-treatments/distance-barrier-for-nonpenetration/dist_barrier.html">距离屏障（第 7 章）</a> → <a class="reference external" href="https://phys-sim-book.github.io/boundary-treatments/filter-line-search/filter_line_search.html">过滤线搜索与 CCD（第 8 章）</a> → <a class="reference external" href="https://phys-sim-book.github.io/boundary-treatments/frictional-contact/friction.html">摩擦（第 9 章）</a> → <a class="reference external" href="https://phys-sim-book.github.io/boundary-treatments/case-study-square-on-slope/square_on_slope.html">斜面案例（第 10 章）</a>。第 5–6 章和第 11 章的入口在<a class="reference external" href="https://phys-sim-book.github.io/toc.html">原书完整目录</a>。</p>
+<p>每读完一节，写下四件事：要约束的物理量、采用的近似、影响近似的参数、怎样观察误差。然后回到<a class="reference internal" href="foundations.html#a4-b2-b3"><span class="std std-ref">共同基础第 5 节</span></a>，辨认 Coulomb 摩擦、摩擦锥、接触柔顺和数值正则化的角色。</p>
+<p>原书斜面案例提供阅读和分析线索；<a class="reference internal" href="dexlab.html"><span class="std std-doc">DexLab</span></a>有自己的版本、模型与实验协议。两个案例的几何、材料、驱动、采样和验收条件没有对齐之前，不能合成一组比较或把书中演示当作 DexLab 的复现证据。</p>
+</section>
+<section id="id3">
+<h2>第三轮：按研究对象深入<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>前两轮完成后可选择一条专题线；需要连续介质背景时，先补齐对应前置章节。下表是本系列的阅读安排，不是原书对六引擎的支持矩阵。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>研究对象</p></th>
+<th class="head"><p>原书章节</p></th>
+<th class="head"><p>进入引擎课程前的自查</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>弹性体与有限元</p></td>
+<td><p>12–15 超弹性 → 16–18 控制方程 → 19–24 有限元及接触；从<a class="reference external" href="https://phys-sim-book.github.io/hyperelasticity/kinematics-theory/kinematics.html">运动学</a>开始</p></td>
+<td><p>能区分变形、材料本构、空间离散和非线性求解吗？</p></td>
+</tr>
+<tr class="row-odd"><td><p>刚体与降阶</p></td>
+<td><p>补足所需弹性/离散背景后读<a class="reference external" href="https://phys-sim-book.github.io/spatial-reductions/rigid-body-simulation/rigid_body_sim.html">25 刚体与仿射体</a> → 26 模态降阶</p></td>
+<td><p>减少的是哪类自由度？与机器人关节坐标有什么不同？</p></td>
+</tr>
+<tr class="row-even"><td><p>大变形、塑性与粒子网格</p></td>
+<td><p>补足材料与离散背景后读<a class="reference external" href="https://phys-sim-book.github.io/material-point-method/spatial-and-temporal-discretization/mpm_disc.html">27–31 MPM</a></p></td>
+<td><p>能画出粒子到网格、网格更新、回传的阶段，以及材料历史的归属吗？</p></td>
+</tr>
+<tr class="row-odd"><td><p>布料与位置约束</p></td>
+<td><p><a class="reference external" href="https://phys-sim-book.github.io/position-based-simulations/position-based-dynamics-pbd/position_based_dynamics.html">32 PBD/XPBD</a> → 33 布料 → 34 网格 → 35 流体 → 36 其他约束</p></td>
+<td><p>能区分预测位置、约束投影、柔顺参数和迭代预算吗？</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>随后进入<a class="reference internal" href="learning-paths.html"><span class="std std-doc">六引擎原生课程</span></a>：本书帮助形成问题和数学语言，各引擎仓回答具体字段、默认值、分派和版本限制，Robot Learning 负责环境与策略训练流程。</p>
+</section>
+<section id="solver">
+<h2>从书到 solver 表，需要保留的差异<a class="headerlink" href="#solver" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>书中建立的概念</p></th>
+<th class="head"><p>读 DexLab 配置表时继续核对</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>非线性优化与 Newton 局部步</p></td>
+<td><p>MuJoCo 的 Newton/非线性 CG 与 SuperDex 的外层/内层并不解同一个问题；Newton Physics 还是项目名称</p></td>
+</tr>
+<tr class="row-odd"><td><p>线性系统与 CG</p></td>
+<td><p>线性 CG 的矩阵假设、非线性 CG 的目标与线搜索分别是什么</p></td>
+</tr>
+<tr class="row-even"><td><p>IPC、距离屏障与摩擦近似</p></td>
+<td><p>原书公式不直接替代 Signorini、MuJoCo 接触模型、Drake hydroelastic 或 PhysX patch friction</p></td>
+</tr>
+<tr class="row-odd"><td><p>PBD/XPBD、MPM、有限元</p></td>
+<td><p>这些方法对应的状态、材料和耦合路径；不是只凭名称就可互换的刚体 solver</p></td>
+</tr>
+<tr class="row-even"><td><p>一份可阅读的 CPU/GPU 实现</p></td>
+<td><p>算法、实现后端、精度、有效配置、实际运行与物理资格各有哪些证据</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>原书没有承担本系列全部专有枚举的说明；BFGS/SR1、TGS、SAP、Kamino/DVI/PADMM、CUDA 变体等继续由<a class="reference internal" href="solver-guide/README.html"><span class="std std-doc">Solver 教程</span></a>与固定引擎源码补齐。<a class="reference internal" href="solver-guide/source-versions.html"><span class="std std-doc">版本对照</span></a>保留教材版本、课程源码与 DexLab 历史运行身份的区别。</p>
+</section>
+<section id="id4">
+<h2>学完前两轮，用五个问题自测<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>以下问题和答案是本系列原创的阅读检查，不是原书习题答案。</p>
+<ol class="arabic simple">
+<li><p><strong>步长减半、每步迭代上限翻倍，是否表示相同计算量？</strong> 不表示；物理时间覆盖、每轮工作和提前停止都要分别计算。先说明控制周期内执行多少物理步。</p></li>
+<li><p><strong>Newton 外层调用线性 CG，为什么不是二选一？</strong> 外层更新非线性状态，内层近似求局部方向；线性系统小残差不等于更新后的非线性问题已经收敛。</p></li>
+<li><p><strong>两个时刻的物体都未穿透，能否排除中间穿过障碍？</strong> 不能；端点检查没有覆盖其间轨迹，需分析所用轨迹和连续碰撞检测条件。</p></li>
+<li><p><strong>摩擦系数相同，两个引擎的接触响应就等价吗？</strong> 不能；还须对齐法向模型、摩擦近似、参数单位、几何和时间离散，并取得相应响应证据。</p></li>
+<li><p><strong>读懂书中 MPM 或 XPBD，能否直接确认某引擎某版本的选项可用？</strong> 不能；还需查原生材料/对象支持、配置限制、实际分支和运行记录。</p></li>
+</ol>
+<p>能解释答案后进入 solver 配置解读；若只能记住名称，返回对应原书章节补齐推导。实践阶段另记录运行环境与结果，本轮仍是来源核对和静态学习。</p>
+</section>
+<section id="id5">
+<h2>来源版本与许可<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>本次路线根据 2026-10-14 读到的<a class="reference external" href="https://phys-sim-book.github.io/toc.html">在线目录</a>和官方 Markdown 仓库建立。固定源码为 <a class="reference external" href="https://github.com/phys-sim-book/mdbook-src/tree/18c637eb6a7016814ac2a04e98798be0ed9b82b1"><code class="docutils literal notranslate"><span class="pre">18c637eb6a7016814ac2a04e98798be0ed9b82b1</span></code></a>，<a class="reference external" href="https://github.com/phys-sim-book/mdbook-src/blob/18c637eb6a7016814ac2a04e98798be0ed9b82b1/src/SUMMARY.md">SUMMARY.md</a>用于追溯章节映射；在线书可能继续更新。核对范围与 Git blob 见<a class="reference external" href="https://github.com/huangkiki/sim-learning/blob/3946909f95067b95756ae53f364c372aaa44639e/docs/physics-based-simulation-sources.json">来源记录</a>。</p>
+<p>原书许可证为 <a class="reference external" href="https://github.com/phys-sim-book/mdbook-src/blob/18c637eb6a7016814ac2a04e98798be0ed9b82b1/LICENSE">CC BY-NC-SA 4.0</a>。本仓提供链接、独立学习安排和原创衔接材料；原书正文、图像及其许可保留在上游，不随本仓 Apache-2.0 改授许可。未复制整书，也未将本系列标为官方课程。详见<a class="reference internal" href="../THIRD_PARTY.html"><span class="std std-doc">来源与许可</span></a>。</p>
+</section>
+<section id="english-reading-guide">
+<h2>English reading guide<a class="headerlink" href="#english-reading-guide" title="Link to this heading">#</a></h2>
+<p>Start with <em>Physics-Based Simulation</em>, coauthored by Chenfanfu Jiang, Minchen Li and colleagues. Read chapters 1–4, using chapter 37 when linear algebra needs reinforcement, then chapters 5–11 on boundaries and frictional contact. Continue with elasticity/FEM, rigid and reduced models, MPM or PBD according to your research problem. This is Sim Learning’s independent study route, with original checkpoints and links to native engine lessons. The book’s optimization/IPC formulation does not define every engine’s contact model. Reading and static checks remain distinct from execution and qualification.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-learning/blob/3946909f95067b95756ae53f364c372aaa44639e/docs/physics-based-simulation.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/bb5273d40b61249994e896896bed46b6/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="../README.en.html"><small>Previous</small>Sim Learning</a>
+        
+        
+        <a class="next" href="solver-guide/README.html"><small>Next</small>读懂物理引擎、接触与 Solver <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">先学 Physics-Based Simulation，再读引擎配置</a><ul>
+<li><a class="reference internal" href="#id1">第一轮：先把一步仿真读懂</a></li>
+<li><a class="reference internal" href="#id2">第二轮：接触与摩擦</a></li>
+<li><a class="reference internal" href="#id3">第三轮：按研究对象深入</a></li>
+<li><a class="reference internal" href="#solver">从书到 solver 表，需要保留的差异</a></li>
+<li><a class="reference internal" href="#id4">学完前两轮，用五个问题自测</a></li>
+<li><a class="reference internal" href="#id5">来源版本与许可</a></li>
+<li><a class="reference internal" href="#english-reading-guide">English reading guide</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,404 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物理 caption 怎样进入 DexLab：先评参考覆盖，再查视频事实 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'physcapbench';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="physcapbench">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/physcapbench.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-11-18">2026-11-18</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="caption-dexlab">
+<h1>物理 caption 怎样进入 DexLab：先评参考覆盖，再查视频事实<a class="headerlink" href="#caption-dexlab" title="链接到此标题。">#</a></h1>
+<blockquote>
+<div><p><strong>一页速览</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>维度</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>涉及工作</strong></p></td>
+<td><p><em>PhysCapBench: A Cross-Domain Benchmark for Physically Grounded Video Captioning</em>（智源研究院 / 北大 / 北航 / 清华 / Physis，<a class="reference external" href="https://arxiv.org/abs/2611.16424v2">arXiv:2611.16424v2</a>，2026-11-16；注：与 Physis-Lang 同名基准不同，引用须带 arXiv ID）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>固定源码与数据</strong></p></td>
+<td><p>评测仓库 <a class="reference external" href="https://github.com/hfwang2001/PhysCapBench/tree/0858c694f6aa2fae247c5fc907fb60488f27c4b7"><code class="docutils literal notranslate"><span class="pre">hfwang2001/PhysCapBench&#64;0858c69</span></code></a>（MIT） · 数据集 <a class="reference external" href="https://huggingface.co/datasets/hfwang01/PhysCapBench/tree/4b1872201558c6fb5e231f5be2b843ed16b2e105"><code class="docutils literal notranslate"><span class="pre">HF&#64;4b18722</span></code></a> · <a class="reference external" href="https://hfwang2001.github.io/physcapbench-site/">项目主页</a></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>核心问题</strong></p></td>
+<td><p>普通视频 caption 指标偏重宽泛语义描述，漏掉了决定物理过程的关键信息（谁施力、何时建立/断开接触、状态如何变化、触发因果与先后顺序），导致无法诊断视频生成或策略指令到底缺哪一层物理事实。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>核心做法</strong></p></td>
+<td><p>构建覆盖三域共 1,500 段视频的结构化物理事件参考库，在<strong>候选出现之前先冻结七个维度的可评估性</strong>，再由固定文本裁判比对候选 caption 与结构化 Gold 参考打分。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>开源现状</strong></p></td>
+<td><p>评测代码（MIT）、1,500 条标注与视频（注：视频许可证按上游分裂，EgoDex 子集为 CC BY-NC-ND）已公开；<strong>下游视频重建与策略微调训练脚本及 checkpoint 未公开</strong>。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>对 DexLab 判决</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">pilot</span></code>（借鉴“事件链结构化记录 + 候选前冻结适用性”评测契约，降级其“视频事实认证”含义）</strong> — 现行裁判只做文本-参考覆盖比对、不核查未入 Gold 的编造细节，不可直接作 reward 或物理真值。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></blockquote>
+<hr class="docutils" />
+<section id="id1">
+<h2>一、这篇工作具体做了什么？<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>PhysCapBench 瞄准的是“听起来对、但物理过程全漏了”的描述缺口——例如视频中左手按住书页、右手施加力矩翻页并保持接触直到页面落到左侧，普通 caption 只写“一个人翻书”不算错，却丢失了角色分工、运动方向、接触维持与因果链。论文试图把这类过程写成<strong>可追溯的结构化物理参考</strong>，并检验细粒度物理描述是否能帮助下游世界模型重建与机器人策略训练。</p>
+<section id="id2">
+<h3>1. 问题设定与输入 / 输出<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>输入</strong>：单视角或多同步视角视频 <span class="math notranslate nohighlight">\(v\)</span>，以及待评估的自由文本候选描述 <span class="math notranslate nohighlight">\(c\)</span>。</p></li>
+<li><p><strong>核心边界（决定整个评测的真实含义）</strong>：评测器<strong>并不直接把候选 <span class="math notranslate nohighlight">\(c\)</span> 与视频 <span class="math notranslate nohighlight">\(v\)</span> 对照核验</strong>，而是拿 <span class="math notranslate nohighlight">\(c\)</span> 去和人工核验的结构化 Gold 参考 <span class="math notranslate nohighlight">\(r\)</span> 比对七个维度的语义一致性与覆盖度（caption-to-reference，而非 caption-to-video）。</p></li>
+<li><p><strong>数据规模（三域均衡，共 1,500 段 / 9.16 小时）</strong>：</p>
+<ul>
+<li><p><strong>第三人称物理场景（500 段，2.125 h）</strong>：单视角 RGB，覆盖流体（32.2%）、重力支撑（16.0%）、颗粒（13.0%）、旋转摩擦（12.0%）等 8 类物理现象与 16 类场景；</p></li>
+<li><p><strong>第一视角人类操作（500 段，2.212 h）</strong>：取自 Apple EgoDex，单视角 RGB + 手部姿态追踪线索，覆盖 118 项任务、15 个场景组；</p></li>
+<li><p><strong>手持夹爪多视角演示（500 段，4.821 h）</strong>：取自腾讯 <code class="docutils literal notranslate"><span class="pre">Hy-Embodied-0.5-VLA-Data</span></code>，左腕/高视角/右腕三视角同步（30 fps，各 424×240）配夹爪轨迹线索。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h3>2. 系统流水线与四个核心模块<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>证据约束的结构化物理表示（Tables 7–9）</strong>：每条参考记录不只是几句长文本，而是按 schema 保存实体初始/终态、事件时间区间（<code class="docutils literal notranslate"><span class="pre">frame_span</span></code>/<code class="docutils literal notranslate"><span class="pre">time_span</span></code>）、参与者/工具/目标、运动方向与参照物、接触关系、状态转移、物理机制语句、时序关系、<strong>证据帧/witness 指针</strong>、修订历史与 SHA-256 数据哈希。</p></li>
+<li><p><strong>七维物理评测体系（Table 1）</strong>：把过程拆成 <strong>事件覆盖、对象与角色、动作与运动、接触与交互、状态与结果、物理机制与因果、时间顺序</strong> 七个维度（每维 0–100 分，5 档 rubric），让“事件说对但因果写反”或“漏掉释放阶段”可以被独立定位。</p></li>
+<li><p><strong>域自适应辅助线索与标注流程（§3、Figure 3）</strong>：第三人称从 RGB 提取实体与状态；第一视角用 EgoDex 手部速度选运动峰值帧，并用 HOI-DETR 提供手—物交互候选线索；手持夹爪用高视角定全局事件、双腕视角补接触细节、轨迹位姿/开合定边界。VLM 起草后由 7 名标注员交叉核验与结构校验。</p></li>
+<li><p><strong>候选盲态适用性冻结 + 两阶段裁判</strong>：阶段 1 在<strong>未见到任何候选模型输出</strong>的前提下，仅凭 Gold 参考判断每个维度是否有充分证据可评并冻结版本哈希；阶段 2 固定使用 Doubao Seed 2.1 Pro（<code class="docutils literal notranslate"><span class="pre">temperature=0</span></code>、关闭 thinking）读取候选、Gold 与冻结证据逐维打分。</p></li>
+</ol>
+<p><img alt="Figure 1: PhysCapBench 三域数据、七维评测与下游应用总览" src="https://arxiv.org/html/2611.16424v2/physcapbench_overview_20261109.png" /></p>
+<p><em>图 1（原论文 <a class="reference external" href="https://arxiv.org/html/2611.16424v2#S1.F1">Figure 1</a>）：跨第三人称、自我中心与多视角手持夹爪三域的结构化物理标注、七维参考覆盖评测，以及面向视频重建与策略指令增强的两类下游验证。</em></p>
+</section>
+<section id="id4">
+<h3>3. 核心机制与关键公式<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h3>
+<p>论文核心聚合定义与第一视角运动关键帧筛选由下面两组公式刻画（§3–4、式 1–5）：</p>
+<div class="math notranslate nohighlight">
+\[
+S(c, r) = \frac{1}{|D(r)|} \sum_{d \in D(r)} s_d(c, r)
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+v_t = f \left\lVert p_t - p_{t-1} \right\rVert_2, \qquad
+\omega_t = f \arccos\!\left(\operatorname{clip}\!\left(\frac{\operatorname{tr}(R_{t-1}^{\top} R_t) - 1}{2},\, -1,\, 1\right)\right), \qquad
+m_t = v_t + 0.05\,\omega_t, \qquad
+F = \operatorname{UniqueSort}(U \cup P)
+\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(D(r)\)</span>：在候选盲态下被冻结为“参考证据充分”的适用维度集合，<span class="math notranslate nohighlight">\(s_d(c,r) \in [0, 100]\)</span> 为第 <span class="math notranslate nohighlight">\(d\)</span> 维打分；</p></li>
+<li><p><span class="math notranslate nohighlight">\(p_t, R_t\)</span>：相机坐标系下手掌与指尖中心位置及掌部旋转矩阵，<span class="math notranslate nohighlight">\(f\)</span> 为帧率，<span class="math notranslate nohighlight">\(m_t\)</span> 为融合平移与角速度的手部运动分数；</p></li>
+<li><p><span class="math notranslate nohighlight">\(F\)</span>：将最多 12 个均匀帧 <span class="math notranslate nohighlight">\(U\)</span> 与最多 8 个双手速度峰值帧 <span class="math notranslate nohighlight">\(P\)</span> 合并去重后的关键观察帧集合；</p></li>
+<li><p><strong>机制直觉</strong>：阶段 1 冻结 <span class="math notranslate nohighlight">\(D(r)\)</span> 能防止“看到某模型在因果维很差就删掉该维”的评测污染；而式 1 仅在 <span class="math notranslate nohighlight">\(D(r)\)</span> 上做等权平均，意味着<strong>它只衡量“Gold 写出来的事实覆盖了多少”</strong>，而不自动给不同难度的维度加权，也不惩罚 Gold 未覆盖的编造语句。</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>4. 主实验设置、结果汇总与自带反例<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>实验 / 任务</p></th>
+<th class="head"><p>对比条件与预算</p></th>
+<th class="head"><p>关键指标（作者报告）</p></th>
+<th class="head"><p>这组结果实际证明了什么 / 边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>第三人称 &amp; 第一视角 Caption 评测</strong>（<a class="reference external" href="https://arxiv.org/html/2611.16424v2#S4.T4">Table 4</a>）</p></td>
+<td><p>第三人称 11 策略；第一视角 7 策略（统一 Qwen3-VL-8B-Instruct）</p></td>
+<td><p>第一视角均分：Physis <strong><code class="docutils literal notranslate"><span class="pre">79.36</span></code></strong> &gt; Cosmos Ego <code class="docutils literal notranslate"><span class="pre">75.41</span></code> &gt; Meta <code class="docutils literal notranslate"><span class="pre">42.41</span></code>；<strong>机制与因果维全线偏低：Physis 仅 <code class="docutils literal notranslate"><span class="pre">49.58</span></code>、Meta 仅 <code class="docutils literal notranslate"><span class="pre">7.08</span></code></strong></p></td>
+<td><p>维度拆分能清楚暴露普通任务描述在接触（<code class="docutils literal notranslate"><span class="pre">38.57</span></code>）和物理机制（<code class="docutils literal notranslate"><span class="pre">7.08</span></code>）上的严重缺口</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>视频条件重建</strong>（<a class="reference external" href="https://arxiv.org/html/2611.16424v2#S5.F6">Figure 6</a>）</p></td>
+<td><p>MiniMax H3 33B &amp; LingBot-World 2.0 14B，固定首帧与时长，比对原 metadata 与物理描述</p></td>
+<td><p>第三人称 LPIPS 相对降 <strong><code class="docutils literal notranslate"><span class="pre">8.6–9.5%</span></code></strong>（PVCS 降 <code class="docutils literal notranslate"><span class="pre">8.9–9.0%</span></code>）；第一视角 LPIPS 降 <strong><code class="docutils literal notranslate"><span class="pre">26.9–30.9%</span></code></strong>（PVCS 降 <code class="docutils literal notranslate"><span class="pre">27.9–28.1%</span></code>）</p></td>
+<td><p>两类生成器与两项指标方向一致，说明更完整过程描述有助视觉重建；<strong>但不证明生成视频满足真实物理动力学</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>单任务策略指令增强</strong>（<a class="reference external" href="https://arxiv.org/html/2611.16424v2#S5.T5">Table 5a–b</a>）</p></td>
+<td><p>50 条演示、5,000 步 LoRA、<strong>单种子 <code class="docutils literal notranslate"><span class="pre">seed=0</span></code></strong>，40 个共享留出场景 × 1 次 rollout</p></td>
+<td><p>总成功率 <code class="docutils literal notranslate"><span class="pre">37.5%</span> <span class="pre">→</span> <span class="pre">45.0%</span></code>（标准 <code class="docutils literal notranslate"><span class="pre">50%→55%</span></code>，随机化 <code class="docutils literal notranslate"><span class="pre">25%→35%</span></code>），PhysCapBench 分 <code class="docutils literal notranslate"><span class="pre">27.3/34.7</span> <span class="pre">→</span> <span class="pre">69.4/73.3</span></code></p></td>
+<td><p>仅多出 <strong>3 个成功案例</strong>（15→18/40），无多种子方差与七维消融，只能视作初步正向信号</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>多策略跨基准指令增强</strong>（<a class="reference external" href="https://arxiv.org/html/2611.16424v2#S5.T6">Tables 5c–d, 6</a>）</p></td>
+<td><p><span class="math notranslate nohighlight">\(\pi_{0.5}\)</span> / X-VLA / GalaxeaVLA / starVLA 在 RoboTwin 2.0 与 RoboDojo 各 6 任务</p></td>
+<td><p>RoboTwin 平均 <code class="docutils literal notranslate"><span class="pre">+0.5–1.5</span> <span class="pre">pp</span></code>（<span class="math notranslate nohighlight">\(\pi_{0.5}\)</span> <code class="docutils literal notranslate"><span class="pre">50.4→51.9%</span></code>）；RoboDojo 平均 <code class="docutils literal notranslate"><span class="pre">+0.6–2.0</span> <span class="pre">pp</span></code>（<span class="math notranslate nohighlight">\(\pi_{0.5}\)</span> <code class="docutils literal notranslate"><span class="pre">30.6→32.6%</span></code>）</p></td>
+<td><p>四个策略族方向一致小幅上升，但未公开训练脚本，也未剥离信息长度 vs 物理维度的各自贡献</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="Figure 6: 物理描述对两个世界模型重建 LPIPS 与 PVCS 的影响" src="https://arxiv.org/html/2611.16424v2/figures/reconstruction_comparison.png" /></p>
+<p><em>图 2（原论文 <a class="reference external" href="https://arxiv.org/html/2611.16424v2#S5.F6">Figure 6</a>）：在 MiniMax H3 33B 与 LingBot-World 2.0 14B 上，使用物理过程描述相对原始 metadata 在第三人称和第一视角重建上均降低 LPIPS 与 PVCS 误差。</em></p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h2>二、哪些隐藏前提与反例可能改变判断？<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>参考覆盖不等于视频事实核验，且未惩罚无冲突幻觉</strong>：公开裁判只读 Gold 文本与候选文本、不重新看视频；提示词明确规定“Gold 未提及的额外细节只要不冲突就不奖励也不惩罚”。这意味着一段编造了不存在接触或错误因果的描述，只要 Gold 碰巧没写相反内容，就可能逃过扣分。</p></li>
+<li><p><strong>单 LLM 裁判缺人类一致性与跨裁判校准</strong>：全篇绑定单个 Doubao Seed 2.1 Pro 裁判，既未报告人工标注员之间的一致性（IAA），也未报告裁判与人类盲评的相关性或跨裁判方差。</p></li>
+<li><p><strong>论文口径、公开 release 与榜单存在三处版本漂移（固定核查实证）</strong>：</p>
+<ul class="simple">
+<li><p>论文按适用维度 <span class="math notranslate nohighlight">\(D(r)\)</span> 聚合，而实测公开 release（<code class="docutils literal notranslate"><span class="pre">4b18722</span></code>）对 1,500 条样本的七维全部给分，仅对 46 条样本中的 48 个 <code class="docutils literal notranslate"><span class="pre">null</span></code> 证据单元格（45 个机制、3 个时序）附 <code class="docutils literal notranslate"><span class="pre">confidence</span></code> 字段且不参与加权；</p></li>
+<li><p>论文正文称第三人称榜首为内部版本 Physis（<code class="docutils literal notranslate"><span class="pre">74.07</span></code>），但公开 repo 历史榜单不含 Physis，以 LingBot Temporal（<code class="docutils literal notranslate"><span class="pre">72.91</span></code>）排第一；</p></li>
+<li><p>公开仓库（<code class="docutils literal notranslate"><span class="pre">0858c69</span></code>）通过全部 12 项 contract tests 与 1,500 条 SHA-256 校验，但<strong>不含任何下游重建或策略微调复现代码</strong>；且视频许可证按来源分裂（EgoDex 上游为 CC BY-NC-ND）。</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="dexlab">
+<h2>三、对 DexLab 的借鉴判断与最小验证切片<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<p>DexLab 的核心需求是失败归因、数据审计和接触评测，而不是堆一个“物理 caption 排行榜”。PhysCapBench 最有工程含金量的是它那套<strong>可校验的发布与冻结协议</strong>（1,500 条 ID/hash 一一绑定、60 条修订全部标记 <code class="docutils literal notranslate"><span class="pre">candidate_seen=false</span></code>）。</p>
+<ul class="simple">
+<li><p><strong>直接借鉴</strong>：</p>
+<ol class="arabic simple">
+<li><p><strong>事件链式失败记录</strong>：把 DexLab 失败解释与轨迹描述统一写成 <code class="docutils literal notranslate"><span class="pre">主体/工具/目标</span> <span class="pre">→</span> <span class="pre">运动</span> <span class="pre">→</span> <span class="pre">接触建立/维持/结束</span> <span class="pre">→</span> <span class="pre">状态前后</span> <span class="pre">→</span> <span class="pre">可见机制</span> <span class="pre">→</span> <span class="pre">时序关系</span></code>，并绑定到具体帧/时间窗与源码 revision。</p></li>
+<li><p><strong>候选出现前冻结适用性</strong>：在运行任何被测模型或策略之前，先冻结每个任务样本上“现有原生测量究竟能支持哪些判据”，证据不足保留 <code class="docutils literal notranslate"><span class="pre">insufficient</span></code>，禁止事后删掉难评维度。</p></li>
+<li><p><strong>把“漏报”与“虚构”拆开计分</strong>：在参考覆盖率之外单独统计错误接触、错误因果方向与错误状态转移，堵住“越写越长却编造物理细节”的漏洞。</p></li>
+</ol>
+</li>
+<li><p><strong>需适配验证</strong>：</p>
+<ul>
+<li><p>迁移到 DexLab 仿真数据时，直接把原生接触力、接触建立/断开事件、solver event 与物体位姿轨迹接入结构化参考，同时坚守 <code class="docutils literal notranslate"><span class="pre">command</span> <span class="pre">≠</span> <span class="pre">measurement</span></code> 与 <code class="docutils literal notranslate"><span class="pre">render</span> <span class="pre">≠</span> <span class="pre">physical</span> <span class="pre">control</span></code>。</p></li>
+</ul>
+</li>
+<li><p><strong>暂不采用</strong>：</p>
+<ul>
+<li><p>不把七维等权均分当通用物理真实性或 sim-to-real 合格证；</p></li>
+<li><p>不把单个未校准 LLM 裁判接入训练 reward 或任务成功判据；</p></li>
+<li><p>不在不带 arXiv ID 时混用同名 “PhysCapBench” 简称。</p></li>
+</ul>
+</li>
+</ul>
+<section id="id7">
+<h3>第一步最小可证伪验证切片<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>验证问题</strong>：在 DexLab 既有物理轨迹上，结构化事件链描述相比短任务说明和通用视频 caption，是否能提高独立盲评者定位<strong>第一失效层</strong>的准确率，同时不推高错误接触/错误因果的虚构率？</p></li>
+<li><p><strong>固定条件与对照</strong>：抽取 DexLab 已有 20–30 个 episode（覆盖稳定抓取、滑移/接触切换、状态恢复），产出三类描述（90–120 条候选），由至少两名盲评者与两个独立裁判分别按“七维覆盖 + 错误接触/错误因果/错误状态转移三项虚构计数”评分。</p></li>
+<li><p><strong>通过与停止标准</strong>：只有当结构化描述<strong>同时满足</strong>“第一失效层定位更准”与“虚构率不升高”且人—裁判相关性可接受时，才将其接入数据清洗或指令增强流程；否则止损。</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id8">
+<h2>四、可核查来源与证据范围<a class="headerlink" href="#id8" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p>论文：<a class="reference external" href="https://arxiv.org/abs/2611.16424v2">PhysCapBench (arXiv:2611.16424v2)</a>（全文 12 张 Figure、17 张 Table、5 个公式完整阅读） · <a class="reference external" href="https://hfwang2001.github.io/physcapbench-site/">项目主页</a></p></li>
+<li><p>固定源码与数据：<a class="reference external" href="https://github.com/hfwang2001/PhysCapBench/tree/0858c694f6aa2fae247c5fc907fb60488f27c4b7">GitHub <code class="docutils literal notranslate"><span class="pre">0858c69</span></code></a> · <a class="reference external" href="https://huggingface.co/datasets/hfwang01/PhysCapBench/tree/4b1872201558c6fb5e231f5be2b843ed16b2e105">Hugging Face <code class="docutils literal notranslate"><span class="pre">4b18722</span></code></a></p></li>
+<li><p>相关讨论与延伸：<a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/378">DexLab Discussion #378</a> · <a class="reference internal" href="model-evaluation.html"><span class="std std-doc">模型评测边界</span></a></p></li>
+<li><p><strong>核查范围（2026-11-26）</strong>：本页综合自 arXiv <code class="docutils literal notranslate"><span class="pre">2611.16424v2</span></code>、已执行的仓库 12 项契约测试、<code class="docutils literal notranslate"><span class="pre">bench.py</span> <span class="pre">validate</span></code> 1,500 条元数据与哈希校验、三域 4 条抽样视频 SHA-256 与抽帧核验。本轮未调用在线 judge API，未重跑 caption、重建或策略微调实验，表中性能数值均为作者报告。</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="mask-conditioned-gcrl.html"><small>上一篇</small>视觉目标 mask 怎样进入 DexLab：先证明它是进度信号，再谈 GCRL</a>
+        
+        
+        <a class="next" href="code-as-policy.html"><small>下一篇</small>Code as Policy：从“模型写代码”到可验证的机器人技能 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">物理 caption 怎样进入 DexLab：先评参考覆盖，再查视频事实</a><ul>
+<li><a class="reference internal" href="#id1">一、这篇工作具体做了什么？</a><ul>
+<li><a class="reference internal" href="#id2">1. 问题设定与输入 / 输出</a></li>
+<li><a class="reference internal" href="#id3">2. 系统流水线与四个核心模块</a></li>
+<li><a class="reference internal" href="#id4">3. 核心机制与关键公式</a></li>
+<li><a class="reference internal" href="#id5">4. 主实验设置、结果汇总与自带反例</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">二、哪些隐藏前提与反例可能改变判断？</a></li>
+<li><a class="reference internal" href="#dexlab">三、对 DexLab 的借鉴判断与最小验证切片</a><ul>
+<li><a class="reference internal" href="#id7">第一步最小可证伪验证切片</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id8">四、可核查来源与证据范围</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

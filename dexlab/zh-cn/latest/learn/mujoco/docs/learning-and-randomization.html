@@ -1,0 +1,397 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学习接口与随机化：先建立时间、终态和参数契约 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/learning-and-randomization';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/learning-and-randomization">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/mujoco/docs/learning-and-randomization.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>学习接口与随机化：先建立时间、终态和参数契约<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo 目录</span></a></p>
+<p>本课覆盖 A8/A9，先读<a class="reference internal" href="task-interfaces.html"><span class="std std-doc">E2任务接口</span></a>、<a class="reference internal" href="sensors-and-sampling.html"><span class="std std-doc">E4采样</span></a>、<a class="reference internal" href="cpu-batching.html"><span class="std std-doc">CPU批量</span></a>与<a class="reference internal" href="mjx-and-device-data.html"><span class="std std-doc">MJX设备数据</span></a>。这里给出应用应定义的学习契约，逐项映射到MuJoCo原生状态和参数；没有实现通用环境框架，也没有运行策略、训练或随机化实验。外部RL库未作为已验证适配器引入。</p>
+<section id="step">
+<h2>1. 原生 step 不包含一个完整环境<a class="headerlink" href="#step" title="链接到此标题。">#</a></h2>
+<p>MuJoCo 的 <code class="docutils literal notranslate"><span class="pre">mj_step</span></code> 定义一个物理步；MJX 的 <code class="docutils literal notranslate"><span class="pre">step</span></code> 返回设备状态。两者都不替任务定义 reward、成功、失败、time limit 或下一episode。原生 <code class="docutils literal notranslate"><span class="pre">reset</span></code>、<code class="docutils literal notranslate"><span class="pre">MjData</span></code> 和一个学习系统常说的 <code class="docutils literal notranslate"><span class="pre">reset()/step()</span></code> 契约属于不同层次。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>MuJoCo原生内容</p></th>
+<th class="head"><p>应用额外负责</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>物理状态</p></td>
+<td><p>qpos/qvel/act/history/time及选定输入</p></td>
+<td><p>目标、阶段、episode与控制器记忆</p></td>
+</tr>
+<tr class="row-odd"><td><p>动作输入</p></td>
+<td><p>ctrl/外加力/mocap等</p></td>
+<td><p>策略输出到原生输入的单位、缩放、限幅</p></td>
+</tr>
+<tr class="row-even"><td><p>观测</p></td>
+<td><p>状态字段、sensordata、图像/查询</p></td>
+<td><p>选取、时序对齐、历史、噪声、归一化</p></td>
+</tr>
+<tr class="row-odd"><td><p>推进</p></td>
+<td><p>固定模型的一个物理步</p></td>
+<td><p>action hold、decimation、终止检查频率</p></td>
+</tr>
+<tr class="row-even"><td><p>reset</p></td>
+<td><p>原生状态与派生量初始化</p></td>
+<td><p>参数采样、目标、RNG、控制器、buffer与episode ID</p></td>
+</tr>
+<tr class="row-odd"><td><p>输出标签</p></td>
+<td><p>没有任务语义标签</p></td>
+<td><p>reward、terminated、truncated、invalid及原因</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>策略向量长度也不应硬编码为关节数。3.15 actuator可以有多输入/输出，<code class="docutils literal notranslate"><span class="pre">nu</span></code>、<code class="docutils literal notranslate"><span class="pre">nactuator</span></code>、<code class="docutils literal notranslate"><span class="pre">nv</span></code>不同，控制范围不等于输出力范围；映射应复用<a class="reference internal" href="actuation-and-control.html"><span class="std std-doc">驱动课</span></a>的原生字段。对 slider 的 motor，控制可按声明的传动/gain解释；对position actuator，同样一个数是目标位置而不是直接力矩。</p>
+</section>
+<section id="id2">
+<h2>2. 物理步、控制步、采样步必须有三份定义<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>设物理步长h秒，每个策略动作保持k个物理步，正常无中途退出时环境步长为：</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta t_{\rm env}=kh.
+\]</div>
+<p>改变k会改变控制闭环频率、可见的中间接触、奖励积分和最大episode物理时长。它不是单纯“加速训练”。例如h=0.002s、k=5对应10ms动作周期；若限时200个环境步，计划时长是2s。出现中途物理错误或提前终止时，要记录实际执行子步数，不能仍把时间增量写满10ms。</p>
+<p>在一个环境步中，可以每物理步检查不安全状态，也可以只在动作边界检查任务成功，二者必须写进契约。原生传感器的history、delay与interval具有自己的时序；策略拿到的读数不一定是当前qpos的直接函数。MJX JAX的history同名数组又不等于CPU时序实现，见<a class="reference internal" href="mjx-and-device-data.html"><span class="std std-doc">MJX限制</span></a>。</p>
+<p>以下是课程设计的时序，不是已有框架API：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>保存逻辑 env_id / episode_id / step_id 与输入动作
+将动作按原生 actuator 契约转成 ctrl，保持 k 个物理步
+  每个物理步推进后检查数值故障，并按约定采样/累计代价
+得到 terminal_state；按注明的阶段得到 terminal_observation
+计算 reward、terminated、truncated、invalid 和实际 dt
+先记录 terminal_observation，再按结束原因决定是否 reset
+返回给策略的 next_observation 可以来自 reset；训练 target 仍保留终态观测
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mj_forward</span></code>能在不推进time的情况下刷新派生量，但会执行相应流水线/回调，不是纯粹复制观察器。使用它补post-step观测前，要说明对传感阶段和控制回调的影响；不能为了“统一shape”额外运行一遍后却不给数据标注。<a class="reference internal" href="state-and-time.html"><span class="std std-doc">E1状态课</span></a>、<a class="reference internal" href="dynamics-and-pipeline.html"><span class="std std-doc">E3一步执行链</span></a>。</p>
+</section>
+<section id="reward">
+<h2>3. reward 的单位与离散化<a class="headerlink" href="#reward" title="链接到此标题。">#</a></h2>
+<p>若定义代价密度ℓ具有“代价/秒”的单位，用物理子步累积的近似是：</p>
+<div class="math notranslate nohighlight">
+\[
+r_t=-\sum_{j=0}^{k_t-1}\ell(x_{t,j},u_t)h+r_{\rm event}.
+\]</div>
+<p>其中kₜ是实际完成子步数，event项是一次性事件奖励。只在动作边界采样再乘kh是另一种近似，不能与逐子步积分混称等价。若原先ℓ就是每步无量纲惩罚，再乘h则改变了目标；记录定义比只记权重重要。</p>
+<p>例如平方位置误差量纲为m²、平方控制量可能是N²或(rad)²，权重必须相应消去单位，才能解释不同项的相对贡献。这里没有推荐“通用reward权重”，也不把motor、position和SO3输入混成同一种物理量。</p>
+<p>若每物理步折扣为γₕ，保持同一每秒折扣含义时，k步折扣是：</p>
+<div class="math notranslate nohighlight">
+\[
+\gamma_{\rm env}=\gamma_h^k.
+\]</div>
+<p>这条等式假设固定h与k以及同一时间折扣定义；更改k却保留γ，会改变有效规划时间尺度。中途退出使用的实际持续时间也要有一致规则。它是时间语义推导，不是任何学习库的默认实现说明。</p>
+</section>
+<section id="terminatedtruncated">
+<h2>4. terminated、truncated 与无效物理<a class="headerlink" href="#terminatedtruncated" title="链接到此标题。">#</a></h2>
+<p>本课建议把三类标签分开：<code class="docutils literal notranslate"><span class="pre">terminated</span></code> 表示任务定义的终态；<code class="docutils literal notranslate"><span class="pre">truncated</span></code> 表示采样过程因时间/预算边界停止；<code class="docutils literal notranslate"><span class="pre">invalid</span></code> 表示数值错误、容量溢出或数据契约失败。是否把任务失败算terminated由任务定义，不能把原生warning当作抓取成功。</p>
+<p>以一类继续任务的价值目标为例，若time-limit只截断采样而非任务吸收态，则通常仍用终态观测做bootstrap；真正的任务终态不bootstrap。抽象写法是：</p>
+<div class="math notranslate nohighlight">
+\[
+y_t=r_t+\gamma_t b_t V(o^{\rm terminal}_{t+1}),
+\]</div>
+<p>bₜ由任务和数据有效性定义。它不应无条件写成 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">(terminated</span> <span class="pre">or</span> <span class="pre">truncated)</span></code>，也不应拿自动reset后的新episode观测代替 <code class="docutils literal notranslate"><span class="pre">terminal_observation</span></code>。无效物理应被明确过滤、终止或专门处理，而不是默认允许训练从损坏状态bootstrap。</p>
+<p>批量自动reset应只改变已结束世界的状态、RNG与episode计数；不能因为一个世界结束就重置整个batch。对JAX，用同结构、单世界scalar mask再vmap；Warp共享池另循其后端规则。该机制只解决选择，不能补齐任务目标、控制器记忆、history与外部状态。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/types.py#L1176-L1206">Data.where</a>。</p>
+</section>
+<section id="id3">
+<h2>5. 随机数按逻辑世界归属，不按调度线程归属<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>CPU worker可以连续处理不同世界，因此用worker ID决定某个episode参数会让线程调度影响数据分布。应保存稳定的 <code class="docutils literal notranslate"><span class="pre">env_id</span></code>、<code class="docutils literal notranslate"><span class="pre">episode_id</span></code> 和随机流用途，例如模型参数、初始状态、观测噪声、策略采样各自一条流。</p>
+<p>JAX key是显式不可变值；重复使用同一个key生成同形状随机数，会重复结果。<code class="docutils literal notranslate"><span class="pre">split</span></code>返回新keys，<code class="docutils literal notranslate"><span class="pre">fold_in</span></code>把一个32位scalar标识混入key；都不会原地“消耗”旧key。不同用途/世界/episode要显式派生新key。<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/jax/_src/random.py#L202-L299">key/split/fold_in API</a>、<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/docs/random-numbers.md#L153-L221">重复key与分流</a>。</p>
+<p>下面为原创建议：明确选用threefry实现，按三个非负、32位范围的稳定ID依次派生。只做AST检查；没有import/JIT/抽样。若ID可能超过范围，应制定有版本的编码规则，不能默默截断导致碰撞。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">episode_stream_key</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span> <span class="n">env_id</span><span class="p">,</span> <span class="n">episode_id</span><span class="p">,</span> <span class="n">stream_id</span><span class="p">):</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="p">(</span><span class="n">env_id</span><span class="p">,</span> <span class="n">episode_id</span><span class="p">,</span> <span class="n">stream_id</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="o">**</span><span class="mi">32</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Identifiers must be unsigned 32-bit values"</span><span class="p">)</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">key</span><span class="p">(</span><span class="n">seed</span><span class="p">,</span> <span class="n">impl</span><span class="o">=</span><span class="s2">"threefry2x32"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">fold_in</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">key</span>
+</pre></div>
+</div>
+<p>此辅助函数用于host侧整数ID，含Python判断，不是可直接对tracer调用的JIT函数。设备侧batch可在单世界key函数上按scalar ID做vmap，并由调用者先保证范围。episode内逐步噪声还要继续split或混入step ID，不能每步复用episode根key。</p>
+<p>固定seed也不保证改变batch划分后完全相同：向量抽样与把key拆开逐个抽样没有逐元素一致的承诺。记录PRNG实现、key派生版本、采样shape、流划分与调用顺序，才有机会重建同一随机化过程。CPU NumPy等另有自身生成器状态；本课不把它与JAX的key互换。</p>
+</section>
+<section id="id4">
+<h2>6. 物理随机化必须维护派生量与约束<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>域随机化应从假设出发：哪些参数存在制造差异、识别误差或传感噪声；采样范围依据什么；参数相关性是否合理。随机化不是“所有数字加独立高斯噪声”，也不是sim-to-real成功的证据。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>变化</p></th>
+<th class="head"><p>物理/实现要求</p></th>
+<th class="head"><p>原生处理方向</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>固定形状均匀改变密度</p></td>
+<td><p>质量与惯量同步按密度因子缩放</p></td>
+<td><p>修改兼容的质量/惯量，重算常量</p></td>
+</tr>
+<tr class="row-odd"><td><p>几何尺寸/关节结构</p></td>
+<td><p>惯量、碰撞BVH、地址/shape可能变化</p></td>
+<td><p>优先mjSpec/MJCF重新编译，重建匹配Data</p></td>
+</tr>
+<tr class="row-even"><td><p>摩擦与柔顺参数</p></td>
+<td><p>非负性、组合规则、维数/单位遵循E3</p></td>
+<td><p>核对pair覆盖与solver参数，不只改某一个geom</p></td>
+</tr>
+<tr class="row-odd"><td><p>actuator gain/阻尼/限幅</p></td>
+<td><p>输入/输出量纲及派生项不同</p></td>
+<td><p>依据E2具体类型逐项处理</p></td>
+</tr>
+<tr class="row-even"><td><p>初始姿态/速度</p></td>
+<td><p>四元数归一化、关节限位、无效穿透风险</p></td>
+<td><p>按E1状态API设置并定义有效性策略</p></td>
+</tr>
+<tr class="row-odd"><td><p>观测噪声/延迟</p></td>
+<td><p>与真实传感单位、采样和滤波相关</p></td>
+<td><p>应用层与原生history分开记录</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>固定形状、密度乘α且α&gt;0时，可同时令质量和惯量乘α。若做形状均匀缩放s且密度不变，则理想刚体有：</p>
+<div class="math notranslate nohighlight">
+\[
+m'=s^3m,\qquad I'=s^5I.
+\]</div>
+<p>这只是形状相似且质量分布相似时的物理关系；不授权直接在线改 <code class="docutils literal notranslate"><span class="pre">geom_size</span></code>。主惯量还必须为正且满足刚体三角不等式，例如I₁+I₂≥I₃；任意独立采样可能产生不可能的刚体。</p>
+<p>原生文档区分可安全直接修改、需 <code class="docutils literal notranslate"><span class="pre">mj_setConst</span></code> 重算、以及必须谨慎重编译的字段。尤其 <code class="docutils literal notranslate"><span class="pre">geom_size/pos/quat</span></code>、静态body位置等牵涉BVH，不能以“调用setConst了”保证碰撞数据一致。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/simulation.rst#L636-L767">模型修改表</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">mj_setConst(model,</span> <span class="pre">data)</span></code>使用Data作计算工作区，会设置qpos为参考/弹簧配置并更新派生内容；它不是保持当前episode状态的只读工具。模型更新应在无worker使用它的边界进行，使用匹配的独立scratch Data，然后按新模型语义reset/刷新真正的世界数据。不要一边共享model推进，一边改质量并调用setConst。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_setconst.c#L1535-L1573">入口</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_setconst.c#L858-L880">参考配置写入</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_setconst.c#L1339-L1355">弹簧配置写入</a>。</p>
+</section>
+<section id="gpu">
+<h2>7. GPU随机化的两层限制<a class="headerlink" href="#gpu" title="链接到此标题。">#</a></h2>
+<p>第一层是结构：改变nq、nv、约束布局或其他静态metadata可能引发重新编译/分配，不能混入固定shape的reset循环。第二层是派生参数：<code class="docutils literal notranslate"><span class="pre">model.replace(body_mass=...)</span></code>只替换一个字段，未必更新所需的惯量/常量；上传新的native模型也需要明确同步和分配成本。</p>
+<p>CPU <code class="docutils literal notranslate"><span class="pre">mj_setConst</span></code>不能直接对MJX model调用。vendored Warp另有自己的 <code class="docutils literal notranslate"><span class="pre">set_const</span></code>，其恢复和更新范围也与CPU不相同，例如不是默认替你重算所有执行器参考长度。以实际使用后端的支持范围设计参数随机化，必要时预先在host构建一组兼容模型，而不是假设字段同名就通用。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/set_const.py#L850-L920">Warp常量更新</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/dataclasses.py#L65-L143">静态/动态字段</a>。</p>
+</section>
+<section id="id5">
+<h2>8. 带答案阅读练习<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>h不变、k从5变10，只有吞吐变化吗？</strong> 控制周期翻倍，观测/终止粒度、积分reward和每秒折扣都会受影响，必须重新声明时间契约。</p></li>
+<li><p><strong>time-limit的最后观测被自动reset覆盖，能用新观测bootstrap吗？</strong> 不可以；先保存terminal observation，再执行reset，并按任务定义决定bootstrap。</p></li>
+<li><p><strong>相同seed为什么worker从2改4后可能不同？</strong> 如果随机流依赖worker调度或抽样顺序，episode和随机序列的对应会改变；应绑定逻辑ID与固定派生规则。</p></li>
+<li><p><strong>一次性奖励也乘h吗？</strong> 不能机械处理；本课定义event为一次性无量纲项，代价密度才按时间积分。</p></li>
+<li><p><strong>质量翻倍、惯量不变是否合理？</strong> 对固定形状均匀密度变化不合理；若确实改变质量分布则需另外建模和说明。</p></li>
+<li><p><strong>改geom_size后setConst就保证碰撞正确吗？</strong> 不保证BVH等依赖一致，优先通过mjSpec/MJCF重编译并重建Data。</p></li>
+<li><p><strong>随机化可以证明sim-to-real吗？</strong> 不能；它是模型差距假设，实际转移证据还需要实物和任务验证。本阶段只建立可审计配置，未来复用DexLab相应证据。</p></li>
+<li><p><strong>原生step返回数值就算有效转移吗？</strong> 还要检查warning、有限值、容量与任务时序；尤其rollout会在warning后填充重复帧，不能只验shape。</p></li>
+</ol>
+<p>继续：<a class="reference internal" href="recording-and-replay.html"><span class="std std-doc">记录、回放与重现</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/learning-and-randomization.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="mjx-and-device-data.html"><small>上一篇</small>MJX 与设备数据：后端身份、批量轴和编译边界</a>
+        
+        
+        <a class="next" href="recording-and-replay.html"><small>下一篇</small>记录、回放与重现：把观测、状态和执行条件分开保存 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">学习接口与随机化：先建立时间、终态和参数契约</a><ul>
+<li><a class="reference internal" href="#step">1. 原生 step 不包含一个完整环境</a></li>
+<li><a class="reference internal" href="#id2">2. 物理步、控制步、采样步必须有三份定义</a></li>
+<li><a class="reference internal" href="#reward">3. reward 的单位与离散化</a></li>
+<li><a class="reference internal" href="#terminatedtruncated">4. terminated、truncated 与无效物理</a></li>
+<li><a class="reference internal" href="#id3">5. 随机数按逻辑世界归属，不按调度线程归属</a></li>
+<li><a class="reference internal" href="#id4">6. 物理随机化必须维护派生量与约束</a></li>
+<li><a class="reference internal" href="#gpu">7. GPU随机化的两层限制</a></li>
+<li><a class="reference internal" href="#id5">8. 带答案阅读练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

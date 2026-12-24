@@ -1,0 +1,32 @@
+# 等式约束
+
+<p class="concept-page-summary">等式约束要求某个几何或传动关系在求解后保持接近目标。</p>
+<p class="concept-page-meta">接触与约束 · 进阶 · 别名：闭合约束</p>
+
+软等式仍可能有余差；约束力说明求解器在恢复该关系。
+
+## 看一个具体差别
+
+推杆闭链 reset 不一致时，等式约束会用校正力拉回杆长。
+
+## 容易混淆
+
+- 约束存在不等于初始状态已经满足约束。
+
+## 概念关系
+
+- **相关** · [关节限位](joint-limit.md)
+- **相关** · [重置](reset.md)
+- **相关** · [Newton](solver-newton.md)
+- **相关** · [CG](solver-cg.md)
+- **相关** · [PGS](solver-pgs.md)
+- **相关** · [rigid coupling](solver-rigid-coupling.md)
+- **相关** · [TGS](solver-tgs.md)
+- **相关** · [SAP](solver-sap.md)
+
+## 依据与继续阅读
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,28 @@
+# 柔顺
+
+<p class="concept-page-summary">柔顺描述约束或接触在力作用下的可变形程度。</p>
+<p class="concept-page-meta">动力学与守恒 · 进阶 · 别名：接触柔度</p>
+
+柔顺介于忽略小重叠与冻结穿透之间，需要与载荷、几何尺度和时间常数一起解释。
+
+## 看一个具体差别
+
+MuJoCo 软接触可进入毫米级重叠而保持有限力，不能因此把原生接触深度当作独立表面误差。
+
+## 容易混淆
+
+- 柔顺参数不是已标定的真实材料刚度。
+
+## 概念关系
+
+- **依赖** · [刚度](stiffness.md)
+- **相关** · [软约束](soft-constraint.md)
+- **相关** · [接触深度](contact-depth.md)
+- **相关** · [刚度](stiffness.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab 接触响应](../contact-response.md)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,29 @@
+# implicitfast
+
+<p class="concept-page-summary">implicitfast integrates selected velocity-dependent forces implicitly while omitting costly Coriolis and centrifugal derivatives.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: MuJoCo implicitfast</p>
+
+Its cost is close to Euler, but stability and effective-inertia semantics differ; closed-chain constraints still need metric inspection.
+
+## A concrete distinction
+
+Ankle position actuators with implicitfast at 4 ms can make closed-chain error grow.
+
+## Common confusion
+
+- The name implicit does not make all constraints and position stiffness implicit.
+
+## Relations
+
+- **Part of** · [Integrator](integrator.md)
+- **Related** · [Effective inertia](effective-inertia.md)
+- **Related** · [Integrator](integrator.md)
+- **Related** · [Semi-implicit](semi-implicit.md)
+- **Contrasts with** · [discrete integration](discrete.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← Back to concept atlas](index.md)

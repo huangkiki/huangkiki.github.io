@@ -1,0 +1,643 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pd-soft-materials';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="pd-soft-materials">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/pd-soft-materials.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-12-04">2026-12-04</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="projective-dynamics-pd">
+<h1>投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验<a class="headerlink" href="#projective-dynamics-pd" title="链接到此标题。">#</a></h1>
+<p><strong>一句话结论：投影动力学（Projective Dynamics，PD）将隐式 Euler 弹性动力学拆解为可并行的局部投影与可预分解的常量全局线性求解，在均质柔性体 CPU 求解中可比精确 Newton-Raphson 提速 20×–43×。在 DexLab 的五组同网格对照实验中，标准 PD 在极软弯曲场景表现优异（<span class="math notranslate nohighlight">\(E=5\text{ kPa}, K=5\)</span> 时挠度误差仅 <span class="math notranslate nohighlight">\(0.71\%\)</span>），但在 <span class="math notranslate nohighlight">\(50\%\)</span> 大应变单轴拉伸下相对 Stable Neo-Hookean 产生 <span class="math notranslate nohighlight">\(+8.13\%\)</span> 的本构偏差，在高刚度（<span class="math notranslate nohighlight">\(E=500\text{ kPa}, K=10\)</span> 误差达 <span class="math notranslate nohighlight">\(176\%\)</span>）与 <span class="math notranslate nohighlight">\(1000\times\)</span> 软硬复合刚度比下误差显著放大（<span class="math notranslate nohighlight">\(3.98\text{ mm}\)</span>）。将同一份预分解 PD 矩阵复用于 L-BFGS（<code class="docutils literal notranslate"><span class="pre">PD-LBFGS</span></code>）、Signorini-Coulomb Delassus 干摩擦分裂与 DiffPD 伴随 PCG 预条件子，可在零全局矩阵重建的前提下消除上述大部分失效模式。</strong></p>
+<p>文献核查日期：<strong>2026-12-04</strong>。本文前半部分系统梳理 2013–2026 年投影动力学（PD）柔性材料仿真文献谱系与数学边界；后半部分给出 DexLab 可复现 2D 平面应变 P1 有限元基准套件（<code class="docutils literal notranslate"><span class="pre">demos/pd-soft-materials/</span></code>）的五组实测结果，不代表 GPU 引擎吞吐排名或真实硅胶硬件标定。</p>
+<section id="projective-dynamics">
+<h2>为什么柔性操作仿真关注投影动力学（Projective Dynamics）<a class="headerlink" href="#projective-dynamics" title="链接到此标题。">#</a></h2>
+<p>灵巧手对硅胶指垫、水凝胶、柔性食材与织物的操作同时向隐式求解器提出六项冲突要求：大时间步长（<span class="math notranslate nohighlight">\(5\text{--}10\text{ ms}\)</span>）下的无条件稳定、<span class="math notranslate nohighlight">\(30\%\text{--}50\%\)</span> 大变形超弹性、近不可压缩性（<span class="math notranslate nohighlight">\(\nu \to 0.49\)</span>）、软硬复合界面的高刚度比（<span class="math notranslate nohighlight">\(100\times\text{--}1000\times\)</span>）、单边干摩擦接触，以及面向 Real2Sim 参数辨识的可微反传。</p>
+<p>精确隐式 Euler Newton-Raphson 数值最准，但每次非线性迭代都要重新组装并分解依赖当前形变的全局 Hessian；XPBD 与 VBD 等局部 Gauss-Seidel 求解器去掉了全局矩阵求解，适合 GPU 并行，但在细长或较硬结构上传播低频弯曲波非常慢。<strong>投影动力学（Projective Dynamics，PD）</strong> 恰好处于两者之间：保留<strong>全局耦合求解</strong>以快速传播低频变形，同时把全局矩阵冻结为常量，让一次稀疏 Cholesky/LU 分解（或固定 PCG 结构）在全部迭代与时间步中复用。</p>
+</section>
+<section id="id1">
+<h2>数学原理与本构边界<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<section id="euler">
+<h3>1. 变分隐式 Euler 与局部-全局交替求解<a class="headerlink" href="#euler" title="链接到此标题。">#</a></h3>
+<p>记节点位置 <span class="math notranslate nohighlight">\(\mathbf{x} \in \mathbb{R}^{dN}\)</span>、集中质量矩阵 <span class="math notranslate nohighlight">\(\mathbf{M}\)</span>、步长 <span class="math notranslate nohighlight">\(h\)</span>、外力 <span class="math notranslate nohighlight">\(\mathbf{f}_{\text{ext}}\)</span>，惯性预测 <span class="math notranslate nohighlight">\(\mathbf{y} = \mathbf{x}_n + h \mathbf{v}_n + h^2 \mathbf{M}^{-1}\mathbf{f}_{\text{ext}}\)</span>，则隐式 Euler 等价于极小化：</p>
+<div class="math notranslate nohighlight">
+\[
+g(\mathbf{x}) = \frac{1}{2h^2} \|\mathbf{x} - \mathbf{y}\|_{\mathbf{M}}^2 + \sum_i W_i(\mathbf{x}).
+\]</div>
+<p>Bouaziz et al.（2014）将每项弹性能限定为线性映射 <span class="math notranslate nohighlight">\(\mathbf{A}_i \mathbf{x}\)</span> 到约束流形 <span class="math notranslate nohighlight">\(\mathcal{M}_i\)</span> 的加权平方距离：</p>
+<div class="math notranslate nohighlight">
+\[
+W_i(\mathbf{x}) = \min_{\mathbf{p}_i \in \mathcal{M}_i} \frac{w_i}{2} \|\mathbf{A}_i \mathbf{x} - \mathbf{B}_i \mathbf{p}_i\|_F^2.
+\]</div>
+<p>对辅助变量 <span class="math notranslate nohighlight">\(\{\mathbf{p}_i\}\)</span> 与位置 <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> 交替极小化，得到：</p>
+<ol class="arabic simple">
+<li><p><strong>局部步骤（按单元完全并行）：</strong>
+$<span class="math notranslate nohighlight">\(\mathbf{p}_i^{(k)} = \arg\min_{\mathbf{p}_i \in \mathcal{M}_i} \|\mathbf{A}_i \mathbf{x}^{(k)} - \mathbf{B}_i \mathbf{p}_i\|_F^2.\)</span>$</p></li>
+<li><p><strong>全局步骤（常量 SPD 线性系统）：</strong>
+$<span class="math notranslate nohighlight">\(\underbrace{\left(\frac{\mathbf{M}}{h^2} + \sum_i w_i \mathbf{A}_i^T \mathbf{A}_i\right)}_{\mathbf{A}_{\text{PD}}\;\text{（常量，仅预分解一次）}} \mathbf{x}^{(k+1)} = \frac{\mathbf{M}}{h^2}\mathbf{y} + \sum_i w_i \mathbf{A}_i^T \mathbf{B}_i \mathbf{p}_i^{(k)}.\)</span>$</p></li>
+</ol>
+<p>由于离散形变梯度 <span class="math notranslate nohighlight">\(\mathbf{F}_e(\mathbf{x}) = \mathbf{D}_{s,e}\mathbf{D}_{m,e}^{-1}\)</span> 在各个空间坐标轴上共享同一线性梯度算子 <span class="math notranslate nohighlight">\(\mathbf{G}_e\)</span>，全局矩阵 <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}\)</span> 在各轴之间完全解耦，只需预分解一个 <span class="math notranslate nohighlight">\(N \times N\)</span> 标量稀疏矩阵即可沿各轴复用。</p>
+</section>
+<section id="id2">
+<h3>2. 小应变参数校准与大应变超弹性差异<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<p>对于 Lamé 参数 <span class="math notranslate nohighlight">\(\mu_L = \frac{E}{2(1+\nu)}\)</span>、<span class="math notranslate nohighlight">\(\lambda_L = \frac{E\nu}{(1+\nu)(1-2\nu)}\)</span> 的各向同性材料，标准 PD 将旋转投影 <span class="math notranslate nohighlight">\(\mathbf{R}_e \in SO(d)\)</span>（采用带符号 SVD 以保证翻转单元平滑恢复）与保体积/保面积投影 <span class="math notranslate nohighlight">\(\mathbf{P}_{\text{vol},e} \in \{\mathbf{P} : \det \mathbf{P} = 1\}\)</span> 叠加：</p>
+<div class="math notranslate nohighlight">
+\[
+\Psi_{\text{PD}}(\mathbf{F}) = \frac{w_{\text{rot}}}{2} \|\mathbf{F} - \mathbf{R}\|_F^2 + \frac{w_{\text{vol}}}{2} \|\mathbf{F} - \mathbf{P}_{\det=1}\|_F^2.
+\]</div>
+<p>在 <span class="math notranslate nohighlight">\(d\)</span> 维空间中，小应变 <span class="math notranslate nohighlight">\(\boldsymbol{\varepsilon}\)</span> 到零迹超平面 <span class="math notranslate nohighlight">\(\operatorname{tr}(\boldsymbol{\varepsilon}) = 0\)</span> 的平方距离为 <span class="math notranslate nohighlight">\(\frac{1}{d}(\operatorname{tr}\boldsymbol{\varepsilon})^2\)</span>。因此，与线弹性 <span class="math notranslate nohighlight">\(\mu_L \|\boldsymbol{\varepsilon}\|_F^2 + \frac{\lambda_L}{2}(\operatorname{tr}\boldsymbol{\varepsilon})^2\)</span> 在小应变下严格一致的 PD 权重必须取：</p>
+<div class="math notranslate nohighlight">
+\[
+w_{\text{rot}} = 2\mu_L, \qquad w_{\text{vol}} = d\,\lambda_L \quad \text{（2D 取 } 2\lambda_L\text{，3D 取 } 3\lambda_L\text{）}.
+\]</div>
+<p>但在 <span class="math notranslate nohighlight">\(30\%\text{--}50\%\)</span> 大应变下，<span class="math notranslate nohighlight">\(\Psi_{\text{PD}}\)</span> 并<strong>不等价</strong>于真实弹性体超弹性本构，例如 Stable Neo-Hookean（Smith et al., 2018；取 <span class="math notranslate nohighlight">\(\mu_N = \mu_L\)</span>、<span class="math notranslate nohighlight">\(\lambda_N = \lambda_L + \mu_L\)</span> 以满足 <span class="math notranslate nohighlight">\(\Psi_{\text{SNH}}(\mathbf{I})=0\)</span>、<span class="math notranslate nohighlight">\(\mathbf{P}(\mathbf{I})=\mathbf{0}\)</span> 且小应变切线刚度严格匹配 <span class="math notranslate nohighlight">\((\mu_L, \lambda_L)\)</span>）：</p>
+<div class="math notranslate nohighlight">
+\[
+\Psi_{\text{SNH}}(\mathbf{F}) = \frac{\mu_N}{2}\big(\|\mathbf{F}\|_F^2 - d\big) - \mu_N(J - 1) + \frac{\lambda_N}{2}(J - 1)^2, \qquad J = \det \mathbf{F}.
+\]</div>
+<p>此外，当 <span class="math notranslate nohighlight">\(\nu \to 0.5\)</span> 时，<span class="math notranslate nohighlight">\(w_{\text{vol}} = d\lambda_L \gg w_{\text{rot}}\)</span> 会将常量代理矩阵 <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}\)</span> 在所有方向（包括纯剪切模式）上同等放大，从而拖慢局部-全局收敛速度。</p>
+</section>
+</section>
+<section id="id3">
+<h2>文献谱系（2013–2026）<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>代表工作</p></th>
+<th class="head"><p>发表出处 / 编号</p></th>
+<th class="head"><p>核心机制</p></th>
+<th class="head"><p>解决的关键痛点</p></th>
+<th class="head"><p>残余边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Liu et al. (2013)</strong></p></td>
+<td><p>SIGGRAPH Asia 2013</p></td>
+<td><p>质点-弹簧系统的局部-全局分裂</p></td>
+<td><p>常量矩阵预分解实现快速隐式弹簧</p></td>
+<td><p>仅限胡克弹簧能量</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Bouaziz et al. (2014)</strong></p></td>
+<td><p>SIGGRAPH 2014 (TOG)</p></td>
+<td><p><strong>Projective Dynamics</strong>（一般二次流形投影约束）</p></td>
+<td><p>将 PBD 约束投影统一到隐式 FEM 与常量 Cholesky 预分解</p></td>
+<td><p>势能形式受限；高刚度下一阶收敛慢；动态接触破坏常量矩阵</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Wang (2015)</strong></p></td>
+<td><p>SIGGRAPH 2015 (TOG)</p></td>
+<td><p>PD/PBD 的 <strong>Chebyshev 半迭代加速</strong></p></td>
+<td><p>不改动 <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}\)</span> 即加速线性收敛</p></td>
+<td><p>需估计谱半径 <span class="math notranslate nohighlight">\(\rho\)</span> 并在非线性步加能量保护</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Overby et al. (2017)</strong></p></td>
+<td><p>IEEE TVCG 2017</p></td>
+<td><p><strong>ADMM <span class="math notranslate nohighlight">\(\supseteq\)</span> Projective Dynamics</strong></p></td>
+<td><p>引入对偶变量与局部近端求解，扩展至任意非线性超弹性（Neo-Hookean、StVK）与动态约束</p></td>
+<td><p>收敛速度依赖罚权重 <span class="math notranslate nohighlight">\(w_e\)</span>；极端刚度比下仍为一阶收敛</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Liu et al. (2017)</strong></p></td>
+<td><p>ACM TOG 2017</p></td>
+<td><p><strong>拟牛顿 PD（<code class="docutils literal notranslate"><span class="pre">PD-LBFGS</span></code>）</strong></p></td>
+<td><p>以 <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> 作为 L-BFGS 初始逆 Hessian <span class="math notranslate nohighlight">\(H_0\)</span> 求解一般超弹性</p></td>
+<td><p>需要线搜索；面对非光滑接触存在曲率噪声</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Peng et al. (2018)</strong></p></td>
+<td><p>SIGGRAPH 2018 (TOG)</p></td>
+<td><p>几何与物理仿真的 <strong>Anderson 加速</strong></p></td>
+<td><p>用历史 <span class="math notranslate nohighlight">\(m\)</span> 步割线组合加速不动点迭代</p></td>
+<td><p>强非线性接触下若无保护可能能量超调</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Ly et al. (2020)</strong></p></td>
+<td><p>SIGGRAPH 2020 (TOG)</p></td>
+<td><p><strong>带干摩擦接触的 PD</strong></p></td>
+<td><p>在局部节点层引入 Signorini-Coulomb 摩擦锥投影，同时保持全局矩阵恒定</p></td>
+<td><p>弹性柔度与活跃接触集仍需外层迭代耦合</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Du et al. (2021)</strong></p></td>
+<td><p>ACM TOG 2021（<code class="docutils literal notranslate"><span class="pre">arXiv:2101.05917</span></code>）</p></td>
+<td><p><strong>DiffPD</strong></p></td>
+<td><p>可微柔性体 PD：复用前向 Cholesky 分解作为隐式伴随反传的 PCG 预条件子（比牛顿法可微仿真快 4×–19×）</p></td>
+<td><p>伴随显存随时间步线性增长；接触切换存在非光滑梯度</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Lan et al. (2022)</strong></p></td>
+<td><p>SIGGRAPH 2022 (TOG)</p></td>
+<td><p><strong>无穿透 GPU PD</strong></p></td>
+<td><p>将 PD 与 IPC 对数势垒接触、A-Jacobi GPU 全局求解和快速 CCD 结合</p></td>
+<td><p>势垒强非线性对内层迭代调参敏感</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Chen et al. (2024)</strong> / <strong>Giles et al. (2025)</strong></p></td>
+<td><p>SIGGRAPH 2024（<code class="docutils literal notranslate"><span class="pre">arXiv:2403.06321</span></code>）/ SIGGRAPH 2025</p></td>
+<td><p><strong>VBD 与 AVBD</strong></p></td>
+<td><p>无全局矩阵的着色顶点块 Gauss-Seidel；AVBD 引入增广拉格朗日应对高刚度比与硬接触</p></td>
+<td><p>原生 VBD 在细长高刚度梁上传播全局弯曲很慢；AVBD 针对高刚度比/硬约束改进</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Newton Physics <code class="docutils literal notranslate"><span class="pre">Style3D</span></code></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">newton-physics/newton</span></code></p></td>
+<td><p>GPU PD 布料求解器（固定 PD 矩阵 + PCG）</p></td>
+<td><p>基于 NVIDIA Warp 的实时服装/布料仿真</p></td>
+<td><p>面向布料网格，与体网格超弹性四面体求解路径分离</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Lai et al. (2026)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">arXiv:2605.14526</span></code>（<strong>DiffPhD</strong>）</p></td>
+<td><p>刚度感知投影权重 + 信赖域特征值滤波 + 单次稀疏 Cholesky 复用于前向、接触、Rayleigh 阻尼与反传</p></td>
+<td><p>针对接触密集、<span class="math notranslate nohighlight">\(100\times\)</span> 非均匀刚度比的 GPU 可微柔性机器人仿真</p></td>
+<td><p>较新预印本；DexLab 尚未完成独立 GPU 复现</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="dexlab">
+<span id="pd-experiments"></span><h2>DexLab 五组对照实验<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<p>全部五组实验由同一套确定性 Python + SciPy 稀疏求解实现（<code class="docutils literal notranslate"><span class="pre">demos/pd-soft-materials/src/</span></code>）生成，完整结构化证据见 <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/pd-soft-materials/evidence/pd_soft_materials_results.json"><code class="docutils literal notranslate"><span class="pre">demos/pd-soft-materials/evidence/pd_soft_materials_results.json</span></code></a>（Python 3.12.12、NumPy 2.5.2、SciPy 1.18.1、CPU FP64），物理不变量与梯度回归测试见 <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/tests/test_pd_soft_materials.py"><code class="docutils literal notranslate"><span class="pre">tests/test_pd_soft_materials.py</span></code></a>。</p>
+<section id="id4">
+<h3>实验 1：悬臂柔性梁弯曲、刚度缩放与迭代截断<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h3>
+<p><strong>问题：</strong> 当柔性材料杨氏模量跨越两个数量级（<span class="math notranslate nohighlight">\(E \in [5, 500]\text{ kPa}\)</span>，<span class="math notranslate nohighlight">\(\nu = 0.35\)</span>，长 <span class="math notranslate nohighlight">\(0.20\text{ m}\)</span>、高 <span class="math notranslate nohighlight">\(0.04\text{ m}\)</span>，<span class="math notranslate nohighlight">\(16\times 4\)</span> 网格 / 128 三角形，<span class="math notranslate nohighlight">\(h = 10\text{ ms}\)</span>）时，各类 PD 变体相对 VBD 与精确 Newton-Raphson 的收敛速度和截断误差如何演化？</p>
+<img alt="100 kPa 单步残差收敛曲线与 5–500 kPa 下 25 步悬臂梁末端挠度误差对比" src="_images/exp1_cantilever_convergence.png" />
+<img alt="20 kPa 柔性悬臂梁 2x2 诊断对比动图：标准 PD K=5、Chebyshev-PD K=10、PD-LBFGS K=10 与精确 Newton SNH 参考" src="_images/cantilever_comparison.gif" />
+<p><em><span class="math notranslate nohighlight">\(E = 20\text{ kPa}, \nu = 0.35, h = 10\text{ ms}\)</span>（35 步 = 350 ms）的 2×2 诊断动图；浅灰轮廓为精确 Newton Stable Neo-Hookean 参考构型。</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><span class="math notranslate nohighlight">\(E\)</span> [kPa]</p></th>
+<th class="head text-right"><p>Newton SNH 参考 [mm]（每步耗时）</p></th>
+<th class="head text-right"><p>PD <span class="math notranslate nohighlight">\(K=5\)</span> 误差 / 耗时</p></th>
+<th class="head text-right"><p>PD <span class="math notranslate nohighlight">\(K=10\)</span> 误差 / 耗时</p></th>
+<th class="head text-right"><p>Chebyshev-PD <span class="math notranslate nohighlight">\(K=10\)</span> 误差 / 耗时</p></th>
+<th class="head text-right"><p>PD-LBFGS <span class="math notranslate nohighlight">\(K=10\)</span> 误差 / 耗时</p></th>
+<th class="head text-right"><p>VBD <span class="math notranslate nohighlight">\(K=20\)</span> 误差 / 耗时</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><strong>5</strong></p></td>
+<td class="text-right"><p>−304.61（58.72 ms）</p></td>
+<td class="text-right"><p>0.709% / 2.41 ms</p></td>
+<td class="text-right"><p>0.147% / 4.41 ms</p></td>
+<td class="text-right"><p>0.007% / 11.58 ms</p></td>
+<td class="text-right"><p><strong>0.012% / 2.49 ms</strong></p></td>
+<td class="text-right"><p>2.270% / 24.54 ms</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>20</strong></p></td>
+<td class="text-right"><p>−213.49（74.89 ms）</p></td>
+<td class="text-right"><p>1.136% / 2.41 ms</p></td>
+<td class="text-right"><p>0.607% / 4.41 ms</p></td>
+<td class="text-right"><p>0.064% / 11.57 ms</p></td>
+<td class="text-right"><p><strong>0.065% / 2.44 ms</strong></p></td>
+<td class="text-right"><p>15.780% / 24.47 ms</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>100</strong></p></td>
+<td class="text-right"><p>−158.53（90.08 ms）</p></td>
+<td class="text-right"><p>17.132% / 2.42 ms</p></td>
+<td class="text-right"><p>5.704% / 4.43 ms</p></td>
+<td class="text-right"><p>0.693% / 11.66 ms</p></td>
+<td class="text-right"><p><strong>0.051% / 2.44 ms</strong></p></td>
+<td class="text-right"><p>43.347% / 24.56 ms</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>500</strong></p></td>
+<td class="text-right"><p>−13.24（105.00 ms）</p></td>
+<td class="text-right"><p>169.271% / 2.44 ms</p></td>
+<td class="text-right"><p>175.860% / 4.44 ms</p></td>
+<td class="text-right"><p>96.363% / 11.68 ms</p></td>
+<td class="text-right"><p><strong>2.953% / 2.45 ms</strong></p></td>
+<td class="text-right"><p>1587.821% / 24.56 ms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>结论与归因：</strong></p>
+<ul class="simple">
+<li><p>在极软弹性体（<span class="math notranslate nohighlight">\(5\text{--}20\text{ kPa}\)</span>）上，标准 PD（<span class="math notranslate nohighlight">\(K=5\text{--}10\)</span>）比精确牛顿快 <strong>24×–31×</strong>，末端挠度误差控制在 <span class="math notranslate nohighlight">\(1.14\%\)</span> 以内。</p></li>
+<li><p>当 <span class="math notranslate nohighlight">\(E \ge 100\text{ kPa}\)</span> 时，一阶局部-全局 PD 出现显著的<strong>迭代截断滞后</strong>（<span class="math notranslate nohighlight">\(100\text{ kPa}, K=5\)</span> 误差 <span class="math notranslate nohighlight">\(17.1\%\)</span>；<span class="math notranslate nohighlight">\(500\text{ kPa}, K=10\)</span> 误差达 <span class="math notranslate nohighlight">\(175.9\%\)</span>）。纯局部顶点下降 <strong>VBD（<span class="math notranslate nohighlight">\(K=20\)</span>）</strong> 退化更剧烈（<span class="math notranslate nohighlight">\(500\text{ kPa}\)</span> 下达 <span class="math notranslate nohighlight">\(1587.8\%\)</span>），因为单顶点 Gauss-Seidel 在 16 段细长梁上传播弯曲刚度的速率受限于 <span class="math notranslate nohighlight">\(O(1/L^2)\)</span>。</p></li>
+<li><p><strong>PD-LBFGS（<span class="math notranslate nohighlight">\(K=10\)</span>）</strong> 复用完全相同的预分解 PD 矩阵，在 <span class="math notranslate nohighlight">\(100\text{ kPa}\)</span> 下将误差压至 <strong><code class="docutils literal notranslate"><span class="pre">0.051%</span></code></strong>、在 <span class="math notranslate nohighlight">\(500\text{ kPa}\)</span> 下压至 <strong><code class="docutils literal notranslate"><span class="pre">2.95%</span></code></strong>，单步仅 <strong><code class="docutils literal notranslate"><span class="pre">2.45</span> <span class="pre">ms</span></code>（比精确牛顿快 43×）</strong>。在 <span class="math notranslate nohighlight">\(E = 100\text{ kPa}\)</span> 的 80 步单步收敛曲线中，终态残差分别为 <code class="docutils literal notranslate"><span class="pre">9.02e-4</span> <span class="pre">N</span></code>（PD）、<code class="docutils literal notranslate"><span class="pre">5.09e-4</span> <span class="pre">N</span></code>（ADMM-PD）、<code class="docutils literal notranslate"><span class="pre">1.77e-5</span> <span class="pre">N</span></code>（Chebyshev-PD）、<strong><code class="docutils literal notranslate"><span class="pre">6.69e-8</span> <span class="pre">N</span></code>（PD-LBFGS）</strong>，而未加速 VBD 停留在 <code class="docutils literal notranslate"><span class="pre">3.81e-2</span> <span class="pre">N</span></code>。</p></li>
+</ul>
+</section>
+<section id="nu-to-0-49">
+<h3>实验 2：大应变超弹性保真度与近不可压缩性（<span class="math notranslate nohighlight">\(\nu \to 0.49\)</span>）<a class="headerlink" href="#nu-to-0-49" title="链接到此标题。">#</a></h3>
+<p><strong>问题：</strong> 在硅胶类弹性体方块（<span class="math notranslate nohighlight">\(E = 20\text{ kPa}\)</span>、<span class="math notranslate nohighlight">\(\nu = 0.45\)</span>、<span class="math notranslate nohighlight">\(6\times 6\)</span> 网格）承受 <span class="math notranslate nohighlight">\(5\%\text{--}50\%\)</span> 单轴拉伸、以及泊松比升至 <span class="math notranslate nohighlight">\(\nu = 0.49\)</span>（<span class="math notranslate nohighlight">\(\lambda/\mu \in [1.5, 49.0]\)</span>）时，误差分别有多少来自<strong>本构模型差异</strong>、多少来自<strong>求解器截断</strong>？</p>
+<p>在 2D 平面应变 Stable Neo-Hookean 单轴拉伸 <span class="math notranslate nohighlight">\(s_1\)</span> 且侧向自由（<span class="math notranslate nohighlight">\(P_{22}=0\)</span>）条件下，存在严格闭式解析解：</p>
+<div class="math notranslate nohighlight">
+\[
+s_2^*(s_1) = \frac{(\lambda_N + \mu_N)s_1}{\mu_N + \lambda_N s_1^2}, \qquad P_{11}^*(s_1) = \mu_N s_1 + \big(\lambda_N(s_1 s_2^* - 1) - \mu_N\big) s_2^*.
+\]</div>
+<img alt="高达 50% 单轴拉伸下的应力-应变曲线对照解析解，以及泊松比升至 0.49 时的残差退化对比" src="_images/exp2_hyperelastic_incompressibility.png" />
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>单轴工程应变 <span class="math notranslate nohighlight">\((s_1 - 1)\)</span></p></th>
+<th class="head text-right"><p>解析 SNH <span class="math notranslate nohighlight">\(P_{11}\)</span> [Pa]</p></th>
+<th class="head text-right"><p>Newton / PD-LBFGS / ADMM-PD <span class="math notranslate nohighlight">\(P_{11}\)</span>（误差）</p></th>
+<th class="head text-right"><p>完全收敛标准 PD <span class="math notranslate nohighlight">\(P_{11}\)</span>（相对 SNH 误差）</p></th>
+<th class="head text-right"><p>解析 <span class="math notranslate nohighlight">\(s_2^*\)</span> vs 标准 PD <span class="math notranslate nohighlight">\(s_2\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><strong>5%</strong></p></td>
+<td class="text-right"><p>1,181.9</p></td>
+<td class="text-right"><p>1,181.9（<strong>0.00%</strong>）</p></td>
+<td class="text-right"><p>1,188.5（+0.56%）</p></td>
+<td class="text-right"><p>0.9605 vs 0.9604</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>15%</strong></p></td>
+<td class="text-right"><p>3,188.5</p></td>
+<td class="text-right"><p>3,188.6（<strong>0.00%</strong>）</p></td>
+<td class="text-right"><p>3,244.9（+1.77%）</p></td>
+<td class="text-right"><p>0.8893 vs 0.8891</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>30%</strong></p></td>
+<td class="text-right"><p>5,579.8</p></td>
+<td class="text-right"><p>5,579.9（<strong>0.00%</strong>）</p></td>
+<td class="text-right"><p>5,808.4（+4.10%）</p></td>
+<td class="text-right"><p>0.7989 vs 0.7996</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>50%</strong></p></td>
+<td class="text-right"><p>8,078.2</p></td>
+<td class="text-right"><p>8,078.4（<strong>0.00%</strong>）</p></td>
+<td class="text-right"><p>8,735.2（<strong>+8.13%</strong>）</p></td>
+<td class="text-right"><p>0.7021 vs 0.7060</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>结论与归因：</strong></p>
+<ul class="simple">
+<li><p>即使迭代至<strong>完全收敛</strong>（<span class="math notranslate nohighlight">\(K=600\)</span>），小应变校准过的共旋 + 保面积 PD 在大应变下仍相对 Stable Neo-Hookean 呈现系统性过硬偏差：从 5% 应变的 <strong><span class="math notranslate nohighlight">\(+0.56\%\)</span></strong> 单调增长到 30% 的 <strong><span class="math notranslate nohighlight">\(+4.10\%\)</span></strong> 与 50% 的 <strong><span class="math notranslate nohighlight">\(+8.13\%\)</span></strong>。改用针对 Stable Neo-Hookean 的 <strong>ADMM-PD</strong> 或 <strong>PD-LBFGS</strong> 后，该本构偏差彻底归零（相对闭式解析解 <strong>0.00% 误差</strong>）。</p></li>
+<li><p>在近不可压缩扫描（<span class="math notranslate nohighlight">\(\nu = 0.30 \to 0.49\)</span>，<span class="math notranslate nohighlight">\(\lambda/\mu\)</span> 放大 <span class="math notranslate nohighlight">\(32.7\times\)</span>，<span class="math notranslate nohighlight">\(30\%\)</span> 拉伸，<span class="math notranslate nohighlight">\(K=30\)</span>）中，具备全局预分解矩阵的 PD 族求解器仍将残差控制在 <strong><code class="docutils literal notranslate"><span class="pre">3.03e-10</span> <span class="pre">N</span></code>（PD-LBFGS）</strong> 至 <strong><code class="docutils literal notranslate"><span class="pre">2.12e-7</span> <span class="pre">N</span></code>（标准 PD）</strong>，而局部 <strong>VBD</strong> 退化至 <strong><code class="docutils literal notranslate"><span class="pre">7.04e-3</span> <span class="pre">N</span></code></strong>（比 PD 差 <span class="math notranslate nohighlight">\(3.3\times 10^4\times\)</span>）。同时该实验说明了纯均质单轴拉伸（无旋转弯曲波）与悬臂弯曲的本质差异：PD 在仿射拉伸中收敛迅速，瓶颈主要出现在全局弯曲与异质剪切模式。</p></li>
+</ul>
+</section>
+<section id="times-to-1000-times">
+<h3>实验 3：软硬复合非均匀刚度比（<span class="math notranslate nohighlight">\(1\times \to 1000\times\)</span>）<a class="headerlink" href="#times-to-1000-times" title="链接到此标题。">#</a></h3>
+<p><strong>问题：</strong> 在模拟“硬背板 + 软硅胶指垫”的分层复合梁（下层 <span class="math notranslate nohighlight">\(E_{\text{soft}} = 5\text{ kPa}\)</span>，上层 <span class="math notranslate nohighlight">\(E_{\text{stiff}} = r \cdot E_{\text{soft}}\)</span>，<span class="math notranslate nohighlight">\(r \in \{1, 10, 100, 1000\}\)</span>，固定预算 <span class="math notranslate nohighlight">\(K = 40\)</span>）上，高刚度比如何摧毁各类求解器的收敛？</p>
+<img alt="1x 至 1000x 软硬复合刚度比下固定 K=40 的梯度残差与最大节点位置误差" src="_images/exp3_heterogeneous_contrast.png" />
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>刚度比 <span class="math notranslate nohighlight">\(E_{\text{stiff}}/E_{\text{soft}}\)</span></p></th>
+<th class="head text-right"><p>标准 PD 误差（残差）</p></th>
+<th class="head text-right"><p>Chebyshev-PD 误差（残差）</p></th>
+<th class="head text-right"><p>ADMM-PD 误差（残差）</p></th>
+<th class="head text-right"><p>PD-LBFGS 误差（残差）</p></th>
+<th class="head text-right"><p>VBD 误差（残差）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><strong>1×</strong></p></td>
+<td class="text-right"><p>0.019 mm（<code class="docutils literal notranslate"><span class="pre">6.01e-4</span></code>）</p></td>
+<td class="text-right"><p><strong>0.000 mm</strong>（<code class="docutils literal notranslate"><span class="pre">1.55e-8</span></code>）</p></td>
+<td class="text-right"><p>0.008 mm（<code class="docutils literal notranslate"><span class="pre">2.92e-4</span></code>）</p></td>
+<td class="text-right"><p><strong>0.0000 mm</strong>（<code class="docutils literal notranslate"><span class="pre">1.17e-8</span></code>）</p></td>
+<td class="text-right"><p>0.009 mm（<code class="docutils literal notranslate"><span class="pre">4.83e-4</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>10×</strong></p></td>
+<td class="text-right"><p>0.849 mm（<code class="docutils literal notranslate"><span class="pre">4.17e-2</span></code>）</p></td>
+<td class="text-right"><p>0.045 mm（<code class="docutils literal notranslate"><span class="pre">2.00e-3</span></code>）</p></td>
+<td class="text-right"><p>0.569 mm（<code class="docutils literal notranslate"><span class="pre">2.88e-2</span></code>）</p></td>
+<td class="text-right"><p><strong>0.0000 mm</strong>（<code class="docutils literal notranslate"><span class="pre">3.79e-6</span></code>）</p></td>
+<td class="text-right"><p>0.589 mm（<code class="docutils literal notranslate"><span class="pre">2.69e-2</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>100×</strong></p></td>
+<td class="text-right"><p>2.131 mm（<code class="docutils literal notranslate"><span class="pre">4.67e-1</span></code>）</p></td>
+<td class="text-right"><p>1.085 mm（<code class="docutils literal notranslate"><span class="pre">1.05e-1</span></code>）</p></td>
+<td class="text-right"><p>1.905 mm（<code class="docutils literal notranslate"><span class="pre">3.22e-1</span></code>）</p></td>
+<td class="text-right"><p><strong>0.0102 mm</strong>（<code class="docutils literal notranslate"><span class="pre">1.38e-2</span></code>）</p></td>
+<td class="text-right"><p>1.812 mm（<code class="docutils literal notranslate"><span class="pre">2.26e-1</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>1000×</strong></p></td>
+<td class="text-right"><p>3.976 mm（<code class="docutils literal notranslate"><span class="pre">5.10e+0</span></code>）</p></td>
+<td class="text-right"><p>3.182 mm（<code class="docutils literal notranslate"><span class="pre">1.01e+0</span></code>）</p></td>
+<td class="text-right"><p>3.816 mm（<code class="docutils literal notranslate"><span class="pre">3.51e+0</span></code>）</p></td>
+<td class="text-right"><p><strong>0.5623 mm</strong>（<code class="docutils literal notranslate"><span class="pre">1.60e+0</span></code>）</p></td>
+<td class="text-right"><p>4.218 mm（<code class="docutils literal notranslate"><span class="pre">2.14e+0</span></code>）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>结论与归因：</strong> 刚度比从 <span class="math notranslate nohighlight">\(1\times\)</span> 增至 <span class="math notranslate nohighlight">\(1000\times\)</span> 后，标准 PD 残差恶化 <strong>8,485×</strong>（位置误差升至 <code class="docutils literal notranslate"><span class="pre">3.98</span> <span class="pre">mm</span></code>），ADMM-PD 与 VBD 分别退化至 <code class="docutils literal notranslate"><span class="pre">3.82</span> <span class="pre">mm</span></code> 和 <code class="docutils literal notranslate"><span class="pre">4.22</span> <span class="pre">mm</span></code>。<strong>PD-LBFGS</strong> 在 <span class="math notranslate nohighlight">\(100\times\)</span> 对比下将位置误差压缩 <strong>209×</strong>（<code class="docutils literal notranslate"><span class="pre">0.0102</span> <span class="pre">mm</span></code> vs <code class="docutils literal notranslate"><span class="pre">2.131</span> <span class="pre">mm</span></code>），在 <span class="math notranslate nohighlight">\(1000\times\)</span> 下仍降为 <code class="docutils literal notranslate"><span class="pre">0.5623</span> <span class="pre">mm</span></code>，但即使拟牛顿在 <span class="math notranslate nohighlight">\(1000\times\)</span> 极端异质比下也无法在 40 步内归零——这正直接印证了 <strong>AVBD（2025）</strong> 与 <strong>DiffPhD（2026）</strong> 引入增广拉格朗日 / 刚度感知权重的核心动机。</p>
+</section>
+<section id="id5">
+<h3>实验 4：零矩阵重建的干摩擦接触与 DexLab 负例对照<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h3>
+<p><strong>问题：</strong> 在<strong>零全局矩阵重建</strong>约束下，PD 能否准确模拟 Signorini-Coulomb 干摩擦粘着与滑移？朴素罚力接触为何会破坏固定矩阵假设？</p>
+<p>场景：<span class="math notranslate nohighlight">\(80 \times 60\text{ mm}\)</span> 柔性弹性体滑块（<span class="math notranslate nohighlight">\(E = 20\text{ kPa}\)</span>、<span class="math notranslate nohighlight">\(\nu = 0.35\)</span>、质量 <span class="math notranslate nohighlight">\(0.1056\text{ kg}\)</span>、重力 <span class="math notranslate nohighlight">\(W = 1.0359\text{ N}\)</span>、步长 <span class="math notranslate nohighlight">\(h = 5\text{ ms}\)</span>、40 步 = <span class="math notranslate nohighlight">\(200\text{ ms}\)</span>）置于 <span class="math notranslate nohighlight">\(y=0\)</span> 平面。</p>
+<img alt="粘着、滑移与零摩擦负例下的质心水平位移轨迹，以及零矩阵重建条件下的峰值穿模对比" src="_images/exp4_frictional_contact.png" />
+<p>| 工况 | 峰值穿模 [mm] | 底面滑移 [mm] | 质心 <span class="math notranslate nohighlight">\(\Delta x\)</span> [mm] | 终态 <span class="math notranslate nohighlight">\(F_n\)</span> [N] | <span class="math notranslate nohighlight">\(|F_t|/F_n\)</span> | 最大动量残差 [N] | 判定 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| <strong>SC-PD · 粘着</strong>（<span class="math notranslate nohighlight">\(F=0.30W, \mu=0.5\)</span>） | <strong>0.00038</strong> | <strong>0.070</strong> | 0.889（弹性剪切倾斜） | 1.0370 | 0.3321 | <code class="docutils literal notranslate"><span class="pre">3.40e-4</span></code> | <strong>通过</strong>（0 次重建） |
+| <strong>SC-PD · 滑移</strong>（<span class="math notranslate nohighlight">\(F=0.80W, \mu=0.5\)</span>） | <strong>0.00074</strong> | 60.848 | 62.150 | 0.9939 | <strong>0.5000</strong> | <code class="docutils literal notranslate"><span class="pre">3.04e-4</span></code> | <strong>通过</strong>（精确贴合摩擦锥） |
+| <strong>Penalty-PD</strong>（<span class="math notranslate nohighlight">\(k_n=5\times 10^3\)</span>，粘着） | 0.16942 | 1.906 | 2.645 | 1.1972 | 0.2615 | <code class="docutils literal notranslate"><span class="pre">1.42e-1</span></code> | <strong>失败</strong>（穿模 446× + 蠕变） |
+| <strong>Penalty-PD</strong>（<span class="math notranslate nohighlight">\(k_n=4\times 10^4\)</span>，粘着） | 0.18946 | 6.215 | 6.899 | 4.9638 | 0.2563 | <code class="docutils literal notranslate"><span class="pre">1.89e+0</span></code> | <strong>失败</strong>（法向力超调 4.8×W） |
+| <strong>负例 · 无地板自由落体</strong> | 0.00000 | 0.000 | 0.000 | 0.0000 | 0.0000 | <code class="docutils literal notranslate"><span class="pre">2.28e-13</span></code> | <strong>通过</strong>（<span class="math notranslate nohighlight">\(\Delta y=-201.105\text{ mm}\)</span>，误差 <code class="docutils literal notranslate"><span class="pre">0.000</span> <span class="pre">mm</span></code>） |
+| <strong>负例 · 零摩擦平面</strong>（<span class="math notranslate nohighlight">\(\mu=0\)</span>） | 0.00048 | 60.331 | 60.331 | 1.0352 | <strong>0.0000</strong> | <code class="docutils literal notranslate"><span class="pre">3.07e-4</span></code> | <strong>通过</strong>（精确自由滑移，误差 <code class="docutils literal notranslate"><span class="pre">0.000</span> <span class="pre">mm</span></code>） |</p>
+<p><strong>结论与归因：</strong></p>
+<ul class="simple">
+<li><p><strong>基于对角 Delassus 柔度的 Signorini-Coulomb 局部投影（Ly et al., 2020 思路）</strong> 在<strong>零全局矩阵重建</strong>的前提下将峰值穿模压至 <strong>0.38–0.74 µm</strong>，在粘着段准确再现软块内部弹性剪切（质心前倾 <code class="docutils literal notranslate"><span class="pre">0.889</span> <span class="pre">mm</span></code> 而底面几乎不动 <code class="docutils literal notranslate"><span class="pre">0.070</span> <span class="pre">mm</span></code>），在滑移段精确锁在 <span class="math notranslate nohighlight">\(|F_t|/F_n = 0.5000\)</span>，并通过两项 DexLab 负例对照（误差 <code class="docutils literal notranslate"><span class="pre">0.00000</span> <span class="pre">mm</span></code>）。</p></li>
+<li><p><strong>固定矩阵罚力法两头落空：</strong> 罚刚度偏低（<span class="math notranslate nohighlight">\(k_n = 5\times 10^3\)</span>）导致 <code class="docutils literal notranslate"><span class="pre">0.169</span> <span class="pre">mm</span></code> 穿模（放大 446×）与 <code class="docutils literal notranslate"><span class="pre">1.91</span> <span class="pre">mm</span></code> 虚假滑移；调高罚刚度（<span class="math notranslate nohighlight">\(k_n = 4\times 10^4\)</span>）又不重建 <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}\)</span> 时引发剧烈不动点振荡（法向力飙至 <code class="docutils literal notranslate"><span class="pre">4.96</span> <span class="pre">N</span></code> = 4.8 倍自重，动量残差达 <code class="docutils literal notranslate"><span class="pre">1.89</span> <span class="pre">N</span></code>）。</p></li>
+</ul>
+</section>
+<section id="pd-diffpd-real2sim">
+<h3>实验 5：可微 PD（DiffPD）梯度精度与杨氏模量 Real2Sim 反演<a class="headerlink" href="#pd-diffpd-real2sim" title="链接到此标题。">#</a></h3>
+<p><strong>问题：</strong> 在 15 步柔性悬臂梁轨迹上，复用前向预分解 <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> 作为伴随 PCG 预条件子，与直接拿 <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> 当单步代理 Hessian 相比精度差多少？能否据此反演未知真值 <span class="math notranslate nohighlight">\(E^* = 15.0\text{ kPa}\)</span>？</p>
+<img alt="从 0.25 倍与 4.0 倍初值反演恢复杨氏模量 E* 的收敛曲线，以及伴随线性求解开销与梯度误差对比" src="_images/exp5_diffpd_inverse.png" />
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>伴随反传方案（探测点 <span class="math notranslate nohighlight">\(E = 8\text{ kPa}\)</span>）</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(\partial \mathcal{L}/\partial E\)</span></p></th>
+<th class="head text-right"><p>相对中心有限差分误差</p></th>
+<th class="head text-right"><p>每步平均迭代数</p></th>
+<th class="head text-right"><p>反向耗时 [ms]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>中心有限差分（真值参考）</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">-4.154261e-06</span></code></p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DiffPD PCG（复用前向 <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span>）</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">-4.154261e-06</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.094e-08</span></code></strong></p></td>
+<td class="text-right"><p><strong>26.27</strong></p></td>
+<td class="text-right"><p><strong>207.3 ms</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>无预条件 CG</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">-4.154261e-06</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.099e-08</span></code></p></td>
+<td class="text-right"><p>59.20</p></td>
+<td class="text-right"><p>451.1 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>单步 PD 代理（<span class="math notranslate nohighlight">\(\boldsymbol{\lambda}_t \approx \mathbf{A}_{\text{PD}}^{-1}\mathbf{g}_t\)</span>）</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">-1.104259e-06</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">7.342e-01</span></code>（73.4%）</strong></p></td>
+<td class="text-right"><p>1.00</p></td>
+<td class="text-right"><p>3.97 ms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>端到端参数反演结果（真值 <span class="math notranslate nohighlight">\(E^* = 15,000\text{ Pa}\)</span>）：</strong></p>
+<ul class="simple">
+<li><p>从 <span class="math notranslate nohighlight">\(4\times\)</span> 偏软初值（<span class="math notranslate nohighlight">\(3,750\text{ Pa}\)</span>）出发：<strong>5 轮迭代</strong>恢复至 <strong><code class="docutils literal notranslate"><span class="pre">14,998.52</span> <span class="pre">Pa</span></code>（相对误差 <code class="docutils literal notranslate"><span class="pre">0.0099%</span></code>）</strong>。</p></li>
+<li><p>从 <span class="math notranslate nohighlight">\(4\times\)</span> 偏硬初值（<span class="math notranslate nohighlight">\(60,000\text{ Pa}\)</span>）出发：<strong>7 轮迭代</strong>恢复至 <strong><code class="docutils literal notranslate"><span class="pre">14,999.99</span> <span class="pre">Pa</span></code>（相对误差 <code class="docutils literal notranslate"><span class="pre">0.0001%</span></code>）</strong>。</p></li>
+</ul>
+<p><strong>结论与归因：</strong> 将 <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> 用作 <strong>PCG 预条件子</strong> 可在保持 <code class="docutils literal notranslate"><span class="pre">1.09e-8</span></code> 梯度精度的同时，比无预条件 CG 减少 <strong>2.25× 迭代数</strong>、缩短 <strong>2.18× 反向时间</strong>；相反，若省去 PCG 而直接用 <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> 代替真实切线 Hessian（单步代理），大弯曲下会产生 <strong>73.4% 的梯度偏差</strong>——这是部署可微 PD 做 Real2Sim 参数辨识与柔性控制时必须守住的数值边界。</p>
+</section>
+</section>
+<section id="id6">
+<h2>面向 DexLab 的选型建议与证据边界<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>任务特征</p></th>
+<th class="head"><p>推荐 PD 族路线</p></th>
+<th class="head"><p>依据</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>极软均质柔性体（<span class="math notranslate nohighlight">\(E \lesssim 20\text{ kPa}\)</span>）、中小应变（<span class="math notranslate nohighlight">\(&lt;15\%\)</span>）</p></td>
+<td><p><strong>Standard PD 或 Chebyshev-PD</strong></p></td>
+<td><p>比牛顿法快 24×–31×，挠度误差 <span class="math notranslate nohighlight">\(&lt;1\%\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>大应变（<span class="math notranslate nohighlight">\(30\%\text{--}50\%\)</span>）或需严格匹配硅胶/橡胶超弹性本构</p></td>
+<td><p><strong>PD-LBFGS</strong> 或 <strong>ADMM-PD</strong>（Stable Neo-Hookean）</p></td>
+<td><p>消除 <span class="math notranslate nohighlight">\(+8.1\%\)</span> 本构过硬偏差，同时保留常量预分解</p></td>
+</tr>
+<tr class="row-even"><td><p>较硬柔性体（<span class="math notranslate nohighlight">\(E \ge 100\text{ kPa}\)</span>）或 <span class="math notranslate nohighlight">\(10\times\text{--}100\times\)</span> 软硬复合结构</p></td>
+<td><p><strong>PD-LBFGS</strong>（<span class="math notranslate nohighlight">\(&gt;1000\times\)</span> 需配合 <strong>DiffPhD / AVBD</strong>）</p></td>
+<td><p><span class="math notranslate nohighlight">\(100\times\)</span> 刚度比下误差比标准 PD/VBD 降低 200× 以上</p></td>
+</tr>
+<tr class="row-odd"><td><p>接触密集抓取/滑移且不想重建全局矩阵</p></td>
+<td><p><strong>Signorini-Coulomb Delassus PD</strong>（Ly 2020）或 <strong>IPC-PD</strong>（Lan 2022，用于自碰撞）</p></td>
+<td><p>规避固定矩阵罚力法的穿模与力超调</p></td>
+</tr>
+<tr class="row-even"><td><p>Real2Sim 材料参数辨识与可微轨迹优化</p></td>
+<td><p><strong>DiffPD PCG</strong>（禁用未经修正的单步 <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> 代理）</p></td>
+<td><p>梯度误差 <span class="math notranslate nohighlight">\(10^{-8}\)</span> 且反向提速 <span class="math notranslate nohighlight">\(&gt;2\times\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id7">
+<h3>明确证据边界<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>2D 平面应变 CPU FP64 原型：</strong> 五组实验全部运行在 CPU 双精度 2D 三角形网格上，以纯净隔离数值机制；<strong>不代表</strong> GPU 内核吞吐、3D 四面体自碰撞或 Newton Physics <code class="docutils literal notranslate"><span class="pre">Style3D</span></code> 在 CUDA 上的实际性能。</p></li>
+<li><p><strong>数值正确性不等于真机材料标定：</strong> 实验 2 对照的是 Stable Neo-Hookean 闭式解析解，实验 5 恢复的是合成真值 <span class="math notranslate nohighlight">\(E^*\)</span>，均不替代真实硅胶、海绵或织物的拉伸/压痕实测。</p></li>
+<li><p><strong>复现入口与溯源：</strong> 执行 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">demos/pd-soft-materials/src/run_experiments.py</span></code>、<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">demos/pd-soft-materials/src/plot_results.py</span></code> 与 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">unittest</span> <span class="pre">discover</span> <span class="pre">-s</span> <span class="pre">tests</span> <span class="pre">-p</span> <span class="pre">&quot;test_pd_soft_materials.py&quot;</span> <span class="pre">-v</span></code>；完整原始数据与环境指纹见 <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/pd-soft-materials/evidence/pd_soft_materials_results.json"><code class="docutils literal notranslate"><span class="pre">demos/pd-soft-materials/evidence/pd_soft_materials_results.json</span></code></a>。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="distillation.html"><small>上一篇</small>蒸馏</a>
+        
+        
+        <a class="next" href="robot-world-models.html"><small>下一篇</small>机器人世界模型：从动作预测到可信训练环境 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验</a><ul>
+<li><a class="reference internal" href="#projective-dynamics">为什么柔性操作仿真关注投影动力学（Projective Dynamics）</a></li>
+<li><a class="reference internal" href="#id1">数学原理与本构边界</a><ul>
+<li><a class="reference internal" href="#euler">1. 变分隐式 Euler 与局部-全局交替求解</a></li>
+<li><a class="reference internal" href="#id2">2. 小应变参数校准与大应变超弹性差异</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">文献谱系（2013–2026）</a></li>
+<li><a class="reference internal" href="#dexlab">DexLab 五组对照实验</a><ul>
+<li><a class="reference internal" href="#id4">实验 1：悬臂柔性梁弯曲、刚度缩放与迭代截断</a></li>
+<li><a class="reference internal" href="#nu-to-0-49">实验 2：大应变超弹性保真度与近不可压缩性（<span class="math notranslate nohighlight">\(\nu \to 0.49\)</span>）</a></li>
+<li><a class="reference internal" href="#times-to-1000-times">实验 3：软硬复合非均匀刚度比（<span class="math notranslate nohighlight">\(1\times \to 1000\times\)</span>）</a></li>
+<li><a class="reference internal" href="#id5">实验 4：零矩阵重建的干摩擦接触与 DexLab 负例对照</a></li>
+<li><a class="reference internal" href="#pd-diffpd-real2sim">实验 5：可微 PD（DiffPD）梯度精度与杨氏模量 Real2Sim 反演</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">面向 DexLab 的选型建议与证据边界</a><ul>
+<li><a class="reference internal" href="#id7">明确证据边界</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Sensitivity
+
+<p class="concept-page-summary">Sensitivity measures how strongly an output responds to changes in timestep, parameters, geometry or budget.</p>
+<p class="concept-page-meta">Validation and evidence · Core · Also: parameter sensitivity / timestep sensitivity</p>
+
+Sensitivity can be non-monotonic and can reverse under another parameter.
+
+## A concrete distinction
+
+In the six-device contact diagnostic, 0.5 ms could produce larger maximum intrusion than 2 ms.
+
+## Common confusion
+
+- Sensitive does not mean nonconvergent, and insensitive does not mean accurate.
+
+## Relations
+
+- **Related** · [Timestep](timestep.md)
+- **Related** · [Convergence](convergence.md)
+- **Related** · [Penetration](penetration.md)
+- **Related** · [Contact time constant](contact-timeconstant.md)
+- **Related** · [Differentiable simulation](differentiable-simulation.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

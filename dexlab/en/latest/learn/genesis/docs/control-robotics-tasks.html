@@ -1,0 +1,631 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E2 · 驱动、机器人与任务接口 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/genesis/docs/control-robotics-tasks';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/genesis/docs/control-robotics-tasks">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/genesis/docs/control-robotics-tasks.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e2">
+<h1>E2 · 驱动、机器人与任务接口<a class="headerlink" href="#e2" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Genesis contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>本章解决一个具体问题：给机械臂一个末端目标，如何分清“求一个姿态解”“写控制目标”“产生关节驱动力”“实际到达目标”。沿 <strong>joint 名字 → 配置/DOF 索引 → FK/IK → 控制缓冲 → 限幅驱动 → 步后观测 → 任务转移</strong> 阅读，覆盖 A3、A5、A7。</p>
+<p>先修 <a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1</span></a>，知道 q 与 v 不同维、世界/作者/求解 frame 不同，以及外层 dt、子步 h 和 reset 的意义。阅读固定于 Genesis 1.4.3 提交 <code class="docutils literal notranslate"><span class="pre">216a708e06124595521a9d36a51fae5393fd4ff8</span></code>；Python 接口、Rigid/Kinematic solver、资产解析器及物理步进分别说明。公式按 SI；机器人演示限定固定基座、标量 revolute/prismatic 关节，不把所有多物理材料当成有 <code class="docutils literal notranslate"><span class="pre">control_dofs_*</span></code>。</p>
+<p><strong>本章是源码课程：源文件身份、原生调用路径、Python语法和原创URDF结构已检查；未 import/build/step 运行引擎、未验收抓取效果。</strong> 源码发现不是运行复现。实验仍复用 DexLab，见 <a class="reference internal" href="e2-acceptance.html"><span class="std std-doc">验收记录</span></a>。</p>
+<section id="id1">
+<h2>1. 四类操作的效果不相同<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>意图</p></th>
+<th class="head"><p>原生入口</p></th>
+<th class="head"><p>本次调用的效果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>放置/重置机器人</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RigidEntity.set_qpos</span></code>、<code class="docutils literal notranslate"><span class="pre">set_dofs_position</span></code></p></td>
+<td><p>直接改状态；Rigid版本默认 <code class="docutils literal notranslate"><span class="pre">zero_velocity=True</span></code>，并非连续驱动</p></td>
+</tr>
+<tr class="row-odd"><td><p>发出驱动命令</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">control_dofs_force/velocity/position/position_velocity</span></code></p></td>
+<td><p>写所选 DOF 的模式与目标，后续物理步才消费</p></td>
+</tr>
+<tr class="row-even"><td><p>求末端配置</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">inverse_kinematics</span></code>、<code class="docutils literal notranslate"><span class="pre">inverse_kinematics_multilink</span></code></p></td>
+<td><p>在独立 scratch 上求配置，返回候选 q，不推动真实机器人</p></td>
+</tr>
+<tr class="row-odd"><td><p>生成几何路径</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plan_path</span></code></p></td>
+<td><p>采样/碰撞检查得到 q waypoints；还需时间安排、控制执行和观测</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">RigidEntity</span></code> 覆盖 <code class="docutils literal notranslate"><span class="pre">KinematicEntity</span></code> 的 setter 默认值：基类的 <code class="docutils literal notranslate"><span class="pre">zero_velocity=False</span></code> 不能直接当成动态机器人的契约。Rigid 的 setter 还检查 IPC <code class="docutils literal notranslate"><span class="pre">external_articulation</span></code>；<code class="docutils literal notranslate"><span class="pre">control_dofs_*</span></code> 检查 IPC <code class="docutils literal notranslate"><span class="pre">ipc_only</span></code> 并拒绝该类型。看签名后应继续追派生类、solver和kernel，不能只摘基类注释。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L2569-L2590">Rigid setter</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L2784-L2878">控制入口</a></p>
+<p>力控制也不是调用后立即获得接触力。<code class="docutils literal notranslate"><span class="pre">control_dofs_force</span></code> 将模式改为 FORCE；velocity 写 VELOCITY；position及position_velocity写 POSITION。<code class="docutils literal notranslate"><span class="pre">control_dofs_position</span></code> 会把选中DOF的目标速度清零，而 <code class="docutils literal notranslate"><span class="pre">control_dofs_position_velocity</span></code> 同时写两个目标。对不重叠的臂/指关节可混用模式；对同一DOF后写入的模式生效，不会自动将两次调用相加。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L2757-L2844">solver写入</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/accessor.py#L974-L1041">kernel写入</a></p>
+<p>控制目标保存在缓冲中，通常持续到后续命令或reset改变它；每步末清零的 <code class="docutils literal notranslate"><span class="pre">external_force</span></code> 属于另一类施力字段。不要把“外力每步清除”误读成必须每子步重发所有DOF目标。reset后的模式与驱动力需重新确认，E1的基础状态恢复将它们设为FORCE/零力。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/simulator.py#L345-L375">步尾清理</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L1796-L1895">reset写回</a></p>
+</section>
+<section id="id2">
+<h2>2. 名字、资产和关节索引构成控制契约<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="id3">
+<h3>2.1 先建立映射，再构造数组<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>导入后用 <code class="docutils literal notranslate"><span class="pre">robot.get_joint(name)</span></code>、<code class="docutils literal notranslate"><span class="pre">get_link(name)</span></code> 查询实际对象；不存在的名字会报错并列出可用名字。每个joint有两套<strong>列表</strong>属性：<code class="docutils literal notranslate"><span class="pre">qs_idx_local</span></code> 索引实体q，<code class="docutils literal notranslate"><span class="pre">dofs_idx_local</span></code> 索引实体DOF。旧的单数 <code class="docutils literal notranslate"><span class="pre">q_idx_local/dof_idx_local</span></code> 仍经过弃用回调，返回值还可能是int/list/None；新教程使用复数属性，并检查任务期望的 <code class="docutils literal notranslate"><span class="pre">n_qs/n_dofs</span></code>。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L655-L721">名字查询</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_joint.py#L227-L304">新索引</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_joint.py#L28-L41">旧属性兼容</a></p>
+<p>自由根占7个q槽但只有6个DOF；球关节4/3；固定joint是空列表。不能将“第三个执行器”“XML第三个joint”“q[2]”“dof[2]”视为同一东西。URDF固定link默认合并；TCP虚拟link若要保留，用 <code class="docutils literal notranslate"><span class="pre">links_to_keep</span></code> 或明确关闭merge。引用已解析的link对象后，还应记录模型文件、导入选项和joint名顺序。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/morphs.py#L1022-L1041">导入规则</a></p>
+<p>执行器子集也是模型契约。<code class="docutils literal notranslate"><span class="pre">control_dofs_force</span></code>的内核按所选DOF写输入，实际FORCE分支没有“这个joint在资产里是否配了真实电机”的判断。对浮动基座直接控制全部DOF，可能给基座添加任务本来没有的驱动；应按明确的驱动joint名字构造子集，而非默认 <code class="docutils literal notranslate"><span class="pre">range(robot.n_dofs)</span></code>。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/accessor.py#L974-L1041">写入内核</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/forward_dynamics.py#L1441-L1540">FORCE分支</a></p>
+<p>例如本文 <a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/87b7da902a18663fb24993f0148f765efc3a643d/examples/assets/two_joint_arm.urdf">two_joint_arm.urdf</a> 有两个标量转动joint <code class="docutils literal notranslate"><span class="pre">shoulder</span></code>、<code class="docutils literal notranslate"><span class="pre">elbow</span></code>，每个各占一个q/DOF槽，初始参考角为0；本例才可用相同顺序的两角数组驱动。通用机器人仍应分别收集两个索引列表。</p>
+</section>
+<section id="qpos">
+<h3>2.2 qpos解不是任意情况下都能直接当位置目标<a class="headerlink" href="#qpos" title="Link to this heading">#</a></h3>
+<p>FK把标量关节的 <code class="docutils literal notranslate"><span class="pre">dofs.pos</span></code> 定义为 <code class="docutils literal notranslate"><span class="pre">qpos-qpos0</span></code>；位置控制对比的是这个DOF位置。若资产带非零参考值，IK返回q后要按命名映射取对应标量q，再减去相应参考q，才能形成PD目标。对本章固定拓扑的标量关节，可从 <code class="docutils literal notranslate"><span class="pre">robot.init_qpos</span></code>/joint初始配置取得建模参考；若运行中修改模型参考或重建，必须重新核实映射，不能永久缓存旧数组。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L1188-L1201">初始q接口</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/forward_kinematics.py#L392-L435">FK赋值</a></p>
+<p>free的q里包含四元数，而位置控制的六维目标中旋转部分使用三角度；球关节也不能用“删掉四元数最后一个分量”进行转换。本章片段先限制全是标量joint，避免把成立于固定基座示例的 <code class="docutils literal notranslate"><span class="pre">control_dofs_position(ik_result)</span></code> 推广成万能方法。</p>
+</section>
+<section id="id4">
+<h3>2.3 导入的执行器和限额从哪里来<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>来源</p></th>
+<th class="head"><p>该版本解析内容</p></th>
+<th class="head"><p>不能据此推断的能力</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>URDF <code class="docutils literal notranslate"><span class="pre">limit.effort</span></code></p></td>
+<td><p>生成对称DOF力/力矩范围；未给时可为无穷</p></td>
+<td><p>不等于设置了运行速度限幅或电机电流模型</p></td>
+</tr>
+<tr class="row-odd"><td><p>URDF <code class="docutils literal notranslate"><span class="pre">dynamics</span></code></p></td>
+<td><p>damping、friction进入被动/摩擦参数</p></td>
+<td><p>不等于PD的kv；二者可能同时作用</p></td>
+</tr>
+<tr class="row-even"><td><p>URDF <code class="docutils literal notranslate"><span class="pre">safety_controller</span></code></p></td>
+<td><p>k_position/k_velocity可覆盖默认控制增益</p></td>
+<td><p>不是完整硬件安全控制器</p></td>
+</tr>
+<tr class="row-odd"><td><p>URDF <code class="docutils literal notranslate"><span class="pre">mimic</span></code></p></td>
+<td><p>解析为joint equality，保留比例/偏移和尺寸缩放</p></td>
+<td><p>不等于IK或规划自动消去从动关节</p></td>
+</tr>
+<tr class="row-even"><td><p>MJCF actuator</p></td>
+<td><p>fixed gain、none/affine bias、传动与范围映射</p></td>
+<td><p>internal dynamics、非支持gain/bias/tendon等有警告或近似</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>MJCF解析器按原文件给出的范围组合约束；motor的ctrlrange经gear、actuator forcerange、joint actuatorfrcrange进入DOF范围。组合发生在导入阶段，不意味着 Genesis <code class="docutils literal notranslate"><span class="pre">control_dofs_force</span></code> 接收的是 MuJoCo 原始ctrl：Genesis FORCE分支直接使用传入的广义力/力矩再限幅。不要重复乘gear，或忽略解析警告。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/urdf.py#L394-L469">URDF字段</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/mjcf.py#L407-L479">MJCF映射</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/forward_dynamics.py#L1441-L1540">实际驱动分支</a></p>
+</section>
+</section>
+<section id="id5">
+<h2>3. 从位置目标到驱动力：公式、限幅与单位<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="dof">
+<h3>3.1 标量DOF的实际公式<a class="headerlink" href="#dof" title="Link to this heading">#</a></h3>
+<p>令x=<code class="docutils literal notranslate"><span class="pre">dofs.pos</span></code>，v=<code class="docutils literal notranslate"><span class="pre">dofs.vel</span></code>，uₚ/uᵥ为位置/速度目标，g为<code class="docutils literal notranslate"><span class="pre">act_gain</span></code>，b₀/b₁/b₂为<code class="docutils literal notranslate"><span class="pre">act_bias</span></code>。非free旋转的POSITION分支可展开为：</p>
+<div class="math notranslate nohighlight">
+\[
+f_{raw}=g u_p+b_0+b_1x+b_2(v-u_v).
+\]</div>
+<p>源码写成 <code class="docutils literal notranslate"><span class="pre">g*(u_p-x)</span> <span class="pre">+</span> <span class="pre">b0</span> <span class="pre">+</span> <span class="pre">(g+b1)*x</span> <span class="pre">+</span> <span class="pre">b2*(v-u_v)</span></code>，在PD可化简时避免大数相消。使用 <code class="docutils literal notranslate"><span class="pre">set_dofs_kp(kp)</span></code> 后g=kp、b₀=0、b₁=−kp；<code class="docutils literal notranslate"><span class="pre">set_dofs_kv(kv)</span></code>设置b₂=−kv，因此：</p>
+<div class="math notranslate nohighlight">
+\[
+f_{raw}=k_p(u_p-x)+k_v(u_v-v),\qquad
+f_{applied}=\operatorname{clamp}(f_{raw},f_{min},f_{max}).
+\]</div>
+<p>VELOCITY分支是 <code class="docutils literal notranslate"><span class="pre">kv*(u_v-v)</span></code>，不使用位置误差；FORCE分支是传入力，再受相同range限制。<code class="docutils literal notranslate"><span class="pre">set_dofs_act_gain/bias</span></code> 可改变一般仿射执行器；此时 <code class="docutils literal notranslate"><span class="pre">get_dofs_kp/kv</span></code> 会检查是否满足PD可化简条件，不满足就报错，不能从“有kp接口”推断所有导入驱动器都是PD。再次 <code class="docutils literal notranslate"><span class="pre">set_dofs_kp</span></code> 会改gain和两个bias项，是模型语义修改。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/forward_dynamics.py#L1441-L1540">驱动力</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L2599-L2685">增益写入</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L3095-L3154">可化简检查</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>DOF</p></th>
+<th class="head"><p>位置/速度</p></th>
+<th class="head"><p>f</p></th>
+<th class="head"><p>kp</p></th>
+<th class="head"><p>kv</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>revolute</p></td>
+<td><p>rad、rad/s</p></td>
+<td><p>N·m</p></td>
+<td><p>N·m/rad</p></td>
+<td><p>N·m·s/rad</p></td>
+</tr>
+<tr class="row-odd"><td><p>prismatic</p></td>
+<td><p>m、m/s</p></td>
+<td><p>N</p></td>
+<td><p>N/m</p></td>
+<td><p>N·s/m</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>数组混有转动和平移时，不应对全数组使用同一个“力单位”。这些是一般控制公式的量纲说明，具体gain值还依赖资产惯量、时间步、耦合与接触；原生示例中的数值不具有跨机器人的调参结论。</p>
+</section>
+<section id="id6">
+<h3>3.2 三种限额不是一回事<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">set_dofs_force_range(lower,</span> <span class="pre">upper)</span></code> 限制驱动广义力/力矩，FORCE模式也会被裁剪。上下界可以不对称，应逐DOF记录并读回；不能默认±同一标量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">set_dofs_limit</span></code> 与 <code class="docutils literal notranslate"><span class="pre">RigidOptions.enable_joint_limit</span></code> 对应位置约束。控制目标写入路径不等于自动裁剪目标到位置范围；动力学限位通过约束求解响应，不能解释成状态数组永不越界的硬赋值。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inverse_kinematics(...,</span> <span class="pre">respect_joint_limit=True)</span></code> 控制的是候选解更新/重采样的限位行为；<code class="docutils literal notranslate"><span class="pre">plan_path</span></code>也有目标范围检查。它们不为轨迹自动安排速度、加速度或力矩约束。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L2757-L2844">控制写入</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/constraint/solver.py#L1786-L1855">限位约束装配</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/inverse_kinematics.py#L299-L361">IK更新</a></p></li>
+</ol>
+<p>纸上算例：某revolute轴kp=20 N·m/rad、目标误差0.4rad、kv=2 N·m·s/rad、速度0.5rad/s、目标速度0。raw=8−1=7 N·m；若range=[−3,3]，驱动为3 N·m。增加kp只会保持饱和，不证明末端已到达，更不等于夹爪对物体施加3N法向力。</p>
+<p>对于孤立标量二阶模型 <code class="docutils literal notranslate"><span class="pre">I*ẍ=kp*(u−x)−kv*ẋ</span></code>，自然频率约为 <code class="docutils literal notranslate"><span class="pre">sqrt(kp/I)</span></code>，阻尼比约为 <code class="docutils literal notranslate"><span class="pre">kv/(2*sqrt(kp*I))</span></code>。这是惯量常数、无耦合/接触/饱和且连续时间的近似。实际Genesis有关节耦合、隐式处理与离散h，不能直接把该公式当成所有关节临界阻尼配置；本章不运行增益搜索。</p>
+</section>
+<section id="id7">
+<h3>3.3 控制读数不是末端力传感器<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>读数</p></th>
+<th class="head"><p>实际来源</p></th>
+<th class="head"><p>应怎样解读</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_dofs_control_force()</span></code></p></td>
+<td><p>accessor kernel按<strong>当前</strong>模式、目标、状态重新计算并限幅</p></td>
+<td><p>是当前控制请求对应的重算值，不是缓存的上一次子步施力；步后查询可能已经换了状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_dofs_force()</span></code></p></td>
+<td><p>读取 <code class="docutils literal notranslate"><span class="pre">dyn_state.dofs.force</span></code></p></td>
+<td><p>动力学路径先组装passive−bias+applied，约束求解后加约束广义力；包括多个来源，不能当电机输出或接触法向力</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_dofs_acc()</span></code></p></td>
+<td><p>读取保存的DOF加速度</p></td>
+<td><p>按积分/求解阶段解释，不能用control_force简单除某个质量得到全部关节加速度</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/accessor.py#L1185-L1212">重算getter</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/forward_dynamics.py#L1705-L1735">平滑力组装</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/constraint/solver.py#L5784-L5804">约束写回</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L3043-L3093">公开读取的solver实现</a>。休眠DOF在约束写回可保留此前awake的force，所以必须同时记录采样阶段和休眠设置。</p>
+<p>一个具体边界：free根旋转的<strong>步进</strong>POSITION分支把三角度目标转成四元数误差/旋转向量，重算getter却按标量仿射公式计算。故不能承诺这类关节的 <code class="docutils literal notranslate"><span class="pre">get_dofs_control_force()</span></code> 与步进实际 <code class="docutils literal notranslate"><span class="pre">qf_applied</span></code> 一致。本章用标量关节解释控制读数，E3将继续分析力观测。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/forward_dynamics.py#L1441-L1540">步进特例</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/accessor.py#L1185-L1212">getter分支</a></p>
+</section>
+</section>
+<section id="id8">
+<h2>4. 批量目标：环境维和模型参数维分开<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>设本次选中E个环境、D个DOF。推荐显式传 <code class="docutils literal notranslate"><span class="pre">(E,D)</span></code> 的目标或 <code class="docutils literal notranslate"><span class="pre">(D,)</span></code> 的共享目标；一维D数组会按所选环境广播。<code class="docutils literal notranslate"><span class="pre">envs_idx=[3,1]</span></code> 时第0行对应环境3、第1行对应环境1；<code class="docutils literal notranslate"><span class="pre">dofs_idx_local=[5,2]</span></code> 时列顺序是DOF5、2。两组索引表示环境×DOF的矩形选择，而不是逐对配对。对特殊shape不要依赖猜测性broadcast，明确保留两个维度。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/kinematic_solver.py#L948-L983">输入整形</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/misc.py#L1023-L1108">广播</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/misc.py#L1152-L1185">写入</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">scene.build(n_envs=0)</span></code> 与 <code class="docutils literal notranslate"><span class="pre">n_envs=1</span></code> 的返回维度差异见E1。动态控制缓冲按环境保存，不代表kp/kv/range也按环境保存：<code class="docutils literal notranslate"><span class="pre">RigidOptions.batch_dofs_info=False</span></code> 是默认值，模型参数共享；要给不同环境不同增益/限额，应在build前设True。getter对共享参数携带envs_idx会报错，而部分setter路径仅按共享DOF写；不要把envs_idx当成不存在的模型参数隔离。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/solvers.py#L444-L499">选项</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/solvers.py#L594-L611">默认值</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L2599-L2685">模型参数写入</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L3095-L3154">getter限制</a></p>
+<p>同一步可先控制臂，再控制手指，只要索引互斥。可微目标记录的key也包含方法、DOF子集与环境子集，避免不同子集互相覆盖；这只证明该记录路径的设计，不证明任意材料、IK、规划或Python任务状态机均可微。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L35-L68">tracked包装</a></p>
+<p>下面两种方式不能混为一谈：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>dynamic target: 每环境有自己的 ctrl_pos/ctrl_vel/ctrl_mode
+model parameter: batch_dofs_info=False → 所有环境共享 gain/bias/range
+</pre></div>
+</div>
+</section>
+<section id="fkjacobiantcp">
+<h2>5. FK、Jacobian和TCP：位置正确还要参考点正确<a class="headerlink" href="#fkjacobiantcp" title="Link to this heading">#</a></h2>
+<p>对固定基座串联标量关节，FK组合从根到link的变换 <code class="docutils literal notranslate"><span class="pre">T_WL(q)</span></code>。给link局部点r（例如TCP），其世界位置为 <code class="docutils literal notranslate"><span class="pre">p_WTCP=p_WL+R_WL*r</span></code>。<code class="docutils literal notranslate"><span class="pre">robot.get_links_pos/quat(relative=False)</span></code> 读当前求解link frame；<code class="docutils literal notranslate"><span class="pre">get_jacobian(link,</span> <span class="pre">local_point=r)</span></code> 对这个局部点求导；IK的 <code class="docutils literal notranslate"><span class="pre">local_point</span></code> 也作用于该link局部frame。若资产有offset/align，不能拿E1的作者frame默认getter坐标未经转换就当IK目标。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L1440-L1470">Jacobian API</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L1472-L1580">IK frame说明</a></p>
+<p>此版本没有 <code class="docutils literal notranslate"><span class="pre">robot.forward_kinematics(q)</span></code> 这个实体便捷接口。原生solver提供 <code class="docutils literal notranslate"><span class="pre">robot.solver.forward_kinematics_query(robot,</span> <span class="pre">q_candidate,</span> <span class="pre">envs_idx=...)</span></code>，返回该实体的世界link位置/姿态，q最后一维是n_qs。实现临时写入q、FK、收集结果，再恢复原q并重做FK；它不推进时间，但不是与live状态完全不相干的纯函数，不能同时在另一线程step或改场景。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/kinematic_solver.py#L1494-L1530">查询入口</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/inverse_kinematics.py#L753-L806">暂存恢复实现</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">get_jacobian</span></code>读取当前link/anchor缓冲。若刚改了状态并使用<code class="docutils literal notranslate"><span class="pre">skip_forward=True</span></code>，先恢复一致的FK状态再查询；刚体 <code class="docutils literal notranslate"><span class="pre">scene.get_state()</span></code> 的刷新语义见E1，不把旧缓存上的J与新q混合。</p>
+<p>对标量revolute轴，世界轴a、joint anchor c和TCP p给出Jacobian一列：</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+J_j=\begin{bmatrix}a\times(p-c)\\a\end{bmatrix};
+\qquad
+\text{prismatic: }J_j=\begin{bmatrix}a\\0\end{bmatrix}.
+\end{split}\]</div>
+<p><strong>Genesis该接口行顺序为线速度3行在前、角速度3行在后</strong>，列为本实体DOF，shape为<code class="docutils literal notranslate"><span class="pre">(6,n_dofs)</span></code>或<code class="docutils literal notranslate"><span class="pre">(B,6,n_dofs)</span></code>。这与E1自选数学空间向量记号 <code class="docutils literal notranslate"><span class="pre">(ω,v)</span></code> 不同；不能将两者直接拼接。对于这里的标量joint，<code class="docutils literal notranslate"><span class="pre">[v_TCP;ω]=J*v_dof</span></code>。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/inverse_kinematics.py#L193-L260">列装配</a></p>
+<p>不要把上式无条件外推：FREE旋转列使用世界轴增量，而动力学free角速度是局部轴量；IK更新也用左乘世界增量。若要与raw自由关节速度相乘，需要先核对并换系。SPHERICAL在该Jacobian函数没有专门分支，scratch积分也没有四元数球关节专用更新；本章不宣称球关节IK/Jacobian已正确支持。多joint-per-link、特殊关节组合也应逐执行分支审查，普通URDF示例不能证明它们。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/inverse_kinematics.py#L193-L260">Jacobian分支</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/inverse_kinematics.py#L299-L361">IK增量</a></p>
+</section>
+<section id="ik">
+<h2>6. IK返回候选，不返回“任务完成”<a class="headerlink" href="#ik" title="Link to this heading">#</a></h2>
+<section id="id9">
+<h3>6.1 原生调用契约，以执行语句为准<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数/返回</p></th>
+<th class="head"><p>固定版本真实语义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">link</span></code>、<code class="docutils literal notranslate"><span class="pre">pos</span></code>、<code class="docutils literal notranslate"><span class="pre">quat</span></code></p></td>
+<td><p>link对象；目标世界位置m、世界姿态wxyz；只给pos即不要求姿态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">local_point</span></code></p></td>
+<td><p>link局部TCP点；默认原点；不是世界坐标</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">init_qpos</span></code></p></td>
+<td><p>当前q或用户初值；实际广播为<code class="docutils literal notranslate"><span class="pre">(E,n_qs)</span></code>，不是注释里的n_dofs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dofs_idx_local</span></code></p></td>
+<td><p>本次可优化的实体DOF子集；返回仍覆盖实体全部n_qs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">envs_idx</span></code></p></td>
+<td><p>求解环境子集；目标可共享或逐选中环境提供</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">return_error=True</span></code></p></td>
+<td><p>单目标返回<code class="docutils literal notranslate"><span class="pre">q,error[...,6]</span></code>；多目标返回<code class="docutils literal notranslate"><span class="pre">q,error[...,n_targets,6]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pos_tol</span></code>、<code class="docutils literal notranslate"><span class="pre">rot_tol</span></code></p></td>
+<td><p>签名默认5e−4m与5e−3rad；函数参数说明中的1e−4未同步</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_samples</span></code>、<code class="docutils literal notranslate"><span class="pre">max_solver_iters</span></code></p></td>
+<td><p>最多重采样次数与每次迭代预算，默认50和20；不是物理步数</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">damping</span></code>、<code class="docutils literal notranslate"><span class="pre">max_step_size</span></code></p></td>
+<td><p>DLS正则0.01、每DOF增量裁剪0.5；数值参数，不是关节阻尼和秒</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pos_mask</span></code>、<code class="docutils literal notranslate"><span class="pre">rot_mask</span></code></p></td>
+<td><p>位置分量屏蔽；旋转mask可选0/1/3轴，2轴会报错；单轴内部取补mask</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>实际n_qs广播、mask校验和返回截取见 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L1661-L1764">实体实现</a>；默认值见 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L1472-L1580">签名</a>；solver将qpos_best按n_qs截取见 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/kinematic_solver.py#L1567-L1642">返回路径</a>。不要从过时Returns注释复制shape。</p>
+<p><code class="docutils literal notranslate"><span class="pre">inverse_kinematics_multilink</span></code> 接收links和每link的poss/quats/local_points列表；空poss表示全不约束位置，空quats表示全不约束姿态。目标数受 <code class="docutils literal notranslate"><span class="pre">IK_max_targets</span></code> 限制，默认6，需build前配置；各目标并非独立求解，而是共享同一组关节自由度。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L1661-L1764">列表与mask</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/kinematic_solver.py#L1567-L1642">目标数限制</a></p>
+</section>
+<section id="id10">
+<h3>6.2 从误差到候选配置<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>对标量机械臂，位置误差 <code class="docutils literal notranslate"><span class="pre">e_p=p_target−p_TCP</span></code>，姿态误差为目标相对当前的旋转向量，按mask保留要求的分量。DLS在线性化 <code class="docutils literal notranslate"><span class="pre">e≈JΔq</span></code> 下求：</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta q=J^T(JJ^T+\lambda^2 I)^{-1}e.
+\]</div>
+<p>源码按多目标堆叠J和误差，加入<code class="docutils literal notranslate"><span class="pre">damping**2</span></code>对角，再求解并逐DOF裁剪增量；之后更新scratch配置，重新做FK。λ减小不保证更准确：奇异位形、不可达目标和离散迭代预算仍影响结果。位置m与旋转rad堆叠包含量纲/尺度选择，本接口没有自动保证物理最优权重；不要把数值最小二乘误差称为能量或物理残差。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/inverse_kinematics.py#L392-L468">误差构造</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/inverse_kinematics.py#L485-L546">DLS实现</a></p>
+<p>在标准约束轴mask下，检查每目标位置误差范数≤pos_tol、旋转误差范数≤rot_tol。被mask掉的分量为零，故小residual只说明<strong>所求分量</strong>满足，未约束的yaw或高度不能被算进成功。<code class="docutils literal notranslate"><span class="pre">return_error</span></code>返回的是这些残差分量，不是百分比准确率。</p>
+<p>求解在scratch中完成，不改变live q；失败时返回按源码规则保存的候选，而不是自动抛“无解”异常。必须检查residual，再决定是否使用。多目标失败候选更新规则要求各目标的位置/旋转误差均不劣于已存值，不是简单所有项平方和最小；不宜概括成“全局最优解”。有限限位的revolute/prismatic可在失败后重采样，seed默认内部0；固定seed不等于跨版本/设备的完整仿真确定性。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/inverse_kinematics.py#L591-L653">候选选择与重采样</a></p>
+</section>
+<section id="id11">
+<h3>6.3 能力边界<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>IK只求指定frame/关节的几何关系，执行链没有接触、碰撞或mimic/equality残差，不能据此保证无碰撞、满足闭链或可承受负载。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">respect_joint_limit=True</span></code> 约束IK更新，不保证任何初值、所有关节类型和失败返回均满足任务要求；先核对支持的joint，再验残差和限位。</p></li>
+<li><p>IK可改变候选q不等于机器人已经运动。接受候选后，对标量joint生成PD目标或路径，按时序step并观测。</p></li>
+<li><p>不用 <code class="docutils literal notranslate"><span class="pre">set_qpos(ik_result)</span></code> 充当路径执行。它绕过驱动响应并默认清速度，只适合明确的初始化/重置用途。</p></li>
+</ul>
+</section>
+</section>
+<section id="id12">
+<h2>7. 原生路径规划：路径、有效标记与执行时钟<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">RigidEntity.plan_path</span></code> 选择原生 <code class="docutils literal notranslate"><span class="pre">RRT</span></code> 或 <code class="docutils literal notranslate"><span class="pre">RRTConnect</span></code>；默认RRTConnect、max_nodes=2000、resolution=0.05、max_retry=1、num_waypoints=300。参数说明仍写100个waypoint，实际按签名300。路径shape无batch时<code class="docutils literal notranslate"><span class="pre">(N,n_qs)</span></code>，有batch时<code class="docutils literal notranslate"><span class="pre">(N,E,n_qs)</span></code>。设置 <code class="docutils literal notranslate"><span class="pre">return_valid_mask=True</span></code> 返回的布尔值是 <strong>True=有效</strong>，尽管Returns注释保留<code class="docutils literal notranslate"><span class="pre">is_invalid</span></code>名称，包装层实际取了反。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L2027-L2165">调用与返回</a></p>
+<p>规划器构造时直接拒绝FREE和SPHERICAL；这是比一般IK更窄的关节集合。<code class="docutils literal notranslate"><span class="pre">ignore_joint_limit</span></code>旧参数仅警告，不能据此取消限位。路径是关节空间采样点，resolution混合角/长坐标时没有自动变成统一笛卡尔距离；waypoint数也不是运行秒数。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/path_planning.py#L16-L28">构造限制</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L2027-L2165">公开参数</a></p>
+<p>碰撞检查有重要范围：规划先收集起点和终点已有接触geom pair并排除它们，检查还忽略低于穿透阈值的接触。因而即使 <code class="docutils literal notranslate"><span class="pre">ignore_collision=False</span></code>，返回valid也不能被概括成“所有碰撞均被排除”。<code class="docutils literal notranslate"><span class="pre">with_entity</span></code>与<code class="docutils literal notranslate"><span class="pre">ee_link_name</span></code>只为规划时带着单link物体检查相对姿态，不能证明物体真实被夹持、焊接或抓稳。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/path_planning.py#L112-L150">排除集合</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/path_planning.py#L177-L265">碰撞检查</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L2027-L2165">附带物体参数</a></p>
+<p>规划在live状态上试探并在正常返回路径恢复机器人q；这会调用状态setter和碰撞检测，不能把它当成与实时步进可并发的纯查询。完整求解缓存/传感器历史恢复不由“恢复q”证明。应在暂停推进的时点规划，检查valid mask和路径后，再发控制；异常返回后检查场景状态而不是盲目继续。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/path_planning.py#L1034-L1062">规划恢复</a></p>
+<p>若每个waypoint恰好执行一个外层step，N次命令推进NΔt；若每个保持m步，则NmΔt。但这只描述命令时钟，不能承诺机器人在这些时间内准确到达点，也没有自动满足速度/加速度/jerk或力矩约束。轨迹跟踪应使用期望位置/速度随时间的定义，并以实际步后误差判定到达；路径和轨迹是不同交付物。</p>
+</section>
+<section id="id13">
+<h2>8. 任务接口：接近、闭合、保持、释放<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<p>以下是<strong>任务逻辑设计</strong>，不是新抓取实验；阈值、保持时间和成功定义最终取自DexLab对应工况，不能从动画或本章示例中生成评分规则。任务保存的最小字段：每环境phase、phase进入仿真时间、已接受目标、臂/指DOF列表、控制模式/限额、最新输入序号、失败原因。碰撞/力/触觉信号的测量语义在E3/E4展开。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>阶段</p></th>
+<th class="head"><p>原生控制动作</p></th>
+<th class="head"><p>转移依据</p></th>
+<th class="head"><p>超时/失败处理</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>初始化</p></td>
+<td><p>reset；明确重设增益/range和臂/指模式</p></td>
+<td><p>模型映射和任务初态已确认</p></td>
+<td><p>记录初始化错误并停止该次任务推进</p></td>
+</tr>
+<tr class="row-odd"><td><p>接近 APPROACH</p></td>
+<td><p>接受的IK/路径→臂<code class="docutils literal notranslate"><span class="pre">control_dofs_position_velocity</span></code>；指保持打开</p></td>
+<td><p>步后TCP误差与速度满足任务条件</p></td>
+<td><p>IK残差/规划valid不合格则不执行；跟踪超时进入FAIL</p></td>
+</tr>
+<tr class="row-even"><td><p>闭合 CLOSE</p></td>
+<td><p>臂保持；指写位置或受限FORCE命令</p></td>
+<td><p>使用任务规定的接触/间距/物体状态组合，不能只看目标已写入</p></td>
+<td><p>达到截止时间仍不满足则FAIL</p></td>
+</tr>
+<tr class="row-odd"><td><p>保持 HOLD</p></td>
+<td><p>延续指定模式与限额</p></td>
+<td><p>实际物体相对姿态/速度及持续时间</p></td>
+<td><p>滑移、丢失或观测无效进入FAIL</p></td>
+</tr>
+<tr class="row-even"><td><p>释放 RELEASE</p></td>
+<td><p>指切回打开位置模式；臂按协议保持/退出</p></td>
+<td><p>步后打开和物体状态满足条件</p></td>
+<td><p>超时记录失败；不将命令发送当成已释放</p></td>
+</tr>
+<tr class="row-odd"><td><p>完成/失败</p></td>
+<td><p>停止本次状态机推进并记录最后状态、输入与原因</p></td>
+<td><p>外部显式reset或新episode开始</p></td>
+<td><p>不隐式重试成无限循环</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>任务每tick的顺序应明确：读已完成步的状态→判断转移→写本tick命令→推进一次→读下一状态并记录时间。将同一批DOF从FORCE切回POSITION时必须真的调用相应模式setter；只改一个Python <code class="docutils literal notranslate"><span class="pre">phase</span></code>字符串不会改变引擎输入。</p>
+<p><code class="docutils literal notranslate"><span class="pre">scene.register_pre_step_callback(callback)</span></code> 在步进线程上、recorders和物理step之前调用；任一callback返回True会暂停本次物理推进，但可视化仍刷新。因此callback中按 <code class="docutils literal notranslate"><span class="pre">get_time()</span></code> 或实际推进数安排控制周期，不按“函数被调用次数”假定Δt已过去；外部消息过期可以另看墙钟，不能混成仿真时间。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L1052-L1098">回调顺序</a></p>
+<p>外部控制器接入需约定：joint名字顺序、位置/速度/力模式、单位和frame、时间戳所用时钟、期望控制周期、过期命令处理。用callback或同一驱动循环把最新已校验命令写入原生API，不从另一个线程同时改同一Scene。每m个真实step更新一次输入，控制周期才是mΔt；substeps不会自动多次调用Python控制器。</p>
+<p>批量任务维护逐环境phase和进入时间；用互斥envs_idx写输入。不同环境处于不同phase不要求它们有独立solver dt。结束环境的局部reset仍受E1列出的多物理限制，不能将纯刚体任务代码直接套到Rigid+MPM混合场景。</p>
+</section>
+<section id="id14">
+<h2>9. 多物理与可微边界<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<p>本章原生驱动路径属于 <code class="docutils literal notranslate"><span class="pre">RigidEntity</span></code>。<code class="docutils literal notranslate"><span class="pre">KinematicEntity</span></code> 可做运动学/可视化状态设置，但不因此产生电机动力学；粒子实体另有 <code class="docutils literal notranslate"><span class="pre">set_position/set_particles_pos/set_velocity</span></code> 等粒子/实体状态接口，不能把它们拼成关节控制器。材料内部驱动、软体机器人和混合耦合由E6按各自物理变量展开。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/particle_entity.py#L470-L563">粒子接口</a></p>
+<p>可微的 <code class="docutils literal notranslate"><span class="pre">tracked</span></code> 控制目标路径与“整个机器人任务可微”不同。IK含重采样/候选选择/裁剪，规划含碰撞判断，任务状态机含离散转移；这些函数的存在不证明Torch梯度贯通。本章不承诺IK、RRT或任务成功信号可微。需要对具体solver、模式和损失逐链核对，而非仅设置 <code class="docutils literal notranslate"><span class="pre">requires_grad=True</span></code>。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L35-L68">控制目标记录</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/abd/inverse_kinematics.py#L591-L653">IK分支</a></p>
+</section>
+<section id="id15">
+<h2>10. 原创阅读片段、排错与练习<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/87b7da902a18663fb24993f0148f765efc3a643d/examples/control_kinematics.py">control_kinematics.py</a> 使用本仓原创 <a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/87b7da902a18663fb24993f0148f765efc3a643d/examples/assets/two_joint_arm.urdf">two_joint_arm.urdf</a>，展示名字/两套索引、逐环境增益/目标、FK/Jacobian、IK完整q与残差，以及把标量q映射为PD目标。它<strong>没有step循环、抓取场景或训练</strong>，已做Python语法和XML结构检查，未运行；其中增益、目标、限额仅为读API的示意值，不是硬件参数或已验证控制方案。</p>
+<p>官方 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/tutorials/control_your_robot.py">control_your_robot.py</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/tutorials/IK_motion_planning_grasp.py">IK_motion_planning_grasp.py</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/tutorials/batched_IK.py">batched_IK.py</a> 可帮助追调用顺序；本轮只读，未复制资产或运行。官方注释也需对照实现，例如FORCE输入仍受range裁剪，IK结果默认不代表任务成功。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>症状</p></th>
+<th class="head"><p>先检查</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>IK返回后机器人不动</p></td>
+<td><p>是否只求解，没有发控制和实际step</p></td>
+</tr>
+<tr class="row-odd"><td><p>位置一设置就速度归零</p></td>
+<td><p>调用的是Rigid setter默认True，而非PD目标</p></td>
+</tr>
+<tr class="row-even"><td><p>切换位置后目标速度丢失</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">control_dofs_position</span></code>清ctrl_vel；需要位置+速度接口</p></td>
+</tr>
+<tr class="row-odd"><td><p>kp getter报错</p></td>
+<td><p>导入驱动不满足PD可化简条件，读gain/bias</p></td>
+</tr>
+<tr class="row-even"><td><p>某环境改增益影响全部环境</p></td>
+<td><p>build时batch_dofs_info是否True</p></td>
+</tr>
+<tr class="row-odd"><td><p>IK返回数组比动作长</p></td>
+<td><p>n_qs与n_dofs、四元数和子集优化仍返回完整q</p></td>
+</tr>
+<tr class="row-even"><td><p>末端位置偏一个工具长度</p></td>
+<td><p>local_point的link frame与目标world frame是否混用</p></td>
+</tr>
+<tr class="row-odd"><td><p>Jacobian速度次序错误</p></td>
+<td><p>此接口linear在前；自由根旋转增量还需换系</p></td>
+</tr>
+<tr class="row-even"><td><p>valid path仍碰撞或抓不稳</p></td>
+<td><p>排除接触pair、离散几何检查和动态执行/抓取资格的区别</p></td>
+</tr>
+<tr class="row-odd"><td><p>callback反复执行而deadline不前进</p></td>
+<td><p>是否返回True导致暂停，仿真时间与墙钟是否混用</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple">
+<li><p>一条free根加2个revolute的链，IK返回多少配置值？能直接传到8维DOF位置控制吗？
+<strong>答案：</strong> 9个q值、8个DOF；不能直接传，free四元数/角目标表示不同，并应核对IK的世界旋转增量。本文片段因此限制固定基座标量关节。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">control_dofs_position_velocity(p,v)</span></code> 后对同一DOF调用 <code class="docutils literal notranslate"><span class="pre">control_dofs_position(p2)</span></code>，最终目标速度是多少？
+<strong>答案：</strong> 0；第二次写POSITION和p2，同时清ctrl_vel，并不继承v。</p></li>
+<li><p>FORCE命令10 N·m、range=[−2,3]，getter可否直接标“真实接触力10N”？
+<strong>答案：</strong> 不可。重算控制值被裁剪为3 N·m；它是转动DOF广义力矩，不是法向接触力，更不是10N。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">envs_idx=[3,1]</span></code>、<code class="docutils literal notranslate"><span class="pre">dofs_idx_local=[5,2]</span></code>、目标<code class="docutils literal notranslate"><span class="pre">[[a,b],[c,d]]</span></code>分别写到哪？
+<strong>答案：</strong> env3的DOF5/2写a/b，env1的DOF5/2写c/d。模型增益是否独立还取决于batch_dofs_info。</p></li>
+<li><p>某标量关节qpos0=0.2rad、IK解q=0.7rad，控制使用何位置目标？
+<strong>答案：</strong> 在已确认该模型reference未改的前提下，DOF目标为0.5rad；不要把q绝对槽位值与dofs.pos直接混用。</p></li>
+<li><p>为什么IK的error很小不证明指定姿态全部满足？
+<strong>答案：</strong> 被mask或未指定的分量不进入误差；还需检查所求目标、残差范数、支持关节与限位。它也没有证明碰撞或闭链条件。</p></li>
+<li><p>规划返回第二项True代表失败还是成功？它保证无任何碰撞吗？
+<strong>答案：</strong> <code class="docutils literal notranslate"><span class="pre">return_valid_mask=True</span></code>时True是有效，包装层反转内部is_invalid；不保证排除所有碰撞，起/终点已有接触pair会被排除。</p></li>
+<li><p>100个waypoint、每点2个真实step、dt=0.005秒，名义执行时长？若callback每次都暂停呢？
+<strong>答案：</strong> 推进200步则1秒；一直暂停则仿真时间不变，不能把调用次数当已执行。</p></li>
+<li><p>对SPHERICAL关节看到 <code class="docutils literal notranslate"><span class="pre">get_jacobian</span></code>方法存在，为什么不能直接宣称支持？
+<strong>答案：</strong> 实际Jacobian和scratch更新没有对应完整球关节分支；继承的API名不证明执行路径完整。</p></li>
+<li><p>“控制力已达到range上限”为什么不能作为CLOSE→HOLD的唯一条件？
+<strong>答案：</strong> 饱和也可能源于未到目标、错误frame或障碍；保持需要任务规定的实际接触/物体运动观测，不能从控制命令推断抓取效果。</p></li>
+</ol>
+<p>下一步建议 <a class="reference internal" href="roadmap.html"><span class="std std-doc">E3 接触、求解器与力观测</span></a>：本章已经定位了 <code class="docutils literal notranslate"><span class="pre">qf_applied</span></code>、smooth force、constraint force和重算getter的边界，可继续追约束行、力/冲量时点与材料组合。E4另展开传感与渲染。完整课程仍待后续阶段，不把未运行片段当成仿真实证。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/87b7da902a18663fb24993f0148f765efc3a643d/docs/control-robotics-tasks.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2f5337fefb82299f68750049e7f89a6f/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="modeling-state-time.html"><small>Previous</small>E1 · 建模、坐标、状态与时间</a>
+        
+        
+        <a class="next" href="contact-solvers-forces.html"><small>Next</small>E3 · 接触、求解器与力观测 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E2 · 驱动、机器人与任务接口</a><ul>
+<li><a class="reference internal" href="#id1">1. 四类操作的效果不相同</a></li>
+<li><a class="reference internal" href="#id2">2. 名字、资产和关节索引构成控制契约</a><ul>
+<li><a class="reference internal" href="#id3">2.1 先建立映射，再构造数组</a></li>
+<li><a class="reference internal" href="#qpos">2.2 qpos解不是任意情况下都能直接当位置目标</a></li>
+<li><a class="reference internal" href="#id4">2.3 导入的执行器和限额从哪里来</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">3. 从位置目标到驱动力：公式、限幅与单位</a><ul>
+<li><a class="reference internal" href="#dof">3.1 标量DOF的实际公式</a></li>
+<li><a class="reference internal" href="#id6">3.2 三种限额不是一回事</a></li>
+<li><a class="reference internal" href="#id7">3.3 控制读数不是末端力传感器</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id8">4. 批量目标：环境维和模型参数维分开</a></li>
+<li><a class="reference internal" href="#fkjacobiantcp">5. FK、Jacobian和TCP：位置正确还要参考点正确</a></li>
+<li><a class="reference internal" href="#ik">6. IK返回候选，不返回“任务完成”</a><ul>
+<li><a class="reference internal" href="#id9">6.1 原生调用契约，以执行语句为准</a></li>
+<li><a class="reference internal" href="#id10">6.2 从误差到候选配置</a></li>
+<li><a class="reference internal" href="#id11">6.3 能力边界</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id12">7. 原生路径规划：路径、有效标记与执行时钟</a></li>
+<li><a class="reference internal" href="#id13">8. 任务接口：接近、闭合、保持、释放</a></li>
+<li><a class="reference internal" href="#id14">9. 多物理与可微边界</a></li>
+<li><a class="reference internal" href="#id15">10. 原创阅读片段、排错与练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

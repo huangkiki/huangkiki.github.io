@@ -1,0 +1,30 @@
+# Energy exchange
+
+<p class="concept-page-summary">Energy exchange is the transfer among actuation, gravity, contact, damping and numerical projection.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: energy transfer</p>
+
+A system with actuators and contact need not conserve total mechanical energy; check input work, potential, kinetic and dissipation.
+
+## A concrete distinction
+
+A non-penetration projection can pass geometry checks while still adding or removing energy.
+
+## Common confusion
+
+- Momentum balance is not energy conservation; validate them separately.
+
+## Relations
+
+- **Related** · [Work](work.md)
+- **Related** · [Artificial damping](artificial-damping.md)
+- **Related** · [Non-penetration](non-penetration.md)
+- **Related** · [Kinetic energy](kinetic-energy.md)
+- **Related** · [Potential energy](potential-energy.md)
+
+## Sources and further reading
+
+- [DAT paper](https://arxiv.org/abs/2604.15513v1)
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

@@ -1,0 +1,26 @@
+# Restitution
+
+<p class="concept-page-summary">Restitution scales post-impact separation speed against pre-impact approach speed.</p>
+<p class="concept-page-meta">Dynamics and conservation · Advanced · Also: bounciness</p>
+
+A finite soft-contact process may not be fully represented by one instantaneous restitution coefficient.
+
+## A concrete distinction
+
+Elastic-impact evaluation uses restitution as an analytic reference while reporting penetration and energy error separately.
+
+## Common confusion
+
+- Material restitution is not the contact spring damping ratio.
+
+## Relations
+
+- **Related** · [Damping](damping.md)
+- **Related** · [Kinetic energy](kinetic-energy.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

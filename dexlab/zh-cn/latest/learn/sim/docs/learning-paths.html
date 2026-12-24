@@ -1,0 +1,363 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>两条路线，一张阅读地图 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/sim/docs/learning-paths';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/sim/docs/learning-paths">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/sim/docs/learning-paths.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>两条路线，一张阅读地图<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="../README.html"><span class="std std-doc">Sim Learning 目录</span></a></p>
+<p><a class="reference internal" href="../README.html"><span class="std std-doc">回到首页</span></a> · <a class="reference internal" href="foundations.html"><span class="std std-doc">共同基础</span></a> · <a class="reference internal" href="dexlab.html"><span class="std std-doc">实验案例</span></a></p>
+<p>先沿<a class="reference internal" href="physics-based-simulation.html"><span class="std std-doc">Physics-Based Simulation 伴读路线</span></a>建立共同基础，再用<a class="reference internal" href="solver-guide/README.html"><span class="std std-doc">Solver 教程</span></a>练习配置解读。选定一个引擎后，在它的课程目录中按下列单元阅读。应用路线侧重建立正确的使用习惯；原理路线侧重解释输入、方程、实现和输出之间的关系。课程是学习地图，各仓目录才是具体章节及完成状态的来源。</p>
+<section id="a">
+<h2>应用路线 A<a class="headerlink" href="#a" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>单元</p></th>
+<th class="head"><p>要学会什么</p></th>
+<th class="head"><p>学完时能够回答</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A0 · 安装与对象地图</p></td>
+<td><p>辨认包、核心、后端与宿主；理解主要对象及生命周期</p></td>
+<td><p>我安装和调用的是哪一层？谁拥有模型和状态？</p></td>
+</tr>
+<tr class="row-odd"><td><p>A1 · 模型、坐标与资产</p></td>
+<td><p>单位、pose、惯量、关节、视觉/碰撞资产、导入与许可</p></td>
+<td><p>同一个网格为何会有不同碰撞体和惯量？</p></td>
+</tr>
+<tr class="row-even"><td><p>A2 · 状态与时间</p></td>
+<td><p>配置/速度维度、状态写入、重置、快照、步进与采样</p></td>
+<td><p>改了状态以后，哪些派生量需要重新计算？</p></td>
+</tr>
+<tr class="row-odd"><td><p>A3 · 驱动与控制</p></td>
+<td><p>控制输入、驱动力、PD、饱和、回调与控制周期</p></td>
+<td><p>我写的是目标、力还是状态？限制在何处生效？</p></td>
+</tr>
+<tr class="row-even"><td><p>A4 · 接触 API</p></td>
+<td><p>碰撞过滤、接触读回、摩擦和柔顺参数的原生语义</p></td>
+<td><p>这个接触量是哪两个对象之间、在哪个坐标系下？</p></td>
+</tr>
+<tr class="row-odd"><td><p>A5 · 机器人与运动学</p></td>
+<td><p>导入与索引、FK/IK、限位、约束、外部控制接口</p></td>
+<td><p>关节名称、配置地址、速度地址、驱动地址如何对应？</p></td>
+</tr>
+<tr class="row-even"><td><p>A6 · 传感器与渲染</p></td>
+<td><p>几何查询、物理传感器、相机、显示与离屏路径</p></td>
+<td><p>输出的形状、单位、参考点和更新时间是什么？</p></td>
+</tr>
+<tr class="row-odd"><td><p>A7 · 任务编排</p></td>
+<td><p>控制接口与状态机、进入/退出条件、日志时序</p></td>
+<td><p>接近、闭合、保持、释放分别由谁推进、怎样判定？</p></td>
+</tr>
+<tr class="row-even"><td><p>A8 · 并行与学习接口</p></td>
+<td><p>批量隔离、设备数据、reset/step、终止/截断、随机种子</p></td>
+<td><p>重置一个环境会影响谁？一步接口实际做了几次物理推进？</p></td>
+</tr>
+<tr class="row-odd"><td><p>A9 · 数据与 sim-to-real</p></td>
+<td><p>时间戳、元数据、回放、随机化与模型差距</p></td>
+<td><p>这份数据足够解释或复现什么，哪些条件还缺失？</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A0–A2 是使用基础；A3–A5 建立机器人与接触接口；A6–A9 组织观测、任务与数据。A7 可以先用纸上状态机和代码阅读学习，当前不要求新的抓取实验或策略训练。</p>
+</section>
+<section id="b">
+<h2>原理与源码路线 B<a class="headerlink" href="#b" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>单元</p></th>
+<th class="head"><p>重点</p></th>
+<th class="head"><p>应当追到的源码证据</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>B0 · 动力学与数据结构</p></td>
+<td><p>配置空间、广义速度/力、惯量、约束、空间向量、内存布局</p></td>
+<td><p>字段定义、维度/地址生成和实际消费者</p></td>
+</tr>
+<tr class="row-odd"><td><p>B1 · 一步仿真的源码</p></td>
+<td><p>入口、碰撞、装配、求解、积分、更新顺序</p></td>
+<td><p>一条从公开 step 到状态更新的调用链</p></td>
+</tr>
+<tr class="row-even"><td><p>B2 · 接触模型与组合律</p></td>
+<td><p>几何、法向/摩擦、材料组合、柔顺与正则化</p></td>
+<td><p>参数如何组合、进入哪条力律或约束式</p></td>
+</tr>
+<tr class="row-odd"><td><p>B3 · 求解器与线性代数</p></td>
+<td><p>目标/方程、残差、线性子问题、warm start、岛与终止</p></td>
+<td><p>solver 分派、迭代循环、收敛判断、实际预算</p></td>
+</tr>
+<tr class="row-even"><td><p>B4 · 积分与数值语义</p></td>
+<td><p>积分器/求解器/子步、精度与稳定性假设、可微边界</p></td>
+<td><p>状态更新公式、导数近似和配置限制</p></td>
+</tr>
+<tr class="row-odd"><td><p>B5 · 力与冲量观测</p></td>
+<td><p>广义/空间/约束量、换坐标与换参考点、采样时刻</p></td>
+<td><p>返回量的产生位置、单位、平均窗口与近似</p></td>
+</tr>
+<tr class="row-even"><td><p>B6 · 性能、并行与扩展</p></td>
+<td><p>编译/JIT、拷贝、批量、线程、回调与插件</p></td>
+<td><p>所有权、同步点、扩展入口和支持边界</p></td>
+</tr>
+<tr class="row-odd"><td><p>B7 · 源码综合导读</p></td>
+<td><p>把模型、输入、求解与观测连起来</p></td>
+<td><p>一条能逐段解释的完整路径，以及 DexLab 对应证据</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>建议先熟悉所选引擎 A0–A4，再按 B0 → B1 → B2/B3/B4 → B5 → B6/B7 阅读。B4 的时间基础会提前在 A2 出现；同一单元可以由多个专题共同完成，课程目录会保留剩余部分。</p>
+</section>
+<section id="id2">
+<h2>去哪个仓库读？<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>引擎</p></th>
+<th class="head"><p>双路线目录</p></th>
+<th class="head"><p>固定版本与源码入口</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MuJoCo</p></td>
+<td><p><a class="reference internal" href="../../mujoco/docs/curriculum.html"><span class="std std-doc">课程</span></a></p></td>
+<td><p><a class="reference internal" href="../../mujoco/docs/source-map.html"><span class="std std-doc">源码地图</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>SuperDex</p></td>
+<td><p><a class="reference internal" href="../../superdex/docs/curriculum.html"><span class="std std-doc">课程</span></a></p></td>
+<td><p><a class="reference internal" href="../../superdex/docs/source-map.html"><span class="std std-doc">源码地图</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Genesis</p></td>
+<td><p><a class="reference internal" href="../../genesis/docs/curriculum.html"><span class="std std-doc">课程</span></a></p></td>
+<td><p><a class="reference internal" href="../../genesis/docs/source-map.html"><span class="std std-doc">源码地图</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Newton Physics</p></td>
+<td><p><a class="reference internal" href="../../newton/docs/curriculum.html"><span class="std std-doc">课程</span></a></p></td>
+<td><p><a class="reference internal" href="../../newton/docs/source-map.html"><span class="std std-doc">源码地图</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>PhysX</p></td>
+<td><p><a class="reference internal" href="../../physx/docs/curriculum.html"><span class="std std-doc">课程</span></a></p></td>
+<td><p><a class="reference internal" href="../../physx/docs/source-map.html"><span class="std std-doc">源码地图</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Drake</p></td>
+<td><p><a class="reference internal" href="../../drake/docs/curriculum.html"><span class="std std-doc">课程</span></a></p></td>
+<td><p><a class="reference internal" href="../../drake/docs/source-map.html"><span class="std std-doc">源码地图</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>每个课程单元使用本引擎的 API、数据结构和限制；本系列不要求安装其他 Learning 仓库，也没有跨引擎运行封装。</p>
+</section>
+<section id="id3">
+<h2>课程单元与开发阶段怎样对应？<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>A/B 是读者路线，E0–E7 是维护者拆分的交付阶段。E1 交付建模和状态基础；E2 交付驱动、机器人与任务；E3 深入接触数值；E4 交付观测；E5 交付批量与数据；E6 深入特色与扩展；E7 对照全部单元审校。阶段依赖见各仓 roadmap 和 <a class="reference external" href="https://github.com/users/huangkiki/projects/2">总看板</a>。</p>
+<p>看到“源码核对通过”时，它意味着固定版本中的定义/路径已阅读；看到“语法检查通过”时，它意味着片段能被解析。模型编译、运行结果、性能和物理可靠性必须另有相应证据。当前路线允许通过静态阅读练习前进，实验以后对接 DexLab。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-learning/blob/3946909f95067b95756ae53f364c372aaa44639e/docs/learning-paths.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/bb5273d40b61249994e896896bed46b6/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="solver-guide/README.html"><small>上一篇</small>读懂物理引擎、接触与 Solver</a>
+        
+        
+        <a class="next" href="foundations.html"><small>下一篇</small>共同基础：带着同一组问题读不同引擎 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">两条路线，一张阅读地图</a><ul>
+<li><a class="reference internal" href="#a">应用路线 A</a></li>
+<li><a class="reference internal" href="#b">原理与源码路线 B</a></li>
+<li><a class="reference internal" href="#id2">去哪个仓库读？</a></li>
+<li><a class="reference internal" href="#id3">课程单元与开发阶段怎样对应？</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

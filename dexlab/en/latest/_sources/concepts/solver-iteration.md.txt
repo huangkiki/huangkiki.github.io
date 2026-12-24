@@ -1,0 +1,60 @@
+# Solver iteration
+
+<p class="concept-page-summary">An iteration progressively reduces residual or updates constraint variables.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: iteration budget</p>
+
+More iterations buy more solve budget but do not repair wrong geometry, control or inequivalent contact models.
+
+## A concrete distinction
+
+Raising SuperDex from 100 to 400 iterations did not remove one edge-contact failure.
+
+## Common confusion
+
+- Iteration cap is not executed count, and AUTO is not runtime branch telemetry.
+
+## Relations
+
+- **Related** · [Tolerance](tolerance.md)
+- **Related** · [Residual](residual.md)
+- **Related** · [Projective Dynamics for soft materials: survey and controlled experiments](../pd-soft-materials.md)
+- **Related** · [DAT: if nothing penetrates, why is the cloth still stuck?](../dat-geometric-safety.md)
+- **Related** · [NeDO under scrutiny: a clever learned update step, not a solved physics engine](../nedo-learned-cloth-solver.md)
+- **Related** · [Solver status](solver-status.md)
+- **Related** · [Projective Dynamics](projective-dynamics.md)
+- **Related** · [Differentiable simulation](differentiable-simulation.md)
+- **Related** · [B-IPC under scrutiny: an order-of-magnitude speedup for batched IPC, and which bottlenecks remain untouched](../bipc-batched-ipc.md)
+- **Related** · [Newton](solver-newton.md)
+- **Related** · [CG](solver-cg.md)
+- **Related** · [BFGS](solver-bfgs.md)
+- **Related** · [SR1](solver-sr1.md)
+- **Related** · [GMRES](solver-gmres.md)
+- **Related** · [LDLT](solver-ldlt.md)
+- **Related** · [LU](solver-lu.md)
+- **Related** · [MINRES](solver-minres.md)
+- **Related** · [ASYNC_CG](solver-async-cg.md)
+- **Related** · [AUGMENTED_CG](solver-augmented-cg.md)
+- **Related** · [PARALLEL_CG](solver-parallel-cg.md)
+- **Related** · [CUDA_CG](solver-cuda-cg.md)
+- **Related** · [CUDA_GMRES](solver-cuda-gmres.md)
+- **Related** · [EXPERIMENTAL_CUDA_SPARSE_CHOLESKY](solver-experimental-cuda-sparse-cholesky.md)
+- **Related** · [EXPERIMENTAL_CUDA_SPARSE_LDLT](solver-experimental-cuda-sparse-ldlt.md)
+- **Related** · [EXPERIMENTAL_CUDA_SPARSE_LU](solver-experimental-cuda-sparse-lu.md)
+- **Related** · [AUTO](solver-auto.md)
+- **Related** · [XPBD](solver-xpbd.md)
+- **Related** · [VBD](solver-vbd.md)
+- **Related** · [VBD legacy](solver-vbd-legacy.md)
+- **Related** · [VBD compliant](solver-vbd-compliant.md)
+- **Related** · [SemiImplicit](solver-semiimplicit.md)
+- **Related** · [Featherstone](solver-featherstone.md)
+- **Related** · [Kamino](solver-kamino.md)
+- **Related** · [100 sweeps](solver-100-sweeps.md)
+- **Related** · [external forces every iteration](solver-external-forces-every-iteration.md)
+- **Related** · [friction every iteration](solver-friction-every-iteration.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

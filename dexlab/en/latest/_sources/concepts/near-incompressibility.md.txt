@@ -1,0 +1,29 @@
+# Near-incompressibility
+
+<p class="concept-page-summary">Near-incompressibility means the material barely changes volume, with a bulk modulus far above its shear modulus.</p>
+<p class="concept-page-meta">Dynamics and conservation · Advanced · Also: near-incompressible</p>
+
+As Poisson's ratio approaches 0.5, the displacement constraint stiffens and the linear system becomes ill-conditioned; volumetric locking and local-solve degradation can appear before task failure.
+
+## A concrete distinction
+
+When Poisson's ratio rose from 0.30 to 0.49 and lambda/mu grew 32.7x, local VBD residual degraded to 7.04e-3 N while PD-LBFGS with a global prefactorization stayed at 3.03e-10 N.
+
+## Common confusion
+
+- Incompressibility is not a case of making the bulk modulus as large as possible; ill-conditioning amplifies solver error.
+- A Poisson ratio near 0.5 is not full incompressibility.
+
+## Relations
+
+- **Related** · [Hyperelasticity](hyperelasticity.md)
+- **Related** · [Stiffness](stiffness.md)
+- **Related** · [Mass matrix](mass-matrix.md)
+- **Related** · [Projective Dynamics](projective-dynamics.md)
+- **Related** · [Projective Dynamics for soft materials: survey and controlled experiments](../pd-soft-materials.md)
+
+## Sources and further reading
+
+- [DexLab Projective Dynamics soft-material survey and five experiments](../pd-soft-materials.md)
+
+[← Back to concept atlas](index.md)

@@ -1,0 +1,36 @@
+# 正负对照
+
+<p class="concept-page-summary">正对照应通过，负对照应在关闭或替换被检验条件后被拒绝。</p>
+<p class="concept-page-meta">验证与证据 · 核心 · 别名：负例 / 反例</p>
+
+负例意外通过会让整项证据无效，说明评分器仍有捷径。
+
+## 看一个具体差别
+
+张指、禁接触和零摩擦应阻止物体被手支撑。
+
+## 容易混淆
+
+- 正例数量不能弥补缺失的负例。
+
+## 概念关系
+
+- **相关** · [任务成功](task-success.md)
+- **相关** · [证据边界](evidence-boundary.md)
+- **相关** · [视觉目标 mask 怎样进入 DexLab：先证明它是进度信号，再谈 GCRL](../mask-conditioned-gcrl.md)
+- **相关** · [DONIC 的双手跟踪分，能看出交接成功吗？](../donic-bimanual-tracking.md)
+- **相关** · [DMA 怎么用一套控制器转动没见过的工具？](../dexmimicanything-in-hand.md)
+- **相关** · [EmbodiVerse 的机器人换了身体，还能把活干完吗？](../embodiverse-evaluation.md)
+- **相关** · [DexRetargetBench：机器人手跟上时，物体真的跟着走了吗？](../dexretargetbench.md)
+- **相关** · [mjbench 测到 MuJoCo 快了 9.34 倍，快在哪？](../mjbench-step-timing.md)
+- **相关** · [RoboSimStudio：让场景改动和接触结果对得上](../robosimstudio-real2sim.md)
+- **相关** · [Real2Worlds2Real：先验收碰撞几何，再扩大训练世界](../real2worlds2real-collision-geometry.md)
+- **相关** · [RoboAgentLab：怎样让机器人 Agent 的动作和结果对得上？](../roboagentlab-episode-evidence.md)
+- **相关** · [留出集](held-out.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+
+[← 返回概念星图](index.md)

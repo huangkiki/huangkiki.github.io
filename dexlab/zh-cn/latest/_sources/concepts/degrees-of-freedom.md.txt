@@ -1,0 +1,25 @@
+# 自由度
+
+<p class="concept-page-summary">自由度是独立描述系统运动的坐标维数。</p>
+<p class="concept-page-meta">运动与时间 · 进阶 · 别名：DOF / nv</p>
+
+关节位置维数 nq 不一定等于速度维数 nv，四元数自由关节就是常见例子。
+
+## 看一个具体差别
+
+把 qpos 与 qvel 当成一一对应会让四元数自由体速度映射出错。
+
+## 容易混淆
+
+- 关节数量、DOF 数和 qpos 长度不是同一计数。
+
+## 概念关系
+
+- **相关** · [状态](model-state.md)
+- **相关** · [质量矩阵](mass-matrix.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

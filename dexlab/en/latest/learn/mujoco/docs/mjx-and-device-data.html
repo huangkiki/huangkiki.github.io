@@ -1,0 +1,366 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MJX 与设备数据：后端身份、批量轴和编译边界 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/mjx-and-device-data';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/mjx-and-device-data">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/mujoco/docs/mjx-and-device-data.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="mjx">
+<h1>MJX 与设备数据：后端身份、批量轴和编译边界<a class="headerlink" href="#mjx" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>本课覆盖 A8/B6 的设备数据与 JIT 主线。先读<a class="reference internal" href="cpu-batching.html"><span class="std std-doc">CPU 批量</span></a>、<a class="reference internal" href="state-and-time.html"><span class="std std-doc">状态与时间</span></a>和<a class="reference internal" href="solvers-and-integration.html"><span class="std std-doc">接触/积分</span></a>。MuJoCo/MJX 使用固定 3.15.0 树；JAX 的语言与随机 API 另以 0.7.2 固定提交阅读，见<a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/external-sources.json">外部来源清单</a>。<strong>这不是经运行验证的 MuJoCo–JAX 依赖锁。</strong> 本轮没有安装、import、JIT、设备拷贝或仿真执行。</p>
+<section id="id1">
+<h2>1. 名称相似不等于实现相同<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>本课核对的身份</p></th>
+<th class="head"><p>必须单独记录的内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>原生 MuJoCo</p></td>
+<td><p>C 核心与 <code class="docutils literal notranslate"><span class="pre">mujoco</span></code> Python 绑定</p></td>
+<td><p>核心/绑定版本、构建精度、模型与 option</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mujoco-mjx</span></code></p></td>
+<td><p>固定 MuJoCo 树内的 MJX 包，版本3.15.0</p></td>
+<td><p>package版本、<code class="docutils literal notranslate"><span class="pre">impl</span></code>、JAX/JAXlib配置</p></td>
+</tr>
+<tr class="row-even"><td><p>MJX JAX</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_src</span></code> 中 JAX array 上的物理实现</p></td>
+<td><p>支持分支、dtype、静态shape/JIT配置</p></td>
+</tr>
+<tr class="row-odd"><td><p>MJX Warp</p></td>
+<td><p>JAX 入口经 FFI 调用树内 vendored MuJoCo Warp</p></td>
+<td><p>vendored提交身份、Warp runtime、设备/容量/graph模式</p></td>
+</tr>
+<tr class="row-even"><td><p>外部学习栈</p></td>
+<td><p>用户的 task/policy/optimizer/replay buffer</p></td>
+<td><p>自身版本、reward/reset/seed契约；不是 MuJoCo 核心</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>MJX 的 pyproject 对 JAX/JAXlib 没有固定版本，而 Warp extra 写的是 <code class="docutils literal notranslate"><span class="pre">warp-lang==1.17.0</span></code>。Warp 入口导入 <code class="docutils literal notranslate"><span class="pre">mujoco.mjx.third_party.mujoco_warp</span></code>；该内嵌目录的 pyproject 仍标3.14.0。故“MuJoCo3.15 + MJX Warp”不能简写成已验证的独立 <code class="docutils literal notranslate"><span class="pre">mujoco-warp</span></code> 发布版，也不能沿用 Newton 项目报告里的 Warp1.18.0。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/pyproject.toml#L1-L70">MJX依赖</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/warp/__init__.py#L19-L43">实际导入</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/pyproject.toml#L1-L55">内嵌元数据</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">put_model</span></code> 默认通常选择 JAX；CUDA 上只有 <code class="docutils literal notranslate"><span class="pre">MJX_GPU_DEFAULT_WARP=true</span></code> 且 Warp 已安装时才默认切到 Warp。为可审计配置应显式选 <code class="docutils literal notranslate"><span class="pre">impl='jax'</span></code> 或 <code class="docutils literal notranslate"><span class="pre">'warp'</span></code>。此树也有 CPP 的 I/O 枚举/分支，但 <code class="docutils literal notranslate"><span class="pre">forward</span></code>/<code class="docutils literal notranslate"><span class="pre">step</span></code> 没有把它实现为第三种完整步进后端。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/io.py#L60-L139">默认选择</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/forward.py#L488-L530">实际步进分派</a>。Warp 解析器接受 CUDA 或 CPU；这不等于每个设备上所有组合都已做运行验收。</p>
+</section>
+<section id="pytree">
+<h2>2. 从可变原生对象到 pytree<a class="headerlink" href="#pytree" title="Link to this heading">#</a></h2>
+<p>原生 <code class="docutils literal notranslate"><span class="pre">mjModel/mjData</span></code> 是含连续 buffer 和派生缓存的可变对象。MJX 的 <code class="docutils literal notranslate"><span class="pre">Model/Data</span></code> 是冻结 dataclass：<code class="docutils literal notranslate"><span class="pre">replace</span></code> 返回新对象；被声明为 JAX array 的字段作为 pytree leaves，其余字段作为 metadata。NumPy 结构字段参与哈希/相等比较，从而决定 JIT 的结构身份。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/dataclasses.py#L30-L143">dataclass实现</a>。</p>
+<p>例如 <code class="docutils literal notranslate"><span class="pre">jnt_limited</span></code> 是 NumPy 结构字段，而 <code class="docutils literal notranslate"><span class="pre">jnt_range</span></code> 是 JAX array。前者改变可能改变约束结构并触发重编译；后者在相同 shape 下可以作为动态数值输入。区别来自字段类型和执行路径，不是“名字看起来是参数”。替换任意数组也不保证相关派生量已经更新。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/types.py#L680-L706">字段</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/mjx.rst#L371-L405">官方结构/数值说明</a>。</p>
+<p>设单世界状态为 x、模型参数为 θ，单步是函数形式：</p>
+<div class="math notranslate nohighlight">
+\[
+x'=F_h(\theta,x,u).
+\]</div>
+<p>这里的函数形式不表示碰撞处处光滑，也不表示各种后端有相同梯度支持。可微限制要结合<a class="reference internal" href="solvers-and-integration.html"><span class="std std-doc">E3</span></a>和具体实现；不能因为外层接受 <code class="docutils literal notranslate"><span class="pre">jax.jit</span></code> 就把任何求解、离散分支或 FFI 内核都视为可端到端求导。 本固定树的vendored Warp forward模块还显式设置<code class="docutils literal notranslate"><span class="pre">enable_backward=False</span></code>；该路径不能仅凭JAX外壳推断提供物理反向梯度。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/forward.py#L50-L55">Warp模块设置</a>。</p>
+</section>
+<section id="vmap">
+<h2>3. vmap 的轴是世界，时间仍有依赖<a class="headerlink" href="#vmap" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">vmap</span></code> 用 <code class="docutils literal notranslate"><span class="pre">in_axes</span></code> 指定哪些参数按一个轴展开：<code class="docutils literal notranslate"><span class="pre">None</span></code> 表示所有世界共享一个参数，<code class="docutils literal notranslate"><span class="pre">0</span></code> 表示输入第一维按世界切片。若 B 个世界共享模型，应该共享结构与参数；若某些参数按世界随机化，应按支持的布局让它们有 batch 轴，而非盲目给每个 metadata 字段加一维。<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/jax/_src/api.py#L918-L1010">JAX vmap API</a>。</p>
+<div class="math notranslate nohighlight">
+\[
+x_{b,t+1}=F_h(\theta_b,x_{b,t},u_{b,t}),\quad b=0,\ldots,B-1.
+\]</div>
+<p>同一 t 上不同 b 可以独立计算；同一 b 上 t+1 依赖 t。<code class="docutils literal notranslate"><span class="pre">vmap</span></code> 不会把时间依赖变成独立样本，也不自动进行多GPU分片。批量数 B、worker数、设备数、时间长度 T 是四个不同量。</p>
+<p>下面仅展示已兼容 <strong>JAX backend</strong> 对象的一步/选择接口；模型编译、初始化、JIT和执行均未在本轮进行。<code class="docutils literal notranslate"><span class="pre">reset_data</span></code> 必须具有相同结构，终态观测应在外部先保存，不能用这个选择函数代替完整学习环境。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">jax</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mujoco</span><span class="w"> </span><span class="kn">import</span> <span class="n">mjx</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">step_one</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">control</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">mjx</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">ctrl</span><span class="o">=</span><span class="n">control</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">select_one</span><span class="p">(</span><span class="n">terminal_data</span><span class="p">,</span> <span class="n">reset_data</span><span class="p">,</span> <span class="n">done</span><span class="p">):</span>
+    <span class="c1"># done is scalar inside vmap; terminal observation is saved before this call.</span>
+    <span class="k">return</span> <span class="n">terminal_data</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">done</span><span class="p">,</span> <span class="n">reset_data</span><span class="p">)</span>
+
+
+<span class="n">step_batch</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">step_one</span><span class="p">,</span> <span class="n">in_axes</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)))</span>
+<span class="n">select_batch</span> <span class="o">=</span> <span class="n">jax</span><span class="o">.</span><span class="n">jit</span><span class="p">(</span><span class="n">jax</span><span class="o">.</span><span class="n">vmap</span><span class="p">(</span><span class="n">select_one</span><span class="p">,</span> <span class="n">in_axes</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Data.where</span></code> 在 JAX 分支直接对 leaves 做 <code class="docutils literal notranslate"><span class="pre">jp.where(done,</span> <span class="pre">other,</span> <span class="pre">self)</span></code>，没有把 <code class="docutils literal notranslate"><span class="pre">(B,)</span></code> mask 自动 reshape 为每个字段适合的 rank。直接在整棵 batched Data 上传 <code class="docutils literal notranslate"><span class="pre">(B,)</span></code>，遇到 <code class="docutils literal notranslate"><span class="pre">(B,nq)</span></code> 时可能报广播错误；若 B 恰好等于 nq，还可能沿错轴选择而不报错。在 <code class="docutils literal notranslate"><span class="pre">vmap</span></code> 内使用单世界 scalar done 可以避免这一层广播误解。Warp 分支另有共享池字段保留规则，因此该 JAX 片段不是对两个后端全部内部字段的通用 reset。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/types.py#L1176-L1206">where实现</a>。</p>
+</section>
+<section id="jitdtype">
+<h2>4. JIT、dtype 和同步分别解决什么<a class="headerlink" href="#jitdtype" title="Link to this heading">#</a></h2>
+<p>JIT 跟踪函数、构建并缓存编译结果。Python side effect 可能只在跟踪时发生；shape、dtype 或静态参数改变可以产生新编译。若每次循环都新建 lambda 并 JIT，会损害缓存复用；应把固定计算函数放在循环外。首次编译耗时与稳定调用不同，二者不能混成“单步耗时”。<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/docs/jit-compilation.md#L56-L73">纯函数/跟踪</a>、<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/docs/jit-compilation.md#L123-L136">编译与缓存</a>、<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/docs/jit-compilation.md#L197-L248">静态参数和缓存</a>。</p>
+<p>JAX 默认 <code class="docutils literal notranslate"><span class="pre">jax_enable_x64=False</span></code>，默认数值数组通常是32位；原生 CPU模型是FP64不保证 <code class="docutils literal notranslate"><span class="pre">mjx.make_data</span></code> 也为FP64。X64设置应在创建数组/编译前作为全局配置记录。MJX Warp 的 <code class="docutils literal notranslate"><span class="pre">make_data</span></code> 还明确把 qpos 等转换为 float32，不能靠 JAX X64 开关改变所有后端精度。<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/docs/default_dtypes.md#L19-L82">JAX dtype说明</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/io.py#L755-L812">Warp初始化</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">jax.device_put</span></code> 可以异步提交传输，内存是否可 alias/donate 还有自己的参数；不要把“Python函数返回”当成设备已经算完。<code class="docutils literal notranslate"><span class="pre">block_until_ready</span></code> 等待结果就绪；<code class="docutils literal notranslate"><span class="pre">device_get</span></code> 将数组取到 host，包含另一个数据移动边界。启用 donation 后被捐献的 buffer 不应继续作为有效旧值使用。<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/jax/_src/api.py#L2643-L2696">put</a>、<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/jax/_src/api.py#L2894-L2937">get</a>、<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/jax/_src/api.py#L3096-L3135">等待</a>、<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/jax/_src/api.py#L214-L231">donation</a>。这里只解释边界，没有以异步返回时间报告性能。</p>
+</section>
+<section id="host-device">
+<h2>5. host/device 两份模型不会自动同步<a class="headerlink" href="#host-device" title="Link to this heading">#</a></h2>
+<p>典型的数据流是 native model → <code class="docutils literal notranslate"><span class="pre">put_model</span></code> → 设备 model；native data → <code class="docutils literal notranslate"><span class="pre">put_data</span></code>，或按后端的 <code class="docutils literal notranslate"><span class="pre">make_data</span></code> 创建设备 data；然后在设备上连续推进，仅按需要读取日志或显示样本。修改 host 的 <code class="docutils literal notranslate"><span class="pre">body_mass</span></code> 不会神奇改变已上传的 device model。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/io.py#L537-L581">模型上传</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">get_data_into</span></code> 会先 <code class="docutils literal notranslate"><span class="pre">jax.device_get(data)</span></code>，再重建原生数据字段；<code class="docutils literal notranslate"><span class="pre">get_data</span></code> 还会分配一份或多份原生 <code class="docutils literal notranslate"><span class="pre">MjData</span></code>。每步把整个 B 世界取回只为查看一个标量，会把传输、分配与物理计算耦合起来。日志应挑所需数组，viewer选择一个世界并注明采样阶段；“没有打开窗口”也不等于没有读回。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/io.py#L1596-L1645">设备到原生</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">mjx.get_state/set_state</span></code> 提供与原生 state mask 对应的打包接口，但实现对选中字段做 flatten。单世界契约下正确的 Nstate，不能直接套到整棵 batched Data 后再假设每行仍为独立状态；按世界用 <code class="docutils literal notranslate"><span class="pre">vmap</span></code> 处理。State mask 的名字相同也不能补上某后端没有实现的物理或隐状态。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/io.py#L1712-L1812">state API</a>。</p>
+</section>
+<section id="warp">
+<h2>6. Warp 的批量池和图模式<a class="headerlink" href="#warp" title="Link to this heading">#</a></h2>
+<p>MJX Warp 通过 custom-vmap 规则把批量维交给 FFI；内核按 world ID 访问数据。部分 contact 缓冲是共享池，不是简单的 <code class="docutils literal notranslate"><span class="pre">(B,...)</span></code> 独立叶子，<code class="docutils literal notranslate"><span class="pre">Data.__getitem__</span></code> 和 <code class="docutils literal notranslate"><span class="pre">where</span></code> 都必须考虑不参与普通 vmap 的字段。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/warp/forward.py#L5550-L5560">step FFI</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/warp/ffi.py#L411-L475">批量参数转换</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/warp/types.py#L552-L580">池字段</a>。</p>
+<p>对 vendored Warp 直接模型，<code class="docutils literal notranslate"><span class="pre">batch_sizes</span></code> 只接受支持批量的字段；默认前导长度为1。内核常以 <code class="docutils literal notranslate"><span class="pre">worldid</span> <span class="pre">%</span> <span class="pre">field.shape[0]</span></code> 选择参数，故长度1为共享参数，长度B可为逐世界参数，更短的参数库会循环复用。它不表示可以混放任意拓扑机器人。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/io.py#L215-L240">分配规则</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/forward.py#L60-L82">实际索引</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>容量</p></th>
+<th class="head"><p>实际范围</p></th>
+<th class="head"><p>不能混淆的含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">naconmax</span></code></p></td>
+<td><p>所有世界的 contact 总池</p></td>
+<td><p>不是每世界都独享同样数量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nconmax</span></code>（vendored接口）</p></td>
+<td><p>用于估算总池，通常乘 nworld</p></td>
+<td><p>某世界可超过此数，只要总池容得下</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">naccdmax</span></code></p></td>
+<td><p>所有世界 CCD 池</p></td>
+<td><p>需与 contact 总容量匹配</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">njmax</span></code></p></td>
+<td><p>每世界约束容量</p></td>
+<td><p>增大contact池不自动增大它</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nvmax</span></code>（MJX接口）</p></td>
+<td><p>每世界 active DOF 容量</p></td>
+<td><p>与总世界数不同</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>容量是执行有效性条件。溢出或截断不能解释成“这个世界没有接触”，更不能为了让结果好看而从记录中去掉 warning。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/io.py#L862-L919">MJX make_data参数</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/io.py#L1655-L1751">vendored容量定义</a>。MJX Warp 的 <code class="docutils literal notranslate"><span class="pre">make_data</span></code> 还要求原生 <code class="docutils literal notranslate"><span class="pre">MjModel</span></code> 来创建底层数据，并非所有后端都允许只拿 <code class="docutils literal notranslate"><span class="pre">mjx.Model</span></code> 初始化。</p>
+<p>Graph模式也不同：WARP模式可能因XLA buffer地址变化重新捕获；WARP_STAGED使用稳定staging buffer并发生复制；WARP_STAGED_EX把相关复制放到图捕获之外。选择由实际设备、内存和调用模式决定；“使用graph”不等于无复制。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/mjx.rst#L155-L224">图模式说明</a>。</p>
+</section>
+<section id="id2">
+<h2>7. 支持矩阵要读到实际执行分支<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>本版 JAX 上传路径明确拒绝 flex，并对部分 contact sensor、碰撞和 margin 组合有限制；PGS不在该后端求解器枚举中。<code class="docutils literal notranslate"><span class="pre">IntegratorType</span></code> 即使含DISCRETE，JAX <code class="docutils literal notranslate"><span class="pre">step</span></code> 当前只分派Euler/RK4/implicitfast，其他值报错。不能把CPU课程五类积分器照搬到MJX。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/io.py#L310-L439">上传检查</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/types.py#L125-L139">枚举</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/types.py#L214-L223">solver枚举</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/forward.py#L515-L530">执行分支</a>。</p>
+<p>另一个版本陷阱是 history：JAX Data 有 history数组，也能通过state接口复制；但本树 <code class="docutils literal notranslate"><span class="pre">_advance</span></code> 不推进原生history，actuation直接使用ctrl，sensor路径也不实现CPU3.15的delay/interval机制。<strong>有同名存储不证明有同样时序。</strong> 需按实际后端设计观测与回放，不能给MJX轨迹套CPUhistory契约。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/forward.py#L373-L398">advance</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/forward.py#L150-L169">actuation</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/sensor.py#L54-L86">sensor实现</a>。</p>
+</section>
+<section id="id3">
+<h2>8. 带答案阅读练习<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>CPU使用FP64，MJX就相同吗？</strong> 不保证；记录JAX X64与实际array dtype，Warp还存在明确float32转换。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">vmap(step)</span></code> 同时推进多个时刻吗？</strong> 它映射独立batch轴；一条轨迹后续时刻依赖前一状态。</p></li>
+<li><p><strong>模型参数上传后改host质量，device模型会改变吗？</strong> 不会自动同步，需按后端更新参数及派生量。</p></li>
+<li><p><strong>给 batched Data.where 传 <code class="docutils literal notranslate"><span class="pre">(B,)</span></code> done为什么危险？</strong> leaf rank各异，NumPy/JAX从末轴广播；可能错轴或失败。示例在vmap内用scalar。</p></li>
+<li><p><strong>模型包含DISCRETE枚举，说明JAX后端支持吗？</strong> 不说明；还要核对step分派，本版会拒绝该路径。</p></li>
+<li><p><strong>需要渲染一个世界，为什么避免每步get_data整个batch？</strong> 整棵data会device_get并重建CPU对象；只取所需世界/数组更能明确传输与资源边界，但实际性能仍需测量。</p></li>
+<li><p><strong>nconmax=100意味着每世界最多100接触吗？</strong> vendored Warp接口中它用于总池预算；硬边界要看naconmax和其他容量。</p></li>
+<li><p><strong>MJX包依赖里没有锁JAX版本，这份JAX0.7.2源码引用能当安装锁吗？</strong> 不能，它只是本课固定API阅读基线，兼容性与运行环境另需验证。</p></li>
+</ol>
+<p>下一课：<a class="reference internal" href="learning-and-randomization.html"><span class="std std-doc">学习与随机化</span></a>。完整插件、flex/IPC及后端内部扩展仍由E6展开。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/mjx-and-device-data.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="cpu-batching.html"><small>Previous</small>CPU 批量：模型共享、工作区隔离与 rollout 的真实契约</a>
+        
+        
+        <a class="next" href="learning-and-randomization.html"><small>Next</small>学习接口与随机化：先建立时间、终态和参数契约 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">MJX 与设备数据：后端身份、批量轴和编译边界</a><ul>
+<li><a class="reference internal" href="#id1">1. 名称相似不等于实现相同</a></li>
+<li><a class="reference internal" href="#pytree">2. 从可变原生对象到 pytree</a></li>
+<li><a class="reference internal" href="#vmap">3. vmap 的轴是世界，时间仍有依赖</a></li>
+<li><a class="reference internal" href="#jitdtype">4. JIT、dtype 和同步分别解决什么</a></li>
+<li><a class="reference internal" href="#host-device">5. host/device 两份模型不会自动同步</a></li>
+<li><a class="reference internal" href="#warp">6. Warp 的批量池和图模式</a></li>
+<li><a class="reference internal" href="#id2">7. 支持矩阵要读到实际执行分支</a></li>
+<li><a class="reference internal" href="#id3">8. 带答案阅读练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

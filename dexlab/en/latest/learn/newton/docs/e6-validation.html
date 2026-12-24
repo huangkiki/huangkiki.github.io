@@ -1,0 +1,289 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E6 验证记录 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/newton/docs/e6-validation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/newton/docs/e6-validation">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/newton/docs/e6-validation.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e6">
+<h1>E6 验证记录<a class="headerlink" href="#e6" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Newton Physics contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>对应 <a class="reference external" href="https://github.com/huangkiki/newton-atlas/issues/7">Issue #7</a> 与<a class="reference internal" href="extensions-boundaries.html"><span class="std std-doc">特色求解、可微路径和原生扩展</span></a>。基线为已发布 E5 <code class="docutils literal notranslate"><span class="pre">57d4da2ce4fba30cf3663893e2d9cbc4fc6accb6</span></code>；E3 前置已在该基线中，开发与恢复时核对分支、工作区、Issue OPEN 和无在途 PR。沿用 <code class="docutils literal notranslate"><span class="pre">docs/e6-extensions-boundaries</span></code>，没有覆盖中断首稿。本记录是本地源码/静态交付证据，远端发布和 CI 以实际提交为准。</p>
+<section id="id1">
+<h2>范围与交付<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>要求</p></th>
+<th class="head"><p>本次内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>原生扩展</p></td>
+<td><p>force/custom attribute/SolverBase/CouplingInterface 的责任；基类拒绝与 no-op；solver-owned 碰撞调度</p></td>
+</tr>
+<tr class="row-odd"><td><p>特色动力学/材料</p></td>
+<td><p>SemiImplicit 与 VBD 的 tet 实际力/能量差异、VBD block/ROD、Style3D PD/PCG 与输入修改</p></td>
+</tr>
+<tr class="row-even"><td><p>多物理</p></td>
+<td><p>ImplicitMPM 的材料字段、FEM/流变/粒子链、隔离与 history/reset/graph；Kamino DVI 分块迭代与 Moreau</p></td>
+</tr>
+<tr class="row-odd"><td><p>原生耦合</p></td>
+<td><p>experimental 命名空间、ModelView/ownership、hooks；Proxy 的反馈/重启与 ADMM 的真实更新/支持边界</p></td>
+</tr>
+<tr class="row-even"><td><p>可微</p></td>
+<td><p>初态/参数/控制的完整离散链式法则，Warp Tape 生命周期、前向值保存、冻结接触与禁用反传分支</p></td>
+</tr>
+<tr class="row-odd"><td><p>B7 综合</p></td>
+<td><p>原生 Builder→Model→State→DrivePD→collision→XPBD→力读回→sensor/data 的字段、消费者与时序追踪</p></td>
+</tr>
+<tr class="row-even"><td><p>学习材料</p></td>
+<td><p>12 道有答案练习；原创线性阻力例子，推导初速度与阻力系数的解析梯度，未执行</p></td>
+</tr>
+<tr class="row-odd"><td><p>同步文件</p></td>
+<td><p>中英 README、guide、curriculum、roadmap、versions、source-map、来源清单及本记录</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id2">
+<h2>实际静态检查<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>解释器为 <strong>Python 3.12.12</strong>。所有检查仅读取文本、Python AST 或哈希，不导入教学示例/原生引擎。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--check
+python<span class="w"> </span>scripts/check_docs.py
+python<span class="w"> </span>scripts/check_examples.py
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>相对 Markdown 链接和 whitespace 检查通过。</p></li>
+<li><p>全仓 <strong>8 个教学 Python 文件、3 个完整 Markdown Python 片段</strong>通过 AST；没有执行其 import、装饰器或函数体。新增例子另以固定源码 AST 检查 <strong>9 个原生方法签名</strong>，并核对 State 的 force 梯度存储分配。</p></li>
+<li><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/sources.json">Newton manifest</a> 共 <strong>124 个文件</strong>，本章新增 <strong>18 个</strong>。下载 bytes 的 Git blob 与固定官方完整 tree 一致；全仓 <strong>554 个 Newton blob 链接</strong>固定 commit、登记路径和行号范围通过。</p></li>
+<li><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e6-warp-sources.json">E6 Warp 独立清单</a> 新增 <strong>2 个文件</strong>，与 <a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e5-warp-sources.json">E5 的 6 个</a>合计 <strong>8 个</strong>。官方 v1.18.0 tag object、peeled commit、完整 tree、各文件 Git blob/SHA-256/行数通过；全仓 <strong>25 个 Warp 链接</strong>固定 revision/登记/行号通过。Warp 未混入 Newton manifest。</p></li>
+<li><p>既有 <a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e3-dependency-sources.json">E3 MuJoCo-Warp 独立清单</a>的 <strong>3 个文件、13 个链接</strong>重新核对通过，未修改该清单。</p></li>
+<li><p>首次源链检查发现 SolverBase 引用末行 648 超过文件实际 644 行；修正正文与 source-map，重新通过全部来源检查。先前 scratch 文件路径定位失误与一次未匹配的编辑未改变仓库内容。</p></li>
+<li><p>人工逐式/逐 consumer 审核包含量纲、VBD guard、MPM 调度与隔离、Proxy 同区间重启、ADMM 忽略/拒绝分支、Tape 梯度所有权及原生例子的假设。主任务预读指出的公式前提与引用范围已修正；最终发布仍待主审。</p></li>
+<li><p>块公式使用 <code class="docutils literal notranslate"><span class="pre">$$</span></code>；没有浏览器视觉验收。正文、例子和清单 SHA-256 见 <a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e6-validation.json">机器可读记录</a>。E1–E5 验收记录保持历史快照，其旧 manifest 摘要不是本次清单的摘要。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>保留的源码发现<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>**共同接口不保证共同执行。**SolverBase.step/update_contacts 抛未实现，其他基类 hook 有 no-op；SemiImplicit 肌肉调用处于禁用分支。原生力扩展要先找实际消费者。</p></li>
+<li><p>**材料名称不构成同一离散模型。**SemiImplicit tet 偏量有特定因子；VBD 变换 Lamé 参数，alpha 分母有 guard，Hessian 抵消仅成立于单顶点 block。公式明确其假设，未做材料对照实验。</p></li>
+<li><p>**隐式后端的数据与停止语义不同。**Style3D 原地改 state_in，PCG 采用固定预算。MPM 使用 FEM 网格、材料历史与内部 collider，忽略外部 Control/Contacts；普通 particle_f 未进入所核对的网格初速装配。默认共享网格，隔离模式才拒绝 global dynamic collider；reset 不恢复粒子 q/qd。</p></li>
+<li><p>**DVI 与 PADMM 残差不能按同名直接比较。**PADMM 将预条件变量残差换回物理约束单位，DVI 用 cone/dual-cone 距离等定义。Moreau 的中点推进与 solver 选择独立，模块禁用反传。</p></li>
+<li><p>**耦合存在明确缺项。**Proxy 的通用动量差反馈是近似，迭代重解同一区间。ADMM 跳过 FREE/DISTANCE attachment，拒绝 PRISMATIC/D6 等类型；full-surface 记录要求一个受支持 entry 拥有全部角点，跨 entry 记录会丢弃。没有把这些情形写成自动支持。</p></li>
+<li><p>**梯度是整个离散函数的性质。**状态独立缓存与可导消费者都必要；retain_grad 不恢复覆写值。冻结 contact set/normal 仅有局部 kinematics 导数，Proxy/ADMM 多个 kernel 禁用 backward。初速度梯度走初态链式项，阻力系数走动力学参数项。</p></li>
+<li><p>**身份和语法不等于装配与数值验收。**Warp 仍是独立的源码阅读基线；没有证明本机安装、Newton/Warp 组合兼容、梯度精度、稳定性、收敛或性能。</p></li>
+</ol>
+</section>
+<section id="id4">
+<h2>未开展与后续<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>没有 native import、模型/后端编译、JIT、示例执行、碰撞/物理/渲染、策略推理、训练、基准、数值梯度/finite difference 或视觉 QA。没有轨迹或物理结果，源码清单不等于全引擎全路径审查。</p>
+<p>E7 仍待完整 A0 安装专题、两条路线总审校与 DexLab 原始版本/工况证据索引。正式实验复用 DexLab，本子任务没有开始 E7、推送或修改远端 Issue/Project。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e6-validation.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/26aae62858685706eaa427163e75e551/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="e5-validation.html"><small>Previous</small>E5 验证记录</a>
+        
+        
+        <a class="next" href="installation.html"><small>Next</small>阅读与安装 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E6 验证记录</a><ul>
+<li><a class="reference internal" href="#id1">范围与交付</a></li>
+<li><a class="reference internal" href="#id2">实际静态检查</a></li>
+<li><a class="reference internal" href="#id3">保留的源码发现</a></li>
+<li><a class="reference internal" href="#id4">未开展与后续</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

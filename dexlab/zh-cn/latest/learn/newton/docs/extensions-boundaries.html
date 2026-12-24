@@ -1,0 +1,631 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E6：特色求解、可微路径与原生扩展 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/newton/docs/extensions-boundaries';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/newton/docs/extensions-boundaries">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/newton/docs/extensions-boundaries.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e6">
+<h1>E6：特色求解、可微路径与原生扩展<a class="headerlink" href="#e6" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Newton Physics 目录</span></a></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">课程</span></a> · <a class="reference internal" href="contact-solvers-forces.html"><span class="std std-doc">E3 接触/求解</span></a> · <a class="reference internal" href="batch-learning-data.html"><span class="std std-doc">E5 批量/数据</span></a></p>
+<p>Newton 的共同数据结构让多个算法共享场景描述，但材料、约束、历史状态和导数仍由具体实现决定。本章沿原生接口解释如何添加计算、选择变形体算法、组合 solver，以及判断一条梯度是否完整。最后将建模→控制→接触→求解→观测串成 B7 的源码阅读路线。</p>
+<p>固定 <strong>Newton 1.6.1 / <code class="docutils literal notranslate"><span class="pre">713fecdc41caf0c9d726f5c016939f36e66e3dff</span></code></strong>；Warp 仍单独固定 <strong>1.18.0 / <code class="docutils literal notranslate"><span class="pre">f2eaed82d8d03b37bf1014cc975954067fefcf16</span></code></strong>，新增 Tape 证据见<a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e6-warp-sources.json">本章独立清单</a>，数组/graph 身份沿用<a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e5-warp-sources.json">E5</a>。先修 E3，状态与控制约定见 E1/E2。本文和例子只做源码/AST检查，没有安装、原生 import、模型编译、JIT、物理、渲染、训练或基准结果。A0 的完整安装专题与全课审校仍留 E7。</p>
+<section id="id1">
+<h2>1. 扩展哪一层，决定要承担什么契约<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>原生入口</p></th>
+<th class="head"><p>适合放什么</p></th>
+<th class="head"><p>必须自行明确的内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>独立 <code class="docutils literal notranslate"><span class="pre">&#64;wp.kernel</span></code>，写 <code class="docutils literal notranslate"><span class="pre">State.particle_f/body_f</span></code> 或 <code class="docutils literal notranslate"><span class="pre">Control</span></code></p></td>
+<td><p>外加力、目标、观测变换</p></td>
+<td><p>单位、坐标、清零/累加顺序、下游 solver 是否真的读这个字段</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ModelBuilder.add_custom_attribute</span></code></p></td>
+<td><p>材料/历史/控制的额外字段</p></td>
+<td><p>frequency、assignment、namespace、引用重映射、生产/重置/保存者</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SolverBase</span></code> 子类</p></td>
+<td><p>新的推进算法</p></td>
+<td><p>state_in/out 写入、控制/接触消费、缓存/reset/model change、梯度和碰撞调度</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CouplingInterface</span></code> hooks</p></td>
+<td><p>让已有 solver 参与原生耦合</p></td>
+<td><p>有效质量、状态被外部修改后的历史同步、proxy 反馈/重力约定</p></td>
+</tr>
+<tr class="row-even"><td><p>viewer、外部学习框架</p></td>
+<td><p>显示或任务组织</p></td>
+<td><p>不改变上述物理/导数责任，版本也不由 Newton 自动锁定</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SolverBase.step(...)</span></code> 与 <code class="docutils literal notranslate"><span class="pre">update_contacts(...)</span></code> 基类直接抛 <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>；<code class="docutils literal notranslate"><span class="pre">reset</span></code> 只规范 mask，<code class="docutils literal notranslate"><span class="pre">register_custom_attributes</span></code> 默认不注册额外字段。新类继承了这些名字，不等于已经实现功能。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py#L538-L644">基类接口</a>；数据扩展细节沿<a class="reference internal" href="batch-learning-data.html#id5"><span class="std std-ref">E5 第11节</span></a>。本章的阻力例子直接写 force 并使用已有积分器，不为一个力项再造 solver 框架。</p>
+<p>基类还提供 <strong>solver-owned CollisionPipeline</strong> 的调度入口，但固定版本只有 VBD 声明该能力；传给不支持的 solver 或传入另一 Model 的 pipeline 会被拒绝。<code class="docutils literal notranslate"><span class="pre">CollisionSlot</span></code> 区分 RIGID 与 SOFT_SELF_CONTACT；<code class="docutils literal notranslate"><span class="pre">CollisionFrequencyType</span></code> 包含 PRE_INIT、PRE_POST_INIT、ITERATIONS、NONE、AUTO。改变调度后要重新 capture；“每 N 个顶层 step 一次”仍由应用切换 NONE/活动模式，不能把 iteration 频率当成跨 step 定时器。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py#L200-L281">声明/构造校验</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py#L313-L350">调度 setter</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/solver_vbd.py#L2272-L2368">VBD 实际调用</a></p>
+</section>
+<section id="id2">
+<h2>2. 先建立能力边界，再进入数值实现<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>下表是固定源码支持集合，不是性能排名或本仓运行验收。E3 已讲刚体 XPBD、penalty、MuJoCo 与接触力；这里展开先前未深入的分支。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>路径</p></th>
+<th class="head"><p>本章关心的实际机制</p></th>
+<th class="head"><p>边界/归属</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SemiImplicit / Featherstone</p></td>
+<td><p>particle/cloth/tet 弹性力；前者 maximal、后者 reduced rigid dynamics</p></td>
+<td><p>Newton/Warp 内核；可微标为 basic，粒子碰撞梯度有限制</p></td>
+</tr>
+<tr class="row-odd"><td><p>VBD</p></td>
+<td><p>按着色的顶点/刚体 block 优化，cloth/tet、自接触、ROD、刚软交互</p></td>
+<td><p>Newton 原生，实验性；不承诺反传，若干关节字段不消费</p></td>
+</tr>
+<tr class="row-even"><td><p>Style3D</p></td>
+<td><p>Projective Dynamics cloth、固定 PD 矩阵与 PCG</p></td>
+<td><p>固定 Newton 树内实现；不是此处另接的外部 Style3D 可执行程序</p></td>
+</tr>
+<tr class="row-odd"><td><p>ImplicitMPM</p></td>
+<td><p>粒子→FEM 网格→隐式流变/碰撞→粒子</p></td>
+<td><p>Newton 原生算法调用 Warp FEM/稀疏计算；不是 tet mesh 积分器，也不积分刚体关节</p></td>
+</tr>
+<tr class="row-even"><td><p>Kamino PADMM / DVI</p></td>
+<td><p>maximal 闭环刚体与硬摩擦约束</p></td>
+<td><p>Newton 树内后端，实验性；与原生 coupled ADMM 是不同层的算法</p></td>
+</tr>
+<tr class="row-odd"><td><p>SolverMuJoCo</p></td>
+<td><p>转换 Model，调用 MuJoCo 或 MuJoCo-Warp</p></td>
+<td><p>外部核心；E3 独立依赖证据不等于本机安装或历史运行身份</p></td>
+</tr>
+<tr class="row-even"><td><p>Hydroelastic</p></td>
+<td><p>SDF 压力面和接触 reduction</p></td>
+<td><p>是接触生成/等效响应的一条路线，不是给每个 shape 自动建立变形体状态</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/solvers/index.rst#L68-L154">官方 feature matrix</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/style3d/solver_style3d.py#L1-L61">Style3D 类与导入</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L755-L814">MPM 入口</a>。MuJoCo 依赖仍沿用<a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e3-dependency-sources.json">E3 独立清单</a>；外部 Warp、USD/渲染宿主和学习 runtime 各有身份，不能因 Python 包名相同就合并证据。</p>
+</section>
+<section id="tetrahedron-solver">
+<h2>3. 同一个 tetrahedron，在不同 solver 下不一定是同一材料<a class="headerlink" href="#tetrahedron-solver" title="链接到此标题。">#</a></h2>
+<p>对初始体积 <span class="math notranslate nohighlight">\(V_0&gt;0\)</span>、无退化的线性四面体，令 <span class="math notranslate nohighlight">\(D_s\)</span> 的列为当前三条边，<span class="math notranslate nohighlight">\(D_m^{-1}\)</span> 来自 rest pose，则：</p>
+<div class="math notranslate nohighlight">
+\[
+F=D_sD_m^{-1},\qquad J=\det F,\qquad
+\mu_L=\frac{E}{2(1+\nu)},\quad
+\lambda_L=\frac{E\nu}{(1+\nu)(1-2\nu)}.
+\]</div>
+<p>F、J、Poisson 比 ν 无量纲，E/μ/λ 为 Pa，V₀ 为 m³；上述 E/ν 转换是各向同性小应变参数关系，通常取 <span class="math notranslate nohighlight">\(E&gt;0,-1&lt;\nu&lt;1/2\)</span>，不能在 ν=1/2 直接代入。有限应变材料还必须定义能量，而不是只写“Neo-Hookean”。</p>
+<p><strong>SemiImplicit</strong> 先计算 spring、triangle membrane/lift/drag、bending、tet 力，再处理关节/接触并积分。固定 tet kernel 对偏量部分使用 <span class="math notranslate nohighlight">\(P_d\propto\mu F(1-1/(I_C+1))\)</span>，其中 <span class="math notranslate nohighlight">\(I_C=\mathrm{tr}(F^TF)\)</span>；另加体积项和阻尼，体积目标含 <code class="docutils literal notranslate"><span class="pre">tet_activations</span></code>。它把材料系数乘 rest volume 后再组装节点力，所以 kernel 中的变量名 <code class="docutils literal notranslate"><span class="pre">k_mu</span></code> 不始终具有 Pa 单位；中途已经变为能量尺度。不要直接把某一中间变量抄作材料参数。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/semi_implicit/solver_semi_implicit.py#L147-L215">step 消费顺序</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/semi_implicit/kernels_particle.py#L250-L325">tet 偏量</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/semi_implicit/kernels_particle.py#L401-L425">体积/激活/力装配</a></p>
+<p>另一个明确边界：<code class="docutils literal notranslate"><span class="pre">eval_muscle_forces</span></code> 虽被导入，SemiImplicit.step 中实际在 <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">False</span></code> 分支；填写 muscle activation 不能证明这条路径产生肌肉力。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/semi_implicit/solver_semi_implicit.py#L176-L190">禁用分支</a></p>
+<p><strong>VBD 的 tet 路径</strong> 采用另一组具体能量参数：源码将输入 Lamé 参数变换为 <span class="math notranslate nohighlight">\(\mu_N=\mu_L,\lambda_N=\lambda_L+\mu_L\)</span>，并用 <span class="math notranslate nohighlight">\(\alpha=1+\mu_N/\lambda_N\)</span>。实际分母是 <span class="math notranslate nohighlight">\(\lambda_{safe}=\operatorname{sign}(\lambda_N)\max(|\lambda_N|,10^{-6})\)</span>；以下取正参数、guard 未触发且无阻尼的条件，其应力对应下面能量密度的梯度（差一个不影响力的常数）：</p>
+<div class="math notranslate nohighlight">
+\[
+\psi(F)=\frac{\mu_N}{2}(\mathrm{tr}(F^TF)-3)
++\frac{\lambda_N}{2}(J-\alpha)^2,
+\qquad P=\mu_NF+\lambda_N(J-\alpha)\operatorname{cof}(F).
+\]</div>
+<p>ψ 单位 Pa，V₀ψ 单位 J，节点力是势能对位置的负梯度，单位 N。这里没有把 SemiImplicit 的 <span class="math notranslate nohighlight">\(1-1/(I_C+1)\)</span> 因子硬套过来。固定 VBD 实现使用 cofactor 避免在 J≈0 时显式求 F⁻¹；完整 Hessian 的某项在其<strong>单顶点 3×3 block</strong> 中恰好抵消，不代表可以把同一项从任意全局 Hessian 中删除。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/particle_vbd_kernels.py#L173-L265">真实参数转换、应力和 block Hessian</a></p>
+<p>这是跨 solver 迁移的重要例子：拓扑/数组可共享，材料离散与参数解释仍需逐 consumer 核对。rest orientation、退化体积、接触离散和步长也影响问题，不能把同 E/ν 当成完整同工况。</p>
+</section>
+<section id="vbd-style3d-cloth-soft">
+<h2>4. VBD 与 Style3D：两个隐式 cloth/soft 路径<a class="headerlink" href="#vbd-style3d-cloth-soft" title="链接到此标题。">#</a></h2>
+<p>VBD 可从增量势能的局部 block 优化理解。对质量常数、保守弹性、后向位置步的简化情形：</p>
+<div class="math notranslate nohighlight">
+\[
+\Phi(x)=\frac{1}{2h^2}(x-y)^TM(x-y)+U(x),\qquad
+H_{ii}\Delta x_i=-\nabla_i\Phi.
+\]</div>
+<p>h 为 s，M 为 kg，x/y 为 m；梯度为 N，Hᵢᵢ 为 N/m。实际实现还加阻尼、摩擦、接触等项，不能用这个简式声称所有非保守过程都有同一势能。按颜色组更新让共享元素的顶点不同时写互相依赖的块；<code class="docutils literal notranslate"><span class="pre">builder.color()</span></code> 生成粒子与刚体颜色，缺失必要颜色组会抛错。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/solver_vbd.py#L143-L236">VBD 概念/着色</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/solver_vbd.py#L919-L932">粒子校验</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/solver_vbd.py#L1205-L1219">刚体校验</a></p>
+<p>固定 VBD.step 分 initialize→交替 rigid/particle iterations→finalize；外部刚体/粒子 shape 接触和内部软体 self-contact 是不同来源，<code class="docutils literal notranslate"><span class="pre">contacts=None</span></code> 不代表关闭所有 self-contact。刚体 compliant ALM 需显式 <code class="docutils literal notranslate"><span class="pre">rigid_compliant_alm=True</span></code>；本版本省略该参数仍关联将要更改的 legacy 默认，不能把“推荐 True”当成当前已启用。有限材料刚度 k 和数值 ALM metric ρ 合成 <span class="math notranslate nohighlight">\(k_\mathrm{eff}=k\rho/(k+\rho)\)</span>，这不是增加 iterations 就把有限材料变成无限硬体。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/solver_vbd.py#L154-L177">两种刚体路径</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/solver_vbd.py#L2272-L2368">step</a></p>
+<p>ROD 支持 stretch/shear/bend/twist；其系数有构造期缓存，改变后需 <code class="docutils literal notranslate"><span class="pre">JOINT_DOF_PROPERTIES</span></code> 通知。结构 constraint layout/rest offsets 等需要重建 solver。DISTANCE、不支持的 armature/friction/effort/velocity limit、equality/mimic 边界按固定声明处理，不能从“支持 joint”外推。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/solver_vbd.py#L178-L211">ROD/关节字段限制</a></p>
+<p><strong>Style3D</strong> 用固定 PD 近似矩阵配合当前弹性/接触 RHS，PCG 解增量，再更新位置。对本文的单位约定，其线性子问题可写为 <span class="math notranslate nohighlight">\((M/h^2+P)\Delta x=\mathrm{rhs}\)</span>，矩阵单位 N/m、rhs 为 N、增量为 m；P 是算法使用的近似，不能视为每个状态下精确 Hessian。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/style3d/solver_style3d.py#L36-L60">类内方程</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/style3d/solver_style3d.py#L411-L441">固定矩阵预计算</a></p>
+<p>原生入口为 <code class="docutils literal notranslate"><span class="pre">SolverStyle3D.register_custom_attributes(builder)</span></code> 与 <code class="docutils literal notranslate"><span class="pre">newton.solvers.style3d.add_cloth_mesh/add_cloth_grid</span></code>。缺少 style3d namespace 或必要属性会抛 AttributeError；各向异性膜/弯曲数据不能由普通 cloth 属性自动替代。<code class="docutils literal notranslate"><span class="pre">iterations</span></code> 是非线性预算，<code class="docutils literal notranslate"><span class="pre">linear_iterations</span></code> 是每轮 PCG 预算；固定 PCG 循环按预算执行并限制到内部容量，没看到 residual tolerance 提前收敛判据，不应写成“达到容差停止”。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/style3d/solver_style3d.py#L103-L147">构造/拒绝</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/style3d/solver_style3d.py#L363-L409">属性声明</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/style3d/linear_solver.py#L340-L379">PCG.solve</a></p>
+<p>尤其注意：Style3D.step 会<strong>原地修改 state_in.particle_q 作为迭代量</strong>，最后写 state_out；因此 E1 的通常双缓冲用法不能推导所有 backend 的输入都只读，也不能直接将该轨迹当成可微反传所需的历史值。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/style3d/solver_style3d.py#L166-L179">明确输入契约</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/style3d/solver_style3d.py#L320-L357">位置和速度更新</a></p>
+</section>
+<section id="implicitmpm">
+<h2>5. ImplicitMPM：网格是计算空间，粒子携带材料历史<a class="headerlink" href="#implicitmpm" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">SolverImplicitMPM.register_custom_attributes(builder)</span></code> 在构建前声明 <code class="docutils literal notranslate"><span class="pre">mpm</span></code> namespace。颗粒、黏性材料和弹塑性体通过粒子状态与 FEM 网格交换量；不要把 MPM 的“particles”理解成仅做球粒子碰撞。常见数据如下：<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L1188-L1220">字段注册</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段/API</p></th>
+<th class="head"><p>单位/语义</p></th>
+<th class="head"><p>生命周期</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mpm.young_modulus</span></code>, <code class="docutils literal notranslate"><span class="pre">poisson_ratio</span></code></p></td>
+<td><p>Pa、无量纲；弹性参数</p></td>
+<td><p>Model per-particle</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mpm.damping</span></code>, <code class="docutils literal notranslate"><span class="pre">viscosity</span></code></p></td>
+<td><p>s 的弹性松弛时间、Pa·s 的塑性黏度</p></td>
+<td><p>与刚体接触 kd 的 N·s/m 不同</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">yield_pressure</span></code>, <code class="docutils literal notranslate"><span class="pre">yield_stress</span></code>, <code class="docutils literal notranslate"><span class="pre">friction</span></code>, <code class="docutils literal notranslate"><span class="pre">dilatancy</span></code></p></td>
+<td><p>前两项 Pa，后两项无量纲流变参数</p></td>
+<td><p>不是仅修改碰撞表面 μ</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">State.mpm.particle_elastic_strain</span></code></p></td>
+<td><p>实际描述为 elastic deformation gradient；无量纲 mat33</p></td>
+<td><p>不能仅凭 strain 字样当小应变张量</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">particle_Jp</span></code>, <code class="docutils literal notranslate"><span class="pre">particle_stress</span></code></p></td>
+<td><p>塑性变形梯度行列式、Cauchy stress Pa</p></td>
+<td><p>需要随 episode reset 的材料历史</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">particle_qd_grad</span></code>, <code class="docutils literal notranslate"><span class="pre">particle_transform</span></code></p></td>
+<td><p>APIC 速度梯度（s⁻¹）、整体变形梯度（无量纲）</p></td>
+<td><p>转移/显示状态，不是额外刚体 pose</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Config.voxel_size</span></code>, <code class="docutils literal notranslate"><span class="pre">velocity_basis</span></code>, <code class="docutils literal notranslate"><span class="pre">strain_basis</span></code></p></td>
+<td><p>网格尺度 m 与函数空间选择</p></td>
+<td><p>改变离散问题/缓存拓扑</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>可用标准 PIC 的简化关系理解粒子到网格与返回：<span class="math notranslate nohighlight">\(m_i=\sum_pN_i(x_p)m_p\)</span>、<span class="math notranslate nohighlight">\(m_iv_i=\sum_pN_i(x_p)m_pv_p\)</span>、<span class="math notranslate nohighlight">\(v_p'=\sum_iN_i(x_p)v_i'\)</span>。N 无量纲，m 为 kg，v 为 m/s。实际这份隐式实现使用 FEM quadrature、cell volume 归一化与可选 APIC 梯度项，不能据简式替它省去应变/应力与接触求解。</p>
+<p>完整路径是 <code class="docutils literal notranslate"><span class="pre">step</span></code> 先把粒子分配到 cell，重建 scratch/function spaces，然后 <code class="docutils literal notranslate"><span class="pre">_step_impl</span></code>：rasterize colliders → 未约束网格速度/质量 → collider rigidity operator → elasticity compliance → plasticity/yield surface → warm start → rheology/contact solve → 保存下一步 warm start → strain/stress 与粒子推进 → 保存 step data。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L1900-L1930">实际调度</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L2875-L2936">完整内步</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L2938-L2970">网格初速</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L3476-L3538">求解参数传递</a></p>
+<p>这里 <code class="docutils literal notranslate"><span class="pre">Control</span></code> 和调用方 <code class="docutils literal notranslate"><span class="pre">Contacts</span></code> 参数明确不用，碰撞由内部处理；普通 <code class="docutils literal notranslate"><span class="pre">state.particle_f</span></code> 也未沿该网格未约束速度装配入口传入。想添加外力或耦合不能仅照抄 SemiImplicit 的 force kernel，必须找到 MPM 实际消费入口。<code class="docutils literal notranslate"><span class="pre">setup_collider</span></code> 可给 mesh、body ID、margin(m)、friction、adhesion(Pa)、粒子映射和 world；默认从 COLLIDE_PARTICLES shapes 建立。刚体作为 collider 参与动量交互并不意味着 MPM 独自完成刚体/关节积分。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L1901-L1928">step 参数契约</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L1523-L1592">collider 接口</a></p>
+<p>流变可配置 GS/Jacobi/CG/CR/GMRES 等或顺序组合，<code class="docutils literal notranslate"><span class="pre">auto</span></code> 按 velocity basis 选择；不是看到 implicit 就能指定“统一 Newton 法”。停止检查作用于 rheology residual 的缩放 L2/L∞量；graph 分支每组 5 次接触/流变求解后更新条件，host 分支也有自己的检查粒度。max_iterations 是数值预算，tolerance 不能解释成空间穿透 m；类概述中的时间稳定性描述也不保证有限迭代、容量和材料输入下的任意步长精度。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L823-L850">Config</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solve_rheology.py#L1776-L1899">停止循环</a></p>
+<p>**隔离与重置有额外规则。**默认 <code class="docutils literal notranslate"><span class="pre">separate_worlds=False</span></code> 共享 FEM 网格，多 world 同坐标粒子可以通过网格相互作用；多 world 隔离需显式 True，且所有 MPM 粒子属于 local world、按 world 连续排列。在该隔离模式中，global static/kinematic collider 可共享，global dynamic collider 被拒绝。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L1391-L1440">构造检查</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L1560-L1580">collider 拒绝条件</a></p>
+<p>MPM.reset 按 flags 清材料历史，并清粒子与网格 warm-start 历史、更新 collider pose cache；共享多 world 网格的 grid warm start 不能选择性清一个 world，需独立网格或 full reset。它保留粒子 q/qd，不会恢复到 Model 初值。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L1806-L1894">reset 契约与实现</a>。外层 graph 有专门 CUDA/内存池/条件节点/容量/固定或可重建网格条件，reset 要放在 capture 外，replay 后用 <code class="docutils literal notranslate"><span class="pre">check_sparse_grid_rebuild_status()</span></code> 检查容量状态；E5 的“Warp 支持 CPU graph”不能覆盖这一后端限制。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L779-L793">MPM graph 契约</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L1599-L1634">状态读回拒绝</a></p>
+</section>
+<section id="kamino-dvipadmm">
+<h2>6. Kamino：DVI、PADMM 和积分器是三个不同选择维度<a class="headerlink" href="#kamino-dvipadmm" title="链接到此标题。">#</a></h2>
+<p>Kamino 用 maximal 刚体变量处理闭环机构、接触和关节约束。E3 已追 PADMM residual，本节看 DVI 的问题分解。以物理约束冲量 λ（平移 N·s、转动 N·m·s）和约束后速度为例：</p>
+<div class="math notranslate nohighlight">
+\[
+v^+=D\lambda+v_f,\qquad
+D_{bb}\lambda_b=-(v_{f,b}+D_{bu}\lambda_u).
+\]</div>
+<p>b 是 bilateral，u 是 unilateral。D 将冲量映射为约束速度；平移块可具有 1/kg 单位，混合平移/转动系统不能给整矩阵一个统一的标量单位。DVI 固定实现对 bilateral 块作直接解，对 limits/摩擦 contact 走着色 projected Gauss–Seidel，并交替重新解 bilateral 块；若只按关节一次→接触一次，就没有得到两者的完整相互反馈。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/_src/solvers/dvi/solver.py#L58-L71">DVI 方程/约束语义</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/_src/solvers/dvi/solver.py#L745-L857">实际块解与循环</a></p>
+<p>法向 limit 用非负互补，friction contact 在 De Saxce 速度修正后处理 Coulomb cone；这与 E3 penalty force、E6 coupled ADMM 的局部接触投影不是同一个算法。<code class="docutils literal notranslate"><span class="pre">SolverKamino.Config(dynamics_solver=&quot;dvi&quot;)</span></code> 在构造时确定关联默认；DVI 要求 <code class="docutils literal notranslate"><span class="pre">dynamics.preconditioning=False</span></code>，违例显式抛错，以保持接触 cone 和停止检查的物理单位。PADMM 的 adaptive penalty 还要求 sparse dynamics；不能在不同配置之间只比较 iterations 数。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/solver_kamino.py#L441-L459">配置拒绝</a></p>
+<p>两后端的 <code class="docutils literal notranslate"><span class="pre">status</span></code> 都有 converged/iterations/r_p/r_d/r_c，但定义不同。DVI 的 r_p 是冲量到 cone 的距离，r_d 是速度到 dual cone 或 bilateral 速度误差，r_c 是冲量与速度的互补残差（J）；PADMM 的 r_p/r_d 是 consensus/dual 残差，再通过 P/P⁻¹ 从预条件变量换回物理约束单位（冲量/速度）；它们不是未经换算的原始缩放量，但与 DVI 的定义仍不同。相同字段名不授权统一阈值。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/solvers/kamino.rst#L75-L102">逐字段定义</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">integrator=&quot;euler&quot;/&quot;moreau&quot;</span></code> 又是另一个选择。Moreau 路径先推进半步 configuration，在中点调用 forward，再用更新后的 twist 推进另半步；姿态用 log-map，而不是对四元数四个数当普通向量平均。公开配置说明 Moreau 需要内部 collision detector，使中点状态和接触相匹配；该模块明确 <code class="docutils literal notranslate"><span class="pre">enable_backward=False</span></code>。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/solver_kamino.py#L266-L272">选项条件</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/_src/integrators/moreau.py#L250-L304">中点顺序</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/_src/integrators/moreau.py#L39-L85">半步更新/禁用反传</a>。本章不把官方文档的快慢/鲁棒性经验写成本仓测量。</p>
+</section>
+<section id="solver">
+<h2>7. 原生多 solver 耦合：先划分所有权<a class="headerlink" href="#solver" title="链接到此标题。">#</a></h2>
+<p>公开入口是 <code class="docutils literal notranslate"><span class="pre">newton.solvers.experimental.coupled</span></code>，不是 <code class="docutils literal notranslate"><span class="pre">newton.solvers.SolverCoupledADMM</span></code> 等平铺符号。模块 lazy import 不代表算法可微或稳定 ABI。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/solvers.py#L18-L68">公开命名空间</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">SolverCoupled.Entry</span></code> 通过 <code class="docutils literal notranslate"><span class="pre">solver(view)</span></code> 工厂建立子 solver，并指定 bodies、particles、joints、shapes、substeps 等。<code class="docutils literal notranslate"><span class="pre">ModelView</span></code> 在共享 Model 上建立局部覆盖与局部索引映射；读取可能回落到 parent，受控修改才走 copy-on-write。直接写返回的共享 Warp 数组不会触发自动拦截，不能当成独立 Model 的深拷贝。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/coupling.rst#L48-L96">views/ownership 概念</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/model_view.py#L61-L120">ModelView get/set</a></p>
+<p>构造器建立 owner map，重复名字、越界 ID 或同一实体被两个 entry 拥有会拒绝。顶层 step 分 distribute→子算法→复制公共未覆盖量→reconcile owned outputs；每个 entry 若有 S 个子步，用 h=dt/S，内部缓冲和最后结果归位由耦合器处理。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled.py#L526-L544">校验</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled.py#L2203-L2223">顶层调度</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled.py#L2662-L2703">entry 子步</a></p>
+<p>新后端继承/实现 <code class="docutils literal notranslate"><span class="pre">CouplingInterface</span></code> 时，需要沿真实需求覆写：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Hook/入口</p></th>
+<th class="head"><p>解决的问题</p></th>
+<th class="head"><p>不能默默假设</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coupling_notify_input_state_update</span></code></p></td>
+<td><p>公共 pose/velocity/force 被耦合器改写，或 iteration restart</p></td>
+<td><p>旧 solver history 会自动同步</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coupling_eval_gravity_acceleration</span></code></p></td>
+<td><p>solver 实际施加的 gravity-like acceleration</p></td>
+<td><p>一律等于 Model.gravity，或应重复加 g</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coupling_eval_effective_mass(_block)</span></code></p></td>
+<td><p>端点质量、惯量，body 点还依赖机构约束</p></td>
+<td><p>raw body mass 等于 articulated effective mass</p></td>
+</tr>
+<tr class="row-odd"><td><p>rewind/harvest proxy hooks</p></td>
+<td><p>去掉已施加反馈、报告本轮相互作用</p></td>
+<td><p>动量差始终可分离出纯接触力</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notify_model_changed</span></code></p></td>
+<td><p>view 虚拟/近端质量改变后刷新缓存</p></td>
+<td><p>写了 body_mass 就已更新所有逆量/后端常数</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>该 mixin 有默认实现；不适用时应明确抛 <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>，而不是让默认质量/历史看似合法。接口给 effective mass 的单位 kg、inertia 的单位 kg·m²。强制输入仍走 public force/control 缓冲及正常 step，具体消费与第5节 MPM 差异一起检查。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/interface.py#L110-L255">hook 契约</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/coupling.rst#L99-L139">官方耦合约定</a></p>
+</section>
+<section id="proxy">
+<h2>8. Proxy：延迟反馈不等于重复推进时间<a class="headerlink" href="#proxy" title="链接到此标题。">#</a></h2>
+<p>Proxy 将 source 拥有的实体映射成 destination 中的代理端点，可设置虚拟 <code class="docutils literal notranslate"><span class="pre">mass_scale</span></code>，再回收相互作用反馈。LAGGED 同步 source 的起点 pose/末端 velocity 并 rewind 已施加反馈、外力和重力；STAGGERED 同步末端 pose/velocity，跳过通用 lagged rewind。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/coupling.rst#L143-L225">算法差异</a></p>
+<p>通用刚体 harvest 估计为：</p>
+<div class="math notranslate nohighlight">
+\[
+f=\frac{m(v_{after}-v_{before})}{h},\qquad
+\tau=\frac{R I_B R^T(\omega_{after}-\omega_{before})}{h}.
+\]</div>
+<p>f 为 N，τ 为 N·m；速度与转矩都用 world 轴、body inertia I_B 关于质心。该式忽略有限转动下惯量变化等细节，只是固定实现的动量差 fallback；不能说它必然等于精确 contact wrench。VBD 可用原生 contact force harvest，MPM 用 collider impulse/transfer 路径，通常比不区分来源的动量差更有针对性。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/proxy_utils.py#L146-L177">fallback 代码</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/coupling.rst#L340-L373">后端 hooks</a></p>
+<p>固定 relaxation 可写 <span class="math notranslate nohighlight">\(f^{k+1}=(1-\omega)f^k+\omega\hat f^{k+1}\)</span>；ω 无量纲，减小 ω 会改变反馈迭代，不是改变真实材料阻尼。实现还提供 Aitken 分支，本节公式仅对应固定 relaxation。每次 inner iteration <strong>重解同一个 dt 区间</strong>，k&gt;0 会从最初分发状态重启，仅保留反馈，不应把时间累加 iterations×dt。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled_proxy.py#L1316-L1335">循环重启</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled_proxy.py#L1136-L1188">relaxation 分支</a></p>
+<p>当前 generic Proxy 最多两个 entries，构造时显式限制；proxy joint target 同步只支持 1-DOF，不能把球关节 target layout 直接照搬。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled_proxy.py#L295-L310">entry 数拒绝</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled_proxy.py#L918-L930">joint 同步拒绝</a></p>
+</section>
+<section id="coupled-admm">
+<h2>9. Coupled ADMM：接口行、权重和拒绝分支<a class="headerlink" href="#coupled-admm" title="链接到此标题。">#</a></h2>
+<p>这是子 solver 之间的接口算法，不是 Kamino 内部 PADMM。它从跨 entry model joint、body-particle attachment 与启用的 ContactPair 建立行，每轮恢复 entry 起点、施加 proximal shift/反馈，运行子 solver，再更新接口变量与 dual。迭代次数固定；增加 iteration 是求同一个区间的一致解，不延长物理时间。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled_admm.py#L2861-L2923">ADMM 调度</a></p>
+<p>一个二次接口行的固定实现为：</p>
+<div class="math notranslate nohighlight">
+\[
+u^{k+1}=\frac{\rho W^2Jv+\kappa u_{target}-W\lambda^k}
+{\kappa+d+\rho W^2},\qquad
+\lambda^{k+1}=\lambda^k+\rho W(u^{k+1}-Jv).
+\]</div>
+<p>这里 <code class="docutils literal notranslate"><span class="pre">u</span></code>/<code class="docutils literal notranslate"><span class="pre">Jv</span></code> 是该行的相对速度变量；平移行单位 m/s，角行 rad/s，κ/d 是代码组装后的行系数，不能无视 h 的转换直接把它们等同输入的 N/m 和 N·s/m。W 对两个正有效质量采用 <span class="math notranslate nohighlight">\(\sqrt{m_am_b/(m_a+m_b)}\)</span>，平移端点时单位 √kg；单侧正质量走该侧平方根，两侧都非正返回数值 fallback 1。以上是具体 kernel 变量更新，不声称 dual λ 本身就是最终物理力。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/admm_utils.py#L27-L56">权重</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/admm_utils.py#L737-L767">局部/dual 更新</a></p>
+<p>接触行用 gap/h（穿透时再乘 baumgarte）构造最低法向速度，并调用 isotropic Coulomb maximum-dissipation projection；源码明确这不是直接求 cone complementarity。材料摩擦来自 Model，不是 ContactPair 上的一个万能字段。私有 contact 数据有自己的容量/匹配/warm start；调用者传入 Contacts 不自动成为 ADMM 接口行。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/admm_utils.py#L58-L65">法向速度目标</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/admm_utils.py#L836-L885">接触投影</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/coupling.rst#L248-L307">私有 stream 约定</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>跨 entry 约束情况</p></th>
+<th class="head"><p>固定实现结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BALL/FIXED/REVOLUTE，joint 本身不归某个子 solver</p></td>
+<td><p>建立支持的 anchor/角度/摩擦行，避免重复求解</p></td>
+</tr>
+<tr class="row-odd"><td><p>FREE/DISTANCE</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">continue</span></code>，没有自动建立接口约束；DISTANCE 不是“被求成柔顺距离”</p></td>
+</tr>
+<tr class="row-even"><td><p>PRISMATIC/D6 等其他类型</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>，不能依靠子 solver 各自支持来绕过接口缺项</p></td>
+</tr>
+<tr class="row-odd"><td><p>两端同 entry 或未被拥有</p></td>
+<td><p>该类 attachment 不成为跨 solver 行</p></td>
+</tr>
+<tr class="row-even"><td><p>full-surface rigid-soft edge/face contact</p></td>
+<td><p>只有声明支持的 VBD entry 保留；必须拥有全部被引用角点，跨两个 entry 的记录会被两边丢弃</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled_admm.py#L2530-L2637">关节映射/忽略/拒绝</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/coupling.rst#L229-L250">attachment 契约</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled.py#L3687-L3713">full-surface 实际过滤</a>。几何接触存在不等于所有子 solver 都会收到其全部表示。</p>
+</section>
+<section id="id3">
+<h2>10. 可微仿真是整条执行链的性质<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>对离散推进 <span class="math notranslate nohighlight">\(s_{k+1}=F_h(s_k,u_k,\theta)\)</span>，先假设初态 <span class="math notranslate nohighlight">\(s_0\)</span> 和给定控制序列 <span class="math notranslate nohighlight">\(u_k\)</span> 均独立于参数 θ，loss 仅依赖终态，即 <span class="math notranslate nohighlight">\(L=\ell(s_N)\)</span>。定义 <span class="math notranslate nohighlight">\(\bar s_N=\nabla_{s_N}\ell\)</span>，则反向递推为：</p>
+<div class="math notranslate nohighlight">
+\[
+\bar s_k=(\partial F_h/\partial s_k)^T\bar s_{k+1},\qquad
+\frac{dL}{d\theta}=\sum_k(\partial F_h/\partial\theta)^T\bar s_{k+1}.
+\]</div>
+<p>若初态或控制依赖 θ，且 <span class="math notranslate nohighlight">\(\ell=\ell(s_N,\theta)\)</span>，还必须加上 <span class="math notranslate nohighlight">\(({d s_0}/{d\theta})^T\bar s_0\)</span>、<span class="math notranslate nohighlight">\(\sum_k({d u_k}/{d\theta})^T(\partial F_h/\partial u_k)^T\bar s_{k+1}\)</span> 和 loss 的直接项 <span class="math notranslate nohighlight">\(\partial\ell/\partial\theta\)</span>。这里控制序列按给定的参数化输入理解；若 <span class="math notranslate nohighlight">\(u_k=\pi(s_k,\theta)\)</span> 是反馈策略，应先将 π 复合进 <span class="math notranslate nohighlight">\(F_h\)</span> 再求状态/参数 Jacobian。每步 loss 也需在对应 adjoint 递推中加入其梯度。第11节对初速度 <span class="math notranslate nohighlight">\(v_0\)</span> 求导走的是<strong>初态链式项</strong>，不能只套上面的动力学参数求和式。</p>
+<p>这是<strong>离散程序</strong>的导数；改变 h、迭代预算、截断/clamp 或接触集合会改变函数。<code class="docutils literal notranslate"><span class="pre">requires_grad=True</span></code> 只建立梯度存储/相应路径，不保证每个操作有正确 adjoint。固定 feature matrix 只给 SemiImplicit/Featherstone 标 basic；不能据 Warp 默认生成 adjoint 就宣称 VBD、MPM、XPBD、Kamino、Style3D 或耦合系统端到端可微。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/solvers/index.rst#L418-L465">Newton 可微入口</a></p>
+<p>Warp Tape 记录 launch，<code class="docutils literal notranslate"><span class="pre">backward(loss)</span></code> 要求带梯度的单元素 loss，然后逆序调用 adjoint；遇到禁用 backward 的记录会警告并跳过相应反传。<code class="docutils literal notranslate"><span class="pre">Tape.zero()</span></code> 清梯度，<code class="docutils literal notranslate"><span class="pre">Tape.reset()</span></code> 还清 launch 列表。它们不是 Model/State episode reset。<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/_src/tape.py#L70-L175">Tape.backward</a>、<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/_src/tape.py#L309-L333">zero/reset</a></p>
+<p>反传通常需要每一步的前向值，因此教学例子为每个时间点分配独立 State。普通 forward 的两缓冲复用会覆盖旧值，不能直接搬进长轨迹 Tape。Warp 默认消费/清除输出梯度；<code class="docutils literal notranslate"><span class="pre">retain_grad=True</span></code> 也不是修复覆写的方法，在同一元素被多次写入时反而可能双重计数。<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/differentiability.rst#L8-L58">所有权/覆写规则</a>。Featherstone 确有 requires_grad 分支和附着于 state 的辅助变量，说明相同 solver 在可微与复用 scratch 模式下有不同内存需求。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/featherstone/solver_featherstone.py#L393-L485">实际分支</a></p>
+<p>**接触是额外边界。**CollisionPipeline.collide 可在 Tape 内调用，但 broad/narrow phase 的非可微 launch 显式 <code class="docutils literal notranslate"><span class="pre">record_tape=False</span></code>；可微 soft-contact/rigid augmentation 另行记录。<code class="docutils literal notranslate"><span class="pre">newton.eval_rigid_contact_kinematics</span></code> 从冻结的 local support points、world normal 和 margins 重建：</p>
+<div class="math notranslate nohighlight">
+\[
+d=n^T(p_b-p_a)-(m_a+m_b).
+\]</div>
+<p>d/margin 为 m，n 为固定单位法线。导数穿过 body pose 到 world point/distance，不穿过离散 contact set 或法线变化，是一阶切平面近似。输出数组存在梯度，不证明接触出现/消失、特征切换或完整 solver contact force 也可微。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/contact_kinematics.py#L35-L78">公开契约</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/geometry/differentiable_contacts.py#L30-L95">距离 writer</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/collide.py#L2147-L2166">collision Tape 边界</a></p>
+<p>SemiImplicit 还明确警告 particle-particle contact kernel 可能破坏梯度；可微用例可关闭 <code class="docutils literal notranslate"><span class="pre">model.particle_grid</span></code>，但这也改变物理相互作用，不能隐藏。官方 diffsim ball 示例复用一次生成的简单固定几何接触、保存全部时间 State，再 Tape/backward；不能从该演示推导任意动态 mesh 碰撞都有正确导数。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/semi_implicit/solver_semi_implicit.py#L124-L147">粒子接触警告</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/diffsim/example_diffsim_ball.py#L85-L140">官方例子的限定布局</a>。Proxy/ADMM 多个核心 kernel 明确 <code class="docutils literal notranslate"><span class="pre">enable_backward=False</span></code>，组合可微子 solver 也不自动获得可微耦合。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/proxy_utils.py#L27-L55">耦合 kernel</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/admm_utils.py#L755-L768">ADMM dual</a></p>
+</section>
+<section id="forward-backward">
+<h2>11. 原创最小例子：阻力项如何进入 forward 和 backward<a class="headerlink" href="#forward-backward" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/examples/e6_differentiable_drag.py">examples/e6_differentiable_drag.py</a> 使用一个质量 m 的自由粒子、零重力、无接触；独立 kernel 写 <span class="math notranslate nohighlight">\(f=-cv\)</span>，然后调用原生 SolverSemiImplicit。c 为 kg/s（N·s/m），四步各用独立 State，在 Tape 内计算终点平方距离；没有优化器、训练循环或运行产物。</p>
+<p>在本例条件、速度 clamp 未触发且 <span class="math notranslate nohighlight">\(0&lt;hc/m&lt;1\)</span> 时，令 r=1−hc/m，可手推：</p>
+<div class="math notranslate nohighlight">
+\[
+v_k=r^kv_0,\qquad x_N=x_0+h\sum_{j=1}^{N}r^jv_0,\qquad
+\frac{\partial L}{\partial v_0}=2h\left(\sum_{j=1}^{N}r^j\right)(x_N-x_*).
+\]</div>
+<p>对阻力系数还可沿动力学参数路径得到 <span class="math notranslate nohighlight">\(\partial L/\partial c=-2h^2m^{-1}(\sum_{j=1}^{N}j r^{j-1})v_0^T(x_N-x_*)\)</span>，单位 m²·s/kg。L 单位 m²，初速度梯度单位 m·s。这提供日后运行时可用的解析检查方向，但本阶段没有计算原生梯度或做 finite difference。例子将 <code class="docutils literal notranslate"><span class="pre">particle_grid=None</span></code> 明确写出，并且不存在 shape/triangle/tet，避免从一个简单可微例子暗示接触/弹性全面有效。<code class="docutils literal notranslate"><span class="pre">particle_f</span></code> 每步先清再写，属于每个独立 State；最后 <code class="docutils literal notranslate"><span class="pre">.numpy().copy()</span></code> 仅展示日后保留读回值的所有权。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py#L25-L63">实际粒子积分</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/semi_implicit/solver_semi_implicit.py#L151-L215">SemiImplicit 力→积分</a></p>
+<p>扩展时若 kernel 改成阻尼/饱和/分段控制，需重新定义可导区域；若引入 collision 或换 solver，必须重新沿 producer/consumer 核对，不能保留本例的梯度假设不变。</p>
+</section>
+<section id="b7">
+<h2>12. B7：完整追踪一个原生驱动机器人步<a class="headerlink" href="#b7" title="链接到此标题。">#</a></h2>
+<p>以下以 E2 的 scalar DrivePD + XPBD、E3 的力读回和 E4 的 Contact sensor 为连接实例，是<strong>源码阅读次序</strong>，不是新增实验或把各章例子拼成已运行系统。</p>
+<pre class="mermaid">flowchart LR
+  B[Builder: shape/joint/actuator] --&gt; M[Model: topology and parameters]
+  M --&gt; S[State: body and joint arrays]
+  S --&gt; IK[eval_ik: feedback coordinates]
+  IK --&gt; C[Control: target and accumulated effort]
+  C --&gt; P[CollisionPipeline: contact geometry]
+  P --&gt; X[XPBD: prediction and constraints]
+  X --&gt; U[State out and impulse readback]
+  U --&gt; O[SensorContact / viewer / data record]
+</pre><div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>阅读站点</p></th>
+<th class="head"><p>实际字段/动作</p></th>
+<th class="head"><p>要回答的问题</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/examples/e2_scalar_drive.py">E2 原生模型例子</a></p></td>
+<td><p>link/shape/revolute、articulation、DrivePD 和 effort clamp</p></td>
+<td><p>target 是角度还是努力值？为什么 solver-native gain 设零？</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/model.py#L1809-L1934">Model.state/control</a></p></td>
+<td><p>初始数组 clone、Model 默认控制、目标布局</p></td>
+<td><p>哪些数组独立，哪些可 alias？q 和 qd 的 starts 是否不同？</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="control-robotics-tasks.html"><span class="std std-doc">E2 actuator 到 solver 链</span></a></p></td>
+<td><p>XPBD maximal body 为权威，eval_ik 重建关节反馈，clear forces、clear joint_f、actuator.step</p></td>
+<td><p>正在计算当前 pose 的反馈，还是旧关节数组？有没有重复驱动？</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/collide.py#L2137-L2166">CollisionPipeline.collide</a></p></td>
+<td><p>counters/generation、broad/narrow、matching/reduction</p></td>
+<td><p>几何在哪个时刻生成？容量溢出是否使观测无效？</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py#L389-L569">XPBD.step</a></p></td>
+<td><p>临时 joint force、预测积分、constraint iteration</p></td>
+<td><p>该字段被消费还是忽略？迭代和子步如何区分？</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py#L835-L855">XPBD contact impulse 保存</a> / <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py#L1060-L1116">update_contacts</a></p></td>
+<td><p>位置修正等效 impulse，除 <code class="docutils literal notranslate"><span class="pre">_last_dt</span></code>；后续恢复速度另处理</p></td>
+<td><p>为什么该力不等于所有恢复/接触过程的精确 wrench？</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">E4 SensorContact</span></a></p></td>
+<td><p>线性 force 的 flat row 聚合、参考坐标和采样阶段</p></td>
+<td><p>存储已分配是否有有效 producer？sensor 输出与 pose 是否同一阶段？</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="batch-learning-data.html"><span class="std std-doc">E5 数据生命周期</span></a></p></td>
+<td><p>独立快照、物理时钟、版本/单位/实体映射、reset</p></td>
+<td><p>回放用于显示还是继续求解？有什么状态未保存？</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>读完这条链，应能自己填写“字段定义→写者→读者→单位/坐标→更新时间→失效条件”的六列。换成 MPM 时，Control/外部 Contacts 两站就要改写；换 Style3D 时，输入只读假设要改写；换 MuJoCo 时，还要进入独立后端版本。这是完整追踪方法的用途，而非将 solver 抽象成完全等价的黑箱。</p>
+<p>Hydroelastic 则可以在 collision 站向下展开：双方 SDF/pressure 条件→面片压力积分→reduction→导出的接触刚度/点→支持该路径的 solver。<code class="docutils literal notranslate"><span class="pre">kh</span></code> 为 N/m³，不等于 Young 模量 Pa；plane/heightfield 的 hydroelastic flag 有拒绝/关闭处理，详见<a class="reference internal" href="contact-solvers-forces.html"><span class="std std-doc">E3 原生材料链</span></a>。它不取代本章的 cloth/tet/MPM 变形状态。</p>
+</section>
+<section id="id4">
+<h2>13. 阅读练习与答案<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p>想加入线性粒子阻力，为什么优先用 force kernel + 现有 SemiImplicit，而不是先写一个新 SolverBase 子类？</p></li>
+<li><p>两个 solver 都写 Neo-Hookean，给相同 Lamé 参数是否足以说明实现相同？</p></li>
+<li><p>Style3D 的 <code class="docutils literal notranslate"><span class="pre">linear_iterations=10</span></code> 能否解释成 residual 小于 1e−10？state_in 是否只读？</p></li>
+<li><p>MPM 的粒子都有不同 local world ID，默认配置下是否保证同坐标材料互不影响？</p></li>
+<li><p>MPM.step 的 Contacts/Control 有参数，是否证明它消费外部碰撞和关节目标？</p></li>
+<li><p>DVI 为什么交替解 bilateral 与 unilateral？其 r_p 能否直接套 PADMM 的阈值解释？</p></li>
+<li><p>Proxy 4 次 inner iterations、entry 各 2 substeps，顶层 dt=8 ms，推进多少时间？</p></li>
+<li><p>ADMM 两端分别归不同 entry 的 DISTANCE joint 是被求解、抛错还是跳过？PRISMATIC 呢？</p></li>
+<li><p>一条 edge/face rigid-soft contact 的三个角点分属两个 entries，为什么不是每边各求一部分？</p></li>
+<li><p>在 Tape 中调用 collide，是否代表 broad phase/contact set/normal 都可微？</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">retain_grad=True</span></code> 能否补救两个 State 循环覆写的全部轨迹？Tape.reset 是 episode reset 吗？</p></li>
+<li><p>原生示例中增加一个 tet、一个接触 plane，或换成 MPM，是否还能沿用阻力梯度解析式？</p></li>
+</ol>
+<section id="id5">
+<h3>参考答案<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h3>
+<ol class="arabic simple">
+<li><p>现有积分器已消费 <code class="docutils literal notranslate"><span class="pre">particle_f</span></code>；新增的是力模型，不是积分/约束算法。要明确清零/累加、单位、写入阶段和梯度。换到不读该字段的后端则要重新找消费者。</p></li>
+<li><p>不足。本章追到 SemiImplicit 的偏量因子与 VBD 的 Lamé→能量参数转换不同；离散、阻尼、激活和体积项也需要对齐。</p></li>
+<li><p>不能；它是 PCG 固定迭代预算，不是一个带指数的容差。Style3D 会原地修改输入 particle_q。</p></li>
+<li><p>不保证。默认共享 FEM 网格；多 world 独立需要 separate_worlds=True 及 local/连续布局等条件，隔离是后端数值空间的配置。</p></li>
+<li><p>不证明，固定 step 明确忽略二者并使用内部 collider/流变路径。Python 签名是共同入口，不是支持证明。</p></li>
+<li><p>两类冲量互相影响；只解一次会漏掉后续反馈。DVI 的 cone 距离与 PADMM 的 consensus residual 不同，字段同名不能统一解释。</p></li>
+<li><p>仍是 8 ms；每个 entry 的物理子步是 4 ms。4 次耦合迭代重解同一个区间，不应累计成32 ms。</p></li>
+<li><p>DISTANCE 和 FREE 跳过；PRISMATIC 走未支持类型的 NotImplementedError。必须分别记录缺失和拒绝，不能都标支持。</p></li>
+<li><p>固定过滤器要求 entry 拥有全部被引用角点，且后端支持 full-surface 表示；跨 entry 的这条记录会被两边丢弃，不存在自动拆分算法。</p></li>
+<li><p>不代表。非可微检测不入 Tape；刚体 kinematics 仅在冻结集合/normal 上对 pose 求切向近似导数。</p></li>
+<li><p>不能。保留梯度不恢复已覆盖的前向值，多次写还可能双重计数；Tape.reset 清录制与梯度，不重置 solver/history/task。</p></li>
+<li><p>不能。解析式假定单粒子、无接触、零重力和固定线性阻力积分；新增相互作用或换消费者后已是另一个离散函数。</p></li>
+</ol>
+</section>
+</section>
+<section id="id6">
+<h2>14. 验收与剩余范围<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="e6-validation.html"><span class="std std-doc">本章静态验收</span></a>记录身份、锚点、AST、公式假设和明确保留的能力缺口。B0/B4 的专项扩展、B6 原生扩展与 B7 完整源码追踪已具备课程内容；不是所有底层库、材料模型、后端性能或梯度都已运行验证。E7 仍须补齐 A0、审校两条路线与版本导航，并整理 <a class="reference internal" href="../../../index.html"><span class="std std-doc">DexLab</span></a> 原始版本/工况证据索引；不新建实验批次。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/extensions-boundaries.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/26aae62858685706eaa427163e75e551/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="batch-learning-data.html"><small>上一篇</small>E5：批量、学习接口与数据</a>
+        
+        
+        <a class="next" href="source-map.html"><small>下一篇</small>newton-atlas 固定版本源码入口 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E6：特色求解、可微路径与原生扩展</a><ul>
+<li><a class="reference internal" href="#id1">1. 扩展哪一层，决定要承担什么契约</a></li>
+<li><a class="reference internal" href="#id2">2. 先建立能力边界，再进入数值实现</a></li>
+<li><a class="reference internal" href="#tetrahedron-solver">3. 同一个 tetrahedron，在不同 solver 下不一定是同一材料</a></li>
+<li><a class="reference internal" href="#vbd-style3d-cloth-soft">4. VBD 与 Style3D：两个隐式 cloth/soft 路径</a></li>
+<li><a class="reference internal" href="#implicitmpm">5. ImplicitMPM：网格是计算空间，粒子携带材料历史</a></li>
+<li><a class="reference internal" href="#kamino-dvipadmm">6. Kamino：DVI、PADMM 和积分器是三个不同选择维度</a></li>
+<li><a class="reference internal" href="#solver">7. 原生多 solver 耦合：先划分所有权</a></li>
+<li><a class="reference internal" href="#proxy">8. Proxy：延迟反馈不等于重复推进时间</a></li>
+<li><a class="reference internal" href="#coupled-admm">9. Coupled ADMM：接口行、权重和拒绝分支</a></li>
+<li><a class="reference internal" href="#id3">10. 可微仿真是整条执行链的性质</a></li>
+<li><a class="reference internal" href="#forward-backward">11. 原创最小例子：阻力项如何进入 forward 和 backward</a></li>
+<li><a class="reference internal" href="#b7">12. B7：完整追踪一个原生驱动机器人步</a></li>
+<li><a class="reference internal" href="#id4">13. 阅读练习与答案</a><ul>
+<li><a class="reference internal" href="#id5">参考答案</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">14. 验收与剩余范围</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

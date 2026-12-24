@@ -1,0 +1,449 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B-IPC 锐评：把批量 IPC 提速一个数量级，但它解决了哪一层瓶颈？ · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'bipc-batched-ipc';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="bipc-batched-ipc">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/bipc-batched-ipc.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-12-18">2026-12-18</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="b-ipc-ipc">
+<h1>B-IPC 锐评：把批量 IPC 提速一个数量级，但它解决了哪一层瓶颈？<a class="headerlink" href="#b-ipc-ipc" title="链接到此标题。">#</a></h1>
+<blockquote>
+<div><p><strong>锐评一句话</strong>：B-IPC 是一项很扎实的 GPU 物理系统工程工作。它没有发明新的接触势能或线性求解器，而是把批量 IPC 中“跨环境共享的只读结构”和“逐环境私有的数值决策”彻底拆开，在 H100 上把中小规模、同拓扑可变形接触 rollout 提速 <strong>4.9–10.0×</strong>；但单环境回归、大自由度自接触悬崖、视觉渲染瓶颈、硬同拓扑墙、无梯度以及尚未开源的现状，决定它解决的是“同拓扑 IPC 批量吞吐”，而不是 DexLab 已经暴露的载荷收敛、切割破损或端到端可微问题。</p>
+</div></blockquote>
+<blockquote>
+<div><p><strong>一页速览</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>维度</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>工作全称</strong></p></td>
+<td><p>Sharing Structure, Not Decisions: Batched Incremental Potential Contact for Robot Rollouts（B-IPC）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>机构与版本</strong></p></td>
+<td><p>CMU &amp; Genesis AI · <a class="reference external" href="https://arxiv.org/abs/2611.39802">arXiv:2611.39802v1</a>（2026-12-01） · <a class="reference external" href="https://roushelfy.github.io/portfolio/bipc/">项目主页</a></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>解决的核心问题</strong></p></td>
+<td><p>GPU 批量 IPC 仿真中，单场景平铺被长尾牛顿迭代锁死且预条件子跨环境串扰，多进程 MPS 复制静态结构且显存爆炸</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>核心做法</strong></p></td>
+<td><p>单份只读拓扑/稀疏模板 + 环境最内层（<code class="docutils literal notranslate"><span class="pre">i·B+e</span></code>）私有布局 + 固定 BSR 与低秩接触因子混合 Hessian + Newton 轮级设备端 refill</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>开源现状</strong></p></td>
+<td><p>截至 2026-12-18 尚未公开源码；论文声明后续将随 Quadrants 编译器、基准场景与测量脚本一并开源（对照基线 CGQIPC 亦待开源）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DexLab 判决</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">watch</span></code></strong> — 源码未开放前无法运行可执行验证切片；先吸收其四条批不变性/严格完成/容差包络/耗时分层审计契约，待开源后按冻结脚本在现有 <code class="docutils literal notranslate"><span class="pre">libuipc</span></code> 场景与 24 GB 卡上复核</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></blockquote>
+<p><img alt="图 1 B-IPC 的结构与状态所有权划分：共享只读模板、环境最内层私有数组与单环境溢出回滚接触缓冲" src="_images/architecture-ownership.png" /></p>
+<p><em>作者 Figure 4。(a) 网格拓扑、参考构型、固定 BSR 模式、BVH 连接、MAS 层次与关节映射全局只存一份只读模板；(b) 私有数组按 <code class="docutils literal notranslate"><span class="pre">address(i,</span> <span class="pre">e)</span> <span class="pre">=</span> <span class="pre">iB</span> <span class="pre">+</span> <span class="pre">e</span></code> 交错存放，让单个 warp 读一次索引即可合并访存连续环境；(c) 接触缓冲区全批共享容量 <span class="math notranslate nohighlight">\(c\)</span>，单环境溢出仅回滚该环境并在下次图启动翻倍重放。原图裁自 <a class="reference external" href="https://arxiv.org/pdf/2611.39802">arXiv v1 PDF</a>。</em></p>
+<section id="id1">
+<h2>一、这篇工作具体做了什么？<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<section id="id2">
+<h3>1. 问题设定与输入 / 输出<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<p>在机器人策略评测、无梯度轨迹优化和强化学习中，同一批数千个并行环境往往共享完全相同的物体和机器人网格，但各自有不同的初始状态、控制序列 <span class="math notranslate nohighlight">\(\mathbf{u}_e(k)\)</span>、材料参数 <span class="math notranslate nohighlight">\(\bm{\theta}_e\)</span> 与接触相位。对于采用隐式欧拉与增量势能接触（IPC）的高保真接触求解器，每个环境 <span class="math notranslate nohighlight">\(e\)</span> 在时间步 <span class="math notranslate nohighlight">\(h\)</span> 独立求解：</p>
+<div class="math notranslate nohighlight">
+\[
+\Phi_{e}(\mathbf{x}) = \tfrac{1}{2}\|\mathbf{x}-\widetilde{\mathbf{x}}_{e}\|_{\mathbf{M}_{e}}^{2} + h^{2}\bigl(\Psi(\mathbf{x};\bm{\theta}_{e}) + \kappa_{e}\,C_{e}(\mathbf{x}) + F_{e}(\mathbf{x})\bigr),
+\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\widetilde{\mathbf{x}}_{e}\)</span> 为惯性预测，<span class="math notranslate nohighlight">\(\Psi\)</span> 为弹性能（稳定 Neo-Hookean 四面体、Baraff-Witkin 膜/弯曲、仿射体、离散弹性杆与关节驱动），<span class="math notranslate nohighlight">\(\kappa_{e}C_{e}\)</span> 为激活距离 <span class="math notranslate nohighlight">\(\hat{d}\)</span> 内的平滑接触势垒，<span class="math notranslate nohighlight">\(F_{e}\)</span> 为滞后平滑库仑摩擦。单环境牛顿终止判据为：</p>
+<div class="math notranslate nohighlight">
+\[
+\|\Delta \mathbf{x}_{e}\|_{\infty} &lt; h\,\varepsilon_{v}.
+\]</div>
+<p>瓶颈在于<strong>极端的长尾计算分布</strong>：作者测得三个主基准中 71%–92% 的步只需 2 次牛顿迭代，但最难的千分之一环境要跑数十至上百次。若直接把 <span class="math notranslate nohighlight">\(K\)</span> 个环境平铺进一个单场景（如 <code class="docutils literal notranslate"><span class="pre">libuipc</span></code> 或其 CUDA-Graph 变体 CGQIPC），全局停止条件会强迫已收敛环境空转甚至过解，而且多级加性施瓦茨（MAS）预条件子会跨环境混合顶点；若开 CUDA MPS 多进程，每个进程都复制一份拓扑、索引与约 4.6 GB 固定开销，16–32 进程就会显存耗尽。</p>
+<p>B-IPC 的输入是单个只读场景模板 <span class="math notranslate nohighlight">\(\mathcal{T}\)</span>、批内各环境状态 <span class="math notranslate nohighlight">\(\mathbf{x}_e\)</span>、控制序列与窗口步数 <span class="math notranslate nohighlight">\(K_e\)</span>；输出是各环境严格收敛、无穿透的轨迹状态与失败/溢出计数，<strong>不输出反向梯度</strong>。</p>
+</section>
+<section id="id3">
+<h3>2. 四项正交系统原语<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>共享只读模板 + 环境最内层（environment-innermost）布局</strong>：所有拓扑、参考构型、固定 BSR 稀疏图、BVH 连接、MAS 层次与仿射体映射只存一份（Franka 折布仅 1.2 MiB）；全部私有状态按 <code class="docutils literal notranslate"><span class="pre">address(i,</span> <span class="pre">e)</span> <span class="pre">=</span> <span class="pre">iB</span> <span class="pre">+</span> <span class="pre">e</span></code> 排布。同一 warp 的 32 条线程处理同一结构项在连续 32 个环境上的数据，仅取一次模板索引即完成 DRAM 合并读写。</p></li>
+<li><p><strong>混合 Hessian 算子（固定 BSR + 低秩接触因子）</strong>：为避免每轮牛顿重排接触稀疏图，B-IPC 把线性算子拆为：</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{H}_{e}\,\mathbf{p} = \mathbf{A}_{e}\,\mathbf{p} + \sum_{c\in\mathcal{C}_{e}}\mathbf{U}_{e,c}\bigl(\mathbf{U}_{e,c}^{\mathsf{T}}\mathbf{p}\bigr),
+\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(\mathbf{A}_e\)</span> 复用模板固定的 BSR 模式，动态接触则保存为逐对私有低秩高斯-牛顿因子 <span class="math notranslate nohighlight">\(\mathbf{U}_{e,c}\)</span>（标准势垒秩 1、柔化边-边与滞后摩擦秩 <span class="math notranslate nohighlight">\(\le 2\)</span>，平均秩 1.5）。相比 GIPC 路线未合并的 <code class="docutils literal notranslate"><span class="pre">12×12</span></code> 稠密块，每轮牛顿便宜 <strong>2.0–2.8×</strong> 且接触 DRAM 读取减少 <strong>4.7–7.6×</strong>（只有当单轮牛顿超过 ~50 次 PCG 时排序合并才划算，主基准平均仅 10–27 次）。MAS 预条件子同样按模板/私有切分，绝不跨环境混顶点。
+3. <strong>逐环境碰撞森林与单环境溢出回滚</strong>：共享 BVH 连接但每环境用 FP32 外扩包围盒独立重拟合、从各自根节点遍历并用 FP64 精确距离核验，再计算私有 CCD 步长 <span class="math notranslate nohighlight">\(\alpha_e\)</span>。接触缓冲区全批共享容量 <span class="math notranslate nohighlight">\(c\)</span>（同样环境最内层排布）；若个别环境溢出，仅回滚该环境，窗口间隙主机翻倍 <span class="math notranslate nohighlight">\(c\)</span> 并用原始输入重放。
+4. <strong>所有权规则（R0–R3）+ Newton 轮级 Refill</strong>：把牛顿终止、线搜索、PCG 标量归约、<span class="math notranslate nohighlight">\(\kappa_e\)</span> 增长与物理时钟全部收归单环境所有。理想锁步的每步额外轮次倍率</p>
+<div class="math notranslate nohighlight">
+\[
+\rho(B) = \mathbb{E}\bigl[\max_{e \le B} N_{e}\bigr]\,/\,\mathbb{E}[N]
+\]</div>
+<p>在主基准达到 <strong>3.1–8.4×</strong>。B-IPC 将整个窗口录进单个设备端条件 CUDA Graph，每轮牛顿结束后立即把刚完成物理步的环境推进 <span class="math notranslate nohighlight">\(k_e \leftarrow k_e + 1\)</span> 填入下一轮计算（refill），并在 <span class="math notranslate nohighlight">\(B \ge 256\)</span> 且活跃环境降至 <span class="math notranslate nohighlight">\(\le \max(64, B/4)\)</span> 时对 PCG 做一次尾部紧缩。</p>
+</section>
+</section>
+<section id="id4">
+<h2>二、论文证据支持到哪里？<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>作者定义了三条很硬的验证契约：<strong>C1 批不变性</strong>（单跑与批跑分布差不超重复单跑抖动，确定性模式下按位一致）、<strong>C2 严格完成</strong>（仅计预算内收敛且经独立外部全局精确边-面检测零穿透的步数）、<strong>C3 参考等价性</strong>（与 CGQIPC 之差不超 CGQIPC 自身将容差收紧 10× 引发的变化）。核心结果均在 <strong>H100 (80 GB)</strong> 上报告，视觉策略及 Taccel/Newton 对照在 <strong>RTX PRO 6000 (96 GB)</strong> 上报告。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>基准 / 应用</p></th>
+<th class="head"><p>核心设置</p></th>
+<th class="head text-right"><p>B-IPC（作者报告）</p></th>
+<th class="head text-right"><p>对照基线（最优配置）</p></th>
+<th class="head"><p>增益与关键附注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Block press（Table 3）</p></td>
+<td><p>1,215 DOF 四面体，<span class="math notranslate nohighlight">\(h=1/60\)</span> s，H100</p></td>
+<td class="text-right"><p><strong>35,862</strong> env-steps/s (<span class="math notranslate nohighlight">\(B=4096\)</span>)</p></td>
+<td class="text-right"><p>CGQIPC 4,294 / libuipc 4,369 (<span class="math notranslate nohighlight">\(16\times 32\)</span>)</p></td>
+<td><p><strong>8.4× / 8.2×</strong>；误差匹配至 <span class="math notranslate nohighlight">\(\varepsilon_v/5\)</span> 降为 <strong>5.9×</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Cloth press（Table 3）</p></td>
+<td><p>2,883 DOF 布料，<span class="math notranslate nohighlight">\(h=1/60\)</span> s，H100</p></td>
+<td class="text-right"><p><strong>14,960</strong> env-steps/s (<span class="math notranslate nohighlight">\(B=2048\)</span>)</p></td>
+<td class="text-right"><p>CGQIPC 1,495 / libuipc 2,056 (<span class="math notranslate nohighlight">\(16\times 8\)</span>)</p></td>
+<td><p><strong>10.0× / 7.3×</strong>；误差匹配至 <span class="math notranslate nohighlight">\(\varepsilon_v/5\)</span> 降为 <strong>5.0×</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Franka cloth fold（Table 3）</p></td>
+<td><p>12 仿射体 + 9 关节 + 1,152 三角形布，H100</p></td>
+<td class="text-right"><p><strong>6,562</strong> env-steps/s (<span class="math notranslate nohighlight">\(B=2048\)</span>)</p></td>
+<td class="text-right"><p>CGQIPC 1,356 (<span class="math notranslate nohighlight">\(16\times 16\)</span>)</p></td>
+<td><p><strong>4.9×</strong>；未移植至 libuipc</p></td>
+</tr>
+<tr class="row-odd"><td><p>8 个保留场景（Fig. 15a）</p></td>
+<td><p>4 家族 × 大小尺度（780–7,302 DOF），冻结阈值</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>CGQIPC 最优多进程</p></td>
+<td><p><strong>6.2–15.4×</strong>（小）/ <strong>5.2–9.4×</strong>（大）</p></td>
+</tr>
+<tr class="row-even"><td><p>Taccel 对比（Fig. 8）</p></td>
+<td><p>插孔 / 块体按压，RTX PRO 6000 / H100</p></td>
+<td class="text-right"><p>12.8 GiB &#64; <span class="math notranslate nohighlight">\(B=8192\)</span></p></td>
+<td class="text-right"><p>Taccel <span class="math notranslate nohighlight">\(B=6144\)</span> OOM</p></td>
+<td><p><strong>53.1× / 41.7×</strong>（H100 <strong>57.2× / 51.4×</strong>）；另检出 Taccel 8.5–21 mm 批大小依赖</p></td>
+</tr>
+<tr class="row-odd"><td><p>策略评测 · 无光追（Table 4）</p></td>
+<td><p>抓方块 / 插孔 / 线缆布线，H100</p></td>
+<td class="text-right"><p>84–91 / 12.2–13.1 / 5.38 ep/s</p></td>
+<td class="text-right"><p>CGQIPC 6.8–7.0 / 1.95 / 0.67 ep/s</p></td>
+<td><p><strong>12.7× / 6.4× / 8.0×</strong>；但线缆 refill 比 lockstep 慢两倍（<strong>R/L = 0.46</strong>）</p></td>
+</tr>
+<tr class="row-even"><td><p>策略评测 · 视觉光追（Table 4）</p></td>
+<td><p>ALOHA <span class="math notranslate nohighlight">\(\pi_0\)</span> 毛巾 / LeHome ACT 43k DOF 叠衣</p></td>
+<td class="text-right"><p>0.54 / 0.036 ep/s</p></td>
+<td class="text-right"><p>CGQIPC 0.30 / 0.039 ep/s</p></td>
+<td><p><strong>1.8×</strong>（渲染+推理占 75%）/ <strong>0.95×</strong>（单环境大网格占满 GPU）</p></td>
+</tr>
+<tr class="row-odd"><td><p>轨迹优化与 PPO（Table 4）</p></td>
+<td><p>3 项 CEM/CMA-ES + 2 项 PPO 达标墙钟，H100</p></td>
+<td class="text-right"><p>31.9–52.5 min；0.52 / 1.45 h</p></td>
+<td class="text-right"><p>CGQIPC 193–240 min；3.56 / 4.65 h</p></td>
+<td><p>优化 <strong>3.7–7.5×</strong>（含基线 CUDA 报错重试）；PPO <strong>6.9× / 3.2×</strong>（5 seeds）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>最有价值的实验是作者的<strong>拆因对照（Section 5.5 &amp; Appendix I）</strong>：把逐环境牛顿/PCG/线搜索停止直接打补丁（约 950 行 / 29 文件）塞进 CGQIPC 后，CGQIPC 仅提速 <strong>1.05× / 1.20× / 1.09×</strong>，因为平铺场景的碰撞检测、装配和预条件子仍要跟着最慢环境跑完且 MAS 依旧跨环境混顶点。反之在同步输入下，B-IPC 靠共享只读结构 + 环境最内层布局就把 DRAM 流量压低 <strong>75.5%</strong>、warp 指令压低 <strong>74.9%</strong>（把私有数组改回环境最外层直接慢 <strong>1.29×</strong>）；而 refill 在异质基准上再叠一层 <strong>1.21–1.67×</strong>（周期随机相位最高 <strong>2.50×</strong>）。也就是说，增益不是单靠改停止条件，而是“私有数值进度 × 宽批共享结构”耦合出来的。</p>
+<p><img alt="图 2 B-IPC 的适用区间与退化悬崖：保留场景增益、布料分辨率扫描以及全场景随单环境 DOF 的加速衰减" src="_images/regime-and-boundaries.png" /></p>
+<p><em>作者 Figure 15。(a) 8 个冻结阈值保留场景保持 5.2–15.4×；(b) 布料网格从 <span class="math notranslate nohighlight">\(16^2\)</span>（768 DOF）增至 <span class="math notranslate nohighlight">\(128^2\)</span>（49,152 DOF，约 129,000 自接触对/env）时，随机接触加速从 17.7× 一路跌回 <strong>1.03×</strong>；(c) 汇总显示黄金区间在数百至数千 DOF，落布自接触密集场景（三角形）仅 1.7–2.8×。原图裁自 <a class="reference external" href="https://arxiv.org/pdf/2611.39802">arXiv v1 PDF</a>。</em></p>
+</section>
+<section id="id5">
+<h2>三、关键边界与容易被误读的地方<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<section id="id6">
+<h3>1. 小批量倒挂、大网格归零，且高度依赖“异质 + 低自接触”<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong><span class="math notranslate nohighlight">\(B=1\)</span> 更慢</strong>：单环境执行时，B-IPC 在 Franka 折布和落布上只有 CGQIPC 的 <strong>0.69×</strong> 和 <strong>0.66×</strong>；加速纯属大批量系统组织红利，不来自更快的单环境求解器。</p></li>
+<li><p><strong>高 DOF 与密集自接触悬崖</strong>：一旦单环境本身填满 GPU 或被每环境自接触主导，加速迅速坍塌——<span class="math notranslate nohighlight">\(128^2\)</span> 布料（49,152 DOF）归零到 <strong>1.03×</strong>，<span class="math notranslate nohighlight">\(65^2\)</span> 落布（12,675 DOF，每轮牛顿 ~92 次 PCG，1,300–1,500 自接触对）跌到 <strong>1.73–1.77×</strong> 且 refill 略慢于 lockstep（<strong>0.97×</strong>），LeHome 43,632 DOF 长袖叠衣甚至 <strong>0.95×</strong> 慢于 CGQIPC。</p></li>
+<li><p><strong>同步与稀疏渲染反杀 refill</strong>：所有环境同步接触时，refill 的簿记开销反亏 <strong>2%–8%</strong>（R/L = 0.92–0.98）；带光栅化相机的线缆布线中，对极小活跃子集频繁渲染直接把 refill 拖到比 lockstep 慢两倍（<strong>R/L = 0.46</strong>）。</p></li>
+</ul>
+</section>
+<section id="h100-fp64">
+<h3>2. 硬同拓扑墙、高接触显存与 H100 FP64 硬件红利<a class="headerlink" href="#h100-fp64" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>不支持拓扑变化与大规模资产随机化</strong>：同一批次必须共享一张静态网格模板，<strong>重划网格、切割、撕裂完全在当前架构之外</strong>；若要跨几十上百种不同物体网格随机化，每类拓扑都要单独模板与约 <strong>3 分钟</strong>（166–186 s）冷编译。32 位数组索引将批大小限制在 <span class="math notranslate nohighlight">\(\sim 10^4\)</span>（Franka PPO 在 <span class="math notranslate nohighlight">\(B=4{,}096\)</span> 已无法分配预设接触数组）。</p></li>
+<li><p><strong>显存与 FP64 门槛未在消费卡验证</strong>：Franka 折布 <span class="math notranslate nohighlight">\(B=2{,}048\)</span> 占 <strong>21.4 GiB</strong>（峰值 22.3 GiB），其中预设接触缓冲独自吃掉 <strong>16.6 GiB</strong>；改用动态扩容可压到 4.0 GiB，但布料与折布吞吐随之跌至 <strong>0.70× / 0.79×</strong>。更关键的是 B-IPC 状态、算子与 PCG 全程 <strong>FP64</strong>，主表全跑在原生 FP64 满血的 <strong>H100 (80 GB)</strong> 上；放到 24 GB、FP64 算力比仅 1:64 的消费级卡（如 RTX 4090）上，吞吐和显存边界完全尚未实测。</p></li>
+</ul>
+</section>
+<section id="id7">
+<h3>3. 误差匹配缩水、确定性打折，且“无接触穿透”不等于“无物理失真”<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>误差匹配与过解效应</strong>：CGQIPC 场景级停止会把已收敛环境多迭代数轮，默认误差反而更紧（块/布 39 µm / 0.22 mm vs B-IPC 146 µm / 1.1 mm）；把 B-IPC 容差收紧到 <span class="math notranslate nohighlight">\(\varepsilon_v/5\)</span> 匹配精度后，主基准加速从 <strong>8.4× / 10.0×</strong> 缩到 <strong>5.9× / 5.0×</strong>。绳索聚拢优化里，CGQIPC 过解带来 3.3% 损失偏移，而且作者明确写出：<strong>搜出的目标候选不是证书——换一个 batch 重跑时，绳索聚拢候选在两个后端都复现失败</strong>（Appendix K）。</p></li>
+<li><p><strong>默认非确定性 + 确定性代价高</strong>：默认构建在混沌 Franka 折布上的跨运行中位 RMS 差为 <strong>11 mm</strong>（最大 80.8 mm）；开启按位确定性模式后，吞吐掉到 <strong>0.571×</strong>（Appendix H）。</p></li>
+<li><p><strong>IPC 零穿透 ≠ 单元无翻转 ≠ 载荷收敛</strong>：因为采用稳定 Neo-Hookean 弹性能而非防翻转势垒能，块体按压 256 个难例中有 <strong>83 个在 1,429 步发生四面体翻转</strong>（最小体积比 <code class="docutils literal notranslate"><span class="pre">-0.28</span></code>）。同时，视觉 <span class="math notranslate nohighlight">\(\pi_0\)</span> 折毛巾里 75% 时间花在渲染和策略推理，把 4.0× 物理加速稀释为 1.8×，且策略成功率本身只有 <strong>2.3% / 3.5%</strong>。</p></li>
+</ul>
+</section>
+<section id="dexlab-libuipc-b-ipc">
+<h3>4. 与 DexLab 既有 <code class="docutils literal notranslate"><span class="pre">libuipc</span></code> 证据对照：B-IPC 没改哪三件事？<a class="headerlink" href="#dexlab-libuipc-b-ipc" title="链接到此标题。">#</a></h3>
+<p>DexLab 已经在本地 RTX 4090（<code class="docutils literal notranslate"><span class="pre">sm_89</span></code>）上完成三项 <code class="docutils literal notranslate"><span class="pre">libuipc</span></code> 实测：<a class="reference internal" href="libuipc-fem-press.html"><span class="std std-doc">刚体–FEM 压缩 pilot</span></a>、<a class="reference internal" href="libuipc-fem-convergence.html"><span class="std std-doc">FEM 网格收敛检查</span></a> 和 <a class="reference internal" href="garment-fold.html"><span class="std std-doc">衣物折叠</span></a>。因为 B-IPC 在单环境数值上刻意等价复现 <code class="docutils literal notranslate"><span class="pre">libuipc</span></code>/CGQIPC（C3），它<strong>不会</strong>自动修复这三项已有瓶颈：</p>
+<ol class="arabic simple">
+<li><p><strong>网格法向载荷不收敛</strong>：<code class="docutils literal notranslate"><span class="pre">pyuipc</span> <span class="pre">0.0.30</span></code> 上 1→4 段压缩位移变化 <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">10%</span></code>，但法向载荷在 2→3 段跳变 <strong>175.5%</strong>，且缺少逐点接触冲量读出；批量提速不能替代力收敛修复。</p></li>
+<li><p><strong>零穿透不保证任务对齐</strong>：源编译 <code class="docutils literal notranslate"><span class="pre">libuipc</span> <span class="pre">1.0.0</span></code>（<code class="docutils literal notranslate"><span class="pre">788cbecd</span></code>）在 <code class="docutils literal notranslate"><span class="pre">garment-fold</span></code> 中做到了零穿透与零交叉，最终对齐误差仍有 <strong>52.17 mm</strong>（得分 <code class="docutils literal notranslate"><span class="pre">0/1</span></code>）。</p></li>
+<li><p><strong>无梯度、无切割</strong>：<a class="reference internal" href="libuipc-fem-press.html"><span class="std std-doc">刚体–FEM 压缩 pilot</span></a> 还验证了 <code class="docutils literal notranslate"><span class="pre">pyuipc</span></code> 的原生接触梯度，而 B-IPC 当前是纯前向求解器；同时硬同拓扑约束决定它无法覆盖 DexLab 的 <a class="reference internal" href="cut-push.html"><span class="std std-doc">切割与推动</span></a> 或裂纹演化路线。</p></li>
+</ol>
+</section>
+</section>
+<section id="dexlab">
+<h2>四、DexLab 应该借鉴什么？<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<section id="b-ipc">
+<h3>直接借鉴（不依赖 B-IPC 开源）<a class="headerlink" href="#b-ipc" title="链接到此标题。">#</a></h3>
+<p>B-IPC 最值得立刻吸收进 DexLab 多引擎评测协议的不是某段内核，而是它的<strong>四条审计契约</strong>：</p>
+<ol class="arabic simple">
+<li><p><strong>C1 批不变性与毒化测试</strong>：评测 GPU 批量引擎（Genesis、Warp/Newton、MJX、未来 B-IPC）时，固定检查“单跑 vs 批跑分布差是否超过重复单跑抖动”，并塞入极端/NaN 邻居测跨环境隔离——这直接抓出了 Taccel 的 8.5–21 mm 批依赖。</p></li>
+<li><p><strong>C2 严格完成 + 独立穿透检测</strong>：预算耗尽步必须记为失败而不能静默计入吞吐；无穿透验收用与求解器零共享代码的独立全局边-面检测。</p></li>
+<li><p><strong>C3 容差敏感度包络 + 误差匹配吞吐</strong>：跨后端对比时，同时测“自身容差收紧 10× 的变化”与“同误差下的吞吐比”，避免被不同隐式收敛深度误导。</p></li>
+<li><p><strong>端到端耗时分层账本</strong>：凡涉及视觉策略或大模型推理的任务，拆开记录 <code class="docutils literal notranslate"><span class="pre">physics</span> <span class="pre">/</span> <span class="pre">rendering</span> <span class="pre">/</span> <span class="pre">inference</span> <span class="pre">/</span> <span class="pre">other</span></code>，避免把 4× 物理加速误当成 4× 训练提速。</p></li>
+</ol>
+</section>
+<section id="id8">
+<h3>暂不采用<a class="headerlink" href="#id8" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p>在 B-IPC、Quadrants 编译器与 CGQIPC 尚未公开源码前，不把论文 H100 数字写进 DexLab 本地 11 引擎对比矩阵；</p></li>
+<li><p>不指望批量 IPC 解决 <code class="docutils literal notranslate"><span class="pre">libuipc</span></code> FEM 载荷收敛（<code class="docutils literal notranslate"><span class="pre">#439</span></code>）、<code class="docutils literal notranslate"><span class="pre">garment-fold</span></code> 折痕对齐（<code class="docutils literal notranslate"><span class="pre">#451</span></code>）、接触梯度或切割/断裂问题；</p></li>
+<li><p>不在大网格自接触（<span class="math notranslate nohighlight">\(&gt;10^4\)</span> DOF）或视觉渲染主导任务上把批量 IPC 当默认加速手段。</p></li>
+</ul>
+</section>
+<section id="id9">
+<h3>条件式最小验证切片（待开源后触发）<a class="headerlink" href="#id9" title="链接到此标题。">#</a></h3>
+<p>当 B-IPC 与 Quadrants 编译器公开发布后，按冻结输入在 DexLab 本地 24 GB GPU（<code class="docutils literal notranslate"><span class="pre">sm_89</span></code>）启动单个受控切片：</p>
+<ul class="simple">
+<li><p><strong>复核目标</strong>：① 把 <a class="reference internal" href="libuipc-fem-convergence.html"><span class="std std-doc">libuipc FEM 网格收敛检查</span></a> 与 <a class="reference internal" href="garment-fold.html"><span class="std std-doc">衣物折叠</span></a> 场景迁至 B-IPC，核对 1–4 段压缩法向载荷是否仍不收敛，以及确定性模式/默认模式与 <code class="docutils literal notranslate"><span class="pre">libuipc</span> <span class="pre">1.0.0</span></code> 的轨迹差；② 在单张 24 GB 消费卡上实测 <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">/</span> <span class="pre">64</span> <span class="pre">/</span> <span class="pre">512</span> <span class="pre">/</span> <span class="pre">2048</span></code> 的吞吐、动态 vs 预设接触显存上限与 C1 毒化隔离，验证非 H100 FP64 硬件上的真实加速区间。</p></li>
+<li><p><strong>推进条件</strong>：24 GB 显存内可稳定跑通 <span class="math notranslate nohighlight">\(B \ge 256\)</span>、通过 C1 毒化与 C2 独立零穿透审计、且在中小 DOF 接触任务上相对现有 <code class="docutils literal notranslate"><span class="pre">libuipc</span> <span class="pre">1.0.0</span></code> 实现 <span class="math notranslate nohighlight">\(\ge 3\times\)</span> 误差匹配加速。</p></li>
+<li><p><strong>停止条件</strong>：FP64 算力或接触缓冲显存导致消费卡收益不足 <span class="math notranslate nohighlight">\(2\times\)</span>、编译/运行稳定性不达标、或仍无法导出接触载荷与稳定对齐折衣。</p></li>
+</ul>
+<p><strong>当前判决维持 <code class="docutils literal notranslate"><span class="pre">watch</span></code>。</strong> 源码公开前不创建可执行实验 Issue，先把四条审计契约与适用边界沉淀在蒸馏库中。</p>
+</section>
+</section>
+<section id="id10">
+<h2>五、证据来源与核查范围<a class="headerlink" href="#id10" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p><strong>核查日期</strong>：2026-12-18。</p></li>
+<li><p><strong>一手材料</strong>：完整阅读 <a class="reference external" href="https://arxiv.org/abs/2611.39802">arXiv:2611.39802v1</a> 正文（Sections 1–7）与全部附录（Appendices A–K），核对全部 18 张图、8 张表、4 个编号公式及 Algorithm 1；核对 <a class="reference external" href="https://roushelfy.github.io/portfolio/bipc/">项目主页</a> 与 <a class="reference external" href="https://roushelfy.github.io/publications/bipc/">出版物页</a>。</p></li>
+<li><p><strong>DexLab 既有本地对照</strong>：<a class="reference internal" href="libuipc-fem-press.html"><span class="std std-doc">libuipc 刚体–FEM 压缩 pilot</span></a>、<a class="reference internal" href="libuipc-fem-convergence.html"><span class="std std-doc">libuipc FEM 网格收敛</span></a>、<a class="reference internal" href="garment-fold.html"><span class="std std-doc">衣物折叠</span></a> 与 <a class="reference internal" href="nedo-learned-cloth-solver.html"><span class="std std-doc">NeDO 锐评</span></a>。</p></li>
+<li><p><strong>本轮未做项</strong>：B-IPC、Quadrants 与 CGQIPC 均尚未公开发布代码，因此未进行本地编译、RTX 4090 吞吐/显存实测或跨后端独立复现；文中全部 B-IPC / CGQIPC / Taccel / Newton 性能数字均属作者报告。</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="sapo-soft-adaptive-policy.html"><small>上一篇</small>SAPO 锐评：硬裁剪之外，那半截梯度该怎样保留？</a>
+        
+        
+        <a class="next" href="references.html"><small>下一篇</small>研究导读与外部参考 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">B-IPC 锐评：把批量 IPC 提速一个数量级，但它解决了哪一层瓶颈？</a><ul>
+<li><a class="reference internal" href="#id1">一、这篇工作具体做了什么？</a><ul>
+<li><a class="reference internal" href="#id2">1. 问题设定与输入 / 输出</a></li>
+<li><a class="reference internal" href="#id3">2. 四项正交系统原语</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">二、论文证据支持到哪里？</a></li>
+<li><a class="reference internal" href="#id5">三、关键边界与容易被误读的地方</a><ul>
+<li><a class="reference internal" href="#id6">1. 小批量倒挂、大网格归零，且高度依赖“异质 + 低自接触”</a></li>
+<li><a class="reference internal" href="#h100-fp64">2. 硬同拓扑墙、高接触显存与 H100 FP64 硬件红利</a></li>
+<li><a class="reference internal" href="#id7">3. 误差匹配缩水、确定性打折，且“无接触穿透”不等于“无物理失真”</a></li>
+<li><a class="reference internal" href="#dexlab-libuipc-b-ipc">4. 与 DexLab 既有 <code class="docutils literal notranslate"><span class="pre">libuipc</span></code> 证据对照：B-IPC 没改哪三件事？</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#dexlab">四、DexLab 应该借鉴什么？</a><ul>
+<li><a class="reference internal" href="#b-ipc">直接借鉴（不依赖 B-IPC 开源）</a></li>
+<li><a class="reference internal" href="#id8">暂不采用</a></li>
+<li><a class="reference internal" href="#id9">条件式最小验证切片（待开源后触发）</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id10">五、证据来源与核查范围</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

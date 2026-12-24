@@ -1,0 +1,325 @@
+# Concept atlas
+
+[Solvers, integrators and contact models](../solver-taxonomy.md) · [Physics engines and models](../engines.md)
+
+Browse concepts through physics, contact, dynamics, numerical stepping, evidence and solver configurations, with cross-experiment syntheses marked separately.
+
+132 concepts and 27 research syntheses, including 54 independent solver or numerical concepts across 63 engine registrations.
+
+## Research syntheses
+
+- [B-IPC under scrutiny: an order-of-magnitude speedup for batched IPC, and which bottlenecks remain untouched](../bipc-batched-ipc.md) — Dissect how B-IPC combines a shared read-only template, environment-innermost layout, low-rank contact factors, and Newton-round refill for 4.9–10.0× batched IPC speedups—alongside large-DOF collapse, fixed-topology limits, H100 FP64 assumptions, and DexLab's existing libuipc gaps. · Research synthesis
+- [Can a DONIC tracking score tell whether a handoff succeeded?](../donic-bimanual-tracking.md) — A cup handoff shows what evidence is needed for reference tracking, contact, and the phase outcome. · Research synthesis
+- [Can an EmbodiVerse agent finish the job in a new body?](../embodiverse-evaluation.md) — Light-bulb and box timings reverse across agents. Compare both clocks, disruption success rates and the tasks actually available for download. · Research synthesis
+- [CFC: how characters and fluid interact, and what the 3× and 8× speedups measure](../cfc-character-fluid-coupling.md) — Compares training at a fixed iteration count and return threshold, then audits the evidence for the joint-load interface and native gradients. · Research synthesis
+- [Cloth: one scene, different engines](../cloth-comparison.md) — Score deformation, sag, penetration, residual motion and cost separately instead of collapsing them into one engine score. · Research synthesis
+- [Code as Policy: from model-written programs to verified robot skills](../code-as-policy.md) — Represent task meaning, feedback, action order and recovery as inspectable programs. · Research synthesis
+- [DAT: if nothing penetrates, why is the cloth still stuck?](../dat-geometric-safety.md) — Separate geometric non-penetration, tangential displacement preservation and physical correctness, with a bounded contact-safety audit for DexLab. · Research synthesis
+- [DexRetargetBench: when the robot hand tracks, does the object follow?](../dexretargetbench.md) — Fix demonstrations, robot, physics and per-frame object tracking while retaining the evidence limits of an empty leaderboard and one-robot suite. · Research synthesis
+- [How can we tell if a simulated cut fully separates tofu or banana?](../cut-push.md) — Push the last piece sideways with the blade and check whether it moves on its own and whether the two sides are still connected. · Research synthesis
+- [How do solvers synchronize, and what does preCICE do?](../solver-coupling.md) — Separate wall time, simulation time, substeps and cross-solver exchange periods. · Research synthesis
+- [How does DMA use one controller to turn unfamiliar tools in hand?](../dexmimicanything-in-hand.md) — Compares local and global point features at the same budget and explains two-finger contact rewards, unseen-object tracking, and hardware reference conditions. · Research synthesis
+- [LIBERO: from a native task to a verifiable change](../libero-workflow.md) — Separate native task success, observation refresh, contact diagnostics and numerical sensitivity. · Research synthesis
+- [NeDO under scrutiny: a clever learned update step, not a solved physics engine](../nedo-learned-cloth-solver.md) — Dissect how NeDO learns a matrix-free update inside a single small-timestep comfort zone—now verified against the released training code—alongside collision/DAT cost, dual-clamped empirical stability, gradient truncation, fracture limits, and Tensor Core vs. FP32 balance. · Research synthesis
+- [NeuralActuator: model actuator error separately; keep contact in physics](../neural-actuator.md) — First show that command, state, telemetry and force references separate actuator error from contact load; then consider a learned torque surrogate. · Research synthesis
+- [Physical captions in DexLab: measure reference coverage before claiming video truth](../physcapbench.md) — Before comparing physical captions, check reference coverage of objects, contact, causality and temporal order. · Research synthesis
+- [PhysicsNeMo: does accurate position prediction get contact events right?](../physicsnemo-contact-surrogates.md) — Shell crossings and finger unloading show why action inputs, contact events, and probe coverage need separate checks. · Research synthesis
+- [Projective Dynamics for soft materials: survey and controlled experiments](../pd-soft-materials.md) — Survey 2013–2026 Projective Dynamics soft-material methods and run five matched-mesh experiments quantifying PD, Chebyshev-PD, ADMM-PD, PD-LBFGS, VBD, dry frictional contact and DiffPD adjoint accuracy. · Research synthesis
+- [Real2Worlds2Real: verify collision geometry before scaling training worlds](../real2worlds2real-collision-geometry.md) — Gear insertion and cup stacking distinguish geometry validation, simulation generalization, and hardware outcomes. · Research synthesis
+- [RoboAgentLab: can you trace an agent's command to the robot's outcome?](../roboagentlab-episode-evidence.md) — A HumanCLAW couch replay shows why an action request, a native metric, and physical task acceptance each need evidence. · Research synthesis
+- [RoboSimStudio: trace scene edits to contact outcomes](../robosimstudio-real2sim.md) — Sponge wiping illustrates effective parameters, a hardware support mismatch, and assisted retention in simulation. · Research synthesis
+- [Robot world models: from action prediction to trustworthy training environments](../robot-world-models.md) — Compare action-conditioned environments, policy optimization and structured states, preserving pinned sources, independent validation and release boundaries. · Research synthesis
+- [SAPO under scrutiny: how much of the clipped gradient should survive?](../sapo-soft-adaptive-policy.md) — Dissect how SAPO replaces hard clipping with a sign-asymmetric continuous gate, separating the authors' curves, the Swift implementation, and diagnostics usable by DexLab policy training. · Research synthesis
+- [Visual goal masks in DexLab: prove the progress signal before training GCRL](../mask-conditioned-gcrl.md) — Before a target mask enters a policy or reward, test monotonicity, occlusion and false detections. · Research synthesis
+- <a href="../_static/research/dexterous-simulation.html">What do we mean when we discuss dexterous simulation?</a> — A six-layer guide to tasks, embodiment, physics, sensing, policy and validation in dexterous simulation. · Research synthesis
+- [What do we mean when we discuss the Sim-to-Real Gap?](../failure-root-cause-atlas.md) — The Sim-to-Real Gap is not a single error or engine ranking; it is an evidence chain from task and parameters through dynamics and observation to hardware validation. · Research synthesis
+- [Where does mjbench’s 9.34× MuJoCo speedup come from?](../mjbench-step-timing.md) — Two gripper changes separate contact workload, solver cost and grasp outcome, and explain the denominator of the deformable speedup. · Research synthesis
+- [Why can a converged contact solver lift a block off the table?](../complementarity-contact-models.md) — Use a single analytical block to explain lift-off and creep, and identify the evidence for contact-law effects and solver error. · Research synthesis
+
+## Motion and time
+
+- [Acceleration](acceleration.md) — Acceleration describes how velocity changes in time.
+- [Control period](control-period.md) — The control period is the simulated-time interval between new controller commands.
+- [Coordinate frame](coordinate-frame.md) — A coordinate frame defines what positions, orientations, velocities and forces are expressed relative to.
+- [Simulation time](simulation-time.md) — Simulation time advances by physics-step count times timestep, not by wall-clock time.
+- [State](model-state.md) — State is the position, velocity and required internal quantities at one simulation instant.
+- [Timestep](timestep.md) — A timestep is the simulation interval advanced by one integration step.
+- [Velocity](velocity.md) — Velocity describes the instantaneous rate at which state position changes in time.
+- [Degrees of freedom](degrees-of-freedom.md) — Degrees of freedom are the independent dimensions needed to describe system motion.
+- [Substep](substep.md) — An outer control or exchange period may contain several internal physics substeps.
+
+## Contact and constraints
+
+- [condim](condim.md) — The forces and torques a MuJoCo contact can transmit. Distinguish twisting in a grasp, persistent rolling and sliding along a surface.
+- [Contact](contact.md) — Contact is a geometric state in which surfaces are close enough to exchange normal or tangential forces.
+- [Contact force](contact-force.md) — Contact force is the force exchanged at contact points by the contact model at the current solve epoch.
+- [Contact normal](contact-normal.md) — The contact normal defines the geometric positive direction for normal force and separation velocity.
+- [Friction](friction.md) — Friction constrains relative tangential motion or its tendency at a contact.
+- [gap](gap.md) — Since MuJoCo 3.9, gap extends detection while preserving the ordinary contact force threshold.
+- [Joint limit](joint-limit.md) — A joint limit is a constraint that keeps a joint coordinate out of a disallowed region.
+- [margin](margin.md) — Since MuJoCo 3.9, margin sets the activation distance for ordinary contact forces. Check it when an object is pushed back before touching.
+- [Non-penetration](non-penetration.md) — Non-penetration is a guarantee about geometric non-intersection, not a synonym for correct dynamics.
+- [Penetration](penetration.md) — Penetration is collision geometry entering another surface or crossing it at the sampled state.
+- [Reset](reset.md) — Reset restores a task initial state and should also restore hidden quantities used by control and constraints.
+- [Slip](slip.md) — Slip is sustained relative tangential motion between contact surfaces.
+- [Support](support.md) — Support is the physical role through which a contact or force source carries weight or another load.
+- [Broadphase SAP (Sweep-and-Prune) vs. Drake SAP](broadphase-sap.md) — PhysX CPU SAP (Sweep-and-Prune) is a broad-phase collision culling algorithm, whereas Drake SAP (Semi-Analytic Primal) is a convex contact-and-friction dynamics solver; they share an acronym but live in completely different stages of the physics pipeline.
+- [Collision filtering](collision-filtering.md) — Collision filtering determines which geometry pairs may generate contacts.
+- [Contact depth](contact-depth.md) — Contact depth is the intrusion measured along the direction defined by the active contact model.
+- [Contact parameter mixing (priority / solmix)](contact-parameter-mixing.md) — When editing one geom seems to do nothing, check the effective contact parameters produced from both sides.
+- [Contact switching](contact-switching.md) — Contact switching is the make, break or replacement of contact pairs, normals or active constraints in time.
+- [Equality constraint](equality-constraint.md) — An equality constraint asks a geometric or transmission relation to remain close to its target after solving.
+- [Self-collision](self-collision.md) — Self-collision is contact among geometry within the same robot or multibody system.
+- [Soft constraint](soft-constraint.md) — A soft constraint tolerates finite geometric error and responds with stiffness, damping and impedance.
+
+## Dynamics and conservation
+
+- [Actuator saturation](actuator-saturation.md) — Actuator saturation occurs when the controller requests more force or torque than the actuator or joint permits.
+- [Angular momentum](angular-momentum.md) — Angular momentum combines rotational inertia and angular velocity, including contact-force moments.
+- [Artificial damping](artificial-damping.md) — Artificial damping is extra dissipation introduced by integration, projection, truncation or stabilization rather than a declared material.
+- [Damping](damping.md) — Damping produces a generalized force opposing velocity and normally dissipates energy.
+- [Energy exchange](energy-exchange.md) — Energy exchange is the transfer among actuation, gravity, contact, damping and numerical projection.
+- [Force](force.md) — Force changes linear momentum and is defined by point, direction and time.
+- [Gravity](gravity.md) — Gravity is the generalized external force of a mass in a gravitational field.
+- [Hyperelasticity](hyperelasticity.md) — Hyperelasticity describes the recoverable large-deformation response of a material through a finite-strain strain-energy function.
+- [Impulse](impulse.md) — Impulse integrates force over an interval and directly corresponds to momentum change.
+- [Inertia](inertia.md) — Inertia describes resistance to acceleration for a body or multibody system.
+- [Mass](mass.md) — Mass sets resistance to linear acceleration and scales gravitational force.
+- [Momentum](momentum.md) — Linear momentum equals mass times center-of-mass velocity.
+- [Stiffness](stiffness.md) — Stiffness describes how quickly restoring force grows with displacement.
+- [Torque](torque.md) — Torque is the rotational effect of a force about a point.
+- [Armature](armature.md) — Armature is joint-space inertia reflecting motor or geared rotor inertia.
+- [Compliance](compliance.md) — Compliance describes how readily a constraint or contact deforms under load.
+- [Kinetic energy](kinetic-energy.md) — Kinetic energy is energy associated with translational and rotational velocity.
+- [Near-incompressibility](near-incompressibility.md) — Near-incompressibility means the material barely changes volume, with a bulk modulus far above its shear modulus.
+- [Potential energy](potential-energy.md) — Potential energy is energy associated with the configuration of conservative forces.
+- [Restitution](restitution.md) — Restitution scales post-impact separation speed against pre-impact approach speed.
+- [Work](work.md) — Work is energy transfer accumulated from force or torque along displacement.
+
+## Numerical stepping
+
+- [Integrator](integrator.md) — An integrator specifies how the next position and velocity are computed from the current state.
+- [Projective Dynamics](projective-dynamics.md) — Projective Dynamics splits implicit elastic dynamics into local projections and a constant global linear solve with one reusable prefactorization.
+- [Residual](residual.md) — A residual measures how far a numerical result departs from its governing equations or record identity.
+- [Active set](active-set.md) — The active set is the collection of constraints currently included in the solve.
+- [Contact time constant](contact-timeconstant.md) — Contact time constant sets soft-constraint recovery speed and interacts with a timestep stability floor.
+- [Continuous collision detection](ccd.md) — Continuous collision detection searches for first impact along motion within a step.
+- [Differentiable simulation](differentiable-simulation.md) — Differentiable simulation differentiates through the physics solve to pass gradients back to material, control or scene parameters.
+- [discrete integration](discrete.md) — MuJoCo discrete combines constraint solving and implicit velocity updates in one effective-inertia metric.
+- [Effective inertia](effective-inertia.md) — Effective inertia combines mass, damping, stiffness, transmission or actuator feedback for the current update.
+- [Euler integration](euler.md) — Euler integration advances state with current or new velocity and is sensitive to stiff or fast contact.
+- [implicitfast](implicitfast.md) — implicitfast integrates selected velocity-dependent forces implicitly while omitting costly Coriolis and centrifugal derivatives.
+- [Mass matrix](mass-matrix.md) — The mass matrix maps acceleration to generalized inertial force and encodes joint coupling.
+- [Precision](precision.md) — Precision describes the floating-point representation of state, parameters and operations.
+- [Semi-implicit](semi-implicit.md) — A semi-implicit method updates velocity first and then position with the new velocity.
+- [Solver iteration](solver-iteration.md) — An iteration progressively reduces residual or updates constraint variables.
+- [Solver status](solver-status.md) — Solver status reports why a native algorithm stopped or returned its current result.
+- [Speculative contact](speculative-contact.md) — Speculative contact adds a possible within-step constraint before surfaces actually overlap.
+- [Tolerance](tolerance.md) — Tolerance defines when a solver considers its residual sufficiently small.
+
+## Validation and evidence
+
+- [Evidence boundary](evidence-boundary.md) — An evidence boundary states the covered model, configuration, conditions, metrics and denominator.
+- [Native readback](readback.md) — Native readback is runtime data obtained from the actual engine configuration, state, contact or forces.
+- [Numerical consistency](numerical-consistency.md) — Numerical consistency checks whether recorded forces, velocities, impulses and states agree under the same model and epochs.
+- [Positive and negative controls](positive-negative-control.md) — The positive control should pass and the negative should be rejected when the tested condition is disabled or replaced.
+- [Sensitivity](sensitivity.md) — Sensitivity measures how strongly an output responds to changes in timestep, parameters, geometry or budget.
+- [Task success](task-success.md) — Task success means all defined final-state and process conditions are met.
+- [Convergence](convergence.md) — Convergence means results stabilize and residuals shrink as timestep or solve budget refines.
+- [Held-out set](held-out.md) — A held-out set contains evaluation conditions not used for tuning.
+
+## Solver and numerical options
+
+- [Four Contact Solver Families (Convex Newton / PGS-TGS / XPBD-VBD / IPC)](contact-solver-families.md) — Groups common contact-resolution approaches by how they compute forces and prevent penetration: global convex Newton, per-contact iterative LCP/MLCP (PGS/TGS), position/vertex iteration (XPBD/VBD), and barrier + CCD non-penetration (IPC).
+- [100 sweeps](solver-100-sweeps.md) — 100 sweeps is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [approximate_implicitfast](solver-approximate-implicitfast.md) — approximate_implicitfast is a framework integration profile and is not automatically equivalent to MuJoCo's integrator.
+- [ASYNC_CG](solver-async-cg.md) — ASYNC_CG is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [AUGMENTED_CG](solver-augmented-cg.md) — AUGMENTED_CG is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [AUTO](solver-auto.md) — AUTO is a branch-selection policy, not an executed algorithm or runtime trace.
+- [BFGS](solver-bfgs.md) — BFGS performs quasi-Newton updates through a low-rank Hessian approximation.
+- [C1_REGULARIZED](solver-c1-regularized.md) — C1_REGULARIZED is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [CG](solver-cg.md) — Conjugate gradient iteratively solves a linear or locally linearized system with conjugacy constraints.
+- [CINF_REGULARIZED](solver-cinf-regularized.md) — CINF_REGULARIZED is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [convex](solver-convex.md) — convex is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [CUDA_CG](solver-cuda-cg.md) — CUDA_CG is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [CUDA_GMRES](solver-cuda-gmres.md) — CUDA_GMRES is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [DVI](solver-dvi.md) — DVI is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [elliptic](solver-elliptic.md) — An elliptic friction cone varies the tangential limit continuously with direction and approximates an isotropic cone.
+- [Euler](solver-euler.md) — Euler is a first-order explicit or semi-implicit time option; inspect the implementation for damping treatment.
+- [experimental-shell](solver-experimental-shell.md) — experimental-shell is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [EXPERIMENTAL_CUDA_SPARSE_CHOLESKY](solver-experimental-cuda-sparse-cholesky.md) — EXPERIMENTAL_CUDA_SPARSE_CHOLESKY is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [EXPERIMENTAL_CUDA_SPARSE_LDLT](solver-experimental-cuda-sparse-ldlt.md) — EXPERIMENTAL_CUDA_SPARSE_LDLT is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [EXPERIMENTAL_CUDA_SPARSE_LU](solver-experimental-cuda-sparse-lu.md) — EXPERIMENTAL_CUDA_SPARSE_LU is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [external forces every iteration](solver-external-forces-every-iteration.md) — external forces every iteration is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [Featherstone](solver-featherstone.md) — Featherstone dynamics uses recursive articulated-body algorithms on kinematic trees.
+- [FP64](solver-fp64.md) — FP64 denotes a double-precision computation or readback path. Whether it is active depends on the engine, build and profile; it is not specific to one engine.
+- [friction every iteration](solver-friction-every-iteration.md) — friction every iteration is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [GMRES](solver-gmres.md) — GMRES minimizes residuals in a Krylov subspace and targets general nonsymmetric linear systems.
+- [hydroelastic](solver-hydroelastic.md) — Hydroelastic contact maps geometric intrusion into volumetric or pressure-distributed response.
+- [implicitfast](solver-implicitfast.md) — implicitfast integrates major velocity-dependent derivatives implicitly while omitting selected costly coupling terms.
+- [ImplicitMPM](solver-implicitmpm.md) — ImplicitMPM is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [Kamino](solver-kamino.md) — Kamino is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [kLagged](solver-klagged.md) — kLagged is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [kSap](solver-ksap.md) — kSap is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [kSimilar](solver-ksimilar.md) — kSimilar is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [LDLT](solver-ldlt.md) — LDLT factors a symmetric system into a lower-triangular matrix, diagonal block and transpose.
+- [LU](solver-lu.md) — LU factorization represents a general linear system with lower- and upper-triangular factors.
+- [MINRES](solver-minres.md) — MINRES targets symmetric indefinite linear systems by minimizing residuals.
+- [Newton](solver-newton.md) — Newton methods here solve nonlinear constraint or residual equations; they are not the Newton Physics engine.
+- [PADMM](solver-padmm.md) — PADMM is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [PARALLEL_CG](solver-parallel-cg.md) — PARALLEL_CG is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [patch friction](solver-patch-friction.md) — patch friction is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [PBD](solver-pbd.md) — PBD projects constraints in position and derives velocity from the correction.
+- [PGS](solver-pgs.md) — PGS updates constraint variables row by row and commonly denotes projected Gauss-Seidel contact solving.
+- [point](solver-point.md) — Point contact transmits force through discrete contact points rather than a continuous surface-pressure field.
+- [pyramidal](solver-pyramidal.md) — A pyramidal cone approximates the circular friction cone with planar faces, usually cheaper with different directional error.
+- [rigid coupling](solver-rigid-coupling.md) — rigid coupling is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [SAP](solver-sap.md) — SAP formulates non-penetration and friction as cone constraints.
+- [SemiImplicit](solver-semiimplicit.md) — Semi-implicit stepping advances position from the current state and treats selected velocity-dependent terms implicitly.
+- [Signorini](solver-signorini.md) — Signorini is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [SR1](solver-sr1.md) — SR1 updates a second-order approximation with a symmetric rank-one formula.
+- [Style3D](solver-style3d.md) — Style3D is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [surface cloth](solver-surface-cloth.md) — surface cloth is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [TGS](solver-tgs.md) — TGS advances position and velocity solving across substeps, often paired with PhysX stiffness and substep semantics.
+- [VBD](solver-vbd.md) — VBD advances implicit rigid or soft dynamics through block-coordinate variational updates.
+- [VBD compliant](solver-vbd-compliant.md) — VBD compliant is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [VBD legacy](solver-vbd-legacy.md) — VBD legacy is a solver or runtime option whose role and activation conditions are determined by the full profile.
+- [XPBD](solver-xpbd.md) — XPBD extends PBD with compliance and timestep-dependent constraint multipliers.
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+Acceleration <acceleration>
+Control period <control-period>
+Coordinate frame <coordinate-frame>
+Simulation time <simulation-time>
+State <model-state>
+Timestep <timestep>
+Velocity <velocity>
+Degrees of freedom <degrees-of-freedom>
+Substep <substep>
+condim <condim>
+Contact <contact>
+Contact force <contact-force>
+Contact normal <contact-normal>
+Friction <friction>
+gap <gap>
+Joint limit <joint-limit>
+margin <margin>
+Non-penetration <non-penetration>
+Penetration <penetration>
+Reset <reset>
+Slip <slip>
+Support <support>
+Broadphase SAP (Sweep-and-Prune) vs. Drake SAP <broadphase-sap>
+Collision filtering <collision-filtering>
+Contact depth <contact-depth>
+Contact parameter mixing (priority / solmix) <contact-parameter-mixing>
+Contact switching <contact-switching>
+Equality constraint <equality-constraint>
+Self-collision <self-collision>
+Soft constraint <soft-constraint>
+Actuator saturation <actuator-saturation>
+Angular momentum <angular-momentum>
+Artificial damping <artificial-damping>
+Damping <damping>
+Energy exchange <energy-exchange>
+Force <force>
+Gravity <gravity>
+Hyperelasticity <hyperelasticity>
+Impulse <impulse>
+Inertia <inertia>
+Mass <mass>
+Momentum <momentum>
+Stiffness <stiffness>
+Torque <torque>
+Armature <armature>
+Compliance <compliance>
+Kinetic energy <kinetic-energy>
+Near-incompressibility <near-incompressibility>
+Potential energy <potential-energy>
+Restitution <restitution>
+Work <work>
+Integrator <integrator>
+Projective Dynamics <projective-dynamics>
+Residual <residual>
+Active set <active-set>
+Contact time constant <contact-timeconstant>
+Continuous collision detection <ccd>
+Differentiable simulation <differentiable-simulation>
+discrete integration <discrete>
+Effective inertia <effective-inertia>
+Euler integration <euler>
+implicitfast <implicitfast>
+Mass matrix <mass-matrix>
+Precision <precision>
+Semi-implicit <semi-implicit>
+Solver iteration <solver-iteration>
+Solver status <solver-status>
+Speculative contact <speculative-contact>
+Tolerance <tolerance>
+Evidence boundary <evidence-boundary>
+Native readback <readback>
+Numerical consistency <numerical-consistency>
+Positive and negative controls <positive-negative-control>
+Sensitivity <sensitivity>
+Task success <task-success>
+Convergence <convergence>
+Held-out set <held-out>
+Four Contact Solver Families (Convex Newton / PGS-TGS / XPBD-VBD / IPC) <contact-solver-families>
+100 sweeps <solver-100-sweeps>
+approximate_implicitfast <solver-approximate-implicitfast>
+ASYNC_CG <solver-async-cg>
+AUGMENTED_CG <solver-augmented-cg>
+AUTO <solver-auto>
+BFGS <solver-bfgs>
+C1_REGULARIZED <solver-c1-regularized>
+CG <solver-cg>
+CINF_REGULARIZED <solver-cinf-regularized>
+convex <solver-convex>
+CUDA_CG <solver-cuda-cg>
+CUDA_GMRES <solver-cuda-gmres>
+DVI <solver-dvi>
+elliptic <solver-elliptic>
+Euler <solver-euler>
+experimental-shell <solver-experimental-shell>
+EXPERIMENTAL_CUDA_SPARSE_CHOLESKY <solver-experimental-cuda-sparse-cholesky>
+EXPERIMENTAL_CUDA_SPARSE_LDLT <solver-experimental-cuda-sparse-ldlt>
+EXPERIMENTAL_CUDA_SPARSE_LU <solver-experimental-cuda-sparse-lu>
+external forces every iteration <solver-external-forces-every-iteration>
+Featherstone <solver-featherstone>
+FP64 <solver-fp64>
+friction every iteration <solver-friction-every-iteration>
+GMRES <solver-gmres>
+hydroelastic <solver-hydroelastic>
+implicitfast <solver-implicitfast>
+ImplicitMPM <solver-implicitmpm>
+Kamino <solver-kamino>
+kLagged <solver-klagged>
+kSap <solver-ksap>
+kSimilar <solver-ksimilar>
+LDLT <solver-ldlt>
+LU <solver-lu>
+MINRES <solver-minres>
+Newton <solver-newton>
+PADMM <solver-padmm>
+PARALLEL_CG <solver-parallel-cg>
+patch friction <solver-patch-friction>
+PBD <solver-pbd>
+PGS <solver-pgs>
+point <solver-point>
+pyramidal <solver-pyramidal>
+rigid coupling <solver-rigid-coupling>
+SAP <solver-sap>
+SemiImplicit <solver-semiimplicit>
+Signorini <solver-signorini>
+SR1 <solver-sr1>
+Style3D <solver-style3d>
+surface cloth <solver-surface-cloth>
+TGS <solver-tgs>
+VBD <solver-vbd>
+VBD compliant <solver-vbd-compliant>
+VBD legacy <solver-vbd-legacy>
+XPBD <solver-xpbd>
+```

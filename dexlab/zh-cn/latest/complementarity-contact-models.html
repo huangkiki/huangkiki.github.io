@@ -1,0 +1,376 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>接触求解收敛了，滑块为什么还会离开桌面？ · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'complementarity-contact-models';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="complementarity-contact-models">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/complementarity-contact-models.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-11-23">2026-11-23</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>接触求解收敛了，滑块为什么还会离开桌面？<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p>横推桌上的滑块。理想刚性模型里，桌面可以一边托住它，一边让它水平滑动。但有一类凸松弛会算出<strong>向上的速度</strong>。即使求解器把自己的方程解到很小的残差，向上的速度仍然存在。它是那条方程的解。</p>
+<p>Beker 等人的《A Tutorial on Complementarity-Based Contact Models for Robotics》值得细读，正因为它能把这种现象追到一个数学选择。它把同一条刚性接触定律的五种写法放在一起，再指出哪些修改会改变物体实际怎样运动。下文用一个可手算的单点滑块，把这个区别变成能读回的量。 <a class="reference external" href="https://arxiv.org/html/2611.26600v1">教程 v1</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F5">原文 Fig. 5</a></p>
+<section id="id2">
+<h2>先看一次仿真步在算什么<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>设想一个只能平移的刚体，和桌面有一个候选接触点。仿真先算<strong>没有接触冲量</strong>时它这一小步会怎么走，再求桌面应给多大的冲量。只看接触坐标下的速度，可以写成</p>
+<div class="math notranslate nohighlight">
+\[
+v^+=v_f+Gp,qquad G=JM^{-1}J^\top.
+\]</div>
+<p><span class="math notranslate nohighlight">\(v_f\)</span> 是自由速度，<span class="math notranslate nohighlight">\(v^+\)</span> 是步末速度，<span class="math notranslate nohighlight">\(p\)</span> 是步内接触冲量，<span class="math notranslate nohighlight">\(J\)</span> 把广义速度映射到各接触点的相对速度，<span class="math notranslate nohighlight">\(M\)</span> 是刚体系统的广义惯量。举例中的滑块质量为 <span class="math notranslate nohighlight">\(1\,\mathrm{kg}\)</span>，坐标只包括法向与一个切向，所以 <span class="math notranslate nohighlight">\(G\)</span> 就是两轴上的 <span class="math notranslate nohighlight">\(1/m\)</span>。多指夹持时，一个指尖的冲量能改变别的接触点的速度，这个耦合写在 <span class="math notranslate nohighlight">\(G\)</span> 的非对角块。 <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S2">原文 §2</a></p>
+<p>令 <span class="math notranslate nohighlight">\(d\)</span> 是步初间隙，<span class="math notranslate nohighlight">\(h\)</span> 是步长，<span class="math notranslate nohighlight">\(s=v_n^++d/h\)</span>。在这一小步的线性近似里，<span class="math notranslate nohighlight">\(hs\)</span> 是预测步末间隙。理想刚性接触相关的三条规则如下。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>状态</p></th>
+<th class="head"><p>对速度和冲量的要求</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>分离</p></td>
+<td><p><span class="math notranslate nohighlight">\(s&gt;0\)</span>，法向和切向冲量都为零</p></td>
+</tr>
+<tr class="row-odd"><td><p>粘着</p></td>
+<td><p>持续承载时 <span class="math notranslate nohighlight">\(s=0\)</span>，切向速度为零，切向冲量大小最多为 <span class="math notranslate nohighlight">\(\mu p_n\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>滑动</p></td>
+<td><p>持续承载时 <span class="math notranslate nohighlight">\(s=0\)</span>，切向冲量达到 <span class="math notranslate nohighlight">\(\mu p_n\)</span>，方向与滑动相反</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>其中 <span class="math notranslate nohighlight">\(p_n\ge0\)</span>，<span class="math notranslate nohighlight">\(\mu\)</span> 为摩擦系数。<span class="math notranslate nohighlight">\(s\)</span> 与 <span class="math notranslate nohighlight">\(p_n\)</span> 都可为零，那是接触状态的边界。仿真求解这些约束时不必先猜好每一个点属于哪种状态。 <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S4.E39">原文式 (39)</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F6">Fig. 6</a></p>
+</section>
+<section id="id3">
+<h2>为什么删掉一项会抬离<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>摩擦锥约束 <span class="math notranslate nohighlight">\(\|p_t\|\le\mu p_n\)</span>。它的对偶锥要求速度量 <span class="math notranslate nohighlight">\(y\)</span> 满足 <span class="math notranslate nohighlight">\(y_n\ge\mu\|y_t\|\)</span>。两者还要正交。活跃滑动时，<span class="math notranslate nohighlight">\(p_n&gt;0\)</span> 且切向冲量顶住锥边界，正交就要求 <span class="math notranslate nohighlight">\(y_n=\mu\|v_t^+\|\)</span>。</p>
+<p>把这个条件写回接触速度时，有两种做法：</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+y_n=s+\mu\|v_t^+\| &amp;\quad\Rightarrow\quad s=0,\\
+y_n=s &amp;\quad\Rightarrow\quad s=\mu\|v_t^+\|.
+\end{aligned}
+\end{split}\]</div>
+<p>第一行是精确转写，加上的项叫 <strong>de Saxcé 修正</strong>。它改变锥互补计算中的变量 <span class="math notranslate nohighlight">\(y\)</span>，物体仍能纯水平滑动。第二行删去这项，得到结构更容易处理的未正则化凸松弛。此时正的 <span class="math notranslate nohighlight">\(s\)</span> 必须由接触速度给出。对于一开始恰好贴面的滑块，这就是一步后新增的法向间隙。 <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S4.SS1.SSS2">原文 §4.1.2</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.SS2">§6.2</a></p>
+<section id="id4">
+<h3>10 毫秒能差多少？<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h3>
+<p>取 <span class="math notranslate nohighlight">\(m=1\,\mathrm{kg}\)</span>、<span class="math notranslate nohighlight">\(g=10\,\mathrm{m/s^2}\)</span>、<span class="math notranslate nohighlight">\(h=0.01\,\mathrm{s}\)</span>、<span class="math notranslate nohighlight">\(\mu=0.5\)</span>。初始贴面，横向自由速度 <span class="math notranslate nohighlight">\(0.50\,\mathrm{m/s}\)</span>，法向自由速度 <span class="math notranslate nohighlight">\(-0.10\,\mathrm{m/s}\)</span>。在两种模型的滑动分支均有 <span class="math notranslate nohighlight">\(p_t=-0.5p_n\)</span>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>同一个初始状态</p></th>
+<th class="head text-right"><p>法向冲量（N·s）</p></th>
+<th class="head text-right"><p>步末切向速度（m/s）</p></th>
+<th class="head text-right"><p>步末法向速度（m/s）</p></th>
+<th class="head text-right"><p>步末间隙（mm）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>精确刚性接触</p></td>
+<td class="text-right"><p>0.10</p></td>
+<td class="text-right"><p>0.45</p></td>
+<td class="text-right"><p>0.00</p></td>
+<td class="text-right"><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>未正则化凸松弛</p></td>
+<td class="text-right"><p>0.28</p></td>
+<td class="text-right"><p>0.36</p></td>
+<td class="text-right"><p>0.18</p></td>
+<td class="text-right"><p>1.8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>第二行可以直接验算：<span class="math notranslate nohighlight">\(-0.10+0.28=0.5(0.50-0.5\times0.28)=0.18\)</span>。持续接触对贴面推送或换指很重要，因为支撑出现时间错位会影响物体下一步能从哪里受力。这个例子只给出<strong>一步</strong>参考。若要在引擎里归因，先读回相同接触对的法向冲量、法切速度和间隙，并控制初始相交、反弹、柔顺和位置稳定项。然后看这一关系在增加迭代预算后是否仍出现。</p>
+<p><img alt="解析例题。上图比较 10 毫秒后的法向间隙，精确刚性参考为零，凸松弛随横向自由速度增大。下图比较 2 牛剪切保持时的稳态慢滑，固定切向正则化越大，慢滑越快。" src="_images/contact-law-examples.png" /></p>
+<p><em>自绘解析图。上图只画两种模型都在滑动的速度区间。下图的 <span class="math notranslate nohighlight">\(r_t\)</span> 是冲量到速度的正则化系数。两图均为教学参考，可用文中参数复算。</em></p>
+</section>
+</section>
+<section id="id5">
+<h2>同一个滑块，轻推时为什么会慢滑<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p>让滑块从静止开始，施加 <span class="math notranslate nohighlight">\(2\,\mathrm N\)</span> 恒定横向推力。静摩擦上限是 <span class="math notranslate nohighlight">\(\mu mg=5\,\mathrm N\)</span>。理想刚性模型允许用 <span class="math notranslate nohighlight">\(p_t=-Fh\)</span> 抵消外力，速度保持为零。</p>
+<p>在法向保持刚性的简化凸模型里，只加固定的切向正则化 <span class="math notranslate nohighlight">\(r_t\)</span>。在摩擦锥内部，没有切向参考偏置的简化模型满足 <span class="math notranslate nohighlight">\(v_t^++r_t p_t=0\)</span>。稳态仍需要 <span class="math notranslate nohighlight">\(p_t=-Fh\)</span> 来平衡外力，于是 <span class="math notranslate nohighlight">\(v_t^+=r_tFh\)</span>。取 <span class="math notranslate nohighlight">\(r_t=0.25\,\mathrm{kg^{-1}}\)</span>，稳态速度就是 <span class="math notranslate nohighlight">\(5\,\mathrm{mm/s}\)</span>。一旦进入稳态，每过一秒会再漂移约 <span class="math notranslate nohighlight">\(5\,\mathrm{mm}\)</span>。它从“静止时能抵住推力”变成了“需要持续小滑速才能产生同样的剪切力”。 <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.SS2">原文 §6.2</a></p>
+<p>判因时先查载荷是否始终低于原生有效摩擦上限，再看实际剪切冲量和滑移是否同步。固定几何、材料和载荷，增加同一模型的迭代预算。若位移仍收敛到稳定漂移，再单独改变有效切向正则化。物体转动、复杂材料或带切向历史的模型会引入额外机制，本例的线性关系适用于上述平移和锥内条件。</p>
+</section>
+<section id="id6">
+<h2>换求解器之前，先问换了哪条方程<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>改动</p></th>
+<th class="head"><p>直接影响</p></th>
+<th class="head"><p>该检查什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>在固定方程上增加迭代预算</p></td>
+<td><p>减少当前求解问题的数值残差</p></td>
+<td><p>用相同输入看冲量与状态是否继续变化</p></td>
+</tr>
+<tr class="row-odd"><td><p>删除 de Saxcé 修正</p></td>
+<td><p>把活跃切滑耦合到法向速度，得到未正则化凸问题</p></td>
+<td><p>同一步核对法向冲量、预测间隙和切向速度</p></td>
+</tr>
+<tr class="row-even"><td><p>加固定的正则化</p></td>
+<td><p>让解更容易选定，引入柔顺并可能改变粘着</p></td>
+<td><p>在已知亚阈值载荷下看稳态滑速和保持位移</p></td>
+</tr>
+<tr class="row-odd"><td><p>用多面体代替圆锥</p></td>
+<td><p>摩擦许可范围依赖切向方向</p></td>
+<td><p>固定几何和载荷，旋转载荷方向或切向基，查摩擦方向与耗散是否跟着变</p></td>
+</tr>
+<tr class="row-even"><td><p>在外层更新近端锚</p></td>
+<td><p>每个子问题仍有正则项，收敛固定点可消去附加项</p></td>
+<td><p>同时看内层收敛、外迭代残差与原始接触条件</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>近端构造值得顺手读。每轮用 <span class="math notranslate nohighlight">\(R(p-z_k)\)</span> 改善子问题的数值性质。外层更新参考冲量 <span class="math notranslate nohighlight">\(z_k\)</span>，并按新速度重算 de Saxcé 项，到固定点 <span class="math notranslate nohighlight">\(p=z_k\)</span> 时，这个正则项消去。<strong>固定点满足精确方程</strong>是数学结论。实际给定预算能迭代多近，还需要看外层残差。 <a class="reference external" href="https://arxiv.org/html/2611.26600v1#alg14">原文 Alg. 14</a></p>
+<p>另一处容易混淆的是逐点冲量与运动。多个冗余接触可以给出一样的总广义冲量、一样的刚体轨迹，却把载荷分配到不同指尖。对抓持策略，若观测包含各指触觉，就应把逐点载荷、合力矩和物体运动一并记录。若用梯度选动作，也应检查跨接触模式时的方向，并用硬前向回放验证得到的动作。 <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.SS1">原文 §6.1</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S7.SS2">原文 §7.2</a></p>
+</section>
+<section id="dexlab">
+<h2>DexLab 怎样使用这套诊断<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="visual-comparisons.html#incline"><span class="std std-ref">DexLab 六引擎斜面记录</span></a> 已按静摩擦、滑动和名义零摩擦组织。新增诊断应先在单接触快照对齐几何、法线、力与冲量单位以及样本时刻，再独立分辨<strong>同一模型的求解余量</strong>和<strong>模型之间的方程差异</strong>。水平滑动和亚阈值保持足够作为第一对解析参考。现有跨引擎结果中还涉及碰撞、积分、有效参数和记录有效性，具体失败仍要回到对应时间线。 <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/421">DexLab Discussion #421</a> · <a class="reference external" href="https://arxiv.org/abs/2304.06372v3">ContactBench 对照研究</a></p>
+<p>数学里的“精确”以选定的刚性离散模型为参考。真实手指垫可形变，实验若依赖软材料的接触面积、卸载或切向滞回，需要独立的物理测量。引擎文档可用来确认候选实现路径，运行记录才说明某一次执行实际走了哪条。 <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html#soft-contact-model">MuJoCo 软接触说明</a> · <a class="reference external" href="https://drake.mit.edu/doxygen_cxx/group__mbp__discrete.html">Drake 离散接触文档</a></p>
+</section>
+<section id="id7">
+<h2>对照原文精读<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>想弄清的问题</p></th>
+<th class="head"><p>原文入口</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>仿真步和接触几何从哪来</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2611.26600v1#S2">§2</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S2.F1">Fig. 1</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S2.F2">Fig. 2</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>为什么需要锥、对偶锥和修正项</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3">§3</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F3">Fig. 3</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F4">Fig. 4</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S4.F7">Fig. 7</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S4.F8">Fig. 8</a></p></td>
+</tr>
+<tr class="row-even"><td><p>哪些写法保留原接触定律</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F5">Fig. 5</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F6">Fig. 6</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S4">§4</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>如何比较模型、算法和引擎路线</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.T1">表 1</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.T2">表 2</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.T3">表 3</a></p></td>
+</tr>
+<tr class="row-even"><td><p>多面体摩擦与可微接触有什么代价</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2611.26600v1#A1.F9">Fig. 9 与附录 A</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S7.SS2">§7.2</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>原作作者为 Onur Beker、A. René Geist、Michael Posa、Marc Toussaint、Justin Carpentier 和 Georg Martius。本文为中文导读，图和数值例题为独立推导。 <a class="reference external" href="https://arxiv.org/abs/2611.26600v1">原文与版本记录</a></p>
+<p><a class="reference internal" href="paper-sharing.html"><span class="std std-doc">Paper Sharing：原文与中文全译</span></a>。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="roboapi-campaign.html"><small>上一篇</small>Poke RoboAPI 闭环评测实验报告（10,867 次实测调用）</a>
+        
+        
+        <a class="next" href="uranus-backend.html"><small>下一篇</small>Uranus：生成式环境后端（候选） <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">接触求解收敛了，滑块为什么还会离开桌面？</a><ul>
+<li><a class="reference internal" href="#id2">先看一次仿真步在算什么</a></li>
+<li><a class="reference internal" href="#id3">为什么删掉一项会抬离</a><ul>
+<li><a class="reference internal" href="#id4">10 毫秒能差多少？</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">同一个滑块，轻推时为什么会慢滑</a></li>
+<li><a class="reference internal" href="#id6">换求解器之前，先问换了哪条方程</a></li>
+<li><a class="reference internal" href="#dexlab">DexLab 怎样使用这套诊断</a></li>
+<li><a class="reference internal" href="#id7">对照原文精读</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

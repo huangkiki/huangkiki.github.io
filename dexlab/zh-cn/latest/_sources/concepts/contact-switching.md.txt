@@ -1,0 +1,27 @@
+# 接触切换
+
+<p class="concept-page-summary">接触切换是接触对、法向或活动约束在时间上发生建立、丢失或替换。</p>
+<p class="concept-page-meta">接触与约束 · 进阶 · 别名：接触建立与丢失</p>
+
+接触切换是离散事件，局部梯度、能量与力账在切换两侧可能不连续。
+
+## 看一个具体差别
+
+面包从浅夹持滚出时，接触身份变化比末态位置更能定位首次失效。
+
+## 容易混淆
+
+- 平滑接触模型不自动消除接触集合切换。
+
+## 概念关系
+
+- **相关** · [活动集](active-set.md)
+- **相关** · [接触](contact.md)
+- **相关** · [PhysicsNeMo：位置预测准了，接触事件也准吗？](../physicsnemo-contact-surrogates.md)
+
+## 依据与继续阅读
+
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,72 @@
+# Contact
+
+<p class="concept-page-summary">Contact is a geometric state in which surfaces are close enough to exchange normal or tangential forces.</p>
+<p class="concept-page-meta">Contact and constraints · Core · Also: collision contact</p>
+
+Collision detection proposes candidates, the contact model defines response, and the solver resolves them with other constraints.
+
+## A concrete distinction
+
+A contact reading does not prove load support; check persistent contact, force direction, support owner and object motion.
+
+## Common confusion
+
+- Contact existence does not imply enough friction or task success.
+
+## Relations
+
+- **Related** · [Collision filtering](collision-filtering.md)
+- **Related** · [margin](margin.md)
+- **Related** · [gap](gap.md)
+- **Related** · [condim](condim.md)
+- **Related** · [Contact normal](contact-normal.md)
+- **Related** · [Friction](friction.md)
+- **Related** · [Support](support.md)
+- **Related** · [Projective Dynamics for soft materials: survey and controlled experiments](../pd-soft-materials.md)
+- **Related** · [DAT: if nothing penetrates, why is the cloth still stuck?](../dat-geometric-safety.md)
+- **Related** · [Robot world models: from action prediction to trustworthy training environments](../robot-world-models.md)
+- **Related** · [Why can a converged contact solver lift a block off the table?](../complementarity-contact-models.md)
+- **Related** · <a href="../_static/research/dexterous-simulation.html">What do we mean when we discuss dexterous simulation?</a>
+- **Related** · [Cloth: one scene, different engines](../cloth-comparison.md)
+- **Related** · [Joint limit](joint-limit.md)
+- **Related** · [Self-collision](self-collision.md)
+- **Related** · [Contact switching](contact-switching.md)
+- **Related** · [Speculative contact](speculative-contact.md)
+- **Related** · [Contact force](contact-force.md)
+- **Related** · [Projective Dynamics](projective-dynamics.md)
+- **Related** · [Broadphase SAP (Sweep-and-Prune) vs. Drake SAP](broadphase-sap.md)
+- **Related** · [Four Contact Solver Families (Convex Newton / PGS-TGS / XPBD-VBD / IPC)](contact-solver-families.md)
+- **Related** · [Newton](solver-newton.md)
+- **Related** · [CG](solver-cg.md)
+- **Related** · [PGS](solver-pgs.md)
+- **Related** · [elliptic](solver-elliptic.md)
+- **Related** · [pyramidal](solver-pyramidal.md)
+- **Related** · [C1_REGULARIZED](solver-c1-regularized.md)
+- **Related** · [CINF_REGULARIZED](solver-cinf-regularized.md)
+- **Related** · [experimental-shell](solver-experimental-shell.md)
+- **Related** · [PBD](solver-pbd.md)
+- **Related** · [rigid coupling](solver-rigid-coupling.md)
+- **Related** · [convex](solver-convex.md)
+- **Related** · [Signorini](solver-signorini.md)
+- **Related** · [XPBD](solver-xpbd.md)
+- **Related** · [VBD](solver-vbd.md)
+- **Related** · [VBD legacy](solver-vbd-legacy.md)
+- **Related** · [VBD compliant](solver-vbd-compliant.md)
+- **Related** · [SemiImplicit](solver-semiimplicit.md)
+- **Related** · [Featherstone](solver-featherstone.md)
+- **Related** · [Kamino](solver-kamino.md)
+- **Related** · [Style3D](solver-style3d.md)
+- **Related** · [ImplicitMPM](solver-implicitmpm.md)
+- **Related** · [TGS](solver-tgs.md)
+- **Related** · [surface cloth](solver-surface-cloth.md)
+- **Related** · [patch friction](solver-patch-friction.md)
+- **Related** · [SAP](solver-sap.md)
+- **Related** · [hydroelastic](solver-hydroelastic.md)
+- **Related** · [point](solver-point.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab contact response](../contact-response.md)
+
+[← Back to concept atlas](index.md)

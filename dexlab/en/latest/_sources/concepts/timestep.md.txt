@@ -1,0 +1,37 @@
+# Timestep
+
+<p class="concept-page-summary">A timestep is the simulation interval advanced by one integration step.</p>
+<p class="concept-page-meta">Motion and time · Core · Also: dt / h</p>
+
+Timestep changes discretization error, stability, contact sampling and cost; a smaller value does not guarantee greater physical accuracy.
+
+## A concrete distinction
+
+Changing LIBERO from 2 ms to 1 ms reduced physical diagnostics from 5/10 to 3/10 while nearly doubling native stepping cost.
+
+## Common confusion
+
+- Timestep is not a precision tier; read it with contact parameters, solver, actuators and control period.
+
+## Relations
+
+- **Depends on** · [Integrator](integrator.md)
+- **Related** · [Sensitivity](sensitivity.md)
+- **Related** · [Simulation time](simulation-time.md)
+- **Related** · [Substep](substep.md)
+- **Related** · [Integrator](integrator.md)
+- **Related** · [Euler integration](euler.md)
+- **Related** · [Continuous collision detection](ccd.md)
+- **Related** · [Convergence](convergence.md)
+- **Related** · [Actuator saturation](actuator-saturation.md)
+- **Related** · [Contact time constant](contact-timeconstant.md)
+- **Related** · [Euler](solver-euler.md)
+- **Related** · [implicitfast](solver-implicitfast.md)
+- **Related** · [approximate_implicitfast](solver-approximate-implicitfast.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

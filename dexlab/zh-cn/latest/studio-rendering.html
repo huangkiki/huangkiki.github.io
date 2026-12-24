@@ -1,0 +1,250 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>重渲染已有实验 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'studio-rendering';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="studio-rendering">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/studio-rendering.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>重渲染已有实验<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p>Studio 回放让接触部位、材料表面和物体运动更清楚。它使用已保存的状态：渲染不会推进物理仿真、改变评分或修复失败的抓取。</p>
+<p>首页将实验汇总成一张预览表。切推采用修复后的连通体表面与 RTX 路径追踪，布料使用记录网格的 Studio 视图；刚体场景采用 MuJoCo 官方 USD 导出器与 OVRTX 路径追踪，RSS 则使用单独固定版本的上游 RTX 回放。各路径保留自己的来源，不能据此声称所有任务使用同一种物理模型。</p>
+<section id="id2">
+<h2>实际回放效果<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>这 13 条完整回放保留来源时间和实际比例。苹果使用两条独立验收通过的 14 s 回归记录，其余场景沿用已公开的历史记录。六引擎斜面采用相同的物体跟随机位，底部保留世界坐标位置，避免跟随画面掩盖平移。</p>
+<table><tr><th>实验</th><th>回放</th><th>文件</th></tr>
+<tr><td>苹果抓梗：MuJoCo / SuperDex</td><td><a href="_static/studio/apple.gif"><img src="_static/studio/apple.gif" width="500" alt="苹果抓梗：MuJoCo / SuperDex"></a></td><td><a href="_static/studio/apple.gif">GIF</a></td></tr>
+<tr><td>Genesis：0.4 N / 0.8 N 限额</td><td><a href="_static/studio/pinch.gif"><img src="_static/studio/pinch.gif" width="500" alt="Genesis：0.4 N / 0.8 N 限额"></a></td><td><a href="_static/studio/pinch.gif">GIF</a></td></tr>
+<tr><td>LIBERO demo 0</td><td><a href="_static/studio/libero.gif"><img src="_static/studio/libero.gif" width="500" alt="LIBERO demo 0"></a></td><td><a href="_static/studio/libero.gif">GIF</a></td></tr>
+<tr><td>六引擎斜面</td><td><a href="_static/studio/incline.gif"><img src="_static/studio/incline.gif" width="500" alt="六引擎斜面"></a></td><td><a href="_static/studio/incline.gif">GIF</a></td></tr>
+<tr><td>法向接触：初始／调整后</td><td><a href="_static/studio/normal.gif"><img src="_static/studio/normal.gif" width="500" alt="法向接触：初始／调整后"></a></td><td><a href="_static/studio/normal.gif">GIF</a></td></tr></table>
+<p><a href="_static/studio/manifest.json">13-scene manifest</a></p><p><a class="reference internal" href="cutting-surface.html"><span class="std std-doc">切割表面重建</span></a>与<a class="reference internal" href="cloth-comparison.html"><span class="std std-doc">布料 Studio 对比</span></a>保留各自的几何和来源记录；另有 <a class="reference internal" href="rss-wiping.html"><span class="std std-doc">RSS 同机位默认／RTX 对照</span></a>。RSS 首页动图及这组外观对照都来自使用 latch 柔顺辅助固定的原版记录；渲染方式改变不表示去掉了辅助约束，纯接触结果见 <a class="reference internal" href="rss-wiping.html#latch"><span class="std std-ref">latch 说明与无 latch 对照</span></a>。</p>
+</section>
+<section id="id3">
+<h2>回放刚体场景<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>可选渲染环境需要 Python 3.12、MuJoCo 3.12.0、OpenUSD、NumPy、Pillow、imageio/FFmpeg、OVRTX <code class="docutils literal notranslate"><span class="pre">0.4.0.346409</span></code>，以及支持 RTX 的 NVIDIA GPU 和驱动。这些是显示依赖；原始记录仍保留实际物理引擎版本。首次渲染包含着色器和渲染器初始化耗时。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>scripts/prepare_studio_replays.py<span class="w"> </span>apple<span class="w"> </span>PATH_TO_VERIFIED_RUN<span class="w"> </span>OUTPUT
+<span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>scripts/prepare_studio_replays.py<span class="w"> </span>pinch<span class="w"> </span>dev-cap-0.4<span class="w"> </span>OUTPUT
+<span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>scripts/prepare_studio_replays.py<span class="w"> </span>incline<span class="w"> </span>INPUT_MAP_JSON<span class="w"> </span>OUTPUT
+<span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>scripts/prepare_studio_replays.py<span class="w"> </span>normal<span class="w"> </span>INPUT_MAP_JSON<span class="w"> </span>OUTPUT
+</pre></div>
+</div>
+<p>苹果记录目录包含 <code class="docutils literal notranslate"><span class="pre">trajectory.npz</span></code>、<code class="docutils literal notranslate"><span class="pre">display.xml</span></code>、引擎身份、通过独立验收的摘要及引用的资产。输入映射指向现有画面对照来源清单中的不可变发布记录；已有读取器核对哈希与公开评分。输出必须使用新目录；加 <code class="docutils literal notranslate"><span class="pre">--pilot</span></code> 可只输出首、中、末帧。</p>
+<p>LIBERO 额外核查版本兼容性。先在原有 MuJoCo 2.3.7 环境冻结所有记录帧的原生几何：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/studio_libero_reference.py<span class="w"> </span>RAW_DIRECTORY<span class="w"> </span>REFERENCE.npz
+</pre></div>
+</div>
+<p>再在 RTX 环境运行：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>scripts/prepare_studio_replays.py<span class="w"> </span>libero<span class="w"> </span>RAW_DIRECTORY<span class="w"> </span>OUTPUT<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--reference<span class="w"> </span>REFERENCE.npz
+</pre></div>
+</div>
+<p>适配器逐帧、逐顶点核对新旧运行时的世界坐标，最大容差为 10 µm；不一致就停止渲染。和历史显示一样，隐藏 robosuite 的碰撞几何组。</p>
+</section>
+<section id="id4">
+<h2>画面改变了什么<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>三盏大面积灯和环境照明替换显示光源。几何、纹理和尺寸来自已记录场景，机位沿用近景或物体跟随方式。每帧只选择已有时间点，不插值生成运动；着色材质描述外观，不代表实测摩擦或柔顺性。</p>
+<p>每次输出包含 <code class="docutils literal notranslate"><span class="pre">replay.mp4</span></code>、三张截图、USD 场景和 <code class="docutils literal notranslate"><span class="pre">provenance.json</span></code>，记录输入／输出哈希、帧索引与原生时间、相机变换、渲染设置、实测耗时和运行时变换读回。每个渲染帧均核对全部导出物体与相机矩阵；运动学计算中的四元数归一化舍入差限制在 <code class="docutils literal notranslate"><span class="pre">1e-14</span></code> 内，原始状态数组及文件保持不变。每帧重置路径追踪历史，并关闭运动模糊。</p>
+<p>表面重建、照明、降噪和 20 fps 采样属于展示选择。细微穿透、力的时序和任务有效性应结合原始全采样率记录与报告判断；渲染耗时不等于物理吞吐率或实时性能。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="contributing.html"><small>上一篇</small>添加实验与维护报告</a>
+        
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">重渲染已有实验</a><ul>
+<li><a class="reference internal" href="#id2">实际回放效果</a></li>
+<li><a class="reference internal" href="#id3">回放刚体场景</a></li>
+<li><a class="reference internal" href="#id4">画面改变了什么</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

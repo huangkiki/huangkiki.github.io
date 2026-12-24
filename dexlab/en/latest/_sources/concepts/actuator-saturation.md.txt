@@ -1,0 +1,28 @@
+# Actuator saturation
+
+<p class="concept-page-summary">Actuator saturation occurs when the controller requests more force or torque than the actuator or joint permits.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: force limit / forcerange / actuatorfrcrange</p>
+
+A saturated output is a plateau rather than a linear gain; a position actuator may lose its previous velocity-feedback damping while clamped.
+
+## A concrete distinction
+
+For a low-inertia joint, one step can approach hF/M velocity change under a force cap and a large timestep.
+
+## Common confusion
+
+- Command, pre-clamp actuator force and actual joint-side net force are different readings.
+
+## Relations
+
+- **Depends on** · [Force](force.md)
+- **Related** · [Timestep](timestep.md)
+- **Related** · [Armature](armature.md)
+- **Related** · [Force](force.md)
+
+## Sources and further reading
+
+- [MuJoCo actuator force limits](https://mujoco.readthedocs.io/en/stable/modeling.html#force-limits)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

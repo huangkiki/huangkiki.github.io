@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>内容已迁移 · DexLab</title>
+</head>
+<body>
+  <main>
+    <h1>内容已迁移</h1>
+    <ul>
+      <li><a id="solver-fundamentals" href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+      <li><a id="experimental-findings" href="results.html#experimental-findings">实验发现</a></li>
+      <li><a id="distillation" href="distillation.html">蒸馏</a></li>
+      <li><a id="overview" href="index.html">研究总览</a></li>
+    </ul>
+  </main>
+  <script>
+    const fragment = location.hash.slice(1);
+    const links = {
+      'solver-fundamentals': 'solver-fundamentals',
+      'solver-and-simulation-fundamentals': 'solver-fundamentals',
+      'experimental-findings': 'experimental-findings',
+      'distillation': 'distillation',
+      'research-distillation': 'distillation',
+    };
+    const target = Object.hasOwn(links, fragment) ? links[fragment] : 'overview';
+    location.replace(document.getElementById(target).href);
+  </script>
+</body>
+</html>

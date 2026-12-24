@@ -1,0 +1,654 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E1 · 建模、坐标、状态与时间 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/physx/docs/modeling-state-time';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/physx/docs/modeling-state-time">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/physx/docs/modeling-state-time.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e1">
+<h1>E1 · 建模、坐标、状态与时间<a class="headerlink" href="#e1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">PhysX 目录</span></a></p>
+<p><a class="reference internal" href="../README.html"><span class="std std-doc">首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">课程地图</span></a> · <a class="reference internal" href="source-map.html"><span class="std std-doc">源码地图</span></a> · <a class="reference internal" href="validation/e1.html"><span class="std std-doc">本章验证</span></a></p>
+<p>学完本章，应能从一份模型说明构造原生对象，解释几何、惯量和状态分别存在哪里，并在正确的时间边界读取它们。先修是<a class="reference internal" href="guide.html"><span class="std std-doc">对象导读</span></a>与基本向量/矩阵运算。应用路线读第 1–7 节与示例；源码路线同时完成公式推导、实现追踪和最后的练习。</p>
+<p>本章固定阅读 <code class="docutils literal notranslate"><span class="pre">ovphysx-0.6.3</span></code> 对应提交 <code class="docutils literal notranslate"><span class="pre">da950a3537927784951853c66618036f332ca0ce</span></code>，其中 SDK 头文件是 <strong>5.11.0</strong>。标签、头文件、实际链接二进制和 Isaac Sim/UniSim 宿主版本分别记录，不能相互替代。以下使用普通 CPU 场景的 C++ SDK 接口；启用并初始化 Direct GPU API 后，若干 CPU 状态访问接口不适用，不能照搬本章片段。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/foundation/PxPhysicsVersion.h">版本定义</a>与<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidActor.h#L60-L106">状态接口限制</a>是核对入口。</p>
+<p>交付范围是 A1、A2 以及 B0 的刚体数据/坐标基础、B4 的时间边界。接触装配、PGS/TGS 的方程与完整积分路径属于 E3；可微、GPU、完整机器人导入及运行安装验收不由本章替代。这里没有进行物理实验。</p>
+<section id="id1">
+<h2>1. 先把模型拆成对象和职责<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">PxPhysics</span></code> 创建资源，<code class="docutils literal notranslate"><span class="pre">PxScene</span></code> 管理一次仿真的对象集合、重力、调度及求解配置。<code class="docutils literal notranslate"><span class="pre">PxRigidActor</span></code> 提供世界位姿并引用 Shape；<code class="docutils literal notranslate"><span class="pre">PxShape</span></code> 描述碰撞/查询几何、局部位姿、材料和过滤标志。视觉网格、相机材质、USD/URDF 文件名和任务状态不是这些接口的同义字段。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>原生入口</p></th>
+<th class="head"><p>存储什么 / 不应混入什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>物理实例</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PxPhysics</span></code></p></td>
+<td><p>SDK 对象工厂；创建时的 tolerances scale</p></td>
+</tr>
+<tr class="row-odd"><td><p>场景</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PxPhysics::createScene(PxSceneDesc)</span></code></p></td>
+<td><p>重力、CPU dispatcher、filter shader、求解配置；不是渲染窗口</p></td>
+</tr>
+<tr class="row-even"><td><p>静态刚体</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">createRigidStatic(PxTransform)</span></code></p></td>
+<td><p>静态几何的 Actor 世界位姿；不积分动态质量/速度</p></td>
+</tr>
+<tr class="row-odd"><td><p>动态刚体</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">createRigidDynamic(PxTransform)</span></code></p></td>
+<td><p>质量、惯量、速度、力、睡眠等；默认创建对象不等于已添加到 Scene</p></td>
+</tr>
+<tr class="row-even"><td><p>运动学刚体</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PxRigidDynamic</span></code> + <code class="docutils literal notranslate"><span class="pre">eKINEMATIC</span></code></p></td>
+<td><p>由应用给目标位姿；不由施加的力决定运动</p></td>
+</tr>
+<tr class="row-odd"><td><p>碰撞形状</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">createShape(geometry,</span> <span class="pre">material,</span> <span class="pre">isExclusive,</span> <span class="pre">flags)</span></code>，<code class="docutils literal notranslate"><span class="pre">attachShape</span></code></p></td>
+<td><p>几何、Actor 内的局部位姿、材料；不会自动刷新刚体质量惯量</p></td>
+</tr>
+<tr class="row-even"><td><p>关节树</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">createArticulationReducedCoordinate()</span></code> → <code class="docutils literal notranslate"><span class="pre">createLink(parent,</span> <span class="pre">pose)</span></code></p></td>
+<td><p>根连杆和树状子连杆、入关节；不要把它当作独立动态 Actor 数组</p></td>
+</tr>
+<tr class="row-odd"><td><p>材料</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">createMaterial(staticFriction,</span> <span class="pre">dynamicFriction,</span> <span class="pre">restitution)</span></code></p></td>
+<td><p>物理接触参数；不是渲染颜色/PBR 材料</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>来源：<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxPhysics.h#L409-L481">对象创建</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxPhysics.h#L742-L764">材料工厂</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h#L574-L622">articulation 创建</a>。本章只用这些原生层次，不建立统一跨引擎模型类。</p>
+<section id="scene">
+<h3>生命周期不是“把指针交给 Scene 就不用管”<a class="headerlink" href="#scene" title="链接到此标题。">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">createShape</span></code> 返回的 Shape 有一份引用；<code class="docutils literal notranslate"><span class="pre">attachShape</span></code> 成功后增加一份引用；<code class="docutils literal notranslate"><span class="pre">detachShape</span></code> 减少引用。常见顺序是创建 → 检查附着成功 → 释放应用的创建引用，由 Actor 保留附着引用。要继续修改局部位姿，优先创建 exclusive Shape；<strong>已附着的 shared Shape 不可修改</strong>。Actor/Shape/Material 的 SDK 指针不是值快照，释放后应用保存的裸指针会失效。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxPhysics.h#L457-L477">创建引用与可变性</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidActor.h#L112-L142">附着与拆卸</a>。</p>
+<p>按依赖关闭：先结束尚未取回的物理步，再释放使用中的对象/场景及资源，最后释放 Physics 和 Foundation；不要在 <code class="docutils literal notranslate"><span class="pre">simulate</span></code> 与 <code class="docutils literal notranslate"><span class="pre">fetchResults</span></code> 之间释放 Scene。本章示例把 Scene、Physics、Material 的创建和销毁交给宿主，明确返回 Actor 的释放责任，避免隐含的全局所有者。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxScene.h#L173-L191">Scene 释放限制</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxPhysics.h#L66-L84">Physics 与 Foundation 生命周期</a>。</p>
+</section>
+</section>
+<section id="cooking">
+<h2>2. 几何、cooking 与资产边界<a class="headerlink" href="#cooking" title="链接到此标题。">#</a></h2>
+<section id="id2">
+<h3>原生几何尺寸<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">PxBoxGeometry(hx,</span> <span class="pre">hy,</span> <span class="pre">hz)</span></code> 使用<strong>半边长</strong>。<code class="docutils literal notranslate"><span class="pre">PxCapsuleGeometry(radius,</span> <span class="pre">halfHeight)</span></code> 的圆柱段长度为 <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">halfHeight</span></code>，本地长轴是 <strong>X</strong>；加上两端半球后全长为 <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">(halfHeight</span> <span class="pre">+</span> <span class="pre">radius)</span></code>。把“Z-up 场景”误写成“胶囊沿 Z”会得到旋转了 90° 的碰撞体。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxBoxGeometry.h#L18-L35">Box</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxCapsuleGeometry.h#L16-L35">Capsule</a>。</p>
+<p>Shape 的 <code class="docutils literal notranslate"><span class="pre">eSIMULATION_SHAPE</span></code> 与 <code class="docutils literal notranslate"><span class="pre">eSCENE_QUERY_SHAPE</span></code> 分别控制参与物理碰撞和 raycast/overlap/sweep 等查询。一个只参与查询的几何能被射线命中，不代表能支撑物体。<code class="docutils literal notranslate"><span class="pre">eTRIGGER_SHAPE</span></code> 与 simulation 标志不能同时打开；需要两者时建立两个 Shape。<code class="docutils literal notranslate"><span class="pre">eVISUALIZATION</span></code> 是 SDK 调试绘制标志，不是宿主视觉模型。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxShape.h#L36-L91">Shape flags</a>。</p>
+</section>
+<section id="mesh">
+<h3>Mesh 数据怎样进入碰撞系统<a class="headerlink" href="#mesh" title="链接到此标题。">#</a></h3>
+<p>一条可审计的资产路径是：</p>
+<ol class="arabic simple">
+<li><p><strong>宿主/应用解析资产</strong>：把源文件的顶点、索引、单位、朝向和变换解释成数组；保留文件哈希、许可、尺度、碰撞近似方法。</p></li>
+<li><p><strong>选择碰撞表示</strong>：primitive、convex hull 或 triangle mesh。视觉三角形不一定适合作为动态碰撞表示。</p></li>
+<li><p><strong>填原生 descriptor</strong>：例如 <code class="docutils literal notranslate"><span class="pre">PxTriangleMeshDesc</span></code> 或 <code class="docutils literal notranslate"><span class="pre">PxConvexMeshDesc</span></code>；数组元素数、步幅、索引格式、退化几何都属于输入契约。</p></li>
+<li><p><strong>Cooking</strong>：<code class="docutils literal notranslate"><span class="pre">PxCookTriangleMesh</span></code> / <code class="docutils literal notranslate"><span class="pre">PxCookConvexMesh</span></code> 转成供碰撞查询使用的数据，检查 bool 和 cooking result；再由 Physics 创建 mesh。也可用 <code class="docutils literal notranslate"><span class="pre">PxCreateTriangleMesh</span></code> / <code class="docutils literal notranslate"><span class="pre">PxCreateConvexMesh</span></code> 直接创建，调用方提供 insertion callback。</p></li>
+<li><p><strong>建立 Shape 并附着</strong>：geometry 引用 mesh，Shape 再引用 geometry/材料；核对 local pose 与 collision/query flags，最后显式计算或设置质量属性。</p></li>
+</ol>
+<p>Cooking 的职责是处理碰撞数据，不是自动理解 URDF link/joint、USD stage、视觉材质或机器人执行器。宿主导入器可能做缩放、凸分解、关节映射和惯量替换，这些必须另记导入器版本与参数，不能统称为“PhysX 默认”。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/cooking/PxCooking.h#L456-L505">Cooking 原生声明</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/cooking/PxCooking.h#L565-L621">triangle mesh 路径</a>。</p>
+<p><strong>不要从旧的形状限制推出“一切动态三角网格都不支持”。</strong> 本基线的 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidActor.h#L117-L122">attachShape 注释</a>仍列出非运动学动态 Actor 的 triangle mesh/heightfield/plane 限制；但同一固定树的官方 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetsdf/SnippetSDF.cpp#L33-L57">SnippetSDF</a>在 cooking descriptor 中提供 SDF，并<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetsdf/SnippetSDF.cpp#L90-L108">创建带三角网格的动态刚体</a>。它还区分 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetsdf/SnippetSDF.cpp#L163-L196">CPU/GPU 场景分支</a>。所以普通碰撞网格与 SDF 碰撞数据要分别核对；SDF 的构造质量、分辨率、接触路径和具体限制留到 E3/E6，本章只用 primitive。几何路径适用、cooking 成功、模型物理合理性是三个不同检查，视觉导入成功不能替代其中任何一个。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PxMeshScale</span></code> 是网格几何的缩放表达；<code class="docutils literal notranslate"><span class="pre">PxTransform</span></code> 是刚性旋转/平移，不含任意缩放。资产换单位时需一致修改几何和质量属性，不能仅缩放渲染节点。不要把 mesh/shape 指针复制当作复制 mesh 数据或转移资源所有权。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxMeshScale.h#L21-L57">网格尺度</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/foundation/PxTransform.h#L24-L54">Transform 字段</a>。仓库示例使用原创 primitive，没有新增第三方模型文件；引入资产时在 <code class="docutils literal notranslate"><span class="pre">THIRD_PARTY.md</span></code> 记录许可和修改。</p>
+</section>
+</section>
+<section id="id3">
+<h2>3. 单位、轴系和姿态<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<section id="id4">
+<h3>一个场景选一套一致量纲<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h3>
+<p>本章采用米、千克、秒（m/kg/s），角度为 rad。若基本长度、质量、时间单位分别是 L、M、T，则速度为 L/T，加速度为 L/T²，密度为 M/L³，惯量为 ML²，力为 ML/T²，力矩为 ML²/T²。对于相同物理物体，米改成厘米、质量和秒不变时：位置、速度、重力的数值乘 100；惯量乘 10⁴；密度除 10⁶。若是<strong>真的把物体放大</strong>且保持密度，质量又要随尺寸的三次方变化，不要与单位换算混为一谈。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PxTolerancesScale.length</span></code> 和 <code class="docutils literal notranslate"><span class="pre">.speed</span></code> 用来建立若干容差/阈值的参考尺度，<strong>不替你转换模型、质量或重力</strong>。默认 length=1、speed=10；厘米尺度的 length 通常设 100。<code class="docutils literal notranslate"><span class="pre">PxSceneDesc</span></code> 在这份源码中重力默认是零；官方 HelloWorld 自己设置了重力。因此不能以为创建 Scene 后就自动得到地球重力。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/common/PxTolerancesScale.h#L17-L66">尺度定义</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneDesc.h#L1058-L1083">Scene 默认构造</a>。</p>
+<p>世界“向上”由建模与应用共同约定；选 Y-up 就配 <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">-9.81,</span> <span class="pre">0)</span></code>，选 Z-up 就配 <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">-9.81)</span></code>，并转换资产、相机和控制坐标。primitive 的固有轴线与世界上方向独立。C++ <code class="docutils literal notranslate"><span class="pre">PxReal</span></code> 在本基线是 <code class="docutils literal notranslate"><span class="pre">float</span></code>，不能因某个宿主 Python 数组是 float64 就宣称物理核心 FP64。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/foundation/PxSimpleTypes.h#L35-L49">标量类型</a>。</p>
+</section>
+<section id="pxquat">
+<h3>PxQuat 与变换方向<a class="headerlink" href="#pxquat" title="链接到此标题。">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">PxQuat(x,</span> <span class="pre">y,</span> <span class="pre">z,</span> <span class="pre">w)</span></code> 把实部放在最后；单位四元数为 <code class="docutils literal notranslate"><span class="pre">(0,0,0,1)</span></code>。轴角构造器输入 rad 和单位轴。四元数需保持单位长度，<code class="docutils literal notranslate"><span class="pre">q</span></code> 与 <code class="docutils literal notranslate"><span class="pre">-q</span></code> 表示同一旋转；四元数有四个存储分量但只有三个旋转自由度，不能把四个分量分别当欧拉角速度积分。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/foundation/PxQuat.h#L46-L71">构造器</a>。</p>
+<p>约定 <code class="docutils literal notranslate"><span class="pre">T_WA</span></code> 把 Actor 坐标的点变换到世界，<code class="docutils literal notranslate"><span class="pre">T_AS</span></code> 把 Shape 坐标的点变换到 Actor，<code class="docutils literal notranslate"><span class="pre">T_AC</span></code> 把质心惯性坐标的点变换到 Actor，则：</p>
+<div class="math notranslate nohighlight">
+\[
+ x_W=R_{WA}x_A+p_{WA},\qquad
+ T_{WS}=T_{WA}T_{AS},\qquad T_{WC}=T_{WA}T_{AC}.
+\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>数学量</p></th>
+<th class="head"><p>C++ 原生读取</p></th>
+<th class="head"><p>返回语义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T_WA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">actor.getGlobalPose()</span></code></p></td>
+<td><p>Actor 在世界中的位姿</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T_AS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">shape.getLocalPose()</span></code></p></td>
+<td><p>Shape 在 Actor 内的位姿</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T_AC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body.getCMassLocalPose()</span></code></p></td>
+<td><p>质心及惯性主轴在 Actor 内的位姿</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">T_WS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">actor.getGlobalPose()</span> <span class="pre">*</span> <span class="pre">shape.getLocalPose()</span></code></p></td>
+<td><p>Shape → 世界的复合变换</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T_WC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body.getGlobalPose()</span> <span class="pre">*</span> <span class="pre">body.getCMassLocalPose()</span></code></p></td>
+<td><p>质心惯性坐标 → 世界</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">PxTransform::transform(point)</span></code> 做 <code class="docutils literal notranslate"><span class="pre">q.rotate(point)</span> <span class="pre">+</span> <span class="pre">p</span></code>，复合变换按“先右边，后左边”。位置使用 transform；方向/速度只做旋转时使用 rotate，不要把平移加到方向上。默认 <code class="docutils literal notranslate"><span class="pre">PxTransform()</span></code> <strong>不初始化为单位变换</strong>，显式写 <code class="docutils literal notranslate"><span class="pre">PxTransform(PxIdentity)</span></code>。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/foundation/PxTransform.h#L24-L38">实现</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/foundation/PxTransform.h#L105-L145">点和变换复合</a>。</p>
+<p>源码阅读注意：个别注释方向不够一致，例如 <code class="docutils literal notranslate"><span class="pre">setLocalPose</span></code> 的参数句和 <code class="docutils literal notranslate"><span class="pre">getRootGlobalPose</span></code> 的摘要。这里按 getter 的对象语义、变换乘法和实际实现核对：root getter 返回根连杆 <code class="docutils literal notranslate"><span class="pre">getGlobalPose()</span></code>，没有取逆。不要仅凭一句“world to actor”自行把根位姿反转。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxShape.h#L181-L190">Shape getter</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpArticulationReducedCoordinate.cpp#L426-L447">root 实现</a>。</p>
+</section>
+</section>
+<section id="id5">
+<h2>4. 质量、质心和惯量是独立参数<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">setCMassLocalPose</span></code> 改变质量坐标相对 Actor 的位置和方向，<strong>不会移动 Actor</strong>。<code class="docutils literal notranslate"><span class="pre">setMass</span></code> 只改质量，不会连带重算惯量；<code class="docutils literal notranslate"><span class="pre">attachShape</span></code> 或修改 Shape 局部位姿也不会自动重算它。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidBody.h#L204-L295">质量 API</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxShape.h#L158-L179">Shape 位姿与惯量</a>。</p>
+<p>SDK 存 <code class="docutils literal notranslate"><span class="pre">getMassSpaceInertiaTensor()</span></code> 的三个对角值 <code class="docutils literal notranslate"><span class="pre">I_x,I_y,I_z</span></code>，它们定义在以质心为原点、按惯性主轴定向的质量坐标中。若从 CAD 得到 Actor 坐标下、关于质心的完整惯量矩阵，应先检查对称性、物理合理性和单位，再对角化：</p>
+<div class="math notranslate nohighlight">
+\[
+ I_C^{(A)}=R_{AC}\,\operatorname{diag}(I_x,I_y,I_z)R_{AC}^{T},\qquad
+ I_C^{(W)}=R_{WC}\,\operatorname{diag}(I_x,I_y,I_z)R_{WC}^{T}.
+\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">R_AC</span></code> 的朝向放到 <code class="docutils literal notranslate"><span class="pre">setCMassLocalPose</span></code> 的旋转部分，三个特征值放到 <code class="docutils literal notranslate"><span class="pre">setMassSpaceInertiaTensor</span></code>；不能直接丢弃非对角元素。若输入惯量是关于 Actor 原点 O，需先用平行轴定理转换到质心 C，且全部在同一坐标系表示：</p>
+<div class="math notranslate nohighlight">
+\[
+ I_O=I_C+m\big((r^Tr)\mathbf{1}-rr^T\big),\quad r=p_C-p_O.
+\]</div>
+<p>这两式是刚体质量几何的关系，不是 PhysX 接触求解器方程。本章假设普通有限质量刚体；API 中质量 0 对 <code class="docutils literal notranslate"><span class="pre">PxRigidDynamic</span></code> 表示无限质量，惯量某项 0 表示该轴无限惯量，<strong>不是无质量/自由转动</strong>。<code class="docutils literal notranslate"><span class="pre">PxArticulationLink</span></code> 不允许这些 0 值。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidBody.h#L234-L308">惯量接口特殊值</a>。</p>
+<p>由几何构造均匀密度刚体时可调用 <code class="docutils literal notranslate"><span class="pre">PxRigidBodyExt::updateMassAndInertia(body,</span> <span class="pre">density)</span></code>；默认只纳入 simulation Shape，可选纳入非 simulation Shape。它会写质量、质心和惯量，应检查 bool。实现先合成各 Shape 质量矩，再计算质心并对角化；不提供 <code class="docutils literal notranslate"><span class="pre">massLocalPose</span></code> 时使用计算得到的质心，而不是强制 Actor 原点。源码能纠正“参数注释里的默认 <code class="docutils literal notranslate"><span class="pre">(0,0,0)</span></code> 就是最终质心”的误读。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxRigidBodyExt.h#L32-L81">扩展接口</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/ExtRigidBodyExt.cpp#L33-L54">质心与对角化实现</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/ExtRigidBodyExt.cpp#L233-L280">最终写回</a>。</p>
+<p>以均匀长方体半边长 <code class="docutils literal notranslate"><span class="pre">(a,b,c)</span></code> 为例，体积 <code class="docutils literal notranslate"><span class="pre">8abc</span></code>，质量 <code class="docutils literal notranslate"><span class="pre">m=8ρabc</span></code>，质心惯量 <code class="docutils literal notranslate"><span class="pre">I_x=m(b²+c²)/3</span></code>，其余循环置换。边长 1 m、密度 1 kg/m³ 时，质量 1 kg，三项惯量均为 1/6 kg·m²。这是理解参数的解析例子，<strong>没有作为物理运行结果</strong>。</p>
+<section id="actor-getlinearvelocity">
+<h3>为什么 Actor 原点速度不等于 getLinearVelocity<a class="headerlink" href="#actor-getlinearvelocity" title="链接到此标题。">#</a></h3>
+<p>线速度 getter 返回质心速度，以世界方向表达；角速度也用于世界方向下的刚体速度关系。对世界点 P：</p>
+<div class="math notranslate nohighlight">
+\[
+ v_P=v_C+\omega\times(p_P-p_C).
+\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">PxRigidBodyExt::getVelocityAtPos</span></code> 先把质心局部位置变到世界，再用上式求点速度。因此不能用 Actor 原点位置的差分直接检查质心速度，除非原点与质心重合或转动项为零。改了质心局部位姿，SDK 也不会自动调整已经保存的线速度。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidBody.h#L378-L402">getter</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/ExtRigidBodyExt.cpp#L416-L430">点速度实现</a>。</p>
+</section>
+</section>
+<section id="articulation">
+<h2>5. 状态维度与 articulation 索引<a class="headerlink" href="#articulation" title="链接到此标题。">#</a></h2>
+<section id="sdk-q">
+<h3>刚体不是一条 SDK 统一 q 数组<a class="headerlink" href="#sdk-q" title="链接到此标题。">#</a></h3>
+<p>一个自由刚体的姿态可以保存 3 个位置分量和 4 个四元数分量；速度是 3 个线速度加 3 个角速度。<strong>7 个姿态标量不意味着 7 个机械自由度</strong>。质量、惯量和 Shape 几何是模型属性；力、kinematic target、睡眠状态又不能由这 13 个数推回。<code class="docutils literal notranslate"><span class="pre">PxTransform</span></code> 内部字段顺序是 q 再 p，勿对对象直接 <code class="docutils literal notranslate"><span class="pre">memcpy</span></code> 成自己约定的 <code class="docutils literal notranslate"><span class="pre">[p,q]</span></code> 数组。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>对象</p></th>
+<th class="head"><p>配置/状态表达</p></th>
+<th class="head"><p>读取/设置注意事项</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PxRigidStatic</span></code></p></td>
+<td><p>世界位姿；不作为动态速度状态</p></td>
+<td><p>移动静态 Actor 可能重建优化结构，不适合连续移动障碍</p></td>
+</tr>
+<tr class="row-odd"><td><p>普通 <code class="docutils literal notranslate"><span class="pre">PxRigidDynamic</span></code></p></td>
+<td><p>Actor 位姿、COM 线速度、角速度</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">setGlobalPose</span></code> 是瞬时设姿，不是运动轨迹；<code class="docutils literal notranslate"><span class="pre">setLinearVelocity</span></code> 会直接覆盖速度</p></td>
+</tr>
+<tr class="row-even"><td><p>kinematic dynamic</p></td>
+<td><p>当前位姿 + 待执行的 target</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">setKinematicTarget</span></code> 给下个物理步的世界目标，多次调用会覆盖旧目标</p></td>
+</tr>
+<tr class="row-odd"><td><p>fixed-base articulation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">n=getDofs()</span></code> 个关节位置和 <code class="docutils literal notranslate"><span class="pre">n</span></code> 个速度；根位姿是放置参数</p></td>
+<td><p>基座没有额外自由运动 DOF，但根位姿仍需有明确坐标</p></td>
+</tr>
+<tr class="row-even"><td><p>floating-base articulation</p></td>
+<td><p>上述关节量 + 根 Actor 位姿 7 个分量 + 根 COM 线/角速度 6 个分量</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">getDofs()</span></code> <strong>不计入自由基座的 6 个 DOF</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>来源：<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidActor.h#L76-L106">瞬时设姿</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidDynamic.h#L63-L97">kinematic target</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h#L711-L735">DOF 定义</a>。这个 <code class="docutils literal notranslate"><span class="pre">n</span></code> 是关节状态数组的长度，不是以每根 link 各 7 个分量拼接得到的大小。</p>
+</section>
+<section id="treejoint-frame-cache">
+<h3>Tree、joint frame 与 cache 排列<a class="headerlink" href="#treejoint-frame-cache" title="链接到此标题。">#</a></h3>
+<p>一个 articulation 是以 root 为起点的连杆树。每条非根 link 的 inbound joint 有 parent/child 两个局部关节坐标，分别相对各自的 <strong>Actor frame</strong>；不能把它们填成世界位姿或质心位姿。关节类型与各轴 motion 在入 Scene 前配置，默认关节类型为 undefined、motion 为 locked。<code class="docutils literal notranslate"><span class="pre">eTWIST/eSWING1/eSWING2</span></code> 分别对应局部 X/Y/Z 旋转，<code class="docutils literal notranslate"><span class="pre">eX/eY/eZ</span></code> 对应平移；锁住的轴不应当被当作自由状态槽位。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationJointReducedCoordinate.h#L34-L124">joint frame/type/motion</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/solver/PxSolverDefs.h#L245-L285">axis/type 枚举</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">jointPosition</span></code>/<code class="docutils literal notranslate"><span class="pre">jointVelocity</span></code> 的长度都是 <code class="docutils literal notranslate"><span class="pre">getDofs()</span></code>；旋转用 rad/rad·s⁻¹，平移用 L/L·s⁻¹。球关节缓存使用原生按轴的位置量，本版要求每轴位置在 <code class="docutils literal notranslate"><span class="pre">[-π,</span> <span class="pre">π]</span></code>，不是每个球关节追加四元数。revolute 与 revolute-unwrapped 的绕圈表示也不同。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h#L201-L235">cache 字段</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/solver/PxSolverDefs.h#L274-L285">joint type</a>。</p>
+<p><strong>加入 Scene 后</strong>读取 <code class="docutils literal notranslate"><span class="pre">getLinkIndex()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">getInboundJointDof()</span></code>；低层 link 索引按广度优先生成，可能不同于创建顺序。按低层 link 顺序累加各入关节 DOF，再在关节内按 <code class="docutils literal notranslate"><span class="pre">PxArticulationAxis::Enum</span></code> 排列有效轴。举例：低层 link 0,1,2,3 的 DOF 数为 0,1,2,1 时，关节数组偏移分别为“无”、0、1、3；link 2 占槽位 1、2。保存模型名称→link→轴→DOF 的显式映射，不能排序名称后直接写 cache。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationLink.h#L81-L95">link index</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h#L201-L215">cache 索引规则</a>。</p>
+</section>
+<section id="cache">
+<h3>Cache 是有生命周期的数据缓冲，不是模型本身<a class="headerlink" href="#cache" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段 / 操作</p></th>
+<th class="head"><p>数据与权限</p></th>
+<th class="head"><p>易错点</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">createCache()</span></code> / <code class="docutils literal notranslate"><span class="pre">cache-&gt;release()</span></code></p></td>
+<td><p>articulation 在 Scene 中才创建有效 cache；调用方负责释放</p></td>
+<td><p>改结构后应释放重建，不能沿用旧大小/索引</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">copyInternalStateToCache(cache,</span> <span class="pre">flags)</span></code></p></td>
+<td><p>把指定状态复制到 cache</p></td>
+<td><p>只更新 flags 选中的内容；不能假定所有数组有效</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">applyCache(cache,</span> <span class="pre">flags)</span></code></p></td>
+<td><p>将指定可写状态应用回 articulation</p></td>
+<td><p>不能在物理步运行中调用；会按约定触发唤醒</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rootLinkData-&gt;transform</span></code></p></td>
+<td><p>root <strong>Actor</strong> 世界位姿</p></td>
+<td><p>不是 COM 位姿</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rootLinkData-&gt;worldLinVel/worldAngVel</span></code></p></td>
+<td><p>root COM 的世界线/角速度</p></td>
+<td><p>与 actor origin 不同</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">linkVelocity</span></code></p></td>
+<td><p>每 link 的 COM 速度，世界表达，读取用 <code class="docutils literal notranslate"><span class="pre">eLINK_VELOCITY</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PxSpatialVelocity</span></code> 含 linear、padding、angular、padding，不是紧密的六元素数组</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">zeroCache</span></code></p></td>
+<td><p>清 cache 指定的数据区域</p></td>
+<td><p>不直接修改 articulation，也不把 root 四元数设成单位旋转</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">eALL</span></code> 只包含其枚举定义中的状态位；本版<strong>不包含</strong> joint force、joint target、link force/torque。目标和外力等字段有自己的读写权限，不能把 <code class="docutils literal notranslate"><span class="pre">eALL</span></code> 当作整个控制系统快照。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationFlag.h#L24-L40">flags 定义</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h#L25-L67">空间量/根数据</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h#L724-L801">cache 生命周期与读写</a>。</p>
+</section>
+</section>
+<section id="id6">
+<h2>6. 重置、快照与“状态已经刷新”<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p>重置是一份应用契约：将哪些对象恢复成什么状态，控制器与时间如何同步。SDK 中瞬移一个 Actor 不等于重置整个环境。</p>
+<p>对于本章示例限定的<strong>普通、已在 Scene 中、启用 simulation 的独立动态刚体</strong>：在上一轮 <code class="docutils literal notranslate"><span class="pre">fetchResults</span></code> 完成后，设初始 Actor 位姿、COM 线速度与角速度；按使用的 force mode 清理力/力矩累加器；明确睡眠/唤醒策略；再重置应用控制器、计时器和观测缓存。持续外力标志 <code class="docutils literal notranslate"><span class="pre">eRETAIN_ACCELERATIONS</span></code> 会影响跨步清理，不能仅关闭该标志就假定下一步外力为零。刚体的 <code class="docutils literal notranslate"><span class="pre">putToSleep()</span></code> 会清速度、力和 wake counter；若目标初始速度非零，就不能拿它作为“通用 reset 最后一步”。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidBody.h#L124-L134">保留外力语义</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidBody.h#L574-L619">累加器清理</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidDynamic.h#L239-L252">睡眠</a>。</p>
+<p>Kinematic 的 target 与当前 pose 分开；<code class="docutils literal notranslate"><span class="pre">setGlobalPose</span></code> 不能自动表达本轮目标轨迹。articulation 应恢复根状态和 reduced joint state，而不是逐 link 强行覆盖位姿。两条原生路径要分开：</p>
+<ul class="simple">
+<li><p><strong>Cache 路径</strong>：创建/读取合法 cache；只覆盖自己想恢复的字段；用 <code class="docutils literal notranslate"><span class="pre">ePOSITION</span> <span class="pre">|</span> <span class="pre">eVELOCITY</span> <span class="pre">|</span> <span class="pre">eROOT_TRANSFORM</span> <span class="pre">|</span> <span class="pre">eROOT_VELOCITIES</span></code> 等明确 mask 应用。<code class="docutils literal notranslate"><span class="pre">applyCache</span></code> 负责对应连杆状态更新。</p></li>
+<li><p><strong>Non-cache 路径</strong>：批量调用 root / joint setters 后，用 <code class="docutils literal notranslate"><span class="pre">updateKinematic(ePOSITION)</span></code> 更新位置和速度；若只改速度，则用 <code class="docutils literal notranslate"><span class="pre">eVELOCITY</span></code>。完成后再查询 link 状态或启动下一步。</p></li>
+</ul>
+<p>不要零填整个 cache 后直接用 <code class="docutils literal notranslate"><span class="pre">eALL</span></code> 应用：既可能生成非法 root 四元数，也把你未打算修改的量清掉。模型结构、关节轴顺序、cache 版本必须与保存时一致。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h#L365-L374">更新语义</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h#L760-L801">applyCache 等价关系</a>。</p>
+<p>可以区分三种保存物：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>保存物</p></th>
+<th class="head"><p>应用需要记录的内容</p></th>
+<th class="head"><p>能支持什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>状态记录</p></td>
+<td><p>位姿、速度、关节数组、root、稳定对象/轴 ID、采样时间</p></td>
+<td><p>可解释的观测或指定状态重置</p></td>
+</tr>
+<tr class="row-odd"><td><p>环境恢复记录</p></td>
+<td><p>上述状态 + model/hash、所有相关控制目标/外力、睡眠策略、控制器状态、随机数状态、步计数</p></td>
+<td><p>定义清楚的应用重启；仍需验证恢复行为</p></td>
+</tr>
+<tr class="row-even"><td><p>SDK 对象序列化</p></td>
+<td><p>完整 <code class="docutils literal notranslate"><span class="pre">PxCollection</span></code> 及依赖、格式/SDK版本；兼容资源</p></td>
+<td><p>对象图恢复，不自动包含宿主控制器、相机或应用时钟</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">PxSerialization::complete</span></code> 会补齐 shape/material/mesh、joint/actor 等依赖。二进制输入还要求内存对齐和兼容的序列化格式；不支持序列化正在仿真的 Scene 中的对象。不能仅凭一个 collection 或 cache 宣称接触历史、内部缓存与外部程序状态都恢复，并保证逐位相同的后续轨迹。本阶段未作这类运行验证。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxSerialization.h#L89-L116">依赖规则</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxSerialization.h#L147-L164">二进制兼容与阶段要求</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxSerialization.h#L188-L210">序列化限制</a>。</p>
+</section>
+<section id="id7">
+<h2>7. 一个物理步的时间与访问边界<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h2>
+<p>先定义物理时钟 <code class="docutils literal notranslate"><span class="pre">t_k</span></code>、固定步长 <code class="docutils literal notranslate"><span class="pre">h&gt;0</span></code>，以及由应用维护的整数步计数 k。一次成功提交并取回的 <code class="docutils literal notranslate"><span class="pre">simulate(h)</span></code> / <code class="docutils literal notranslate"><span class="pre">fetchResults(true)</span></code> 推进一次物理步；<code class="docutils literal notranslate"><span class="pre">fetchResults</span></code> 不是又推进一次。物理时间可按 <code class="docutils literal notranslate"><span class="pre">k*h</span></code> 计算，wall time 是执行所耗的时间，渲染帧率与二者都不同。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxScene.h#L954-L987">配对协议</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>阶段</p></th>
+<th class="head"><p>本章采用的保守访问约定</p></th>
+<th class="head"><p>输出属于什么时刻</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>上一轮 fetch 已完成</p></td>
+<td><p>读取状态 <code class="docutils literal notranslate"><span class="pre">x_k</span></code>，计算控制，设置输入/重置</p></td>
+<td><p>控制使用 <code class="docutils literal notranslate"><span class="pre">t_k</span></code> 的状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">simulate(h)</span></code> 返回成功</p></td>
+<td><p>计算任务已启动；执行与物理数据无关的应用工作</p></td>
+<td><p>不把“函数返回”当作 <code class="docutils literal notranslate"><span class="pre">x_{k+1}</span></code> 已可读</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">checkResults(false)</span></code></p></td>
+<td><p>仅查询是否完成计算</p></td>
+<td><p>不交换/公开最终读取状态，不能替代 fetch</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fetchResults(true,</span> <span class="pre">&amp;errorState)</span></code></p></td>
+<td><p>等待、交付结果/回调；检查返回、错误回调和 errorState</p></td>
+<td><p>成功且无错误后读 <code class="docutils literal notranslate"><span class="pre">x_{k+1}</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>应用复制观测</p></td>
+<td><p>复制需要保存的值，标注 k+1、h、坐标与对象 ID</p></td>
+<td><p>渲染/记录消费这份观测，不长期持有临时数组</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>不要把“用 lockRead/lockWrite 包住”理解为可以在任意物理阶段读写：线程互斥与 SDK 阶段限制是两回事。具体 API 有 split simulation 和回调阶段例外；本章统一在 fetch 完成后访问，例外留给后续扩展专题。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxScene.h#L1023-L1064">check/fetch 区别</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxScene.h#L1455-L1506">锁契约</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidBody.h#L378-L402">getter 阶段限制</a>。</p>
+<p>源码路线按以下路径读，而不是仅搜索 API 名字：</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NpScene::simulate</span></code> 转发 <code class="docutils literal notranslate"><span class="pre">simulateOrCollide(...,</span> <span class="pre">eADVANCE)</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulateOrCollide</span></code> 检查上轮阶段是 complete、dt 为正，建立当前任务；非法重复 simulate 会报错。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NpScene::checkResults</span></code> 只等待完成事件。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">NpScene::fetchResults</span></code> 核查阶段、等待完成、处理接触回调和前后同步，然后结束这一轮访问阶段。</p></li>
+</ol>
+<p>入口：<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpScene.cpp#L2886-L2916">simulate</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpScene.cpp#L2999-L3003">转发</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpSceneFetchResults.cpp#L63-L70">完成事件</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpSceneFetchResults.cpp#L484-L538">fetch 实现</a>。此处只审查公开时间/状态协议，没有把调度入口冒充接触求解与积分算法的完整追踪。</p>
+<section id="id8">
+<h3>时间步、子步与求解迭代是三种控制量<a class="headerlink" href="#id8" title="链接到此标题。">#</a></h3>
+<p>若控制周期为 H，一个控制周期分成 n 个外部物理子步时，<code class="docutils literal notranslate"><span class="pre">h=H/n</span></code>；应用执行 n 次完整的 <code class="docutils literal notranslate"><span class="pre">simulate(h)</span></code> / <code class="docutils literal notranslate"><span class="pre">fetchResults</span></code>。控制器可以每 H 更新一次并按契约保持输入，也可以每 h 更新一次，两者得到不同的闭环系统。kinematic target 是单步目标，外力也有跨步清理/保留语义，因此“保持输入”要按原生接口重新施加，不能只把 n 改大。</p>
+<p><code class="docutils literal notranslate"><span class="pre">setSolverIterationCounts(position,</span> <span class="pre">velocity)</span></code> 是约束求解预算；它不会把应用时钟变成 n 个独立 step。TGS 的 position iterations 有自己的时间处理方式，还存在每迭代施加外力的 scene flag；它仍不等价于外部重新调用多轮碰撞与 fetch。后续 E3 要沿 PGS/TGS 分支核实这些差异，当前不把某个迭代数换算成另一引擎的求解次数。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidDynamic.h#L368-L387">迭代入口</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneDesc.h#L260-L277">TGS 外力时机选项</a>。</p>
+<p>固定步长只让协议明确，不自动保证稳定或精确。碰撞几何尺度、质量比、驱动增益、初始穿透、接触正则化及 solver 都会影响结果；本章不提供未经运行验证的“安全 dt”。若显示循环落后，应用应明确积累剩余 wall time、限制每显示帧可做的物理步数，并记录是否丢弃时间；不能悄悄把大 wall delta 直接当物理步长。</p>
+</section>
+</section>
+<section id="c">
+<h2>8. 最小 C++ 阅读片段<a class="headerlink" href="#c" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/examples/e1_state_boundary.cpp">examples/e1_state_boundary.cpp</a> 包含三个独立函数：创建均匀 Box（展示 Shape 引用与质量设置）、读取 Actor/COM/Shape 世界位姿、配对推进一次物理步。它假设调用方已建立 SDK、Scene、dispatcher、filter shader 与 material，并保持这些对象有效；使用普通 CPU Scene，未启用 Direct GPU API。</p>
+<p>示例是原生 API 教学片段，不是可直接启动的程序或 reset 框架；没有 <code class="docutils literal notranslate"><span class="pre">main</span></code>、没有循环试验或评分。片段已用匹配固定提交的公开头文件通过 <code class="docutils literal notranslate"><span class="pre">g++</span> <span class="pre">-fsyntax-only</span></code>，未链接/运行 SDK；命令和范围见<a class="reference internal" href="validation/e1.html"><span class="std std-doc">验证记录</span></a>。语法/类型检查即使通过，也不验证 SDK 链接、资源销毁、运行错误或物理结果。</p>
+</section>
+<section id="id9">
+<h2>9. 易错点与定位顺序<a class="headerlink" href="#id9" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>现象或误读</p></th>
+<th class="head"><p>先核对的边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>看起来接触，实际穿过去</p></td>
+<td><p>visual geometry 与 simulation Shape 是否同一表示；flags、cooking 是否成功</p></td>
+</tr>
+<tr class="row-odd"><td><p>盒子尺寸大一倍、胶囊方向不对</p></td>
+<td><p>Box 半边长；capsule 本地 X 轴；shape local pose</p></td>
+</tr>
+<tr class="row-even"><td><p>改质量后运动异常</p></td>
+<td><p>setMass 是否同时配套了正确惯量；单位与 COM 主轴是否一致</p></td>
+</tr>
+<tr class="row-odd"><td><p>改 shape 后重心不变</p></td>
+<td><p>Shape 操作不自动更新质量属性，显式计算/指定</p></td>
+</tr>
+<tr class="row-even"><td><p>reset 后第一帧 link pose 是旧的</p></td>
+<td><p>non-cache articulation setters 后是否 updateKinematic</p></td>
+</tr>
+<tr class="row-odd"><td><p>cache 写错关节</p></td>
+<td><p>是否用入 Scene 后低层索引和有效轴映射；不是创建顺序</p></td>
+</tr>
+<tr class="row-even"><td><p>下一步仍有力或突然移动</p></td>
+<td><p>外力保留标志、累加器、旧控制目标、kinematic target 与控制器状态</p></td>
+</tr>
+<tr class="row-odd"><td><p>看似线程安全仍报访问错误</p></td>
+<td><p>互斥锁不能替代 fetch 和 SDK 阶段规则</p></td>
+</tr>
+<tr class="row-even"><td><p>状态坐标不一致</p></td>
+<td><p>Actor pose、COM 速度、Shape local pose 是否混装为同一 frame</p></td>
+</tr>
+<tr class="row-odd"><td><p>只看到 float64 Python 数据</p></td>
+<td><p>宿主数组类型不能证明原生 PxReal 或求解精度</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id10">
+<h2>10. 阅读练习与答案<a class="headerlink" href="#id10" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p>世界 Actor 位姿为 <code class="docutils literal notranslate"><span class="pre">(1,0,0)</span></code> 且无旋转；Shape local pose 为 <code class="docutils literal notranslate"><span class="pre">(0,2,0)</span></code> 且无旋转；COM local pose 为 <code class="docutils literal notranslate"><span class="pre">(0,0,0.5)</span></code>。三个世界原点在哪里？哪个用作 <code class="docutils literal notranslate"><span class="pre">getLinearVelocity</span></code> 的参考点？</p></li>
+<li><p>把同一个米制模型改为厘米制而质量单位不变：为什么惯量不是乘 100？为何只设置 tolerances scale 不够？</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">setMass(2)</span></code> 之后读出的 inertia 仍与之前相同，是错误吗？<code class="docutils literal notranslate"><span class="pre">setMass(0)</span></code> 能代表无质量传感器吗？</p></li>
+<li><p>一个 floating-base articulation 有两个单自由度关节。<code class="docutils literal notranslate"><span class="pre">getDofs()</span></code> 为多少？root pose 和 root velocity 应存多少标量？能否按两个 link 的创建顺序复制 cache？</p></li>
+<li><p>调用 <code class="docutils literal notranslate"><span class="pre">zeroCache</span></code> 再 <code class="docutils literal notranslate"><span class="pre">applyCache(eALL)</span></code> 能否得到单位 root pose、零控制目标、无外力的完整环境重置？</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">checkResults(true)</span></code> 返回 true 后立刻读位姿，和 <code class="docutils literal notranslate"><span class="pre">fetchResults(true)</span></code> 后读位姿等价吗？若把 H=0.02 s 分成 4 步，时钟和目标更新怎样记录？</p></li>
+<li><p>定位源码中的两个注释歧义：默认 massLocalPose 和 root global pose 方向，如何用实现判断？</p></li>
+</ol>
+<details>
+<summary>答案与源码核对点</summary>
+<ol class="arabic simple">
+<li><p>Actor 原点 <code class="docutils literal notranslate"><span class="pre">(1,0,0)</span></code>，Shape 原点 <code class="docutils literal notranslate"><span class="pre">(1,2,0)</span></code>，COM 原点 <code class="docutils literal notranslate"><span class="pre">(1,0,0.5)</span></code>。线速度对应最后一个点；其他点速度还需要角速度叉乘位移。</p></li>
+<li><p>惯量量纲是 ML²，长度数字乘 100 时惯量乘 10⁴；密度数字除 10⁶。scale 只影响若干参考阈值，几何、重力、密度、惯量仍需应用一致换算。</p></li>
+<li><p>不是错误，<code class="docutils literal notranslate"><span class="pre">setMass</span></code> 不更新 inertia；若希望相应改变质量分布，调用合适的扩展函数或自己提供一致值。0 是该 API 的无限质量特殊值，不能表示无质量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getDofs()==2</span></code>，不含基座 6 DOF。root pose 存位置 3 + quaternion 4，root velocity 存线 3 + 角 3。缓存要用低层 link index 和轴映射；创建顺序没有这个保证。</p></li>
+<li><p>不能。zeroCache 只清缓冲，零四元数也不是单位旋转；eALL 不含所有控制/外力字段，应用控制器和时钟更不在其中。应使用合法 root pose、明确 mask 和环境重置契约。</p></li>
+<li><p>不等价，check 只检查完成，没有完成 fetch 的结果交付过程。四轮完整 simulate/fetch 的 h=0.005 s，总计推进 0.02 s；写清控制是在 H 更新保持还是每 h 更新，kinematic target/力如何按子步提交。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">computeMassAndDiagInertia</span></code> 在未锁定 COM 时调用 <code class="docutils literal notranslate"><span class="pre">getCenterOfMass()</span></code>；root getter 返回 root 的 <code class="docutils literal notranslate"><span class="pre">getGlobalPose()</span></code>。分别以它们和 PxTransform 的组合语义为准，保留歧义说明，不照搬相冲突的短注释。</p></li>
+</ol>
+</details>
+</section>
+<section id="id11">
+<h2>下一步<a class="headerlink" href="#id11" title="链接到此标题。">#</a></h2>
+<p>E2 在这些对象、坐标与采样约定之上展开驱动、关节映射、机器人接口和任务控制；E3 展开接触/材料组合、约束和 PGS/TGS 的积分数值语义。两者都保留 native C++ 入口和宿主边界。未来实验案例链接到 <a class="reference internal" href="../../../index.html"><span class="std std-doc">DexLab</span></a>，本章没有产生新实验结果。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/docs/modeling-state-time.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/4674bb969c22a363edccb8c82fb50ded/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="source-map.html"><small>上一篇</small>physx-atlas 固定版本源码入口</a>
+        
+        
+        <a class="next" href="control-robotics.html"><small>下一篇</small>E2 · 驱动、机器人与任务接口 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E1 · 建模、坐标、状态与时间</a><ul>
+<li><a class="reference internal" href="#id1">1. 先把模型拆成对象和职责</a><ul>
+<li><a class="reference internal" href="#scene">生命周期不是“把指针交给 Scene 就不用管”</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#cooking">2. 几何、cooking 与资产边界</a><ul>
+<li><a class="reference internal" href="#id2">原生几何尺寸</a></li>
+<li><a class="reference internal" href="#mesh">Mesh 数据怎样进入碰撞系统</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">3. 单位、轴系和姿态</a><ul>
+<li><a class="reference internal" href="#id4">一个场景选一套一致量纲</a></li>
+<li><a class="reference internal" href="#pxquat">PxQuat 与变换方向</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">4. 质量、质心和惯量是独立参数</a><ul>
+<li><a class="reference internal" href="#actor-getlinearvelocity">为什么 Actor 原点速度不等于 getLinearVelocity</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#articulation">5. 状态维度与 articulation 索引</a><ul>
+<li><a class="reference internal" href="#sdk-q">刚体不是一条 SDK 统一 q 数组</a></li>
+<li><a class="reference internal" href="#treejoint-frame-cache">Tree、joint frame 与 cache 排列</a></li>
+<li><a class="reference internal" href="#cache">Cache 是有生命周期的数据缓冲，不是模型本身</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">6. 重置、快照与“状态已经刷新”</a></li>
+<li><a class="reference internal" href="#id7">7. 一个物理步的时间与访问边界</a><ul>
+<li><a class="reference internal" href="#id8">时间步、子步与求解迭代是三种控制量</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#c">8. 最小 C++ 阅读片段</a></li>
+<li><a class="reference internal" href="#id9">9. 易错点与定位顺序</a></li>
+<li><a class="reference internal" href="#id10">10. 阅读练习与答案</a></li>
+<li><a class="reference internal" href="#id11">下一步</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

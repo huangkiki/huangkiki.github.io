@@ -1,0 +1,28 @@
+# 速度
+
+<p class="concept-page-summary">速度描述状态位置随时间变化的瞬时率。</p>
+<p class="concept-page-meta">运动与时间 · 核心 · 别名：qvel / 线速度 / 角速度</p>
+
+位置看起来不动仍可能有非零速度；采样时刻和积分前后语义会改变读数。
+
+## 看一个具体差别
+
+PhysX pinch 记录中位置几乎不变，但上报速度仍非零，需要先核查状态与积分时刻。
+
+## 容易混淆
+
+- 位置差分速度、积分器速度和传感器速度可能有不同时间含义。
+
+## 概念关系
+
+- **相关** · [加速度](acceleration.md)
+- **依赖** · [状态](model-state.md)
+- **相关** · [状态](model-state.md)
+- **相关** · [滑移](slip.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

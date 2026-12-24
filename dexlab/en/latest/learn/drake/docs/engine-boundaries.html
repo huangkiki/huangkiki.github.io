@@ -1,0 +1,461 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E6：优化、柔性体与多物理边界的综合源码地图 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/engine-boundaries';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/engine-boundaries">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/drake/docs/engine-boundaries.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e6">
+<h1>E6：优化、柔性体与多物理边界的综合源码地图<a class="headerlink" href="#e6" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · <a class="reference internal" href="systems-extensions.html"><span class="std std-doc">原生扩展</span></a> · <a class="reference internal" href="scalar-capabilities.html"><span class="std std-doc">标量能力</span></a></p>
+<p>本篇固定在 Drake 1.57.0 / <code class="docutils literal notranslate"><span class="pre">1e1466ba466e7ce8fa9fcca4e086ce1383e5427d</span></code>，承接 E1–E5，完成 B7 从原生对象到具体能力与失败点的综合追踪。下文给出公开原生模块、内部实现与外部依赖的归属；不以目录、模板参数或论文名字充当运行验收。</p>
+<section id="solver-simulator">
+<h2>1. 优化程序、接触 solver 与 Simulator 各解什么<a class="headerlink" href="#solver-simulator" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MathematicalProgram</span></code> 组织决策变量、目标和约束，例如：</p>
+<div class="math notranslate nohighlight">
+\[
+\min_z f(z),\qquad g(z)\le0,\qquad h(z)=0.
+\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">Solve</span></code> 根据问题属性及实际可用 solver 选择后端，或显式调用某个 SolverInterface；不是每个问题都由 SAP 解。SAP 是 E3 的离散接触速度问题，Simulator 则推进 System/事件/积分器。把三者都称为“求解器”会掩盖变量、容差和结果意义的差异，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/solvers/mathematical_program_doxygen.h#L5-L30">MathematicalProgram 归属</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/solvers/solve.h#L14-L39">Solve 分派合同</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>路径</p></th>
+<th class="head"><p>决策量 / 结果</p></th>
+<th class="head"><p>能力边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>InverseKinematics</p></td>
+<td><p>某姿态的 q 与几何/运动学约束</p></td>
+<td><p>E2 已解释：姿态可行不等于控制可执行</p></td>
+</tr>
+<tr class="row-odd"><td><p>KinematicTrajectoryOptimization</p></td>
+<td><p>B-spline 路径 r(s) 与时长 T，q(t)=r(t/T)</p></td>
+<td><p>轨迹导数是 qdot，不是所有模型的广义速度 v；动力学和碰撞约束需明确添加</p></td>
+</tr>
+<tr class="row-even"><td><p>DirectCollocation</p></td>
+<td><p>连续状态和输入轨迹及时间间隔</p></td>
+<td><p>原生假设 FOH 输入、三次状态曲线和配点动力学；不自动覆盖混杂接触/事件</p></td>
+</tr>
+<tr class="row-odd"><td><p>DirectTranscription</p></td>
+<td><p>采样状态/输入，一步更新约束</p></td>
+<td><p>有特定单周期离散或显式 Euler 连续入口，不是任意完整仿真图</p></td>
+</tr>
+<tr class="row-even"><td><p>GraphOfConvexSets</p></td>
+<td><p>图上的路径、每个凸集内连续变量、边成本/约束</p></td>
+<td><p>凸松弛可能不紧；rounding/restriction 的可行路径不是任意问题的全局最优保证</p></td>
+</tr>
+<tr class="row-odd"><td><p>原生 MultilayerPerceptron</p></td>
+<td><p>端口输入输出、Context 中权重/偏置、解析 backprop</p></td>
+<td><p>是具体网络 System，不是完整学习库、GPU 物理或训练服务</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>KinematicTrajectoryOptimization 的 s 无量纲、T 单位 s；对 T&gt;0，有 <span class="math notranslate nohighlight">\(\dot q=r'(s)/T\)</span>、<span class="math notranslate nohighlight">\(\ddot q=r''(s)/T^2\)</span>。四元数模型里 <code class="docutils literal notranslate"><span class="pre">qdot=N(q)v</span></code>，不能把 qdot bounds 无条件叫关节速度/基座角速度限制，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/planning/trajectory_optimization/kinematic_trajectory_optimization.h#L21-L43">轨迹对象与 qdot 约定</a>。若只在有限 s 点添加非线性避障约束，也不能把它当成整个连续曲线碰撞自由的证明。</p>
+<p>GCS 的原生选项区分 mixed-integer 问题、凸松弛和候选路径 rounding；固定源码明确说松弛不能解所有原始 NP-hard 实例。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/optimization/graph_of_convex_sets.h#L42-L80">GCS 松弛与 rounding</a>。这类算法的结果、初值、求解器与容差需要记录，不能仅看“路径画出来了”宣布可执行抓取。</p>
+<p>MLP 以 <span class="math notranslate nohighlight">\(x_{i+1}=\sigma(W_i x_i+b_i)\)</span> 组织层，权重保存在 Context；其 Backpropagation 使用解析梯度，预期 double，不要求 AutoDiff。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/multilayer_perceptron.h#L28-L54">原生 MLP 对象</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/multilayer_perceptron.h#L216-L249">解析 backprop API</a>。这补充 E5 的 Gym 接口边界：Drake 有具体学习相关组件，但 Gym 不因此变成训练器，MLP 的局部梯度也不自动穿过接触轨迹。</p>
+<section id="solver">
+<h3>1.1 外部 solver 身份和成功状态<a class="headerlink" href="#solver" title="Link to this heading">#</a></h3>
+<p>SolverInterface 的 <code class="docutils literal notranslate"><span class="pre">available()</span></code> 表示编译进当前 Drake，<code class="docutils literal notranslate"><span class="pre">enabled()</span></code> 表示运行配置允许使用，<code class="docutils literal notranslate"><span class="pre">AreProgramAttributesSatisfied()</span></code> 表示问题类型兼容；三者都不是“已经求得有效解”。商业/开源后端及实际构建配置属于另一层依赖，不能把源码里有接口写成此设备已安装/获许可。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/solvers/solver_interface.h#L24-L86">solver 可用性与属性</a>。</p>
+<p>最后仍需检查 MathematicalProgramResult 的结果状态、残差和问题自身物理约束。局部非线性优化成功不证明全局最优；求解器容差不修复错误坐标、失真的惯量或漏掉的动力学。本轮既未检测本机 solver available/enabled，也未运行任何 Solve。</p>
+</section>
+</section>
+<section id="id1">
+<h2>2. 三种容易混淆的“软”模型<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>模型</p></th>
+<th class="head"><p>是否增加物体内部变形自由度</p></th>
+<th class="head"><p>本版本归属</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>刚体 hydroelastic 接触</p></td>
+<td><p>原有刚体 q/v；压力场用于接触表面与力，不把刚体变成 FEM 网格</p></td>
+<td><p>SceneGraph + MultibodyPlant 原生接触；见 E3</p></td>
+</tr>
+<tr class="row-odd"><td><p>DeformableModel / FEM</p></td>
+<td><p>固定体积网格的节点位置/速度/加速度，内部形状可变化</p></td>
+<td><p>原生实验性功能，非空 model 限 double、离散 Plant、SAP</p></td>
+</tr>
+<tr class="row-even"><td><p>MPM 内部算法</p></td>
+<td><p>粒子与背景网格的内部状态/能量计算</p></td>
+<td><p>固定源码有 internal 实现和 private Bazel 目标，不能当作公开 Plant/Python 功能</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>DeformableModel 以固定拓扑体积网格和近似 signed distance field 描述柔性体，每个 body 建 FEM 模型，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/deformable_model.h#L38-L107">模型与注册合同</a>。这不是仅给 rigid geometry 填一个柔软材质；也不能从 volumetric FEM 推断已提供切割、拓扑断裂、壳/布料、绳索或通用流体模拟器。</p>
+</section>
+<section id="fem">
+<h2>3. FEM：字段、状态、离散与接触链<a class="headerlink" href="#fem" title="Link to this heading">#</a></h2>
+<p>注册前取得 <code class="docutils literal notranslate"><span class="pre">plant.mutable_deformable_model()</span></code>，传 GeometryInstance、DeformableBodyConfig、model instance 和 resolution_hint；在 Plant Finalize 前完成。resolution_hint 单位 m，指导网格细化，近似对应 primitive 网格边长；它不是 dt 或求解容差。原生注册要求 double 和离散 Plant，见前述 RegisterDeformableBody 合同。Python 绑定明确注册 double 的 DeformableModel 及两种 RegisterDeformableBody 重载，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/multibody/plant_py.cc#L1783-L1816">模型注册绑定</a>；材料枚举和 Config 的实际 getter/setter 见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/multibody/fem_py.cc#L22-L88">FEM 配置绑定</a>。C++ 的 element_subdivision_count setter 并未在这段 Python Config 绑定中暴露；内部 integrator/parallelism 等方法也不能想象成普通 Python setter。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>DeformableBodyConfig 字段</p></th>
+<th class="head"><p>单位 / 合法假设</p></th>
+<th class="head"><p>固定默认值及解释</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Young’s modulus E</p></td>
+<td><p>Pa，E&gt;0</p></td>
+<td><p>1e8；体积材料刚度，不等于 point stiffness N/m</p></td>
+</tr>
+<tr class="row-odd"><td><p>Poisson ratio nu</p></td>
+<td><p>无量纲，−1&lt;nu&lt;0.5</p></td>
+<td><p>0.49；接近不可压缩时需考虑数值条件，不能设成恰好 0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>mass density rho</p></td>
+<td><p>kg/m³，rho&gt;0</p></td>
+<td><p>1500；由体积积分形成质量</p></td>
+</tr>
+<tr class="row-odd"><td><p>mass damping alpha</p></td>
+<td><p>s⁻¹，非负</p></td>
+<td><p>0；Rayleigh 质量项</p></td>
+</tr>
+<tr class="row-even"><td><p>stiffness damping beta</p></td>
+<td><p>s，非负</p></td>
+<td><p>0；Rayleigh 刚度项</p></td>
+</tr>
+<tr class="row-odd"><td><p>material model</p></td>
+<td><p>离散枚举</p></td>
+<td><p>kLinearCorotated；还列 kCorotated、kNeoHookean、kLinear</p></td>
+</tr>
+<tr class="row-even"><td><p>element subdivision count</p></td>
+<td><p>整数 0…4</p></td>
+<td><p>0；细分外部体积力求积，不等于增加接触/时间子步</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这些是固定源码默认值，未用于拟合真实材料或运行实验，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/fem/deformable_body_config.h#L14-L77">字段与范围</a>。线性弹性适合小应变/小转动假设；corotated 等本构处理旋转的方式不同，不可把改枚举当作同一模型的纯加速选项。此处不对材料模型做准确度/速度排名。</p>
+<p>Rayleigh damping 为 <span class="math notranslate nohighlight">\(D=\alpha M+\beta K\)</span>。若以模式频率 <span class="math notranslate nohighlight">\(\omega_n&gt;0\)</span> [s⁻¹] 线性化，阻尼比为：</p>
+<div class="math notranslate nohighlight">
+\[
+\zeta_n=\frac12\left(\frac{\alpha}{\omega_n}+\beta\omega_n\right).
+\]</div>
+<p>alpha 和 beta 分别在低/高频有不同作用，不是同一个“阻尼百分比”。刚体运动的零频极限不能直接除以零代入此式；源码说明质量阻尼会影响刚体运动，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/fem/damping_model.h#L10-L33">Rayleigh 模型</a>。</p>
+<p><strong>固定实现差异</strong>：DeformableBodyConfig 的两个 damping setter 检查的是旧成员非负，然后才赋新值；并非立即检验传入参数。因此从默认 0 调用一次负值 setter，不应依据注释声称它已被该 setter 拒绝。下游构建 FEM 时把系数交给 DampingModel，后者确实对传入值做非负检查；校验只是可能推迟，不能理解为负阻尼合法。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/fem/deformable_body_config.h#L94-L104">setter 实现</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/deformable_body.cc#L462-L471">材料构建调用</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/fem/damping_model.cc#L9-L16">下游入参检查</a>。没有在本机执行这个缺陷路径，也没有修改上游。</p>
+<p>线性四面体单元和一阶基础求积在 DeformableBody 中选定；每个 body 声明长度为 <code class="docutils literal notranslate"><span class="pre">3*num_dofs</span></code> 的离散块，按 <code class="docutils literal notranslate"><span class="pre">[q,v,a]</span></code> 保存节点状态。q 是节点位置，不是刚体四元数/关节配置向量；num_dofs 对应节点平移自由度。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/deformable_body.cc#L427-L482">单元与状态装配</a>。不要只读 <code class="docutils literal notranslate"><span class="pre">plant.num_positions()</span></code> 或刚体 <code class="docutils literal notranslate"><span class="pre">[q;v]</span></code> 端口，就假定拿到了所有柔性节点状态。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>原生柔性 API</p></th>
+<th class="head"><p>数据合同与生命周期</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GetDiscreteStateIndex(id)</span></code></p></td>
+<td><p>Finalize 后取得该 body 所属离散块索引；不是刚体 position_start</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SetPositions(context,id,q)</span></code> / <code class="docutils literal notranslate"><span class="pre">SetVelocities(context,id,v)</span></code></p></td>
+<td><p>q、v 分别为 3×N 节点矩阵，单位 m、m/s；使用所属 Plant Context，节点数及有限值需合法</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GetPositions</span></code> / <code class="docutils literal notranslate"><span class="pre">GetVelocities</span></code></p></td>
+<td><p>各返回 3×N 值矩阵；不是 body pose 的 4×4 齐次变换</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GetPositionsAndVelocities</span></code></p></td>
+<td><p>返回 3×2N，前 N 列位置、后 N 列速度；不能误当 6×N 或完整 q/v/a</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AddFixedConstraint</span></code></p></td>
+<td><p>Finalize 前以 X_BA 和 X_BG 选择参考网格中受约束顶点，并固定到同一 Plant 的刚体；形状未选中任何顶点会抛错</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AddExternalForce</span></code></p></td>
+<td><p>注册体积力场；Python 绑定通过 Clone 保存，不能靠随后改原 Python 对象假定已更新 Plant</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>上述矩阵/Context 合同见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/deformable_model.h#L171-L302">节点状态接口</a>，固定约束见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/deformable_model.h#L130-L169">参考网格选点与前置条件</a>，Python 状态/外力绑定见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/multibody/plant_py.cc#L1817-L1856">实际可调用入口</a>。这些是 API 数据形状，不是本轮生成的节点数据。</p>
+<p>内部 free-motion integrator 选择 VelocityNewmarkScheme(h,1.0,0.5)，源码明确写出位置中点规则：</p>
+<div class="math notranslate nohighlight">
+\[
+q_{n+1}=q_n+\frac h2(v_n+v_{n+1}).
+\]</div>
+<p>它属于柔性模型内部时间更新，不能等同刚体 E3 的 <code class="docutils literal notranslate"><span class="pre">q0+hN(q0)v_next</span></code>，也不由给 Simulator 换一个连续积分器来替代，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/deformable_model.cc#L24-L35">柔性时间积分配置</a>。</p>
+<p>有约束时，DeformableDriver 先求 free-motion FEM 状态和切线矩阵的 Schur complement；参与接触/约束的速度进入接触求解结果，再恢复未参与节点的速度增量，最后通过该内部 integrator 得到下一 FEM 状态。无参与节点时直接用 free-motion 状态。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/deformable_driver.cc#L965-L984">自由状态与 Schur 数据</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/deformable_driver.cc#L986-L1043">求解后重建节点状态</a>。因此“只有表面节点接触”不意味着内部节点完全不动；刚柔耦合也不是把刚体 contact force 矩阵按行贴到所有节点。</p>
+<p>非空 DeformableModel 的系统资源声明再次检查 discrete/SAP；标量转换只允许空模型，详见<a class="reference internal" href="scalar-capabilities.html"><span class="std std-doc">可微篇</span></a>。固定源码允许 kSap、kLagged、kSimilar 对应的 SAP solver 条件，不能把“SAP”误写成只允许 kSap 近似，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/deformable_model.cc#L439-L458">真实模式检查</a>。</p>
+</section>
+<section id="mpm">
+<h2>4. MPM 目录、气动力与真正的多物理范围<a class="headerlink" href="#mpm" title="Link to this heading">#</a></h2>
+<p>固定树确实有 <code class="docutils literal notranslate"><span class="pre">multibody/mpm</span></code>：<code class="docutils literal notranslate"><span class="pre">mpm::internal::MpmModel</span></code> 以粒子数据和网格速度增量描述 backward-Euler 弹性能量与残差，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/mpm/mpm_model.h#L13-L57">内部 MPM 方程与对象</a>。但该包的 Bazel 默认 visibility 和 package library 均是 private，并保留“等被 MbP 等使用后再公开”的 TODO，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/mpm/BUILD.bazel#L14-L23">实际可见性</a>。不能从这个目录推导存在 <code class="docutils literal notranslate"><span class="pre">pydrake.MpmSimulator</span></code>、可用流体/粒子场景或 GPU MPM。内部测试/算法存在、公开集成、绑定可达、实际运行是不同证据。</p>
+<p>原生多物理相关入口还有外力模型。例如 Propeller 是无状态 System，将 command 乘 thrust_ratio 得到沿 propeller z 轴的 N、乘 moment_ratio 得到 N·m，通过 <code class="docutils literal notranslate"><span class="pre">ExternallyAppliedSpatialForce</span></code> 接到 Plant；默认 command 可解释为 N，但调整系数后命令单位需重新声明。它没有自动建电机电流、转子惯量或流体场，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/propeller.h#L28-L80">Propeller 原生合同</a>。</p>
+<p>Wing 给出粗粒度平板气/水翼近似，使用 body pose、spatial velocity、可选 world wind 和流体密度输入，输出空间力。固定模型的 <span class="math notranslate nohighlight">\(C_L=2\sin\alpha\cos\alpha\)</span>、<span class="math notranslate nohighlight">\(C_D=2\sin^2\alpha\)</span>、<span class="math notranslate nohighlight">\(C_M=0\)</span>；surface area 单位 m²、density kg/m³。这是特定力模型，不是 Navier–Stokes 网格求解或完整流固耦合，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/wing.h#L16-L60">Wing 方程与端口</a>及<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/wing.h#L76-L96">构造参数量纲</a>。</p>
+<p>自定义热/流/电模型可以通过 Systems 状态、事件与外力端口耦合，但“可以扩展”只说明存在编程接缝，不意味着当前 Plant 已内建温度场、电路、燃烧或通用 CFD。外部引擎/学习框架/消息桥的时钟、单位、线程、数据复制和许可由实际适配层负责；E5 已解释 host/GPU 和外部 RNG 边界。本课程不虚构一个统一跨引擎/多物理 wrapper。</p>
+</section>
+<section id="id2">
+<h2>5. 从一个问题走完整条源码链<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>以“离散机械臂受力后，记录末端受力并研究对控制输入的局部敏感度”为阅读任务，下面每一步均有独立合同，不需要先运行实验才能理解。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>步骤</p></th>
+<th class="head"><p>原生链 / 对应课程</p></th>
+<th class="head"><p>此处应回答的问题</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>建模与身份</p></td>
+<td><p>Parser → body/joint/actuator → Finalize；<a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1</span></a></p></td>
+<td><p>资产单位、nq/nv、惯量和 model instance 是否一致？Finalize 后哪些结构已冻结？</p></td>
+</tr>
+<tr class="row-odd"><td><p>系统拓扑</p></td>
+<td><p>Plant ↔ SceneGraph；controller/reference → actuation；<a class="reference internal" href="control-robotics.html"><span class="std std-doc">E2</span></a></p></td>
+<td><p>哪些输入直通，哪些是状态；几何 QueryObject 属于哪个 Context？</p></td>
+</tr>
+<tr class="row-even"><td><p>配置与时间</p></td>
+<td><p>h、contact model、approximation、sampled outputs；<a class="reference internal" href="state-time.html"><span class="std std-doc">E1</span></a>/<a class="reference internal" href="contact-solvers.html"><span class="std std-doc">E3</span></a></p></td>
+<td><p>控制周期、Plant 更新和 Simulator 内部步如何区分？</p></td>
+</tr>
+<tr class="row-odd"><td><p>碰撞/材料</p></td>
+<td><p>query → point/hydro 数据 → 组合材料；<a class="reference internal" href="contact-models.html"><span class="std std-doc">E3</span></a></p></td>
+<td><p>接触 pair/shape/scalar 是否支持；材料单位和组合律是什么？</p></td>
+</tr>
+<tr class="row-even"><td><p>约束与求解</p></td>
+<td><p>manager → SapDriver → free motion / contact problem → SAP</p></td>
+<td><p>vstar、J、R、gamma 和终止条件各代表什么？失败在哪里抛出？</p></td>
+</tr>
+<tr class="row-odd"><td><p>输出与采样</p></td>
+<td><p>ContactResults / generalized forces / sensors；<a class="reference internal" href="contact-observation.html"><span class="std std-doc">E3</span></a>/<a class="reference internal" href="sensor-timing.html"><span class="std std-doc">E4</span></a></p></td>
+<td><p>力在哪一侧、哪个点、哪个 frame、哪个物理时间？是否保持的旧输出？</p></td>
+</tr>
+<tr class="row-even"><td><p>标量/优化</p></td>
+<td><p>System converter →新 Context/seed→几何→SAP→评价量；<a class="reference internal" href="scalar-capabilities.html"><span class="std std-doc">本阶段</span></a></p></td>
+<td><p>研究的是输入、初态还是参数导数；哪段抽取 double 或不可微？</p></td>
+</tr>
+<tr class="row-odd"><td><p>数据与复现</p></td>
+<td><p>logger trigger → 副本 → 元数据；<a class="reference internal" href="data-replay.html"><span class="std std-doc">E5</span></a></p></td>
+<td><p>发布时刻是否等于观测时刻；reset/RNG/失败样本保存什么？</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>若加入柔性体，第三至第五步改为含独立 FEM <code class="docutils literal notranslate"><span class="pre">[q,v,a]</span></code> 状态及 DeformableDriver，标量能力也被非空 DeformableModel 收紧；不能只把 rigidity 标志换成 false，继续沿用刚体 AD 结论。若用优化器规划轨迹，规划模型还要满足优化方法的状态/输入假设，不能以仿真图能构造代替可优化性。</p>
+<p>推荐阅读顺序是先看公开调用的前置条件，再看实际 <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">constexpr</span></code>/throw 分支和 driver 装配，最后回到绑定与数据拥有者。对注释/实现差异保留两者的固定出处；不要用最新版文档或不同语言绑定补填本版本的空白。</p>
+</section>
+<section id="id3">
+<h2>6. 易错点与带答案练习<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>MathematicalProgram Solve 和 SAP 是否同一个 solver？</strong> 答：不是；前者针对用户优化程序分派后端，后者求当前离散接触速度问题，Simulator 则推进系统时间。</p></li>
+<li><p><strong>KinematicTrajectoryOptimization 的 qdot bounds 是否总等于 v bounds？</strong> 答：否；qdot=N(q)v，含四元数等模型尤其不同，必须按原生坐标映射解释。</p></li>
+<li><p><strong>GCS 凸松弛返回结果是否保证原图全局最优可执行路径？</strong> 答：不保证松弛紧或 rounding 完美；还需实际路径可行性和模型执行约束。</p></li>
+<li><p><strong>把刚体改成 hydroelastic 是否新增节点变形状态？</strong> 答：没有；刚体 hydro 接触与固定体积网格 FEM 是不同模型，后者显式维护节点 q/v/a。</p></li>
+<li><p><strong>两个 damping setter 接受一次负的新值是否说明负阻尼合法？</strong> 答：不是；固定实现先误查旧成员，但下游 DampingModel 对传入系数检查非负，可能在材料构建时拒绝。</p></li>
+<li><p><strong>MPM 源码目录存在，能否宣称公开 Python 流体引擎已经可用？</strong> 答：不能；此版本是 internal 对象/private 包，尚无由这里证明的公开 Plant/绑定集成。</p></li>
+<li><p><strong>加入柔性体后刚体 SAP 的 AD 结论能否原样保留？</strong> 答：不能；非空 DeformableModel 限 double，Finalize 会移除 AD/symbolic 转换，必须重新审整条链。</p></li>
+</ol>
+<p>本阶段完成源码课程，不改变 DexLab <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/117">#117</a> 的 Drake 运行资格。后续实验仍复用 DexLab；E7 留给两条路线的全文审校及证据入口整合。<a class="reference internal" href="evidence/e6-validation.html"><span class="std std-doc">静态验收</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/engine-boundaries.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="scalar-capabilities.html"><small>Previous</small>E6：AutoDiff、symbolic 与物理路径的支持边界</a>
+        
+        
+        <a class="next" href="evidence/e1-validation.html"><small>Next</small>E1 验证记录 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E6：优化、柔性体与多物理边界的综合源码地图</a><ul>
+<li><a class="reference internal" href="#solver-simulator">1. 优化程序、接触 solver 与 Simulator 各解什么</a><ul>
+<li><a class="reference internal" href="#solver">1.1 外部 solver 身份和成功状态</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id1">2. 三种容易混淆的“软”模型</a></li>
+<li><a class="reference internal" href="#fem">3. FEM：字段、状态、离散与接触链</a></li>
+<li><a class="reference internal" href="#mpm">4. MPM 目录、气动力与真正的多物理范围</a></li>
+<li><a class="reference internal" href="#id2">5. 从一个问题走完整条源码链</a></li>
+<li><a class="reference internal" href="#id3">6. 易错点与带答案练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

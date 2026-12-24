@@ -1,0 +1,319 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CFC: how characters and fluid interact, and what the 3× and 8× speedups measure · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cfc-character-fluid-coupling';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="cfc-character-fluid-coupling">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/cfc-character-fluid-coupling.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">Last updated <time datetime="2026-11-27">2026-11-27</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="cfc-how-characters-and-fluid-interact-and-what-the-3-and-8-speedups-measure">
+<h1>CFC: how characters and fluid interact, and what the 3× and 8× speedups measure<a class="headerlink" href="#cfc-how-characters-and-fluid-interact-and-what-the-3-and-8-speedups-measure" title="Link to this heading">#</a></h1>
+<p>CFC connects two models through joint-level loads. When a character lifts a foot through muddy water, the fluid model advances the water and estimates how it pushes and drags on the body. The character model predicts how the body then moves under those loads and its action. The published paper reports two training speedups. <strong>For 10,000 training iterations, CFC is 2.93× faster on Directional Control and 3.14× on Location. For Directional Control at a normalized task return of 0.9, it takes 4.3 hours instead of 34.5 hours, a speedup of 8.02×.</strong> <a class="reference external" href="https://doi.org/10.1145/3763318">ACM TOG version of record, §4.4, Table 5 and Figure 15</a></p>
+<p>The paper by Dou, Peng et al. appeared at SIGGRAPH Asia 2025 in ACM TOG 44(6), Article 199. The authors provide figures, animation demos and slides. They use the open-source SPlisHSPlasH simulator for training reference data. The official materials reviewed contain no release of the complete CFC implementation, trained weights or training data. <a class="reference external" href="https://doi.org/10.1145/3763318">Paper</a> · <a class="reference external" href="https://frank-zy-dou.github.io/projects/CFC/">Authors’ project page</a></p>
+<section id="what-does-the-water-model-compute-and-what-does-the-body-model-compute">
+<h2>What does the water model compute, and what does the body model compute?<a class="headerlink" href="#what-does-the-water-model-compute-and-what-does-the-body-model-compute" title="Link to this heading">#</a></h2>
+<p>The inputs include the current character pose and velocity, the fluid particles’ positions and velocities, and a control goal. The rigid-body surfaces are also sampled as particles, so movement changes the boundary seen by the fluid model. Shared particle-wise MLPs and a one-dimensional convolution over neighbors predict a particle velocity update. Gravity and the updated velocity advance the fluid particles. Training uses SPH velocity supervision and loss terms for viscosity, incompressibility and a fluid–solid barrier. The barrier enters the fluid training loss. Surface loads are calculated separately from pressure and viscosity terms evaluated on the predicted particles. <a class="reference external" href="https://doi.org/10.1145/3763318">Paper, §3.1 and Figure 4</a></p>
+<p><img alt="Figure 3. The character and fluid models are connected by joint-level loads" src="https://frank-zy-dou.github.io/projects/CFC/figs/fig_world_model_method.png" /></p>
+<p><em>Figure 3. The fluid model advances the particles. The character model advances the body given an action and external loads. The updated body state feeds the next fluid prediction.</em> <a class="reference external" href="https://frank-zy-dou.github.io/projects/CFC/">Authors’ figure</a></p>
+<p>For each body segment, the method computes pressure and viscous friction on its surface particles, then sums the force and the moment about the joint. The lever arm <span class="math notranslate nohighlight">\(\mathbf r_i\)</span> runs from the joint center to surface particle <span class="math notranslate nohighlight">\(i\)</span>. These two sums describe how the fluid pushes and turns that part of the body.</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf F=\sum_i(\mathbf f_i^p+\mathbf f_i^\nu),\qquad
+\mathbf M=\sum_i\mathbf r_i\times(\mathbf f_i^p+\mathbf f_i^\nu).
+\]</div>
+<p>The character model uses the current body state, action and external loads to predict linear and angular accelerations, which are integrated into the next state. Its joint-load input makes it possible to pretrain on random perturbations in dry simulation. The high-level policy sees fluid particles within 3 meters of the character and produces a skill code and a residual action. A frozen low-level ASE controller supplies a dry motion skill. The residual adapts it to fluid loads. During training, task gradients flow back through predicted trajectories to the high-level policy. The character model is updated in alternation with the policy using newly collected data. <a class="reference external" href="https://doi.org/10.1145/3763318">Paper, §3.1–3.3 and Figures 2–3</a></p>
+</section>
+<section id="what-does-each-speedup-measure">
+<h2>What does each speedup measure?<a class="headerlink" href="#what-does-each-speedup-measure" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Fixed condition</p></th>
+<th class="head text-right"><p>SPH baseline</p></th>
+<th class="head text-right"><p>CFC</p></th>
+<th class="head text-right"><p>Recomputed speedup</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Table 5, Directional Control</p></td>
+<td><p>10,000 training iterations</p></td>
+<td class="text-right"><p>30.30 min</p></td>
+<td class="text-right"><p>10.35 min</p></td>
+<td class="text-right"><p><strong>2.93×</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Table 5, Location</p></td>
+<td><p>10,000 training iterations</p></td>
+<td class="text-right"><p>30.62 min</p></td>
+<td class="text-right"><p>9.76 min</p></td>
+<td class="text-right"><p><strong>3.14×</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Figure 15, Directional Control</p></td>
+<td><p>High-level policy reaches a normalized task return of 0.9</p></td>
+<td class="text-right"><p>34.5 h</p></td>
+<td class="text-right"><p>4.3 h</p></td>
+<td class="text-right"><p><strong>8.02×</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Table 2 row 10 and Figure 9, fluid forward simulation</p></td>
+<td><p>Same 0.04 s of simulated time, 563,200 particles, with a character</p></td>
+<td class="text-right"><p>0.42 FPS</p></td>
+<td class="text-right"><p>6.95 FPS</p></td>
+<td class="text-right"><p><strong>16.55×</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="Figure 15. Normalized task return over high-level Directional Control training time" src="https://frank-zy-dou.github.io/projects/CFC/figs/fig_training_speed.png" /></p>
+<p><em>Figure 15. The horizontal axis measures training hours and the vertical axis measures normalized task return. The authors associate 0.9 with visually appealing motion.</em> <a class="reference external" href="https://doi.org/10.1145/3763318">Paper, §4.4 and footnote 5</a></p>
+<p>Table 5 includes simulation, policy training and world-model update overhead. The paper does not give a full budget covering data generation, low-level training and all pretraining. Figure 15 covers Directional Control alone. Iteration and sample counts at the threshold and a timing breakdown are unavailable, so the 8× gain cannot be apportioned between faster iterations and fewer iterations to the threshold. The high-level training setup caps all methods at 256 environments. <a class="reference external" href="https://doi.org/10.1145/3763318">Paper, §4.1 and §4.4</a></p>
+<p>Table 2 aligns all methods to 0.04 s of simulated time. CFC takes one step, DiffFR takes 10 substeps, and SPH takes 100. Across all ten rows, the FPS ratio relative to SPH is about <strong>7.4–16.6×</strong> in the six scenes with a character and <strong>1.9–2.3×</strong> in the four without one. Figure 9’s reported 15× applies to the high-particle-count character setting. These timings include differences in stable time steps and execution paths. <a class="reference external" href="https://doi.org/10.1145/3763318">Paper, §4.2, Table 2 and Figure 9</a></p>
+</section>
+<section id="what-was-varied-and-which-components-still-need-ablation">
+<h2>What was varied, and which components still need ablation?<a class="headerlink" href="#what-was-varied-and-which-components-still-need-ablation" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Published evidence</p></th>
+<th class="head"><p>What changed</p></th>
+<th class="head"><p>Result and scope</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Table 1 and Figures 6–8</p></td>
+<td><p>Viscosity, prediction horizon and fluid time step, with SPH as reference</p></td>
+<td><p>At low viscosity <span class="math notranslate nohighlight">\(\nu=0.01\)</span> and a 0.04 s time step, position RMSE grows from <strong>0.0102 m</strong> to <strong>0.4880 m</strong> as the horizon goes from 0.04 s to 0.20 s. The middle time-step row says 0.004 s while the caption says 0.001 s. This article uses the row values.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Figures 12–14 and Table 4</p></td>
+<td><p>Figure 12 uses the same controller and force scale while sweeping <span class="math notranslate nohighlight">\(\nu=0.01/0.05/0.1\)</span>. Figure 14 uses 1,500 frames for each wet and dry setting</p></td>
+<td><p>In Directional Control, foot height rises from <strong>0.061±0.009 to 0.119±0.044 m</strong> and knee height from <strong>0.403±0.012 to 0.443±0.047 m</strong>. This is a scenario-specific motion response, with frames as the unit of observation.</p></td>
+</tr>
+<tr class="row-even"><td><p>Table 3</p></td>
+<td><p>Motion diversity of CFC and the dry ASE and AMP baselines over 30 exported clips</p></td>
+<td><p>Four-second APD is <strong>99.87 / 71.62 / 83.43</strong> for Re-locating Control and <strong>97.56 / 75.73 / 92.42</strong> for Directional Control, in CFC / ASE / AMP order. Environments and rewards differ across systems, so the scores cannot isolate individual components.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Figures 16–18</p></td>
+<td><p>Human perception ratings, two-character self-play and a quadruped Ant demo</p></td>
+<td><p>42 participants gave 210 ratings, of which <strong>185 were at least 3 out of 4</strong>. The two-character and quadruped demos show simulated animation. Load fidelity and physical robot transfer need independent measurements.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The version of record provides no controlled comparison that replaces only the joint-load interface, swaps in a monolithic world model, removes individual physics losses, disables the motion prior, residual or behavior rewards, or holds the character-model update strategy fixed. The wet/dry comparisons and viscosity sweeps vary the environment. In Table 1 and Figure 6, faster, less damped particles at low viscosity drift from SPH during rollout. In Figure 7, large errors often appear around the most dynamic regions. The earliest measured discrepancy is in the fluid state. Synchronized contact locations, joint moments, policy gradients and task outcomes would be needed to trace any downstream control effect. <a class="reference external" href="https://doi.org/10.1145/3763318">Paper, §3, §4.2–4.3 and §5–7</a></p>
+</section>
+<section id="what-dexlab-can-test-first">
+<h2>What DexLab can test first<a class="headerlink" href="#what-dexlab-can-test-first" title="Link to this heading">#</a></h2>
+<p>Pushing a door near its hinge and pushing at its handle with the same force turn it differently. The analogy illustrates how the lever arm changes the moment. For Wuji grasping, an external-load record also needs the link or contact surface, coordinate frame, time interval and moment. Two contact states can give the same recorded force yet respond differently to unloading.</p>
+<p>For the existing Wuji contact study, start from the same grasp state and apply <span class="math notranslate nohighlight">\(a+\epsilon v\)</span> and <span class="math notranslate nohighlight">\(a-\epsilon v\)</span> along a single finger’s unloading direction <span class="math notranslate nohighlight">\(v\)</span>. Measure the task quantity on both sides in the native solver and compare the resulting direction with the surrogate gradient.</p>
+<div class="math notranslate nohighlight">
+\[
+D_{\epsilon}^{\mathrm{native}}J =
+\frac{J_{\mathrm{native}}(a+\epsilon v)-J_{\mathrm{native}}(a-\epsilon v)}
+{2\epsilon},\qquad
+D^{\mathrm{model}}J=\nabla_a J_{\mathrm{model}}(a)^\mathsf{T}v.
+\]</div>
+<p>Record the load history and contact transitions first. Call the direction resolved only if both replays stay in comparable contact phases, the difference exceeds native repeat variability, and the sign holds across multiple perturbation magnitudes. If the model agrees, test whether its suggested action improves the predefined task quantity in native replay. The paper supports a speed gain in simulated training. It leaves this native finite-difference check open. In DexLab, the check remains within the existing contact study, pending qualified native repeats and paired interventions. <a class="reference internal" href="contact-response.html"><span class="std std-doc">DexLab contact response diagnosis</span></a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/261">Research issue #261</a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="robosimstudio-real2sim.html"><small>Previous</small>RoboSimStudio: trace scene edits to contact outcomes</a>
+        
+        
+        <a class="next" href="mjbench-step-timing.html"><small>Next</small>Where does mjbench’s 9.34× MuJoCo speedup come from? <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">CFC: how characters and fluid interact, and what the 3× and 8× speedups measure</a><ul>
+<li><a class="reference internal" href="#what-does-the-water-model-compute-and-what-does-the-body-model-compute">What does the water model compute, and what does the body model compute?</a></li>
+<li><a class="reference internal" href="#what-does-each-speedup-measure">What does each speedup measure?</a></li>
+<li><a class="reference internal" href="#what-was-varied-and-which-components-still-need-ablation">What was varied, and which components still need ablation?</a></li>
+<li><a class="reference internal" href="#what-dexlab-can-test-first">What DexLab can test first</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

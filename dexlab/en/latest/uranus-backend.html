@@ -1,0 +1,417 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uranus: a generative observation backend (candidate) · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'uranus-backend';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="uranus-backend">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/uranus-backend.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="uranus-a-generative-observation-backend-candidate">
+<h1>Uranus: a generative observation backend (candidate)<a class="headerlink" href="#uranus-a-generative-observation-backend-candidate" title="Link to this heading">#</a></h1>
+<p>See the <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/robot-world-models.html">robot world model survey</a> and <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/robot-world-model-catalogue.html">pinned-source catalogue</a> for peer environments and learning routes. This page retains Uranus-specific interfaces, candidate integration and validation status.</p>
+<p><a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/uranus-backend.html">English</a> | <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/uranus-backend.html">简体中文</a></p>
+<blockquote>
+<div><p><strong>Status: documented candidate backend. No DexLab runner exists and no formal cohort has included it.</strong> This page defines the interface, evaluation method and evidence boundary; paper results are not DexLab reproductions.</p>
+</div></blockquote>
+<section id="original-work">
+<h2>Original work<a class="headerlink" href="#original-work" title="Link to this heading">#</a></h2>
+<p><strong>Uranus: Building the Next-Generation Simulation Infrastructure for Embodied AI</strong></p>
+<p>Wenkang Qin, Yukun Zhou, Noah Shen, Jisong Cai, Dongxiao Mao, Baicheng Li, Yue Zhang, Wei Sui<br>
+D-Robotics · Peking University · Shanghai Jiao Tong University · arXiv 2026</p>
+<p><a class="reference external" href="https://arxiv.org/abs/2609.24815">Paper</a> · <a class="reference external" href="https://d-robotics-ai-lab.github.io/large-model-team/blog/uranus/">Project</a> · <a class="reference external" href="https://github.com/D-Robotics-AI-Lab/Uranus-OSS">Inference code</a> · <a class="reference external" href="https://github.com/D-Robotics-AI-Lab/Uranus-SDK">SDK</a> · <a class="reference external" href="https://huggingface.co/collections/D-Robotics/uranus">Weights</a> · <a class="reference external" href="https://huggingface.co/datasets/D-Robotics/Uranus-Demo-Data">Demo data</a></p>
+<p>Uranus is a roughly 1.3B-parameter robot video world model. It generates synchronized multi-view observations from reference images, generated history, a future joint-position (<code class="docutils literal notranslate"><span class="pre">qpos</span></code>) trajectory, robot description and camera calibration. Within DexLab, its value is not as a replacement for a contact solver but as a <strong>learnable observation backend</strong>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>reference / generated history
+        + future qpos
+        + camera intrinsics &amp; extrinsics
+        + MJCF / URDF
+        + optional text
+                ↓
+      causal autoregressive DiT
+                ↓
+       multi-view latent frame
+                ↓
+       streaming VAE decoder
+                ↓
+   four RGB frames per camera / step
+</pre></div>
+</div>
+</section>
+<section id="position-inside-dexlab">
+<h2>Position inside DexLab<a class="headerlink" href="#position-inside-dexlab" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Responsibility</p></th>
+<th class="head"><p>Uranus role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Task and protocol</p></td>
+<td><p>scene, initial state, seeds, budget, acceptance</p></td>
+<td><p>Not provided; owned by DexLab</p></td>
+</tr>
+<tr class="row-odd"><td><p>System under test</p></td>
+<td><p>RoboAPI, VLA, WAM, policy</p></td>
+<td><p>Not provided; Uranus only generates observations</p></td>
+</tr>
+<tr class="row-even"><td><p>Environment backend</p></td>
+<td><p>advance the task and return observations</p></td>
+<td><p><strong>Candidate generative backend</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Action execution</p></td>
+<td><p>API actions to a controller/joint target</p></td>
+<td><p>Requires an external IK/controller</p></td>
+</tr>
+<tr class="row-even"><td><p>Evidence and scoring</p></td>
+<td><p>success, contact, failure attribution, cohort</p></td>
+<td><p>Not provided; an independent task scorer owns it</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Uranus is not “another DexLab” and cannot directly replace MuJoCo, Newton, SuperDex or Genesis. The intended relationship is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DexLab task / protocol
+        ↓
+RoboAPI / VLA / policy
+        ↓ (T, 8) end-effector targets
+IK / controller / session adapter
+        ↓ future qpos
+Uranus observation backend
+        ↓ generated RGB
+task-specific observation + success evaluator
+        ↓
+DexLab score / evidence / cohort
+</pre></div>
+</div>
+</section>
+<section id="interface-semantics">
+<h2>Interface semantics<a class="headerlink" href="#interface-semantics" title="Link to this heading">#</a></h2>
+<p>Uranus is conditioned on a <strong>future joint-position trajectory</strong>, not torques, velocities, end-effector poses or raw torque actions. For the current eight-value Poke RoboAPI contract, integration needs an explicit action conversion:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>RoboAPI output (T, 8)
+    [x, y, z, qx, qy, qz, qw, gripper]
+                    ↓ IK / OSC / controller
+Uranus input qpos[t:t+4]
+</pre></div>
+</div>
+<p>Every turn also needs:</p>
+<ul class="simple">
+<li><p>four qpos values aligned with the four generated RGB frames;</p></li>
+<li><p>per-frame camera intrinsics and extrinsics;</p></li>
+<li><p>reference RGB, MJCF/URDF and the task instruction;</p></li>
+<li><p>the RoboAPI session, turn and tool feedback;</p></li>
+<li><p>an eight-value API state. Construct it from the commanded target, qpos and forward kinematics; do not claim that Uranus reliably recovers object state from RGB;</p></li>
+<li><p>task-specific <code class="docutils literal notranslate"><span class="pre">done</span></code> and <code class="docutils literal notranslate"><span class="pre">success</span></code> predicates. Uranus emits neither.</p></li>
+</ul>
+</section>
+<section id="initial-task-candidates">
+<h2>Initial task candidates<a class="headerlink" href="#initial-task-candidates" title="Link to this heading">#</a></h2>
+<p>These are pilot candidates, not tasks already opened or qualified for Uranus.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tier</p></th>
+<th class="head"><p>Tasks</p></th>
+<th class="head"><p>Main checks</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Interface smoke</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reach_cube</span></code>, <code class="docutils literal notranslate"><span class="pre">move_above_object</span></code></p></td>
+<td><p>action conversion, four-frame timing, session state</p></td>
+</tr>
+<tr class="row-odd"><td><p>Basic rigid body</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pick_cube_to_basket</span></code>, <code class="docutils literal notranslate"><span class="pre">lift_pot</span></code></p></td>
+<td><p>grasp, lift, object state</p></td>
+</tr>
+<tr class="row-even"><td><p>Contact and displacement</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">move_can_to_pot</span></code>, <code class="docutils literal notranslate"><span class="pre">push_box_to_target</span></code></p></td>
+<td><p>push direction, slip, stopping</p></td>
+</tr>
+<tr class="row-odd"><td><p>Target placement</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">put_bottles_dustbin</span></code>, <code class="docutils literal notranslate"><span class="pre">place_object_basket</span></code></p></td>
+<td><p>target region and post-release stability</p></td>
+</tr>
+<tr class="row-even"><td><p>Precision</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hanging_mug</span></code>, opening a drawer</p></td>
+<td><p>alignment, articulated object, sustained contact</p></td>
+</tr>
+<tr class="row-odd"><td><p>Stress tests</p></td>
+<td><p>sponge wiping, cloth grasp</p></td>
+<td><p>deformation and contact; diagnostic only before scoring</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first version should not use cutting, fluids or high-precision insertion to claim that Uranus is a general physics simulator. The paper itself identifies contact, object-state transitions and long-horizon error as open gaps.</p>
+</section>
+<section id="how-to-evaluate-an-api">
+<h2>How to evaluate an API<a class="headerlink" href="#how-to-evaluate-an-api" title="Link to this heading">#</a></h2>
+<p>For every task, freeze scene, initial state, robot configuration, cameras, seeds, action rate and episode budget. Run both:</p>
+<ol class="arabic simple">
+<li><p><strong>Native reference backend:</strong> a qualified MuJoCo, SuperDex, Newton, Genesis or similar configuration;</p></li>
+<li><p><strong>Uranus candidate backend:</strong> same initial observation, instruction and policy interface, with actions mapped through IK into qpos;</p></li>
+<li><p><strong>Independent scorer:</strong> a task-state or calibrated visual predicate that the model under test cannot read;</p></li>
+<li><p><strong>Complete attempts:</strong> retain interface errors, timeouts, invalid actions and visual/physical invalid runs separately.</p></li>
+</ol>
+<p>With one API, do not calculate cross-model Pearson or MMRV. Report:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">success_native</span></code>, <code class="docutils literal notranslate"><span class="pre">success_uranus</span></code> and Wilson intervals per task;</p></li>
+<li><p>paired-episode outcome accuracy;</p></li>
+<li><p>false-success and false-failure counts and cases;</p></li>
+<li><p>mean success-rate difference with bootstrap intervals;</p></li>
+<li><p>whether failures concentrate in grasp, retention, slip, placement, visual drift or the interface.</p></li>
+</ul>
+<p>With multiple APIs, add success-rate correlation and ranking agreement while retaining the per-task matrix. Uranus visual-quality metrics are secondary and cannot replace task outcomes.</p>
+</section>
+<section id="what-the-paper-reports">
+<h2>What the paper reports<a class="headerlink" href="#what-the-paper-reports" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Against GE-Sim 2.0 on 100 AgiBot G1 samples, the final 140–160 second head view is about <code class="docutils literal notranslate"><span class="pre">12.3</span> <span class="pre">PSNR</span> <span class="pre">/</span> <span class="pre">0.45</span> <span class="pre">SSIM</span></code>, versus <code class="docutils literal notranslate"><span class="pre">7.1</span> <span class="pre">/</span> <span class="pre">0.20</span></code>;</p></li>
+<li><p>the WorldOlympiad robotics setting reaches Overall <code class="docutils literal notranslate"><span class="pre">0.722</span></code> and Interaction <code class="docutils literal notranslate"><span class="pre">0.730</span></code>, but 3D Consistency is <code class="docutils literal notranslate"><span class="pre">0.511</span></code>;</p></li>
+<li><p>five RoboTwin tasks and nine policies reach Pearson <code class="docutils literal notranslate"><span class="pre">0.98</span></code> and MMRV <code class="docutils literal notranslate"><span class="pre">0.01</span></code> for closed-loop success-rate correlation;</p></li>
+<li><p>human-rated real-world consistency on the held-out test split is <code class="docutils literal notranslate"><span class="pre">58%</span></code>, so visual continuity can still hide incorrect interaction outcomes.</p></li>
+</ul>
+<p>These results justify further study of Uranus as a visual environment backend. They do not establish that it supplies native physical truth. The RoboTwin study also used task-domain fine-tuning and 7,891 failed trajectories.</p>
+</section>
+<section id="current-limits">
+<h2>Current limits<a class="headerlink" href="#current-limits" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>the public repository provides inference and an SDK, but not the complete training, data or serving stack;</p></li>
+<li><p>the paper’s single-session example is about <code class="docutils literal notranslate"><span class="pre">535</span> <span class="pre">ms/latent</span></code> for four frames; the <code class="docutils literal notranslate"><span class="pre">24</span> <span class="pre">FPS</span></code> headline lacks a measurement definition in the main text;</p></li>
+<li><p>the model does not integrate torques or velocities or explicitly solve contact, friction and task state;</p></li>
+<li><p>multi-view synchronization and visual stability do not establish physical-state correctness;</p></li>
+<li><p>there is no built-in reward, termination, success or contact readback;</p></li>
+<li><p>DexLab currently has no Uranus adapter, runner, container, cohort or official score.</p></li>
+</ul>
+</section>
+<section id="what-is-still-required">
+<h2>What is still required<a class="headerlink" href="#what-is-still-required" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Define stable <code class="docutils literal notranslate"><span class="pre">reset</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code>, <code class="docutils literal notranslate"><span class="pre">observe</span></code> and <code class="docutils literal notranslate"><span class="pre">close</span></code> backend interfaces;</p></li>
+<li><p>provide an independent 8D EE action-to-qpos conversion for at least one UR5/Robotiq-style task;</p></li>
+<li><p>freeze the same initial state and task protocol across native and Uranus backends;</p></li>
+<li><p>implement and calibrate the task success predicate;</p></li>
+<li><p>finish a pilot before moving the status from <code class="docutils literal notranslate"><span class="pre">documented</span> <span class="pre">candidate</span></code> to <code class="docutils literal notranslate"><span class="pre">local</span> <span class="pre">/</span> <span class="pre">unverified</span></code>.</p></li>
+</ol>
+<p>Until then, the README and leaderboard must not call Uranus a verified backend or relabel paper metrics as DexLab scores.</p>
+</section>
+<section id="upstream-start">
+<h2>Upstream start<a class="headerlink" href="#upstream-start" title="Link to this heading">#</a></h2>
+<p>Standalone inference currently requires a separate download of about 17.5 GB of weights; it is not a dependency of the DexLab documentation environment.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/D-Robotics-AI-Lab/Uranus-OSS.git
+<span class="nb">cd</span><span class="w"> </span>Uranus-OSS
+uv<span class="w"> </span>sync
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>main.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--weights-dir<span class="w"> </span>/path/to/uranus-weights<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--sample-dir<span class="w"> </span>/path/to/sample<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>/path/to/output
+</pre></div>
+</div>
+<p>This validates the upstream inference entry, not DexLab backend integration.</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="complementarity-contact-models.html"><small>Previous</small>Why can a converged contact solver lift a block off the table?</a>
+        
+        
+        <a class="next" href="references.html"><small>Next</small>Research guides and references <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Uranus: a generative observation backend (candidate)</a><ul>
+<li><a class="reference internal" href="#original-work">Original work</a></li>
+<li><a class="reference internal" href="#position-inside-dexlab">Position inside DexLab</a></li>
+<li><a class="reference internal" href="#interface-semantics">Interface semantics</a></li>
+<li><a class="reference internal" href="#initial-task-candidates">Initial task candidates</a></li>
+<li><a class="reference internal" href="#how-to-evaluate-an-api">How to evaluate an API</a></li>
+<li><a class="reference internal" href="#what-the-paper-reports">What the paper reports</a></li>
+<li><a class="reference internal" href="#current-limits">Current limits</a></li>
+<li><a class="reference internal" href="#what-is-still-required">What is still required</a></li>
+<li><a class="reference internal" href="#upstream-start">Upstream start</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

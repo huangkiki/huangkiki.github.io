@@ -1,0 +1,29 @@
+# kSap
+
+<p class="concept-page-summary">kSap 是一个求解或运行选项；它的角色和生效条件由具体配置决定。</p>
+<p class="concept-page-meta">Solver 与数值选项 · 进阶 · 别名：ksap</p>
+
+这个概念把 `kSap` 作为独立 token 组织。它目前登记于 Drake（离散接触近似）；跨配置出现不表示语义、实现、精度或计算预算相同。
+
+## 登记上下文
+
+- **Drake** · 离散接触近似
+
+## 看一个具体差别
+
+先读取具体配置、实际运行路径与角色，再讨论 `kSap` 是否执行以及执行的是哪一种版本。
+
+## 容易混淆
+
+- 同名 token 不保证语义相同；引擎登记项也不能替代 token 本身。
+
+## 概念关系
+
+
+## 依据与继续阅读
+
+- [DexLab Drake 记录](https://github.com/huangkiki/Dexlab/blob/main/docs/drake-contact-paths-results.md)
+- [DexLab Drake 记录](https://github.com/huangkiki/Dexlab/blob/main/docs/drake-incline-results.md)
+- [DexLab 求解配置分层](../solver-taxonomy.md)
+
+[← 返回概念星图](index.md)

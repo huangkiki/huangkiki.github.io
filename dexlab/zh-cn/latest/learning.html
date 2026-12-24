@@ -1,0 +1,263 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从步进、接触与控制理解 MuJoCo，学习 4.0 新特性，再回到仿真失败与改进。">
+  <title>从 MuJoCo 读懂仿真 · DexLab</title>
+  <link rel="stylesheet" href="_static/simulation-learning.css">
+  <link rel="stylesheet" href="_static/site-chrome.css">
+  <script src="_static/simulation-learning.js" defer></script>
+  <script src="_static/documentation_options.js"></script>
+  <script src="_static/doctools.js"></script>
+  <script src="_static/sphinx_highlight.js"></script>
+  <script src="_static/translations.js"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-lesson="learning">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="#" aria-current="page">MuJoCo 学习路线</a></li>
+            <li><a href="#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/learning.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout">
+    <aside class="lesson-rail">
+      <details class="chapter-menu" open>
+        <summary>MuJoCo 学习路线</summary>
+        <div class="progress-info" data-enhanced hidden><span id="read-count" aria-live="polite"></span><progress id="read-progress" max="7" value="0" aria-label="阅读进度"></progress></div>
+        <nav aria-label="课程目录"><ol>
+          
+          <li><a href="#" data-lesson-link="learning" aria-current="page"><span class="lesson-number">1</span><span>从一个问题开始<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="mujoco-learning/step.html" data-lesson-link="mujoco-learning/step"><span class="lesson-number">2</span><span>一步仿真，几种时间<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="mujoco-learning/contact.html" data-lesson-link="mujoco-learning/contact"><span class="lesson-number">3</span><span>接触、摩擦与求解<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="mujoco-learning/mujoco4.html" data-lesson-link="mujoco-learning/mujoco4"><span class="lesson-number">4</span><span>读懂 MuJoCo 4<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="mujoco-learning/sleeping.html" data-lesson-link="mujoco-learning/sleeping"><span class="lesson-number">5</span><span>原生岛屿休眠（中英对照）<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="mujoco-learning/performance.html" data-lesson-link="mujoco-learning/performance"><span class="lesson-number">6</span><span>性能与运行路径<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="mujoco-learning/diagnosis.html" data-lesson-link="mujoco-learning/diagnosis"><span class="lesson-number">7</span><span>从失败到下一次改进<small class="read-state" hidden>已读</small></span></a></li>
+          
+        </ol></nav>
+        <a class="resume-link" id="resume-learning" hidden></a>
+        <div class="rail-links"><a href="learn/mujoco/docs/curriculum.html">MuJoCo 深入课程</a><a href="#all-courses">全部引擎与基础课程</a></div>
+      </details>
+    </aside>
+    <main id="main-content" role="main" class="lesson-article">
+      <div class="reading-controls" data-enhanced hidden><button type="button" id="detail-mode" aria-pressed="false">展开深入讲解</button><span>第 1 / 7 课</span></div>
+      <section class="tex2jax_ignore mathjax_ignore" id="mujoco">
+<h1>从 MuJoCo 读懂仿真<a class="headerlink" href="#mujoco" title="链接到此标题。">#</a></h1>
+<p>机器人明明收紧了手指，物体为什么还会滑？把步长调小就会更准吗？仿真变快了，控制是否也跟着变了？</p>
+<p>沿着一个问题学习：<strong>动作怎样经过时间步进、接触和数值求解，变成下一刻的状态。</strong> 再用这条链理解 MuJoCo 4 的变化，判断哪些值得进入实际系统的优化。</p>
+<p><strong><a class="reference internal" href="mujoco-learning/step.html"><span class="std std-doc">从时间开始：一步仿真，几种时间 →</span></a></strong></p>
+<section id="id1">
+<h2>先建立一条完整的链<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>控制输入 → 执行器产生力 → 接触与约束求解 → 积分更新状态 → 采样观测 → 下一次控制。</p>
+<p>其中任一环节变了，后面的现象都可能改变。看到末帧掉落，还不能定位到求解器；看到画面流畅，也不能判断物理计算赶上了实时。</p>
+<p>这条路线从时间开始，接着看接触、4.0 新能力与性能，最后把知识用在一个已有失败案例上。每课先回答一个问题，再提供可展开的解释、自测和深入课程。</p>
+</section>
+<section id="solver-fundamentals">
+<span id="id2"></span><h2>求解器与仿真基础<a class="headerlink" href="#solver-fundamentals" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="mujoco-learning/step.html"><span class="std std-doc">一步仿真，几种时间</span></a>：用一次物理步区分步长、控制周期和画面刷新。</p></li>
+<li><p><a class="reference internal" href="mujoco-learning/contact.html"><span class="std std-doc">接触、摩擦与求解</span></a>：从物体落到桌面开始，看接触什么时候生效、摩擦怎样限制滑动。</p></li>
+<li><p><a class="reference internal" href="complementarity-contact-models.html"><span class="std std-doc">接触求解收敛了，滑块为什么还会离开桌面？</span></a>：用滑块解释求解器正在解什么，以及接触模型怎样改变答案。</p></li>
+<li><p><a class="reference internal" href="solver-coupling.html"><span class="std std-doc">多求解器如何同步？preCICE 做什么？</span></a>：看同一场景里的求解器怎样交换状态和力。</p></li>
+<li><p><a class="reference internal" href="failure-root-cause-atlas.html"><span class="std std-doc">Sim-to-Real Gap 失败归因</span></a>：顺着失败出现的时间，找出最先出问题的环节。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>把学习连接到系统优化<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>对于以 MuJoCo 为物理底层的机器人系统，可以先问三件事：控制多久更新一次；力和状态来自哪个时刻；耗时落在物理、控制、渲染还是通信。这些问题同样适用于分析 MATRiX 的集成路径。</p>
+<p>本路线不预设 MATRiX 当前使用的版本、默认参数或性能。浏览器内的时间图是教学计算；实际优化结论需要回到对应版本、模型和测量。</p>
+<details class="explanation"><summary>一个贯穿课程的小例子</summary>
+<p>设夹爪每 20 ms 接收一次目标，而物理每 2 ms 推进一步。夹爪在两条目标之间经历 10 个物理步；这些步里接触可以建立、承载，也可以丢失。</p>
+<p>如果只把物理步长改成 1 ms，同时仍每 10 步更新控制，控制周期也会变成 10 ms。结果变了，便不能只归因于物理精度。下一课用可调时间轴把这件事展开。</p>
+</details>
+</section>
+<section id="mujoco-4">
+<h2>MuJoCo 4 从哪里看<a class="headerlink" href="#mujoco-4" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="mujoco-learning/mujoco4.html"><span class="std std-doc">MuJoCo 4 更新课</span></a>把发布变化与旧知识连接起来：speculative contacts 对应高速薄物体，塑性对应历史依赖，Studio 对应观察与调试，批量执行对应吞吐量。先理解问题，再选择能力。对于从 3.4.0 演进至 4.0.1 的<a class="reference internal" href="mujoco-learning/sleeping.html"><span class="std std-doc">原生岛屿休眠机制</span></a>，另提供官方原文链接索引与逐段中英对照精读。</p>
+<p>截至 <strong>2026-11-13</strong>，官方稳定版为 <a class="reference external" href="https://github.com/google-deepmind/mujoco/releases/tag/4.0.1">4.0.1</a>。现有<a class="reference internal" href="learn/mujoco/docs/curriculum.html"><span class="std std-doc">深入课程</span></a>仍保留 <strong>3.15.0</strong> 的固定源码阅读基线；它们不会被标成已完成 4.0 运行验证。</p>
+</section>
+<section id="all-courses">
+<span id="id4"></span><h2>全部课程<a class="headerlink" href="#all-courses" title="链接到此标题。">#</a></h2>
+<p>从 MuJoCo 导学继续读原生 API 和源码，或直接选择感兴趣的引擎做练习。</p>
+<ul class="simple">
+<li><p><strong>共同基础：</strong> <a class="reference internal" href="learn/sim/docs/physics-based-simulation.html"><span class="std std-doc">Physics-Based Simulation 伴读</span></a> · <a class="reference internal" href="learn/sim/docs/solver-guide/README.html"><span class="std std-doc">九单元 Solver 教程</span></a> · <a class="reference internal" href="learn/sim/docs/solver-guide/term-index.html"><span class="std std-doc">术语索引</span></a> · <a class="reference internal" href="learn/sim/docs/learning-paths.html"><span class="std std-doc">应用与原理路线</span></a></p></li>
+<li><p><strong>MuJoCo：</strong> <a class="reference internal" href="learn/mujoco/docs/curriculum.html"><span class="std std-doc">完整目录</span></a> · <a class="reference internal" href="learn/mujoco/docs/state-and-time.html"><span class="std std-doc">状态与时间</span></a> · <a class="reference internal" href="learn/mujoco/docs/contact-models.html"><span class="std std-doc">接触模型</span></a> · <a class="reference internal" href="learn/mujoco/docs/versions.html"><span class="std std-doc">版本与证据</span></a></p></li>
+<li><p><strong>其他引擎：</strong> <a class="reference internal" href="learn/superdex/docs/curriculum.html"><span class="std std-doc">SuperDex</span></a> · <a class="reference internal" href="learn/genesis/docs/curriculum.html"><span class="std std-doc">Genesis</span></a> · <a class="reference internal" href="learn/newton/docs/curriculum.html"><span class="std std-doc">Newton Physics</span></a> · <a class="reference internal" href="learn/physx/docs/curriculum.html"><span class="std std-doc">PhysX</span></a> · <a class="reference internal" href="learn/drake/docs/curriculum.html"><span class="std std-doc">Drake</span></a> · <a class="reference internal" href="chaos-learning/index.html"><span class="std std-doc">Chaos Physics</span></a> · <a class="reference internal" href="bullet-learning/index.html"><span class="std std-doc">Bullet Physics</span></a></p></li>
+</ul>
+<p>本站保留 Sim Learning 与独立课程仓库的原文和许可。Chaos 与 Bullet 提供 DexLab 编写的双语练习，可用同一方块落地场景学习两种原生工作流。</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+      <div class="completion" data-enhanced hidden>
+        <button type="button" id="mark-read" aria-pressed="false">标记为已读</button>
+        <p id="save-status" role="status">进度仅保存在此浏览器，可随时取消。</p>
+      </div>
+      <nav class="lesson-pagination" aria-label="前后课程">
+      
+      <a class="next" href="mujoco-learning/step.html"><small>下一课</small>一步仿真，几种时间 <span aria-hidden="true">→</span></a>
+      </nav>
+      <footer class="lesson-footer"><a href="https://rl-robotics.github.io/#/learn/intro">交互组织参考：RL × Robotics</a><p>深入课程保留原始版本与证据边界；本路线的 4.0 更新另列来源。</p></footer>
+    </main>
+    <aside class="section-rail" aria-label="本课内容"><ul>
+<li><a class="reference internal" href="#">从 MuJoCo 读懂仿真</a><ul>
+<li><a class="reference internal" href="#id1">先建立一条完整的链</a></li>
+<li><a class="reference internal" href="#solver-fundamentals">求解器与仿真基础</a></li>
+<li><a class="reference internal" href="#id3">把学习连接到系统优化</a></li>
+<li><a class="reference internal" href="#mujoco-4">MuJoCo 4 从哪里看</a></li>
+<li><a class="reference internal" href="#all-courses">全部课程</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

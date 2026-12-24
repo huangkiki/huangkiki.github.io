@@ -1,0 +1,642 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projective Dynamics for soft materials: survey and controlled experiments · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'pd-soft-materials';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="pd-soft-materials">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/pd-soft-materials.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">Last updated <time datetime="2026-12-04">2026-12-04</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="projective-dynamics-for-soft-materials-survey-and-controlled-experiments">
+<h1>Projective Dynamics for soft materials: survey and controlled experiments<a class="headerlink" href="#projective-dynamics-for-soft-materials-survey-and-controlled-experiments" title="Link to this heading">#</a></h1>
+<p><strong>TL;DR: Projective Dynamics (PD) turns implicit Euler elastodynamics into alternating local projections and a pre-factorized constant linear solve, achieving 20×–43× CPU speedups over exact Newton-Raphson on soft homogeneous meshes. Across five matched-mesh DexLab experiments, standard PD stays accurate on very soft bending (<span class="math notranslate nohighlight">\(0.71\%\)</span> error at <span class="math notranslate nohighlight">\(E=5\text{ kPa}, K=5\)</span>), diverges constitutively by <span class="math notranslate nohighlight">\(8.13\%\)</span> from Stable Neo-Hookean at <span class="math notranslate nohighlight">\(50\%\)</span> uniaxial strain, and degrades sharply under high stiffness (<span class="math notranslate nohighlight">\(176\%\)</span> tip error at <span class="math notranslate nohighlight">\(E=500\text{ kPa}, K=10\)</span>) or <span class="math notranslate nohighlight">\(1000\times\)</span> soft-rigid contrast (<span class="math notranslate nohighlight">\(3.98\text{ mm}\)</span> error). Reusing the exact same pre-factorized PD matrix inside L-BFGS (<code class="docutils literal notranslate"><span class="pre">PD-LBFGS</span></code>), Signorini-Coulomb Delassus contact splitting, and DiffPD preconditioned CG removes most of those failure modes without rebuilding the global factorization.</strong></p>
+<p>Sources were checked on <strong>2026-12-04</strong>. The literature synthesis covers Projective Dynamics and peer soft-material solvers from 2013 through 2026; the experimental findings come from DexLab’s reproducible 2D plane-strain P1 finite-element benchmark suite (<code class="docutils literal notranslate"><span class="pre">demos/pd-soft-materials/</span></code>), not a GPU production engine ranking or real-silicone hardware calibration.</p>
+<section id="why-projective-dynamics-matters-for-soft-material-manipulation">
+<h2>Why Projective Dynamics matters for soft-material manipulation<a class="headerlink" href="#why-projective-dynamics-matters-for-soft-material-manipulation" title="Link to this heading">#</a></h2>
+<p>Dexterous manipulation of elastomers, silicone fingertips, hydrogels, soft food and garments places competing demands on an implicit solver: large timesteps (<span class="math notranslate nohighlight">\(5\text{--}10\text{ ms}\)</span>) without explicit CFL blow-up, large nonlinear finite strain (<span class="math notranslate nohighlight">\(30\%\text{--}50\%\)</span>), near-incompressibility (<span class="math notranslate nohighlight">\(\nu \to 0.49\)</span>), multi-material soft-rigid interfaces (<span class="math notranslate nohighlight">\(100\times\text{--}1000\times\)</span> stiffness contrast), unilateral dry frictional contact, and gradients for Real2Sim material identification.</p>
+<p>Full implicit Euler Newton-Raphson solves those equations accurately, but re-assembles and re-factorizes a state-dependent Hessian at every nonlinear iteration. Local Gauss-Seidel solvers such as XPBD and VBD eliminate global matrix solves and parallelize well on GPUs, yet propagate low-frequency bending waves slowly across slender or stiff structures. <strong>Projective Dynamics (PD)</strong> occupies the middle ground: it keeps a <strong>global coupled solve</strong> for fast low-frequency propagation while freezing the global system matrix so that a single sparse Cholesky/LU factorization (or fixed PCG structure) is amortized across every iteration and every timestep.</p>
+</section>
+<section id="mathematical-foundation-and-constitutive-boundary">
+<h2>Mathematical foundation and constitutive boundary<a class="headerlink" href="#mathematical-foundation-and-constitutive-boundary" title="Link to this heading">#</a></h2>
+<section id="variational-implicit-euler-and-local-global-splitting">
+<h3>1. Variational implicit Euler and local-global splitting<a class="headerlink" href="#variational-implicit-euler-and-local-global-splitting" title="Link to this heading">#</a></h3>
+<p>For nodal positions <span class="math notranslate nohighlight">\(\mathbf{x} \in \mathbb{R}^{dN}\)</span>, lumped mass matrix <span class="math notranslate nohighlight">\(\mathbf{M}\)</span>, timestep <span class="math notranslate nohighlight">\(h\)</span>, external forces <span class="math notranslate nohighlight">\(\mathbf{f}_{\text{ext}}\)</span>, and inertial prediction <span class="math notranslate nohighlight">\(\mathbf{y} = \mathbf{x}_n + h \mathbf{v}_n + h^2 \mathbf{M}^{-1}\mathbf{f}_{\text{ext}}\)</span>, backward Euler is equivalent to minimizing:</p>
+<div class="math notranslate nohighlight">
+\[
+g(\mathbf{x}) = \frac{1}{2h^2} \|\mathbf{x} - \mathbf{y}\|_{\mathbf{M}}^2 + \sum_i W_i(\mathbf{x}).
+\]</div>
+<p>Bouaziz et al. (2014) restrict each elastic potential to a weighted squared distance from a linear mapping <span class="math notranslate nohighlight">\(\mathbf{A}_i \mathbf{x}\)</span> to a constraint manifold <span class="math notranslate nohighlight">\(\mathcal{M}_i\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+W_i(\mathbf{x}) = \min_{\mathbf{p}_i \in \mathcal{M}_i} \frac{w_i}{2} \|\mathbf{A}_i \mathbf{x} - \mathbf{B}_i \mathbf{p}_i\|_F^2.
+\]</div>
+<p>Alternating minimization over auxiliary variables <span class="math notranslate nohighlight">\(\{\mathbf{p}_i\}\)</span> and positions <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> splits each iteration into:</p>
+<ol class="arabic simple">
+<li><p><strong>Local step (embarrassingly parallel per element):</strong>
+$<span class="math notranslate nohighlight">\(\mathbf{p}_i^{(k)} = \arg\min_{\mathbf{p}_i \in \mathcal{M}_i} \|\mathbf{A}_i \mathbf{x}^{(k)} - \mathbf{B}_i \mathbf{p}_i\|_F^2.\)</span>$</p></li>
+<li><p><strong>Global step (constant SPD linear system):</strong>
+$<span class="math notranslate nohighlight">\(\underbrace{\left(\frac{\mathbf{M}}{h^2} + \sum_i w_i \mathbf{A}_i^T \mathbf{A}_i\right)}_{\mathbf{A}_{\text{PD}}\;\text{(constant, pre-factorized once)}} \mathbf{x}^{(k+1)} = \frac{\mathbf{M}}{h^2}\mathbf{y} + \sum_i w_i \mathbf{A}_i^T \mathbf{B}_i \mathbf{p}_i^{(k)}.\)</span>$</p></li>
+</ol>
+<p>Because the discrete deformation gradient <span class="math notranslate nohighlight">\(\mathbf{F}_e(\mathbf{x}) = \mathbf{D}_{s,e}\mathbf{D}_{m,e}^{-1}\)</span> uses the same linear gradient operator <span class="math notranslate nohighlight">\(\mathbf{G}_e\)</span> on every spatial axis, <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}\)</span> decouples into an <span class="math notranslate nohighlight">\(N \times N\)</span> scalar system solved identically along each coordinate axis.</p>
+</section>
+<section id="small-strain-calibration-vs-finite-strain-hyperelasticity">
+<h3>2. Small-strain calibration vs finite-strain hyperelasticity<a class="headerlink" href="#small-strain-calibration-vs-finite-strain-hyperelasticity" title="Link to this heading">#</a></h3>
+<p>For isotropic linear elasticity with Lamé parameters <span class="math notranslate nohighlight">\(\mu_L = \frac{E}{2(1+\nu)}\)</span> and <span class="math notranslate nohighlight">\(\lambda_L = \frac{E\nu}{(1+\nu)(1-2\nu)}\)</span>, standard PD combines a rotation projection <span class="math notranslate nohighlight">\(\mathbf{R}_e \in SO(d)\)</span> (signed SVD so inverted elements recover smoothly) with a volume/area-preserving projection <span class="math notranslate nohighlight">\(\mathbf{P}_{\text{vol},e} \in \{\mathbf{P} : \det \mathbf{P} = 1\}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\Psi_{\text{PD}}(\mathbf{F}) = \frac{w_{\text{rot}}}{2} \|\mathbf{F} - \mathbf{R}\|_F^2 + \frac{w_{\text{vol}}}{2} \|\mathbf{F} - \mathbf{P}_{\det=1}\|_F^2.
+\]</div>
+<p>In <span class="math notranslate nohighlight">\(d\)</span> dimensions, the linearized squared distance from a small strain <span class="math notranslate nohighlight">\(\boldsymbol{\varepsilon}\)</span> to the zero-trace hyperplane <span class="math notranslate nohighlight">\(\operatorname{tr}(\boldsymbol{\varepsilon}) = 0\)</span> is <span class="math notranslate nohighlight">\(\frac{1}{d}(\operatorname{tr}\boldsymbol{\varepsilon})^2\)</span>. Exact small-strain equivalence to <span class="math notranslate nohighlight">\(\mu_L \|\boldsymbol{\varepsilon}\|_F^2 + \frac{\lambda_L}{2}(\operatorname{tr}\boldsymbol{\varepsilon})^2\)</span> therefore requires:</p>
+<div class="math notranslate nohighlight">
+\[
+w_{\text{rot}} = 2\mu_L, \qquad w_{\text{vol}} = d\,\lambda_L \quad (2\lambda_L \text{ in 2D},\; 3\lambda_L \text{ in 3D}).
+\]</div>
+<p>However, at finite strain (<span class="math notranslate nohighlight">\(30\%\text{--}50\%\)</span>), <span class="math notranslate nohighlight">\(\Psi_{\text{PD}}\)</span> does <strong>not</strong> equal a true hyperelastic elastomer energy such as Stable Neo-Hookean (Smith et al., 2018), which uses <span class="math notranslate nohighlight">\(\mu_N = \mu_L\)</span> and <span class="math notranslate nohighlight">\(\lambda_N = \lambda_L + \mu_L\)</span> so that <span class="math notranslate nohighlight">\(\Psi_{\text{SNH}}(\mathbf{I}) = 0\)</span>, <span class="math notranslate nohighlight">\(\mathbf{P}(\mathbf{I}) = \mathbf{0}\)</span>, and small-strain tangent stiffness matches <span class="math notranslate nohighlight">\((\mu_L, \lambda_L)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\Psi_{\text{SNH}}(\mathbf{F}) = \frac{\mu_N}{2}\big(\|\mathbf{F}\|_F^2 - d\big) - \mu_N(J - 1) + \frac{\lambda_N}{2}(J - 1)^2, \qquad J = \det \mathbf{F}.
+\]</div>
+<p>Moreover, as <span class="math notranslate nohighlight">\(\nu \to 0.5\)</span>, <span class="math notranslate nohighlight">\(w_{\text{vol}} = d\lambda_L \gg w_{\text{rot}}\)</span> inflates the constant PD surrogate matrix <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}\)</span> isotropically in all directions—even along pure shear modes—slowing local-global convergence.</p>
+</section>
+</section>
+<section id="literature-landscape-20132026">
+<h2>Literature landscape (2013–2026)<a class="headerlink" href="#literature-landscape-20132026" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Work</p></th>
+<th class="head"><p>Venue / ID</p></th>
+<th class="head"><p>Core mechanism</p></th>
+<th class="head"><p>What it solves</p></th>
+<th class="head"><p>Remaining boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Liu et al. (2013)</strong></p></td>
+<td><p>SIGGRAPH Asia 2013</p></td>
+<td><p>Local-global splitting for mass-spring networks</p></td>
+<td><p>Pre-factorized implicit springs</p></td>
+<td><p>Limited to Hookean spring energies</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Bouaziz et al. (2014)</strong></p></td>
+<td><p>SIGGRAPH 2014 (TOG)</p></td>
+<td><p>Projective Dynamics (general quadratic manifold constraints)</p></td>
+<td><p>Unifies PBD-style constraints with implicit FEM + constant Cholesky</p></td>
+<td><p>Restricted energy family; first-order convergence slows at high stiffness; dynamic contact breaks constant matrix</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Wang (2015)</strong></p></td>
+<td><p>SIGGRAPH 2015 (TOG)</p></td>
+<td><p>Chebyshev semi-iterative acceleration for PD &amp; PBD</p></td>
+<td><p>Accelerates linear convergence rate without changing <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}\)</span></p></td>
+<td><p>Requires spectral radius estimate <span class="math notranslate nohighlight">\(\rho\)</span> and energy safeguard for nonlinear steps</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Overby et al. (2017)</strong></p></td>
+<td><p>IEEE TVCG 2017</p></td>
+<td><p><strong>ADMM <span class="math notranslate nohighlight">\(\supseteq\)</span> Projective Dynamics</strong></p></td>
+<td><p>Generalizes PD to arbitrary nonlinear hyperelasticity (Neo-Hookean, StVK) &amp; dynamic constraints via dual variables and proximal local solves</p></td>
+<td><p>Convergence rate depends on ADMM penalty weights <span class="math notranslate nohighlight">\(w_e\)</span>; still first-order under extreme stiffness contrast</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Liu et al. (2017)</strong></p></td>
+<td><p>ACM TOG 2017</p></td>
+<td><p><strong>Quasi-Newton PD (<code class="docutils literal notranslate"><span class="pre">PD-LBFGS</span></code>)</strong></p></td>
+<td><p>Uses <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> as the L-BFGS initial inverse Hessian <span class="math notranslate nohighlight">\(H_0\)</span> on general hyperelastic energies</p></td>
+<td><p>Needs line search; L-BFGS history memory and curved-contact non-smoothness</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Peng et al. (2018)</strong></p></td>
+<td><p>SIGGRAPH 2018 (TOG)</p></td>
+<td><p>Anderson Acceleration for geometry &amp; physics</p></td>
+<td><p>Accelerates fixed-point PD iterations using <span class="math notranslate nohighlight">\(m\)</span>-step secant history</p></td>
+<td><p>Can overshoot on stiff nonlinear contact without safeguarding</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Ly et al. (2020)</strong></p></td>
+<td><p>SIGGRAPH 2020 (TOG)</p></td>
+<td><p><strong>PD with Dry Frictional Contact</strong></p></td>
+<td><p>Embeds exact Signorini-Coulomb dry friction into PD by splitting contact impulses locally while preserving the constant global matrix</p></td>
+<td><p>Iterative coupling between elastic compliance and active contact set</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Du et al. (2021)</strong></p></td>
+<td><p>ACM TOG 2021 (<code class="docutils literal notranslate"><span class="pre">arXiv:2101.05917</span></code>)</p></td>
+<td><p><strong>DiffPD</strong></p></td>
+<td><p>Differentiable soft-body PD reusing the forward Cholesky factor as PCG preconditioner in implicit adjoint backpropagation (4×–19× faster than Newton-based diff-sim)</p></td>
+<td><p>Adjoint memory scales with rollout length; contact-mode discontinuities</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Lan et al. (2022)</strong></p></td>
+<td><p>SIGGRAPH 2022 (TOG)</p></td>
+<td><p><strong>Penetration-Free GPU PD</strong></p></td>
+<td><p>Combines PD with IPC log-barrier contact, A-Jacobi GPU global solve and fast CCD</p></td>
+<td><p>Barrier stiffness introduces strong nonlinearity requiring tuned GPU inner iterations</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Chen et al. (2024)</strong> / <strong>Giles et al. (2025)</strong></p></td>
+<td><p>SIGGRAPH 2024 (<code class="docutils literal notranslate"><span class="pre">arXiv:2403.06321</span></code>) / SIGGRAPH 2025</p></td>
+<td><p><strong>VBD &amp; AVBD</strong></p></td>
+<td><p>Matrix-free colored vertex-block Gauss-Seidel; AVBD adds augmented Lagrangian for high stiffness ratios and contact</p></td>
+<td><p>Vanilla VBD propagates global bending slowly on slender stiff beams; AVBD addresses hard constraints/contrast</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Newton Physics <code class="docutils literal notranslate"><span class="pre">Style3D</span></code></strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">newton-physics/newton</span></code></p></td>
+<td><p>GPU Projective Dynamics cloth solver (fixed PD matrix + PCG)</p></td>
+<td><p>Real-time garment/cloth simulation on NVIDIA Warp</p></td>
+<td><p>Specialized for cloth meshes; separate from volumetric hyperelastic tet solvers</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Lai et al. (2026)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">arXiv:2605.14526</span></code> (<strong>DiffPhD</strong>)</p></td>
+<td><p>Stiffness-aware projective weights + trust-region eigenvalue filtering + single sparse Cholesky reused for forward, contact, Rayleigh damping &amp; backward</p></td>
+<td><p>Targets <span class="math notranslate nohighlight">\(100\times\)</span> heterogeneous stiffness contrasts in contact-rich differentiable soft robotics on GPU</p></td>
+<td><p>Recent preprint; independent DexLab GPU reproduction not yet run</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="controlled-dexlab-experiments">
+<span id="pd-experiments"></span><h2>Controlled DexLab experiments<a class="headerlink" href="#controlled-dexlab-experiments" title="Link to this heading">#</a></h2>
+<p>All five experiments share a single deterministic Python + SciPy sparse implementation (<code class="docutils literal notranslate"><span class="pre">demos/pd-soft-materials/src/</span></code>), with full structured records in <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/pd-soft-materials/evidence/pd_soft_materials_results.json"><code class="docutils literal notranslate"><span class="pre">demos/pd-soft-materials/evidence/pd_soft_materials_results.json</span></code></a> (Python 3.12.12, NumPy 2.5.2, SciPy 1.18.1, CPU FP64) and regression verification in <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/tests/test_pd_soft_materials.py"><code class="docutils literal notranslate"><span class="pre">tests/test_pd_soft_materials.py</span></code></a>.</p>
+<section id="experiment-1-cantilever-bending-stiffness-scaling-and-iteration-truncation">
+<h3>Experiment 1: Cantilever bending, stiffness scaling and iteration truncation<a class="headerlink" href="#experiment-1-cantilever-bending-stiffness-scaling-and-iteration-truncation" title="Link to this heading">#</a></h3>
+<p><strong>Question:</strong> How fast do PD variants converge relative to VBD and exact Newton-Raphson as soft-material stiffness increases <span class="math notranslate nohighlight">\(100\times\)</span> (<span class="math notranslate nohighlight">\(E \in [5, 500]\text{ kPa}\)</span>, <span class="math notranslate nohighlight">\(\nu = 0.35\)</span>, <span class="math notranslate nohighlight">\(L = 0.20\text{ m}\)</span>, <span class="math notranslate nohighlight">\(H = 0.04\text{ m}\)</span>, <span class="math notranslate nohighlight">\(16\times 4\)</span> grid / 128 triangles, <span class="math notranslate nohighlight">\(h = 10\text{ ms}\)</span>)?</p>
+<img alt="Single-step residual convergence at 100 kPa and 25-step cantilever tip deflection error across Young's modulus from 5 to 500 kPa" src="_images/exp1_cantilever_convergence.png" />
+<img alt="Side-by-side 2x2 diagnostic replay of the 20 kPa soft cantilever beam comparing Standard PD K=5, Chebyshev-PD K=10, PD-LBFGS K=10, and Exact Newton SNH" src="_images/cantilever_comparison.gif" />
+<p><em>Diagnostic 2×2 replay at <span class="math notranslate nohighlight">\(E = 20\text{ kPa}, \nu = 0.35, h = 10\text{ ms}\)</span> (35 steps = 350 ms). Faint outline shows the Exact Newton Stable Neo-Hookean reference.</em></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><span class="math notranslate nohighlight">\(E\)</span> [kPa]</p></th>
+<th class="head text-right"><p>Newton SNH ref [mm] (ms/step)</p></th>
+<th class="head text-right"><p>PD <span class="math notranslate nohighlight">\(K=5\)</span> err / ms</p></th>
+<th class="head text-right"><p>PD <span class="math notranslate nohighlight">\(K=10\)</span> err / ms</p></th>
+<th class="head text-right"><p>Chebyshev-PD <span class="math notranslate nohighlight">\(K=10\)</span> err / ms</p></th>
+<th class="head text-right"><p>PD-LBFGS <span class="math notranslate nohighlight">\(K=10\)</span> err / ms</p></th>
+<th class="head text-right"><p>VBD <span class="math notranslate nohighlight">\(K=20\)</span> err / ms</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><strong>5</strong></p></td>
+<td class="text-right"><p>−304.61 (58.72 ms)</p></td>
+<td class="text-right"><p>0.709% / 2.41 ms</p></td>
+<td class="text-right"><p>0.147% / 4.41 ms</p></td>
+<td class="text-right"><p>0.007% / 11.58 ms</p></td>
+<td class="text-right"><p><strong>0.012% / 2.49 ms</strong></p></td>
+<td class="text-right"><p>2.270% / 24.54 ms</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>20</strong></p></td>
+<td class="text-right"><p>−213.49 (74.89 ms)</p></td>
+<td class="text-right"><p>1.136% / 2.41 ms</p></td>
+<td class="text-right"><p>0.607% / 4.41 ms</p></td>
+<td class="text-right"><p>0.064% / 11.57 ms</p></td>
+<td class="text-right"><p><strong>0.065% / 2.44 ms</strong></p></td>
+<td class="text-right"><p>15.780% / 24.47 ms</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>100</strong></p></td>
+<td class="text-right"><p>−158.53 (90.08 ms)</p></td>
+<td class="text-right"><p>17.132% / 2.42 ms</p></td>
+<td class="text-right"><p>5.704% / 4.43 ms</p></td>
+<td class="text-right"><p>0.693% / 11.66 ms</p></td>
+<td class="text-right"><p><strong>0.051% / 2.44 ms</strong></p></td>
+<td class="text-right"><p>43.347% / 24.56 ms</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>500</strong></p></td>
+<td class="text-right"><p>−13.24 (105.00 ms)</p></td>
+<td class="text-right"><p>169.271% / 2.44 ms</p></td>
+<td class="text-right"><p>175.860% / 4.44 ms</p></td>
+<td class="text-right"><p>96.363% / 11.68 ms</p></td>
+<td class="text-right"><p><strong>2.953% / 2.45 ms</strong></p></td>
+<td class="text-right"><p>1587.821% / 24.56 ms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Finding &amp; attribution:</strong></p>
+<ul class="simple">
+<li><p>On very soft elastomers (<span class="math notranslate nohighlight">\(5\text{--}20\text{ kPa}\)</span>), standard PD (<span class="math notranslate nohighlight">\(K=5\text{--}10\)</span>) is <strong>24×–31× faster</strong> than exact Newton with <span class="math notranslate nohighlight">\(\le 1.14\%\)</span> deflection error.</p></li>
+<li><p>Above <span class="math notranslate nohighlight">\(100\text{ kPa}\)</span>, first-order local-global PD suffers severe <strong>iteration-truncation lag</strong> (<span class="math notranslate nohighlight">\(17.1\%\)</span> at <span class="math notranslate nohighlight">\(100\text{ kPa}, K=5\)</span>; <span class="math notranslate nohighlight">\(175.9\%\)</span> at <span class="math notranslate nohighlight">\(500\text{ kPa}, K=10\)</span>). Purely local Gauss-Seidel VBD (<span class="math notranslate nohighlight">\(K=20\)</span>) degrades far worse (<span class="math notranslate nohighlight">\(1587.8\%\)</span> at <span class="math notranslate nohighlight">\(500\text{ kPa}\)</span>) because vertex-by-vertex updates transmit bending stiffness across a 16-segment cantilever at <span class="math notranslate nohighlight">\(O(1/L^2)\)</span> per iteration.</p></li>
+<li><p><strong>PD-LBFGS (<span class="math notranslate nohighlight">\(K=10\)</span>)</strong> reuses the exact same pre-factorized PD matrix and maintains <strong><span class="math notranslate nohighlight">\(0.051\%\)</span> error at <span class="math notranslate nohighlight">\(100\text{ kPa}\)</span></strong> and <strong><span class="math notranslate nohighlight">\(2.95\%\)</span> error at <span class="math notranslate nohighlight">\(500\text{ kPa}\)</span></strong> in <strong><code class="docutils literal notranslate"><span class="pre">2.45</span> <span class="pre">ms/step</span></code> (43× faster than exact Newton)</strong>. At <span class="math notranslate nohighlight">\(E = 100\text{ kPa}\)</span> (80 single-step iterations), residuals reach <code class="docutils literal notranslate"><span class="pre">9.02e-4</span> <span class="pre">N</span></code> (PD), <code class="docutils literal notranslate"><span class="pre">5.09e-4</span> <span class="pre">N</span></code> (ADMM-PD), <code class="docutils literal notranslate"><span class="pre">1.77e-5</span> <span class="pre">N</span></code> (Chebyshev-PD), <strong><code class="docutils literal notranslate"><span class="pre">6.69e-8</span> <span class="pre">N</span></code> (PD-LBFGS)</strong>, vs <code class="docutils literal notranslate"><span class="pre">3.81e-2</span> <span class="pre">N</span></code> (VBD).</p></li>
+</ul>
+</section>
+<section id="experiment-2-large-strain-hyperelastic-fidelity-and-near-incompressibility-nu-to-0-49">
+<h3>Experiment 2: Large-strain hyperelastic fidelity and near-incompressibility (<span class="math notranslate nohighlight">\(\nu \to 0.49\)</span>)<a class="headerlink" href="#experiment-2-large-strain-hyperelastic-fidelity-and-near-incompressibility-nu-to-0-49" title="Link to this heading">#</a></h3>
+<p><strong>Question:</strong> Under <span class="math notranslate nohighlight">\(5\%\text{--}50\%\)</span> uniaxial tension of a soft silicone square (<span class="math notranslate nohighlight">\(E = 20\text{ kPa}\)</span>, <span class="math notranslate nohighlight">\(\nu = 0.45\)</span>, <span class="math notranslate nohighlight">\(6\times 6\)</span> quads) and increasing Poisson’s ratio <span class="math notranslate nohighlight">\(\nu \in [0.30, 0.49]\)</span> (<span class="math notranslate nohighlight">\(\lambda/\mu \in [1.5, 49.0]\)</span>), how much error comes from <strong>constitutive mismatch</strong> versus <strong>solver truncation</strong>?</p>
+<p>For 2D plane-strain Stable Neo-Hookean uniaxial stretch <span class="math notranslate nohighlight">\(s_1\)</span> with zero lateral traction (<span class="math notranslate nohighlight">\(P_{22} = 0\)</span>), the closed-form analytical solution is:</p>
+<div class="math notranslate nohighlight">
+\[
+s_2^*(s_1) = \frac{(\lambda_N + \mu_N)s_1}{\mu_N + \lambda_N s_1^2}, \qquad P_{11}^*(s_1) = \mu_N s_1 + \big(\lambda_N(s_1 s_2^* - 1) - \mu_N\big) s_2^*.
+\]</div>
+<img alt="Uniaxial stress-strain curve up to 50% strain vs analytical Stable Neo-Hookean and residual slowdown across Poisson's ratio up to 0.49" src="_images/exp2_hyperelastic_incompressibility.png" />
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Uniaxial strain <span class="math notranslate nohighlight">\((s_1 - 1)\)</span></p></th>
+<th class="head text-right"><p>Analytical SNH <span class="math notranslate nohighlight">\(P_{11}\)</span> [Pa]</p></th>
+<th class="head text-right"><p>Newton / PD-LBFGS / ADMM-PD <span class="math notranslate nohighlight">\(P_{11}\)</span> (err)</p></th>
+<th class="head text-right"><p>Converged Standard PD <span class="math notranslate nohighlight">\(P_{11}\)</span> (err vs SNH)</p></th>
+<th class="head text-right"><p>Analytical <span class="math notranslate nohighlight">\(s_2^*\)</span> vs Standard PD <span class="math notranslate nohighlight">\(s_2\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><strong>5%</strong></p></td>
+<td class="text-right"><p>1,181.9</p></td>
+<td class="text-right"><p>1,181.9 (<strong>0.00%</strong>)</p></td>
+<td class="text-right"><p>1,188.5 (+0.56%)</p></td>
+<td class="text-right"><p>0.9605 vs 0.9604</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>15%</strong></p></td>
+<td class="text-right"><p>3,188.5</p></td>
+<td class="text-right"><p>3,188.6 (<strong>0.00%</strong>)</p></td>
+<td class="text-right"><p>3,244.9 (+1.77%)</p></td>
+<td class="text-right"><p>0.8893 vs 0.8891</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>30%</strong></p></td>
+<td class="text-right"><p>5,579.8</p></td>
+<td class="text-right"><p>5,579.9 (<strong>0.00%</strong>)</p></td>
+<td class="text-right"><p>5,808.4 (+4.10%)</p></td>
+<td class="text-right"><p>0.7989 vs 0.7996</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>50%</strong></p></td>
+<td class="text-right"><p>8,078.2</p></td>
+<td class="text-right"><p>8,078.4 (<strong>0.00%</strong>)</p></td>
+<td class="text-right"><p>8,735.2 (<strong>+8.13%</strong>)</p></td>
+<td class="text-right"><p>0.7021 vs 0.7060</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Finding &amp; attribution:</strong></p>
+<ul class="simple">
+<li><p>Even when <strong>fully converged</strong> (<span class="math notranslate nohighlight">\(K=600\)</span>), calibrated corotational + area-preserving PD stiffens systematically relative to Stable Neo-Hookean as strain grows: <strong><span class="math notranslate nohighlight">\(+0.56\%\)</span> at 5% → <span class="math notranslate nohighlight">\(+4.10\%\)</span> at 30% → <span class="math notranslate nohighlight">\(+8.13\%\)</span> at 50% strain</strong>. Replacing the local/global energy with <strong>ADMM-PD</strong> or <strong>PD-LBFGS</strong> on Stable Neo-Hookean eliminates that constitutive bias completely (<strong>0.00% error</strong> against the closed-form solution).</p></li>
+<li><p>Across the near-incompressibility sweep (<span class="math notranslate nohighlight">\(\nu = 0.30 \to 0.49\)</span>, <span class="math notranslate nohighlight">\(\lambda/\mu = 1.5 \to 49.0\)</span> at <span class="math notranslate nohighlight">\(30\%\)</span> stretch, <span class="math notranslate nohighlight">\(K=30\)</span>), global-matrix PD solvers keep residuals between <strong><code class="docutils literal notranslate"><span class="pre">3.03e-10</span> <span class="pre">N</span></code> (PD-LBFGS)</strong> and <strong><code class="docutils literal notranslate"><span class="pre">2.12e-7</span> <span class="pre">N</span></code> (Standard PD)</strong>, whereas local vertex-block <strong>VBD</strong> degrades to <strong><code class="docutils literal notranslate"><span class="pre">7.04e-3</span> <span class="pre">N</span></code></strong> (<span class="math notranslate nohighlight">\(3.3\times 10^4\times\)</span> larger residual). Notice also why homogeneous uniaxial tension converges much faster for PD than cantilever bending: pure affine stretching excites no slow global rotational/bending modes.</p></li>
+</ul>
+</section>
+<section id="experiment-3-heterogeneous-soft-rigid-composite-contrast-1-times-to-1000-times">
+<h3>Experiment 3: Heterogeneous soft-rigid composite contrast (<span class="math notranslate nohighlight">\(1\times \to 1000\times\)</span>)<a class="headerlink" href="#experiment-3-heterogeneous-soft-rigid-composite-contrast-1-times-to-1000-times" title="Link to this heading">#</a></h3>
+<p><strong>Question:</strong> On a layered soft-fingertip analogue (bottom pad <span class="math notranslate nohighlight">\(E_{\text{soft}} = 5\text{ kPa}\)</span>, top backing <span class="math notranslate nohighlight">\(E_{\text{stiff}} = r \cdot E_{\text{soft}}\)</span> with <span class="math notranslate nohighlight">\(r \in \{1, 10, 100, 1000\}\)</span>, fixed budget <span class="math notranslate nohighlight">\(K = 40\)</span>), how severely does stiffness contrast break each solver?</p>
+<img alt="Residual and max nodal position error after 40 iterations across 1x to 1000x heterogeneous stiffness contrast" src="_images/exp3_heterogeneous_contrast.png" />
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p>Contrast <span class="math notranslate nohighlight">\(E_{\text{stiff}}/E_{\text{soft}}\)</span></p></th>
+<th class="head text-right"><p>Standard PD err (res)</p></th>
+<th class="head text-right"><p>Chebyshev-PD err (res)</p></th>
+<th class="head text-right"><p>ADMM-PD err (res)</p></th>
+<th class="head text-right"><p>PD-LBFGS err (res)</p></th>
+<th class="head text-right"><p>VBD err (res)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><strong>1×</strong></p></td>
+<td class="text-right"><p>0.019 mm (<code class="docutils literal notranslate"><span class="pre">6.01e-4</span></code>)</p></td>
+<td class="text-right"><p><strong>0.000 mm</strong> (<code class="docutils literal notranslate"><span class="pre">1.55e-8</span></code>)</p></td>
+<td class="text-right"><p>0.008 mm (<code class="docutils literal notranslate"><span class="pre">2.92e-4</span></code>)</p></td>
+<td class="text-right"><p><strong>0.0000 mm</strong> (<code class="docutils literal notranslate"><span class="pre">1.17e-8</span></code>)</p></td>
+<td class="text-right"><p>0.009 mm (<code class="docutils literal notranslate"><span class="pre">4.83e-4</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>10×</strong></p></td>
+<td class="text-right"><p>0.849 mm (<code class="docutils literal notranslate"><span class="pre">4.17e-2</span></code>)</p></td>
+<td class="text-right"><p>0.045 mm (<code class="docutils literal notranslate"><span class="pre">2.00e-3</span></code>)</p></td>
+<td class="text-right"><p>0.569 mm (<code class="docutils literal notranslate"><span class="pre">2.88e-2</span></code>)</p></td>
+<td class="text-right"><p><strong>0.0000 mm</strong> (<code class="docutils literal notranslate"><span class="pre">3.79e-6</span></code>)</p></td>
+<td class="text-right"><p>0.589 mm (<code class="docutils literal notranslate"><span class="pre">2.69e-2</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><strong>100×</strong></p></td>
+<td class="text-right"><p>2.131 mm (<code class="docutils literal notranslate"><span class="pre">4.67e-1</span></code>)</p></td>
+<td class="text-right"><p>1.085 mm (<code class="docutils literal notranslate"><span class="pre">1.05e-1</span></code>)</p></td>
+<td class="text-right"><p>1.905 mm (<code class="docutils literal notranslate"><span class="pre">3.22e-1</span></code>)</p></td>
+<td class="text-right"><p><strong>0.0102 mm</strong> (<code class="docutils literal notranslate"><span class="pre">1.38e-2</span></code>)</p></td>
+<td class="text-right"><p>1.812 mm (<code class="docutils literal notranslate"><span class="pre">2.26e-1</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><strong>1000×</strong></p></td>
+<td class="text-right"><p>3.976 mm (<code class="docutils literal notranslate"><span class="pre">5.10e+0</span></code>)</p></td>
+<td class="text-right"><p>3.182 mm (<code class="docutils literal notranslate"><span class="pre">1.01e+0</span></code>)</p></td>
+<td class="text-right"><p>3.816 mm (<code class="docutils literal notranslate"><span class="pre">3.51e+0</span></code>)</p></td>
+<td class="text-right"><p><strong>0.5623 mm</strong> (<code class="docutils literal notranslate"><span class="pre">1.60e+0</span></code>)</p></td>
+<td class="text-right"><p>4.218 mm (<code class="docutils literal notranslate"><span class="pre">2.14e+0</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Finding &amp; attribution:</strong> Standard PD, ADMM-PD and VBD all degrade sharply as contrast rises from <span class="math notranslate nohighlight">\(1\times\)</span> to <span class="math notranslate nohighlight">\(1000\times\)</span> (Standard PD residual increases <strong>8,485×</strong>, position error reaches <code class="docutils literal notranslate"><span class="pre">3.98</span> <span class="pre">mm</span></code>; VBD reaches <code class="docutils literal notranslate"><span class="pre">4.22</span> <span class="pre">mm</span></code>). <strong>PD-LBFGS</strong> cuts position error by <strong>209× at <span class="math notranslate nohighlight">\(100\times\)</span> contrast</strong> (<code class="docutils literal notranslate"><span class="pre">0.0102</span> <span class="pre">mm</span></code> vs <code class="docutils literal notranslate"><span class="pre">2.131</span> <span class="pre">mm</span></code>) and <strong>7× at <span class="math notranslate nohighlight">\(1000\times\)</span></strong>, while at <span class="math notranslate nohighlight">\(1000\times\)</span> even PD-LBFGS still leaves <code class="docutils literal notranslate"><span class="pre">0.56</span> <span class="pre">mm</span></code> error within 40 iterations—directly motivating stiffness-aware weighting and augmented Lagrangian methods such as <strong>AVBD (2025)</strong> and <strong>DiffPhD (2026)</strong>.</p>
+</section>
+<section id="experiment-4-dry-frictional-contact-without-rebuilding-mathbf-a-text-pd-dexlab-negative-controls">
+<h3>Experiment 4: Dry frictional contact without rebuilding <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}\)</span> + DexLab negative controls<a class="headerlink" href="#experiment-4-dry-frictional-contact-without-rebuilding-mathbf-a-text-pd-dexlab-negative-controls" title="Link to this heading">#</a></h3>
+<p><strong>Question:</strong> Can PD handle dry Signorini-Coulomb frictional contact with <strong>zero global matrix rebuilds</strong>, and what happens to a naïve fixed-matrix penalty contact baseline?</p>
+<p>Scene: <span class="math notranslate nohighlight">\(80 \times 60\text{ mm}\)</span> soft elastomer block (<span class="math notranslate nohighlight">\(E = 20\text{ kPa}\)</span>, <span class="math notranslate nohighlight">\(\nu = 0.35\)</span>, mass <span class="math notranslate nohighlight">\(0.1056\text{ kg}\)</span>, weight <span class="math notranslate nohighlight">\(W = 1.0359\text{ N}\)</span>, <span class="math notranslate nohighlight">\(h = 5\text{ ms}\)</span>, 40 steps = <span class="math notranslate nohighlight">\(200\text{ ms}\)</span>) resting on <span class="math notranslate nohighlight">\(y = 0\)</span>.</p>
+<img alt="Horizontal block displacement across stick, slip and frictionless control, plus log-scale peak floor penetration with zero global matrix rebuilds" src="_images/exp4_frictional_contact.png" />
+<p>| Condition | Peak penetration [mm] | Bottom slip [mm] | CoM <span class="math notranslate nohighlight">\(\Delta x\)</span> [mm] | Final <span class="math notranslate nohighlight">\(F_n\)</span> [N] | <span class="math notranslate nohighlight">\(|F_t|/F_n\)</span> | Max momentum res [N] | Verdict |
+| — | —: | —: | —: | —: | —: | —: | — |
+| <strong>SC-PD · Stick</strong> (<span class="math notranslate nohighlight">\(F=0.30W, \mu=0.5\)</span>) | <strong>0.00038</strong> | <strong>0.070</strong> | 0.889 (elastic shear) | 1.0370 | 0.3321 | <code class="docutils literal notranslate"><span class="pre">3.40e-4</span></code> | <strong>PASS</strong> (0 rebuilds) |
+| <strong>SC-PD · Slip</strong> (<span class="math notranslate nohighlight">\(F=0.80W, \mu=0.5\)</span>) | <strong>0.00074</strong> | 60.848 | 62.150 | 0.9939 | <strong>0.5000</strong> | <code class="docutils literal notranslate"><span class="pre">3.04e-4</span></code> | <strong>PASS</strong> (exact cone) |
+| <strong>Penalty-PD</strong> (<span class="math notranslate nohighlight">\(k_n=5\times 10^3\)</span>, Stick) | 0.16942 | 1.906 | 2.645 | 1.1972 | 0.2615 | <code class="docutils literal notranslate"><span class="pre">1.42e-1</span></code> | <strong>FAIL</strong> (446× penetration + creep) |
+| <strong>Penalty-PD</strong> (<span class="math notranslate nohighlight">\(k_n=4\times 10^4\)</span>, Stick) | 0.18946 | 6.215 | 6.899 | 4.9638 | 0.2563 | <code class="docutils literal notranslate"><span class="pre">1.89e+0</span></code> | <strong>FAIL</strong> (force overshoot 4.8×W) |
+| <strong>Neg. control · No floor</strong> | 0.00000 | 0.000 | 0.000 | 0.0000 | 0.0000 | <code class="docutils literal notranslate"><span class="pre">2.28e-13</span></code> | <strong>PASS</strong> (<span class="math notranslate nohighlight">\(\Delta y = -201.105\text{ mm}\)</span>, err <code class="docutils literal notranslate"><span class="pre">0.000</span> <span class="pre">mm</span></code>) |
+| <strong>Neg. control · Frictionless</strong> (<span class="math notranslate nohighlight">\(\mu=0\)</span>) | 0.00048 | 60.331 | 60.331 | 1.0352 | <strong>0.0000</strong> | <code class="docutils literal notranslate"><span class="pre">3.07e-4</span></code> | <strong>PASS</strong> (exact free slide, err <code class="docutils literal notranslate"><span class="pre">0.000</span> <span class="pre">mm</span></code>) |</p>
+<p><strong>Finding &amp; attribution:</strong></p>
+<ul class="simple">
+<li><p><strong>Delassus-scaled Signorini-Coulomb local cone projection (Ly et al., 2020 style)</strong> preserves the single pre-factorized <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}\)</span> with <strong>zero matrix rebuilds</strong>, achieves <strong>0.38–0.74 µm</strong> peak penetration, captures elastic shear before sliding (<code class="docutils literal notranslate"><span class="pre">0.889</span> <span class="pre">mm</span></code> CoM tilt with only <code class="docutils literal notranslate"><span class="pre">0.070</span> <span class="pre">mm</span></code> interface slip), hits the exact Coulomb cone <span class="math notranslate nohighlight">\(|F_t|/F_n = 0.5000\)</span> in slip, and passes both DexLab negative controls to <code class="docutils literal notranslate"><span class="pre">0.00000</span> <span class="pre">mm</span></code> error.</p></li>
+<li><p><strong>Fixed-matrix Penalty-PD fails both ways:</strong> soft penalty (<span class="math notranslate nohighlight">\(k_n = 5\times 10^3\)</span>) allows <code class="docutils literal notranslate"><span class="pre">0.169</span> <span class="pre">mm</span></code> penetration (446× larger) and <code class="docutils literal notranslate"><span class="pre">1.91</span> <span class="pre">mm</span></code> spurious creep; stiff penalty (<span class="math notranslate nohighlight">\(k_n = 4\times 10^4\)</span>) without rebuilding <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}\)</span> causes severe fixed-point oscillation (<code class="docutils literal notranslate"><span class="pre">4.96</span> <span class="pre">N</span></code> normal force = <span class="math notranslate nohighlight">\(4.8\times\)</span> block weight, <code class="docutils literal notranslate"><span class="pre">1.89</span> <span class="pre">N</span></code> momentum residual).</p></li>
+</ul>
+</section>
+<section id="experiment-5-differentiable-pd-diffpd-gradient-accuracy-and-inverse-real2sim-identification">
+<h3>Experiment 5: Differentiable PD (DiffPD) gradient accuracy and inverse Real2Sim identification<a class="headerlink" href="#experiment-5-differentiable-pd-diffpd-gradient-accuracy-and-inverse-real2sim-identification" title="Link to this heading">#</a></h3>
+<p><strong>Question:</strong> How accurate is implicit adjoint differentiation when reusing the forward pre-factorized <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> as a PCG preconditioner versus using <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> as a 1-shot surrogate Hessian, and can it identify an unknown Young’s modulus <span class="math notranslate nohighlight">\(E^* = 15.0\text{ kPa}\)</span> from a 15-step cantilever trajectory?</p>
+<img alt="Inverse Young's modulus recovery from 0.25x and 4.0x initial guesses and backward adjoint linear-solver cost vs gradient error" src="_images/exp5_diffpd_inverse.png" />
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Backward adjoint method (at <span class="math notranslate nohighlight">\(E = 8\text{ kPa}\)</span>)</p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(\partial \mathcal{L}/\partial E\)</span></p></th>
+<th class="head text-right"><p>Relative error vs central FD</p></th>
+<th class="head text-right"><p>Avg iters / step</p></th>
+<th class="head text-right"><p>Backward wall time [ms]</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Central finite difference (ref)</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">-4.154261e-06</span></code></p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DiffPD PCG (reuses forward <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span>)</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">-4.154261e-06</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">1.094e-08</span></code></strong></p></td>
+<td class="text-right"><p><strong>26.27</strong></p></td>
+<td class="text-right"><p><strong>207.3 ms</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Unpreconditioned CG</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">-4.154261e-06</span></code></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">1.099e-08</span></code></p></td>
+<td class="text-right"><p>59.20</p></td>
+<td class="text-right"><p>451.1 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>1-Shot PD surrogate (<span class="math notranslate nohighlight">\(\boldsymbol{\lambda}_t \approx \mathbf{A}_{\text{PD}}^{-1}\mathbf{g}_t\)</span>)</strong></p></td>
+<td class="text-right"><p><code class="docutils literal notranslate"><span class="pre">-1.104259e-06</span></code></p></td>
+<td class="text-right"><p><strong><code class="docutils literal notranslate"><span class="pre">7.342e-01</span></code> (73.4%)</strong></p></td>
+<td class="text-right"><p>1.00</p></td>
+<td class="text-right"><p>3.97 ms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Inverse identification results (<span class="math notranslate nohighlight">\(E^* = 15,000\text{ Pa}\)</span>):</strong></p>
+<ul class="simple">
+<li><p>Starting <span class="math notranslate nohighlight">\(4\times\)</span> too soft (<span class="math notranslate nohighlight">\(3,750\text{ Pa}\)</span>): converges to <strong><code class="docutils literal notranslate"><span class="pre">14,998.52</span> <span class="pre">Pa</span></code> (<code class="docutils literal notranslate"><span class="pre">0.0099%</span></code> error) in 5 iterations</strong>.</p></li>
+<li><p>Starting <span class="math notranslate nohighlight">\(4\times\)</span> too stiff (<span class="math notranslate nohighlight">\(60,000\text{ Pa}\)</span>): converges to <strong><code class="docutils literal notranslate"><span class="pre">14,999.99</span> <span class="pre">Pa</span></code> (<code class="docutils literal notranslate"><span class="pre">0.0001%</span></code> error) in 7 iterations</strong>.</p></li>
+</ul>
+<p><strong>Finding &amp; attribution:</strong> Reusing <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> as a <strong>PCG preconditioner</strong> preserves machine-accurate gradients (<code class="docutils literal notranslate"><span class="pre">1.09e-8</span></code> relative error) while cutting linear iterations by <strong>2.25×</strong> and backward wall time by <strong>2.18×</strong> over unpreconditioned CG. In contrast, treating <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> as a <strong>direct Hessian substitute</strong> (1-shot surrogate) introduces a <strong>73.4% gradient error</strong> under finite bending—a critical distinction for differentiable soft-body control and Real2Sim identification.</p>
+</section>
+</section>
+<section id="decision-guide-for-dexlab-and-evidence-boundaries">
+<h2>Decision guide for DexLab and evidence boundaries<a class="headerlink" href="#decision-guide-for-dexlab-and-evidence-boundaries" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scenario</p></th>
+<th class="head"><p>Recommended PD-family route</p></th>
+<th class="head"><p>Why</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Very soft homogeneous elastomers (<span class="math notranslate nohighlight">\(E \lesssim 20\text{ kPa}\)</span>), moderate strain (<span class="math notranslate nohighlight">\(&lt;15\%\)</span>)</p></td>
+<td><p><strong>Standard PD or Chebyshev-PD</strong></p></td>
+<td><p>24×–31× faster than Newton with <span class="math notranslate nohighlight">\(&lt;1\%\)</span> error</p></td>
+</tr>
+<tr class="row-odd"><td><p>Large finite strain (<span class="math notranslate nohighlight">\(30\%\text{--}50\%\)</span>) or calibrated rubber/silicone hyperelasticity</p></td>
+<td><p><strong>PD-LBFGS</strong> or <strong>ADMM-PD</strong> on Stable Neo-Hookean</p></td>
+<td><p>Eliminates <span class="math notranslate nohighlight">\(+8.1\%\)</span> constitutive error while keeping pre-factorized global solves</p></td>
+</tr>
+<tr class="row-even"><td><p>Stiff soft bodies (<span class="math notranslate nohighlight">\(E \ge 100\text{ kPa}\)</span>) or <span class="math notranslate nohighlight">\(10\times\text{--}100\times\)</span> soft-rigid composites</p></td>
+<td><p><strong>PD-LBFGS</strong> (or <strong>DiffPhD / AVBD</strong> above <span class="math notranslate nohighlight">\(1000\times\)</span>)</p></td>
+<td><p>Cuts <span class="math notranslate nohighlight">\(100\times\)</span> contrast error by &gt;200× vs Standard PD/VBD</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact-rich grasping/sliding without matrix rebuilds</p></td>
+<td><p><strong>Signorini-Coulomb Delassus PD</strong> (Ly 2020) or <strong>IPC-PD</strong> (Lan 2022) for self-collision</p></td>
+<td><p>Avoids fixed-matrix penalty penetration and force overshoot</p></td>
+</tr>
+<tr class="row-even"><td><p>Real2Sim material ID &amp; trajectory optimization</p></td>
+<td><p><strong>DiffPD PCG</strong> (never unrefined 1-shot <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}^{-1}\)</span> surrogate)</p></td>
+<td><p><span class="math notranslate nohighlight">\(10^{-8}\)</span> gradient accuracy with &gt;2× backward speedup</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="explicit-evidence-boundaries">
+<h3>Explicit evidence boundaries<a class="headerlink" href="#explicit-evidence-boundaries" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>2D plane-strain CPU FP64 prototype:</strong> All five experiments run on structured 2D triangular meshes in double precision on CPU to isolate solver math cleanly. They do <strong>not</strong> measure GPU kernel throughput, 3D tetrahedral self-collision, or Newton Physics <code class="docutils literal notranslate"><span class="pre">Style3D</span></code> cloth performance on CUDA.</p></li>
+<li><p><strong>Numerical vs real-material validity:</strong> Experiment 2 validates against the closed-form Stable Neo-Hookean continuum law, and Experiment 5 recovers a synthetic ground-truth modulus <span class="math notranslate nohighlight">\(E^*\)</span>. Neither replaces tensile/indentation hardware measurements of real silicone, foam, or textile specimens.</p></li>
+<li><p><strong>Reproducibility &amp; provenance:</strong> Run <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">demos/pd-soft-materials/src/run_experiments.py</span></code>, <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">demos/pd-soft-materials/src/plot_results.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">unittest</span> <span class="pre">discover</span> <span class="pre">-s</span> <span class="pre">tests</span> <span class="pre">-p</span> <span class="pre">&quot;test_pd_soft_materials.py&quot;</span> <span class="pre">-v</span></code>. Full raw metrics and environment hashes are stored in <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/pd-soft-materials/evidence/pd_soft_materials_results.json"><code class="docutils literal notranslate"><span class="pre">demos/pd-soft-materials/evidence/pd_soft_materials_results.json</span></code></a>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="distillation.html"><small>Previous</small>Research distillation</a>
+        
+        
+        <a class="next" href="robot-world-models.html"><small>Next</small>Robot world models: from action prediction to trustworthy training environments <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Projective Dynamics for soft materials: survey and controlled experiments</a><ul>
+<li><a class="reference internal" href="#why-projective-dynamics-matters-for-soft-material-manipulation">Why Projective Dynamics matters for soft-material manipulation</a></li>
+<li><a class="reference internal" href="#mathematical-foundation-and-constitutive-boundary">Mathematical foundation and constitutive boundary</a><ul>
+<li><a class="reference internal" href="#variational-implicit-euler-and-local-global-splitting">1. Variational implicit Euler and local-global splitting</a></li>
+<li><a class="reference internal" href="#small-strain-calibration-vs-finite-strain-hyperelasticity">2. Small-strain calibration vs finite-strain hyperelasticity</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#literature-landscape-20132026">Literature landscape (2013–2026)</a></li>
+<li><a class="reference internal" href="#controlled-dexlab-experiments">Controlled DexLab experiments</a><ul>
+<li><a class="reference internal" href="#experiment-1-cantilever-bending-stiffness-scaling-and-iteration-truncation">Experiment 1: Cantilever bending, stiffness scaling and iteration truncation</a></li>
+<li><a class="reference internal" href="#experiment-2-large-strain-hyperelastic-fidelity-and-near-incompressibility-nu-to-0-49">Experiment 2: Large-strain hyperelastic fidelity and near-incompressibility (<span class="math notranslate nohighlight">\(\nu \to 0.49\)</span>)</a></li>
+<li><a class="reference internal" href="#experiment-3-heterogeneous-soft-rigid-composite-contrast-1-times-to-1000-times">Experiment 3: Heterogeneous soft-rigid composite contrast (<span class="math notranslate nohighlight">\(1\times \to 1000\times\)</span>)</a></li>
+<li><a class="reference internal" href="#experiment-4-dry-frictional-contact-without-rebuilding-mathbf-a-text-pd-dexlab-negative-controls">Experiment 4: Dry frictional contact without rebuilding <span class="math notranslate nohighlight">\(\mathbf{A}_{\text{PD}}\)</span> + DexLab negative controls</a></li>
+<li><a class="reference internal" href="#experiment-5-differentiable-pd-diffpd-gradient-accuracy-and-inverse-real2sim-identification">Experiment 5: Differentiable PD (DiffPD) gradient accuracy and inverse Real2Sim identification</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#decision-guide-for-dexlab-and-evidence-boundaries">Decision guide for DexLab and evidence boundaries</a><ul>
+<li><a class="reference internal" href="#explicit-evidence-boundaries">Explicit evidence boundaries</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

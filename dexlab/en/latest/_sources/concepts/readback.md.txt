@@ -1,0 +1,34 @@
+# Native readback
+
+<p class="concept-page-summary">Native readback is runtime data obtained from the actual engine configuration, state, contact or forces.</p>
+<p class="concept-page-meta">Validation and evidence · Core · Also: runtime readback</p>
+
+Configuration files, command arguments and claimed settings cannot replace effective runtime values.
+
+## A concrete distinction
+
+Record compiled MuJoCo timestep, integrator and solver rather than only storing source XML.
+
+## Common confusion
+
+- AUTO, defaults and requested values are not effective runtime values.
+
+## Relations
+
+- **Related** · [State](model-state.md)
+- **Related** · [Numerical consistency](numerical-consistency.md)
+- **Related** · [Robot world models: from action prediction to trustworthy training environments](../robot-world-models.md)
+- **Related** · [NeuralActuator: model actuator error separately; keep contact in physics](../neural-actuator.md)
+- **Related** · [What do we mean when we discuss the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+- **Related** · [LIBERO: from a native task to a verifiable change](../libero-workflow.md)
+- **Related** · [Coordinate frame](coordinate-frame.md)
+- **Related** · [Soft constraint](soft-constraint.md)
+- **Related** · [Gravity](gravity.md)
+- **Related** · [FP64](solver-fp64.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

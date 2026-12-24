@@ -1,0 +1,28 @@
+# 敏感性
+
+<p class="concept-page-summary">敏感性描述输出对步长、参数、几何或求解预算变化的响应幅度。</p>
+<p class="concept-page-meta">验证与证据 · 核心 · 别名：参数敏感性 / 步长敏感性</p>
+
+敏感性结果可以是非单调的，也可随另一参数变化改变方向。
+
+## 看一个具体差别
+
+六卡接触诊断中 0.5 ms 的最大侵入可大于 2 ms。
+
+## 容易混淆
+
+- 敏感不等于不收敛，不敏感也不等于准确。
+
+## 概念关系
+
+- **相关** · [步长](timestep.md)
+- **相关** · [收敛](convergence.md)
+- **相关** · [穿模](penetration.md)
+- **相关** · [接触时间常数](contact-timeconstant.md)
+- **相关** · [可微仿真](differentiable-simulation.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

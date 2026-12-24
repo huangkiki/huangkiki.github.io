@@ -1,0 +1,25 @@
+# 预测接触
+
+<p class="concept-page-summary">预测接触在表面尚未真正重叠时加入可能的一步内接触约束。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：speculative contacts</p>
+
+它可防止高速薄物体穿越，但响应强度和适用范围必须逐模型验证。
+
+## 看一个具体差别
+
+MuJoCo 4 的预测接触能力不等于所有网格、所有接触模式都被覆盖。
+
+## 容易混淆
+
+- 预测接触不是连续时间的完整非穿透证明。
+
+## 概念关系
+
+- **相关** · [连续碰撞检测](ccd.md)
+- **相关** · [接触](contact.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

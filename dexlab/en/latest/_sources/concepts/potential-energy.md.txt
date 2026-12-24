@@ -1,0 +1,26 @@
+# Potential energy
+
+<p class="concept-page-summary">Potential energy is energy associated with the configuration of conservative forces.</p>
+<p class="concept-page-meta">Dynamics and conservation · Advanced · Also: gravitational potential energy</p>
+
+A drop in gravitational potential can feed translation, rotation, contact and dissipation.
+
+## A concrete distinction
+
+A roughly 62.4 mJ potential drop during bread loss cannot automatically be assigned to extra translational kinetic energy.
+
+## Common confusion
+
+- A height difference gives potential change only with known mass and reference surface.
+
+## Relations
+
+- **Related** · [Work](work.md)
+- **Related** · [Energy exchange](energy-exchange.md)
+- **Related** · [Hyperelasticity](hyperelasticity.md)
+
+## Sources and further reading
+
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+
+[← Back to concept atlas](index.md)

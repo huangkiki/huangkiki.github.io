@@ -1,0 +1,714 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E3 · 接触、隐式积分、求解器与力观测 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/superdex/docs/contact-solvers-forces';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/superdex/docs/contact-solvers-forces">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/superdex/docs/contact-solvers-forces.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e3">
+<h1>E3 · 接触、隐式积分、求解器与力观测<a class="headerlink" href="#e3" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">SuperDex 目录</span></a></p>
+<p>本章覆盖 A4、B1–B5，并补齐 B0 的动力学残差与装配。先读 <a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1 的坐标、状态、惯量和时间</span></a>，再读 <a class="reference internal" href="control-robotics.html"><span class="std std-doc">E2 的外力、控制器和 IK</span></a>。先修是向量/矩阵、微分、虚功、刚体动力学和基础数值迭代；下面把教学方程与具体实现分开标明。</p>
+<p>阅读对象是 <code class="docutils literal notranslate"><span class="pre">facebookresearch/project_superdex&#64;1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6</span></code>。这里只审查官方代码和最小片段语法，<strong>未 import 或运行引擎，未执行实验、benchmark、训练或评分</strong>。候选包 <code class="docutils literal notranslate"><span class="pre">1.0.0</span></code> 不等于此 commit 的实际构建；DexLab 历史批次的求解配置仍须由 <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/124">#124</a> 和原批次材料确认。本章的默认值与算法分支不能填补该历史证据缺口。</p>
+<section id="id1">
+<h2>1. 先分清四个问题<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>问题</p></th>
+<th class="head"><p>原生入口/实现</p></th>
+<th class="head"><p>不能互相替代的含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>两个物体在哪里发生相互作用</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ColliderType</span></code>、表面 quadrature samples、SDF/点云、contact filters</p></td>
+<td><p>可视 mesh、检测几何和积分采样是不同对象</p></td>
+</tr>
+<tr class="row-odd"><td><p>接触施加什么力</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ContactParams</span></code>、<code class="docutils literal notranslate"><span class="pre">ComputeBatchContact*</span></code></p></td>
+<td><p>罚接触、平滑 Coulomb、黏性摩擦、法向耗散是力模型</p></td>
+</tr>
+<tr class="row-even"><td><p>怎样离散时间</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SolverParams.integration_method</span></code></p></td>
+<td><p>Backward Euler、BDF、DIRK 决定离散方程/stage/历史</p></td>
+</tr>
+<tr class="row-odd"><td><p>怎样解该离散方程</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">non_linear_solver</span></code>、<code class="docutils literal notranslate"><span class="pre">linear_solver</span></code></p></td>
+<td><p>Newton/BFGS/SR1、线性分解/Krylov、line search 和终止条件</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这些功能属于 <strong>Physics</strong>。Robotics 导入/构建 actor、提供驱动目标；Studio 提供资产和编辑工作流，均不能单独证明某次 Physics 使用了何种接触或求解设置。沿 <code class="docutils literal notranslate"><span class="pre">scene.get_solver_params()</span></code>、每个 actor 的 <code class="docutils literal notranslate"><span class="pre">get_contact_params()</span></code>、实际 collider 与 query 记录读取原生配置；不要从编辑器截图或 Python 包版本猜配置。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/pybind/stubs/public/mochi_physics/__init__.pyi">Python 契约</a>与<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.cpp">配置到求解器的映射</a>是两个核对层。</p>
+</section>
+<section id="id2">
+<h2>2. 从连续动力学到实际装配<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>对选择好坐标和广义速度的刚体/机器人，连续力平衡可用教学式表示：</p>
+<div class="math notranslate nohighlight">
+\[M(q)\dot v+c(q,v)=Q_{\rm ext}+Q_g+Q_{\rm elastic}+Q_{\rm damping}+\sum_i J_i(q)^T f_i.\]</div>
+<p>这里 <code class="docutils literal notranslate"><span class="pre">q</span></code> 可能含 quaternion，不能直接令 <code class="docutils literal notranslate"><span class="pre">q̇=v</span></code>；应使用 E1 的运动学映射或局部旋转增量。<code class="docutils literal notranslate"><span class="pre">M</span></code> 是惯性算子；平移质量单位 kg、转动惯量 kg·m²，混合 DoF 的广义力分量分别为 N/N·m。<code class="docutils literal notranslate"><span class="pre">J_i</span> <span class="pre">v</span></code> 必须得到与 <code class="docutils literal notranslate"><span class="pre">f_i</span></code> 同一 frame、同一作用点的速度。由虚功 <code class="docutils literal notranslate"><span class="pre">δW=fᵀδx=fᵀJδq</span></code> 可得 <code class="docutils literal notranslate"><span class="pre">Q=Jᵀf</span></code>，这就是接触从空间力进入广义残差的原因，而不是把三个世界力分量直接写入任意三个 joint slot。</p>
+<p>这不是 SuperDex 内核逐项复制的一条统一公式。原生 <code class="docutils literal notranslate"><span class="pre">AssembleIslandProblem</span></code> 收集 actor 项、constraint 项和 contact interaction 项；刚体有 7 个 pose 标量但 6 个增量/残差槽，关节系统会把 link 的 full-space 项投影到 reduced coordinates，柔体/壳/杆另有有限元变量与材料装配。Dirichlet boundary conditions 通过清零对应 residual 和处理矩阵行列实施；它们与有限刚度的 target/range constraint 不是同一种“硬度”。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp">装配入口</a>、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp">刚体实现</a>、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp">关节系统投影</a>和<a class="reference internal" href="control-robotics.html"><span class="std std-doc">E2</span></a>的约束参数需一起读。</p>
+<p>刚体惯性还有明确分支：<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/rigid_body_assembly.h">GetRigidInertiaFn</a>按 <code class="docutils literal notranslate"><span class="pre">useNewtonEuler</span></code> 选择 merit-based 惯性或 Newton–Euler 残差。后者旋转部分包含 <code class="docutils literal notranslate"><span class="pre">I_W</span> <span class="pre">Δω/h</span> <span class="pre">+</span> <span class="pre">ω×(I_Wω)</span></code>，源码说明其 merit/Hessian 是近似；前者使用二阶质量矩和旋转矩阵构造 merit。<code class="docutils literal notranslate"><span class="pre">experimental.enable_newton_euler_inertia</span></code> 的绑定见<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/pybind/src/generated/mochi_physics_pybind_experimental.generated.cpp">生成入口</a>。不能只写“Newton 求解”就假定惯性形式：<strong>Newton 非线性算法、Newton–Euler 惯性模型是两个配置层</strong>。本章覆盖动力学装配框架，柔体材料与可微实现的详细推导留 E6。</p>
+</section>
+<section id="id3">
+<h2>3. 检测几何、积分采样与有方向的接触<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<section id="colliding-collider">
+<h3>colliding 与 collider<a class="headerlink" href="#colliding-collider" title="链接到此标题。">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">colliding</span></code> 提供受测的表面/中心线采样点，<code class="docutils literal notranslate"><span class="pre">collider</span></code> 提供距离或邻近几何。<code class="docutils literal notranslate"><span class="pre">ColliderType.NONE</span></code> 只表示别的 actor 不能以它为 collider 检测，并不自动关闭它主动检测别人的能力；是否生成 colliding samples、接触 pair 的过滤开关也须与 collider type 分开看。静态 actor 可以作为 collider，却不作为需要动力学更新的 colliding actor。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_params.h">类型定义</a>和<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp">候选对构建</a> 3928–4055 行提供证据。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>collider</p></th>
+<th class="head"><p>该版本含义</p></th>
+<th class="head"><p>主要边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AUTO</span></code></p></td>
+<td><p>按 actor/shape 选择；初始化后 getter 返回实际类型</p></td>
+<td><p>不能把 Auto 当固定算法名</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SPHERE</span></code> / <code class="docutils literal notranslate"><span class="pre">BOX</span></code></p></td>
+<td><p>来自形状 bounding volume 的球近似或局部 AABB</p></td>
+<td><p>适合相应几何，复杂 mesh 会丢细节</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PLANE</span></code></p></td>
+<td><p>无限平面</p></td>
+<td><p>只支持带 implicit plane shape 的静态刚体</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SDF</span></code></p></td>
+<td><p>网格 signed distance field；必要时初始化构建</p></td>
+<td><p>分辨率、闭合性、映射误差影响距离和梯度；不是原始三角面精确接触</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MESH</span></code></p></td>
+<td><p>表面 mesh collider，实验性</p></td>
+<td><p>只适用于支持的刚体/link，源码文档标注较慢</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POINT_CLOUD</span></code></p></td>
+<td><p>colliding/collider 采样点邻近查询</p></td>
+<td><p>特殊点云对路径；不能假设能作为任意 SDF actor 的 collider</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>SDF 的 <code class="docutils literal notranslate"><span class="pre">d&lt;0</span></code> 表示在内部；精确距离的 <code class="docutils literal notranslate"><span class="pre">∇d</span></code> 是单位外法向，但近似/映射 SDF 的梯度不一定单位长。法向罚力使用梯度，摩擦平面则会归一化或使用指定的 colliding normal。这解释了“画出来的法向正确”为什么不充分证明压力幅值正确。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_types.h">SdfInfo</a>、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h">摩擦法向选择</a>。</p>
+<p>contact samples 是 quadrature nodes，每个带积分权重。表面权重单位 m²；杆中心线权重 m；取决于表示，不应把采样点数当接触面积。点云路径通过 spatial hash 寻找 <code class="docutils literal notranslate"><span class="pre">radius</span> <span class="pre">+</span> <span class="pre">threshold</span></code> 范围内邻居，构造 <code class="docutils literal notranslate"><span class="pre">d=‖p_a−p_b‖−radius</span></code> 和梯度，支持符合条件的 self-contact 排除；这个 radius 是点云接触参数，不是一般机器人 link 半径。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_point_cloud_contact.cpp">点云实现</a> 24–52、321–350 行。低维与 collider-side quadrature 的尺度修正在下一节说明。</p>
+</section>
+<section id="id4">
+<h3>过滤、双向与同步<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">scene.enable_layer_contact_symmetric(...)</span></code> / <code class="docutils literal notranslate"><span class="pre">enable_actor_contact_symmetric(...)</span></code> 处理两个检测方向，<code class="docutils literal notranslate"><span class="pre">*_asymmetric</span></code> 只处理给定 colliding→collider。<strong>layer 与 actor 两层开关必须同时允许</strong>；打开 actor 对不能覆盖禁用的 layer 对。<code class="docutils literal notranslate"><span class="pre">include_nested_actors=physics.IncludeNestedActors.YES</span></code> 是否应用到 links 是显式选择，不能默认 parent handle 就涵盖全部 link。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact_filter.h">原生过滤表</a>、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/examples/example_contact_filtering.py">官方例子</a>。</p>
+<p>内部 <code class="docutils literal notranslate"><span class="pre">ContactType::Async</span></code> 用 collider 上一步状态，只把力加到 colliding；<code class="docutils literal notranslate"><span class="pre">Sync</span></code> 用双方当前状态，装配两边的作用/反作用。在本固定实现的候选对路径，动态对静态走 Async，动态对动态按各允许方向走 Sync，点云对单独走 Sync。这里的 Async/Sync 描述力学耦合，不表示 Python step 是异步返回。双向检测、双方 query、self-contact 都可能使“把所有列表直接相加”产生重复计数，必须按检测方向和 actor 身份解释。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.h">ContactType</a>、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp">候选对</a>。</p>
+<p>更新的 conservative bounds 用于筛候选和分岛，且随重力、当前速度等扩张；它不是对任意高速穿越、薄层或任意控制跳变给出的连续碰撞无穿透保证。检测阈值、sample 分辨率与步长仍需共同理解；本章没有用运行结果替代这些限制。</p>
+</section>
+</section>
+<section id="combine-mode">
+<h2>4. 材料组合：逐字段核对，而非一个 combine mode<a class="headerlink" href="#combine-mode" title="链接到此标题。">#</a></h2>
+<p>实际分支是 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.h#L867-L934">CombineContactParams</a>。先复制 collider 的全部参数，再覆盖下表；用 A 表示 colliding、B 表示 collider：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段（Python 为 snake_case）</p></th>
+<th class="head"><p>两个动态 actor</p></th>
+<th class="head"><p>B 是静态 collider</p></th>
+<th class="head"><p>单位</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coulomb_friction_coefficient</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sqrt(μ_A</span> <span class="pre">μ_B)</span></code></p></td>
+<td><p>同样几何平均</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">viscous_friction_coefficient</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sqrt(c_A</span> <span class="pre">c_B)</span></code></p></td>
+<td><p>同样几何平均</p></td>
+<td><p>s/m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">normal_viscous_damping_coefficient</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sqrt(cn_A</span> <span class="pre">cn_B)</span></code></p></td>
+<td><p>同样几何平均</p></td>
+<td><p>s/m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">penalty_coefficient</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sqrt(k_A</span> <span class="pre">k_B)</span></code></p></td>
+<td><p><strong>取 k_A</strong></p></td>
+<td><p>基础值 Pa/m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">friction_falloff_vel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sqrt(v0_A</span> <span class="pre">v0_B)</span></code></p></td>
+<td><p><strong>取 v0_A</strong></p></td>
+<td><p>m/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>threshold、smoothing、normal 选择/对齐等其他字段</p></td>
+<td><p>取 B</p></td>
+<td><p>仍取 B</p></td>
+<td><p>分字段</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>所以 μ=0.2 与 0.8 得到 0.4，<strong>不是 min=0.2，也不是算术均值 0.5</strong>。任一方某种摩擦/耗散系数为零，该种机制即为零；一边只开 Coulomb、另一边只开 viscous 不会混成某个非零摩擦。静态平面的 penalty 值没有直接控制这条接触的 k，但其 smoothing/threshold 仍会影响响应。</p>
+<p>基础 k 之后还乘 <code class="docutils literal notranslate"><span class="pre">L_A^(2−d_A)</span> <span class="pre">L_B^(−d_B)</span></code>。<code class="docutils literal notranslate"><span class="pre">d_A</span></code> 是 colliding 积分维数，通常表面 2、中心线杆 1；<code class="docutils literal notranslate"><span class="pre">d_B=0</span></code> 表示标准 collider 无额外积分，点云 collider 可有自身积分维数并用其 radius 作尺度。<code class="docutils literal notranslate"><span class="pre">L_A</span></code> 来自 colliding 的 <code class="docutils literal notranslate"><span class="pre">colliding_penalty_length_scale</span></code>，不是 collider 复制值。维数修正确保最终积分得到力；不能把低维 penalty 数字当作同一面积弹簧直接比较。</p>
+<p>建议阅读时对每个方向画出 A/B、静态标志、积分维数，再抄配置。配置组合属于此固定源码，DexLab 历史运行 wheel 是否匹配这些分支仍待原批次证据。</p>
+</section>
+<section id="id5">
+<h2>5. 法向罚接触与耗散：力密度到合力<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<section id="penalty">
+<h3>平滑 penalty 的方程与量纲<a class="headerlink" href="#penalty" title="链接到此标题。">#</a></h3>
+<p>作为对照，理想刚性单边点接触常写成 <code class="docutils literal notranslate"><span class="pre">g≥0,</span> <span class="pre">λ_n≥0,</span> <span class="pre">g</span> <span class="pre">λ_n=0</span></code>：间隙与法向反力满足互补关系，λ_n 是待求反力。这里的原生分支则从距离和平滑 penalty 计算力密度，允许有限压入来平衡负载；不应把它改述为求解无穿透 LCP，也不应把 penalty coefficient 当成反力乘子。</p>
+<p>先限定常规二维表面积分、精确 SDF、合法相向法线、同一 frame，暂不带低维修正。设阈值 <code class="docutils literal notranslate"><span class="pre">d0</span></code> [m]、平滑半宽 <code class="docutils literal notranslate"><span class="pre">s≥0</span></code> [m]、<code class="docutils literal notranslate"><span class="pre">z=d0−s−d</span></code>，源码用 <code class="docutils literal notranslate"><span class="pre">ψ=PolyReLU(-d,s,s−d0)</span></code>：</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\psi(z)=\begin{cases}0,&amp;z\le-s,\\
+\frac{3s}{16}+\frac z2+\frac{3z^2}{8s}-\frac{z^4}{16s^3},&amp;|z|&lt;s,\\
+z,&amp;z\ge s.\end{cases}\end{split}\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">s=0</span></code> 按非平滑 <code class="docutils literal notranslate"><span class="pre">max(d0−d,0)</span></code> 极限解释。每单位面积的 penalty energy 为 <code class="docutils literal notranslate"><span class="pre">W=kψ²/2</span></code> [J/m²]，法向 traction（单位面积力）为</p>
+<div class="math notranslate nohighlight">
+\[t_n=k\psi\psi'\nabla d \quad[\mathrm{Pa}],\qquad F_i=w_i t_{n,i}\quad[\mathrm N].\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">k</span></code> 的单位是 <strong>Pa/m=N/m³</strong>，不是一个点弹簧的 N/m；对于固定面积 w，才得到有效斜率 <code class="docutils literal notranslate"><span class="pre">w</span> <span class="pre">k</span></code> [N/m]。力从 <code class="docutils literal notranslate"><span class="pre">d=d0</span></code> 开始出现，在 <code class="docutils literal notranslate"><span class="pre">d≤d0−2s</span></code> 进入线性区域。阈值可以非零甚至负数；“零几何穿透时有力”本身不证明算法出错。<code class="docutils literal notranslate"><span class="pre">penalty_threshold_extra_padding</span></code> 只在 colliding 为 None/PointCloud 等指定分支添加，不是所有 contact margin 的同义词。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h">法向装配</a> 498–618 行、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/activations.h">PolyReLU</a> 92–132 行。</p>
+<p><code class="docutils literal notranslate"><span class="pre">max_alignment_normals</span></code> 比较双方 normal 点积，超过阈值禁用对应 sample 的 penalty，目的是避免深嵌几何被错误方向的力困住；没有合法表面 normal 的低维表示另走分支。若启动 <code class="docutils literal notranslate"><span class="pre">fade_friction</span></code>，耗散还乘 <code class="docutils literal notranslate"><span class="pre">(a_max−a)/(a_max+1)</span></code>；<code class="docutils literal notranslate"><span class="pre">a_max=-1</span></code> 用单独保护分支。不能拿这套防困住启发式当成任意深穿透的真实材料定律。</p>
+<p>源码 dforce 使用 <code class="docutils literal notranslate"><span class="pre">−k(ψ'²+ψψ'')∇d∇dᵀ</span></code>，未在这个局部表达式里保留完整 SDF 曲率 Hessian 项；更上层还会经过 Jacobian 映射、PSD 投影等近似。因此“求解器名叫 Newton”不等于每个模型项都采用未经修改的精确二阶导数。</p>
+</section>
+<section id="coulomb">
+<h3>两种 Coulomb 正则化<a class="headerlink" href="#coulomb" title="链接到此标题。">#</a></h3>
+<p>设 stage 有效时长 <code class="docutils literal notranslate"><span class="pre">h_s</span></code>，在接触参考系中的相对位移 <code class="docutils literal notranslate"><span class="pre">Δp</span></code>，单位摩擦法向 n，切向位移 <code class="docutils literal notranslate"><span class="pre">u=(I−nnᵀ)Δp</span></code>，<code class="docutils literal notranslate"><span class="pre">r=‖u‖</span></code>、<code class="docutils literal notranslate"><span class="pre">ε=v0</span> <span class="pre">h_s</span></code>。固定 normal 和耗散基准法向强度 <code class="docutils literal notranslate"><span class="pre">p_ref</span></code> 时，平滑 Coulomb traction 为</p>
+<div class="math notranslate nohighlight">
+\[t_C=-\mu p_{\rm ref}\,g'(r)\frac{u}{r},\]</div>
+<p>零位移按源码的稳健 <code class="docutils literal notranslate"><span class="pre">g'(r)/r</span></code> 分支取极限；不是直接除零。该式以正则化位移的方向确定阻力，<code class="docutils literal notranslate"><span class="pre">p_ref</span></code> 可能使用 stage-start 或当前 penalty，不能不看配置就写成当前查询的全部法向合力。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">CoulombFrictionModel</span></code></p></th>
+<th class="head"><p>实际 <code class="docutils literal notranslate"><span class="pre">g'(r)</span></code></p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">C1Regularized</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2r/ε−(r/ε)²</span></code>（0≤r&lt;ε）；1（r≥ε）</p></td>
+<td><p>有限区间达到 Coulomb 幅值；源码不是在整段内简单线性 ramp</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CinfRegularized</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">r/sqrt(r²+ε²/4)</span></code></p></td>
+<td><p>渐近达到幅值；ε=0 内部钳到机器 epsilon</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>在这两个模型中，平滑尺度非零时零速度对应零摩擦，微小位移产生过渡响应；它们不是能在严格零滑移处任选 <code class="docutils literal notranslate"><span class="pre">|t|≤μp</span></code> 的理想静摩擦互补约束。<code class="docutils literal notranslate"><span class="pre">friction_falloff_vel</span></code> 越小，局部斜率越陡；改变它既改变数值条件，也改变低速响应。这里没有凭空引入独立 static/dynamic friction 两个 contact 字段。关节 Stribeck 模型是别的路径，不能混到接触材料表。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h">摩擦装配</a> 620–947 行、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/activations.h">两种 activation</a> 134–213 行。</p>
+</section>
+<section id="stage-start">
+<h3>黏性项、恢复与 stage-start 近似<a class="headerlink" href="#stage-start" title="链接到此标题。">#</a></h3>
+<p>在上述局部假设下，附加项为</p>
+<div class="math notranslate nohighlight">
+\[t_{\rm visc}=-c_t p_{\rm ref}\frac{u}{h_s},\qquad
+ t_{\rm damp}=-c_n p_{\rm ref}\frac{n n^T\Delta p}{h_s}.\]</div>
+<p>两种系数均为 s/m；都乘 penalty 强度，所以不是任意常数 N·s/m 的弹簧阻尼器。Coulomb、切向黏性、法向黏性可同时开启。组合后切向力不一定受纯 Coulomb 的 <code class="docutils literal notranslate"><span class="pre">μp</span></code> 上限约束，因为黏性项额外存在；恢复阶段法向黏性反向于速度，也不要把总法向项无条件写成严格非负的互补乘子。</p>
+<p>原生 experimental 提供 <code class="docutils literal notranslate"><span class="pre">calibrate_normal_viscous_damping_coefficient</span></code> 和 <code class="docutils literal notranslate"><span class="pre">effective_coefficient_of_restitution</span></code>。前者使用拟合 <code class="docutils literal notranslate"><span class="pre">c_n</span> <span class="pre">v=(1−e)(1+4.5e)/(e(1+8e/3))</span></code>，要求 <code class="docutils literal notranslate"><span class="pre">0&lt;e≤1</span></code>、特征碰撞速度 v&gt;0；e→0 发散。它不是直接设置速度无关 restitution 的冲量定律。离散步长、实际速度、接触分布仍影响结果；法向耗散还可对滚动区域产生阻力。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp">拟合实现</a> 4324–4368 行。</p>
+<p><code class="docutils literal notranslate"><span class="pre">experimental_eval.explicit_normals</span></code> 决定摩擦 normal/对齐使用 stage-start 还是当前几何；法向 penalty 的 SDF 梯度仍用当前值。<code class="docutils literal notranslate"><span class="pre">implicit_normal_force_for_dissipation</span></code> 决定耗散强度使用当前 penalty，还是 stage-start（若 normal 非显式则由当前梯度近似估计）的 penalty；启用它时力的导数仍丢弃部分 <code class="docutils literal notranslate"><span class="pre">d(p_ref)</span></code> 以保持所用对称近似。<code class="docutils literal notranslate"><span class="pre">implicit_normal_force_for_dissipation=True</span></code> 与 <code class="docutils literal notranslate"><span class="pre">explicit_normals=True</span></code> 的组合被 <code class="docutils literal notranslate"><span class="pre">SetSolverParams</span></code> 拒绝。具体 branches 见 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/contact/contact_utils.h">contact-law</a> 1035–1188 行和<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/eval_params.h">评估参数</a>。</p>
+<p>当 residual 不是某个所记录 merit 的精确梯度时，不能把它概括成“最小化一个凸能量所以必收敛”。源码明确指出 implicit normal force、implicit normal alignment fading 等会引入非可积项；Newton–Euler 惯性也有相同的 merit 限制。E6 才进一步展开可微支持条件，本章先保留这种数学边界。</p>
+</section>
+</section>
+<section id="backward-euler">
+<h2>6. Backward Euler：隐式不等于无误差<a class="headerlink" href="#backward-euler" title="链接到此标题。">#</a></h2>
+<p>只为推导，取欧氏平移坐标 x、常质量矩阵 M、有限正步长 h，忽略旋转流形和时变质量。在步末求力：</p>
+<div class="math notranslate nohighlight">
+\[x_{n+1}=x_n+h v_{n+1},\qquad
+M(v_{n+1}-v_n)=hF(x_{n+1},v_{n+1}).\]</div>
+<p>消去速度得到位置残差：</p>
+<div class="math notranslate nohighlight">
+\[R(x)=\frac{M}{h^2}(x-x_n-hv_n)-F\!\left(x,\frac{x-x_n}{h}\right)=0.\]</div>
+<p>平移分量单位 N。若 <code class="docutils literal notranslate"><span class="pre">F=−∇U+F_ext</span></code> 且外力固定、无非可积耗散，可写目标</p>
+<div class="math notranslate nohighlight">
+\[\Phi(x)=\frac{1}{2h^2}\|x-x_n-hv_n\|_M^2+U(x)-F_{\rm ext}^T x.\]</div>
+<p>这是解释惯性 <code class="docutils literal notranslate"><span class="pre">1/h²</span></code> 缩放、contact stiffness 和求解条件的简化式，不是对全引擎含摩擦、关节、旋转和柔体的“完整能量证明”。刚体 stage 结束速度确实由 stage 两端 pose 差分恢复；旋转通过原生 quaternion 增量组合/归一化处理，而不是七维数组相加。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp">rigid::ComputeVelocityAtStageEnd/EntityPostNewIncrement</a>和<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/rigid_body_assembly.h">惯性装配</a>。</p>
+<p>对线性测试方程 <code class="docutils literal notranslate"><span class="pre">y'=λy</span></code>，BE 的放大因子是 <code class="docutils literal notranslate"><span class="pre">1/(1−hλ)</span></code>；左半平面稳定和高频衰减解释了其 A/L 稳定特性。<strong>这个线性离散结论不保证非线性迭代成功、不穿透、不丢接触、不耗散过量，也不保证较大 h 的运动轨迹准确。</strong> 扩大 k 能减少某些接触压入，但恶化条件数；减小 tolerance 只能降低已离散方程的求解误差，不能消除几何、采样或时间离散误差。</p>
+<p><a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/integration/integration_utils.h">TimeIntegratorParams</a>中 BE 是 1 step/1 stage，BDF2/3 使用历史，DIRK 使用多个隐式 stage。<code class="docutils literal notranslate"><span class="pre">dtStage</span> <span class="pre">=</span> <span class="pre">beta*A(i,i)*h</span></code>；stage 不是应用自行切出的多个完整子步。每个 stage 有自己的非线性 solve；高阶积分器不意味着只多更新一次速度。BDF 冷启动按 island 内最少可用历史回退：BDF2→BE，BDF3→BDF2/BE；reset/state setter 清历史的影响见 E1。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp">CreateIslandTimeIntegrationParams</a> 931–1009 行。</p>
+<p>普通物理 h 与 E2 的控制周期 H、wall time、line-search 步长 α 分别记录。line search 的 α 是状态增量比例，单位 1，不是减少物理 h；solver max iterations 也不是接触子步数。固定源码的 <code class="docutils literal notranslate"><span class="pre">make_scene_differentiable</span></code> 要求 BE，并强制使用 explicit normals；设置不支持的耗散组合会报错，Newton–Euler 惯性也不支持该导数路径。这些是本章核实的可微前提，不是梯度质量证明；完整 backward/参数导数实现留 E6。不能把可选择的所有积分器都宣称可微。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp">Scene 校验</a> 3015–3028 行、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/eval_params.h">评估配置</a>和<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/rigid_body_assembly.h">惯性分派</a>可相互核对。</p>
+</section>
+<section id="id6">
+<h2>7. 一步仿真的源码路径<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p>从 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp">SceneImpl::Step</a> 和 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_step.cpp">mochi_step.cpp</a> 开始，沿下表读到 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_solve.cpp">mochi_solve.cpp</a>。这是固定提交中的逻辑依赖顺序；内部有任务并行，表中相邻系统不都意味着串行 CPU 调用。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>阶段</p></th>
+<th class="head"><p>真实工作</p></th>
+<th class="head"><p>阅读重点</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>pre-step callback</p></td>
+<td><p>应用读取旧观测/设置控制</p></td>
+<td><p>在时间推进和预处理之前；保持 E2 单次外力写入语义</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PreStepEcs</span></code></p></td>
+<td><p>外部速度/包围盒，历史 shift，等待 SDF，目标历史，candidate pairs，compound/island 更新</p></td>
+<td><p>候选对影响分岛；不是先各自积分再补接触</p></td>
+</tr>
+<tr class="row-even"><td><p>每个 island 准备</p></td>
+<td><p>定 DoF offsets、装配函数、preconditioner、积分方案</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">force_single_island</span></code> 可改变实际划分，不等于增加并行</p></td>
+</tr>
+<tr class="row-odd"><td><p>每个 stage</p></td>
+<td><p>设 <code class="docutils literal notranslate"><span class="pre">dtStage</span></code>，算 stage-start state，必要时检测 stage-start contacts</p></td>
+<td><p>explicit normals 与耗散基准来自这里</p></td>
+</tr>
+<tr class="row-even"><td><p>Newton/拟 Newton</p></td>
+<td><p>更新当前配置→Jacobian/当前碰撞→actor/constraint/contact residual 和矩阵→线性 solve→line search</p></td>
+<td><p>候选几何与力在迭代中更新，不能用一次 broad phase 代替整条链</p></td>
+</tr>
+<tr class="row-odd"><td><p>stage 结束</p></td>
+<td><p>分发解和收敛状态、恢复速度/历史；处理发散</p></td>
+<td><p>未收敛停止可保留近似解；Diverged 有回退路径</p></td>
+</tr>
+<tr class="row-even"><td><p>最后 stage / post-step</p></td>
+<td><p>最终状态、query 更新、速度/old target 更新、统计聚合、post callback</p></td>
+<td><p>力数据属于该步/该 stage 的装配，不自动成为整个控制周期的平均力</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">step(0)</span></code> 跳过 <code class="docutils literal notranslate"><span class="pre">PreStepEcs/StepEcs/PostStepEcs</span></code>，只更新 query 并清 scene solver stats，然后照常调用 post callback。其 contact 查询更新读取已有 active collision/force 数据，<strong>不会重新执行 contact solve</strong>。因此 E1 所说“刷新 query”不能被解释为“任意 teleport 后得到了新接触力”；新注册但从未装配的 contact query 或旧 contact cache 不能作为新力学证据。</p>
+<p>island 是有物理耦合的 DoF/interaction 子问题，不是“每个机器人天然一个独立环境”。动态 contact 与约束会把对象连接到同一 solve；batch 环境的隔离和实际并行接口留 E5，当前不以 source 分岛结构宣称吞吐成绩。</p>
+</section>
+<section id="warm-start">
+<h2>8. 非线性算法、线性算法与 warm start<a class="headerlink" href="#warm-start" title="链接到此标题。">#</a></h2>
+<section id="id7">
+<h3>非线性层<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h3>
+<p><a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/nonlinear_solver_params.h">NonLinearSolverParams</a>暴露 Newton、BFGS、SR1。概念上求 <code class="docutils literal notranslate"><span class="pre">R(x)=0</span></code>：<code class="docutils literal notranslate"><span class="pre">H_k</span> <span class="pre">Δx=−R_k</span></code>，然后 <code class="docutils literal notranslate"><span class="pre">x←x⊕αΔx</span></code>；这里 <code class="docutils literal notranslate"><span class="pre">H</span></code> 可是精确导数、重用矩阵、拟 Newton 更新或投影近似。源码先解 <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">dx=R</span></code> 再取负增量，不存在符号冲突。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp">NewtonSolver::Solve</a> 625–867 行。</p>
+<ul class="simple">
+<li><p>Newton 的 <code class="docutils literal notranslate"><span class="pre">d_residual_assembly_period&gt;1</span></code> 会跨迭代复用导数。</p></li>
+<li><p>BFGS/SR1 从真实装配矩阵起步，随后低秩更新，并按周期或失败重启；这不等于选择另一个接触模型。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">psd_proj_mode</span></code> 决定总是、永不或失败重试时投影；<code class="docutils literal notranslate"><span class="pre">fitted_saturation_hessian</span></code> 可分别作用于 contact friction、joint friction、constraint saturation。</p></li>
+<li><p>线性失败或 line search 无改善可触发重新装配、fitted Hessian、PSD 重试；可选 gradient descent fallback。最后一次重试仍可能接受最后的 line-search iterate，不能把“已启用线搜索”写成严格保证每次下降。</p></li>
+</ul>
+<p>line search 的 ResidualNorm 比较 residual norm；Simple/Armijo/Wolfe 使用 merit 或其条件；ArmijoOrResidualNorm 接受两类条件之一。只在真实梯度和适当光滑性/方向等假设下，经典能量线搜索结论才适用。本固定源码默认 enum 是 Newton、ResidualNorm、PSD Always；这说明<strong>源码默认配置</strong>，不证明某个运行对象仍保持默认。</p>
+</section>
+<section id="id8">
+<h3>线性层<a class="headerlink" href="#id8" title="链接到此标题。">#</a></h3>
+<p><a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_simulation.cpp">GetIslandNewtonParams</a>的 <code class="docutils literal notranslate"><span class="pre">AUTO</span></code> 规则是 <strong>island DoF≤50 选 LDLT 并取消 preconditioner，否则选 CG</strong>，没有在这里自动选择 GPU。手工 solver 必须符合矩阵性质和构建能力：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>理解重点/适用条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CG</p></td>
+<td><p>要求 SPD；迭代中做矩阵向量乘，配合预条件器</p></td>
+</tr>
+<tr class="row-odd"><td><p>GMRES</p></td>
+<td><p>可处理非对称系统；有 restart 子空间大小</p></td>
+</tr>
+<tr class="row-even"><td><p>MINRES</p></td>
+<td><p>对称系统，可用于对称不定情况</p></td>
+</tr>
+<tr class="row-odd"><td><p>LDLT / LU</p></td>
+<td><p>直接分解；此实现文档明确无 pivoting，病态/不定情形有稳定性边界；不是由迭代 tolerance 控制精度</p></td>
+</tr>
+<tr class="row-even"><td><p>CUDA、AugmentedCG、AsyncCG、ParallelCG 等</p></td>
+<td><p>构建、依赖、矩阵/预条件器有附加限制；部分 experimental，ParallelCG 明确非确定性</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>实际分派和限制见 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/linear_solver_params.h">LinearSolverParams</a>、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/linear_solver.h">LinearSolver</a>及<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp">Scene 配置校验</a>。不要从有 CUDA enum 就推断当前 binary 启用 CUDA，更不要推断整个接触/装配/渲染都在 GPU。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PerActor</span></code> 预条件器利用 actor 分块；Jacobi/BlockJacobi/SSOR 等是不同近似。对迭代方法，令线性 residual <code class="docutils literal notranslate"><span class="pre">ρ=b−Az</span></code>，可按 <code class="docutils literal notranslate"><span class="pre">‖ρ‖₂</span></code>、<code class="docutils literal notranslate"><span class="pre">‖P⁻¹ρ‖₂</span></code> 或 <code class="docutils literal notranslate"><span class="pre">sqrt(ρᵀP⁻¹ρ)</span></code> 检查；P 是预条件器，别与动力学质量 M 混淆。norm 配置只作用于声明支持的 CG 类；GMRES/MINRES/AugmentedCG 使用 residual L2，直接分解没有迭代 stop criterion。</p>
+<p>非线性层的 <code class="docutils literal notranslate"><span class="pre">linear_tolerance_strategy</span></code> 可采用 Constant 或 Eisenstat–Walker。EW1/2 会覆盖配置的固定 linear <code class="docutils literal notranslate"><span class="pre">rel_tol</span></code>，EW3 将它作为下界；内层不必每次同样精确，目标是让外层有效收敛。不能只记录“容差 1e-9”而省略它属于哪个层、哪个 norm、哪个 strategy。</p>
+<p>“warm start”需拆开说：stage 的状态/历史是非线性初值来源；island 保存 preconditioner recycling manager；BFGS/SR1 在一次 solve 内保留更新。但该 Newton 循环每次线性求解前明确 <code class="docutils literal notranslate"><span class="pre">dxSolve.SetZero()</span></code>，不是直接把上步线性增量当初值，更不是经典约束冲量 solver 的 λ 缓存热启动。改变拓扑、state setter 或重新分岛后，历史和预条件器是否有效不能凭同一个 scene 名判断。</p>
+</section>
+</section>
+<section id="id9">
+<h2>9. 残差、终止、发散与可报告证据<a class="headerlink" href="#id9" title="链接到此标题。">#</a></h2>
+<p>非线性收敛不是“已跑 max_iter 次”。固定源码有两种 convergence mode：</p>
+<ul class="simple">
+<li><p><strong>Global</strong>：每个 island 的未加权 <code class="docutils literal notranslate"><span class="pre">‖R‖₂</span> <span class="pre">≤</span> <span class="pre">abs_tol</span></code>，或迭代后 <code class="docutils literal notranslate"><span class="pre">‖R‖₂</span> <span class="pre">≤</span> <span class="pre">rel_tol</span> <span class="pre">‖R0‖₂</span></code>。混合 force/torque 或模型尺度变化时，raw norm 没有单一普适的“牛顿”量纲。</p></li>
+<li><p><strong>PerActorWeighted</strong>：每个 actor 的 <code class="docutils literal notranslate"><span class="pre">‖R_a‖_W=sqrt(Σ</span> <span class="pre">w_i</span> <span class="pre">R_i²)</span></code> 分别满足绝对或相对条件，且全部 actor 满足才收敛。权重按惯性/特征负荷归一化；刚体平移特征力为 <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">a_ref</span></code>，<code class="docutils literal notranslate"><span class="pre">a_ref=max(‖g‖,1</span> <span class="pre">m/s²)</span></code>，转动特征力矩使用世界惯量平方根。零惯性 fallback 用单位权重，失去这种物理归一化；准静态问题源码建议 Global。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor_convergence.cpp">权重实现</a>、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp">收敛判断</a> 45–173 行。</p></li>
+</ul>
+<p>因此 “abs_tol=1e-9” 在不同模式下含义不同；相对 tolerance 还依赖本次 solve 的初始 residual。源码默认 PerActorWeighted，与某历史报告写的 tolerance 数字仍不是同一证据。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">ConvergenceStatus</span></code></p></th>
+<th class="head"><p>触发/含义</p></th>
+<th class="head"><p>读者应该保留的信息</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CONVERGED</span></code></p></td>
+<td><p>先检查 residual 收敛准则，满足则返回</p></td>
+<td><p>配置、初值、mode、实际 residual；不等于连续物理真值</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STOPPED</span></code></p></td>
+<td><p>max iterations、时间预算、raw 线性增量过小、可选无改善等</p></td>
+<td><p>这是未达到所选残差收敛条件的停止，仍可有近似状态</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DIVERGED</span></code></p></td>
+<td><p>explosion control 下 raw L2 超绝对/相对阈值或非有限</p></td>
+<td><p>刚体 stage 回到上一步 pose、velocity 清零；不能当成功积分</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NONE</span></code></p></td>
+<td><p>尚未求解、零步刷新、没有动态 actor 等</p></td>
+<td><p>不能把 residual=0 视为通过物理解算</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>检查顺序是 residual → iterations → elapsed → raw step norm → 可选 no improvement；<code class="docutils literal notranslate"><span class="pre">rel_step_tol</span></code> 用线搜索缩放前的线性增量，发散和停滞的 norm 也不会随加权收敛 mode 自动改成 weighted。时间预算在迭代检查点判断，不能当严格 realtime 截止期。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/src/solvers/newton_solver.cpp">停止条件</a> 175–248、302–316 行；<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_rigid.cpp">刚体回退</a> 344–359 行。</p>
+<p><code class="docutils literal notranslate"><span class="pre">scene.get_solver_stats().residual_norm</span></code> 是跨 islands、stages 的汇总：各 stage 的 per-island residual norms 做 L2，再跨 stage RMS；它不是最大 actor weighted residual。<code class="docutils literal notranslate"><span class="pre">convergence_status</span></code> 是动态 actor 最坏状态，<code class="docutils literal notranslate"><span class="pre">max_non_linear_iters</span></code> 是所有 stage/island 最大值。不要拿一个 scene 汇总 scalar 与 per-actor abs_tol 直接比较来替代原生状态。<code class="docutils literal notranslate"><span class="pre">actor.get_convergence_status()</span></code> 有单 actor 的状态入口；详细线性 iteration 与 stop reason 存在内部 <code class="docutils literal notranslate"><span class="pre">NewtonSolverStatus</span></code>，不应虚构 Python <code class="docutils literal notranslate"><span class="pre">get_stop_reason()</span></code>。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/pybind/stubs/public/mochi_physics/__init__.pyi">统计 API</a> 7326–7374 行、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/solvers/newton_solver_status.h">内部状态</a>。</p>
+</section>
+<section id="id10">
+<h2>10. 力、冲量和采样时点<a class="headerlink" href="#id10" title="链接到此标题。">#</a></h2>
+<section id="id11">
+<h3>注册什么，得到什么<a class="headerlink" href="#id11" title="链接到此标题。">#</a></h3>
+<p>以下都按 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/pybind/stubs/public/mochi_physics/__init__.pyi">QueryType/Actor/Constraint</a> 的实际对象使用；query 需在对应步之前注册、保持 handle，有支持限制，用完取消。force/contact 类不支持立即重新装配；<code class="docutils literal notranslate"><span class="pre">register_query_and_compute</span></code> 仍可注册，但不支持的即时计算会跳过。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_query.cpp">query 注册实现</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>query / getter</p></th>
+<th class="head"><p>返回量与基准</p></th>
+<th class="head"><p>常见误解</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CONTACT_POINTS</span></code> / <code class="docutils literal notranslate"><span class="pre">get_contact_points_world()</span></code></p></td>
+<td><p>每个 sample 的 actor_a/b、world positions/normal、force [N]、distance [m]、int_weight</p></td>
+<td><p>force 已乘积分权重，不能再乘面积</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TOTAL_CONTACT_FORCE</span></code> / <code class="docutils literal notranslate"><span class="pre">get_contact_force_world()</span></code></p></td>
+<td><p>作用在该 actor 的接触合力 [N]，world frame</p></td>
+<td><p>不包含重力、控制命令或所有 constraint 力</p></td>
+</tr>
+<tr class="row-even"><td><p>同一 query / <code class="docutils literal notranslate"><span class="pre">get_contact_torque_world()</span></code></p></td>
+<td><p>刚体或 articulated link 的 world 力矩 [N·m]，<strong>关于质心</strong></p></td>
+<td><p>不是关于 URDF link/root 原点</p></td>
+</tr>
+<tr class="row-odd"><td><p>同一 query / <code class="docutils literal notranslate"><span class="pre">get_contact_force_from_actor_world(other)</span></code></p></td>
+<td><p>other 对该 actor 的合力 [N]</p></td>
+<td><p>other 必须对应原生 actor 身份，不能把 parent 当所有 links 的隐式聚合</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NODE_CONTACT_FORCES</span></code></p></td>
+<td><p>world 节点力，按离散插值分配</p></td>
+<td><p>不支持杆等列出的类型；不能按 sample index 直接匹配 mesh node</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CONSTRAINT_FORCE</span></code> / constraint <code class="docutils literal notranslate"><span class="pre">get_force()</span></code></p></td>
+<td><p>按 actor，再按其受约束 DoF 排列的广义力</p></td>
+<td><p>单个数组可混 N 与 N·m，不能直接当三维 world wrench</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ARTICULATED_CONTROLLER_FORCE</span></code></p></td>
+<td><p>pose controller 的广义力</p></td>
+<td><p>不是 JSC 命令、不是接触合力</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>contact force queries 需要 contact sample points，far-SDF 模式等不支持；先 <code class="docutils literal notranslate"><span class="pre">actor.is_query_supported(...)</span></code>。只拿到一个合法 collider 不保证所有观测都存在。query span 与对象仍需遵守 E1 的借用/复制规则。</p>
+<p><code class="docutils literal notranslate"><span class="pre">ContactPoint.force</span></code> 始终是 <strong>B 对 A</strong>，normal 指向 B 外部；当前被查询 actor 可能是 A 或 B，返回列表没有为调用方自动把每条 force 翻成同一方向。内核 total-force 路径会按 colliding/collider role 取正/反力，保留 other entity 分组；自己合成须同样核对角色，避免双计。<code class="docutils literal notranslate"><span class="pre">int_weight</span></code> 是 sample 的空间 quadrature 权重，不是时间权重。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp#L2694-L3049">world 查询装配</a>。</p>
+</section>
+<section id="frame">
+<h3>世界力矩、传感器 frame 与冲量<a class="headerlink" href="#frame" title="链接到此标题。">#</a></h3>
+<p>对作用在位置 p_i 的世界力 F_i，质心 c 处 <code class="docutils literal notranslate"><span class="pre">τ_c=Σ(p_i−c)×F_i</span></code>。转到原点 o、姿态 R_WS 的传感器坐标：</p>
+<div class="math notranslate nohighlight">
+\[F_S=R_{WS}^T F_W,\qquad
+\tau_{o,S}=R_{WS}^T\left(\tau_{c,W}+(c-o)\times F_W\right).\]</div>
+<p>这是同一瞬时/离散采样点的 wrench 转换；不能只旋转 torque 而遗漏移点项，也不能给没有唯一刚体质心的柔体对象套用同一 getter。内部 total query 正是用 <code class="docutils literal notranslate"><span class="pre">sample_position−rigid_state.translation</span></code> 积分力矩。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp#L2694-L3049">UpdateQueryActorContactForces</a> 2921–3049 行。</p>
+<p>这里读出的单位是力，不是 impulse。冲量 <code class="docutils literal notranslate"><span class="pre">J=∫F</span> <span class="pre">dt</span></code> [N·s]；BE 下可用该步离散力与 h 构造相应的离散近似，但 <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">F_end</span></code> 不等于已知连续真实冲量。多个子步/控制周期的平均力需明确采样权重 <code class="docutils literal notranslate"><span class="pre">F̄=Σ</span> <span class="pre">h_j</span> <span class="pre">F_j/Σ</span> <span class="pre">h_j</span></code>；多 stage 高阶积分的最终查询也不能未经证明当作整个步长的积分平均。源码 query 从最近 contact assembly 的 <code class="docutils literal notranslate"><span class="pre">forcePerUnitArea</span></code> 乘空间权重并变换，没有另做时间积分。</p>
+</section>
+<section id="id12">
+<h3>有力值不等于有有效结果<a class="headerlink" href="#id12" title="链接到此标题。">#</a></h3>
+<p>正时间 <code class="docutils literal notranslate"><span class="pre">step</span></code> 完成后、下一次修改/步进前复制数据，并同时记录 scene/actor status、时间、h、积分方案和 query 何时注册。已知固定实现遇到 <code class="docutils literal notranslate"><span class="pre">DIVERGED</span></code> 时清空 contact force query，而原生 API 文档也提醒结果可能 unavailable/stale；因此<strong>零接触力既可能代表无接触，也可能代表回退/清空</strong>。不要把清空值写成“发散后接触自然消失”。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_contact.cpp#L2694-L3049">query 清空分支</a> 2694–2723、2921–2943 行。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/767bd8e00374f810029baa94370b381f3fee1861/examples/read_contact_after_step.py">read_contact_after_step.py</a> 是原创原生读取片段：它要求调用者提前注册 CONTACT_POINTS/TOTAL_CONTACT_FORCE，并由已有应用完成正时间步；只复制 force/torque/角色/统计，无 scene 创建、无 step、无实验。片段拒绝 NONE/DIVERGED，保留 STOPPED 标签而不冒充收敛。示例的返回字典只是本次教学快照，不是跨引擎 schema。</p>
+</section>
+</section>
+<section id="id13">
+<h2>11. 从异常现象定位到配置层<a class="headerlink" href="#id13" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>读者看到的问题</p></th>
+<th class="head"><p>优先核对的链</p></th>
+<th class="head"><p>不能直接得出的结论</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>接触有可见压入</p></td>
+<td><p>单位/scale→SDF/samples→threshold/smoothing→组合 k→h→残差状态</p></td>
+<td><p>不能只凭穿透截图给引擎排名</p></td>
+</tr>
+<tr class="row-odd"><td><p>摩擦设了却不生效</p></td>
+<td><p>两边同一机制的系数→几何平均→normal/alignment→falloff→实际相对运动</p></td>
+<td><p>一方参数非零不代表组合非零</p></td>
+</tr>
+<tr class="row-even"><td><p>总 force 比“μFn”大</p></td>
+<td><p>力的方向/法向基准→viscous 附加项→多方向/多 sample 聚合</p></td>
+<td><p>不能把纯 Coulomb 上限套到全部接触力</p></td>
+</tr>
+<tr class="row-odd"><td><p>调小容差仍有偏差</p></td>
+<td><p>tolerance 层/mode→FP精度→离散模型与 h→geometry</p></td>
+<td><p>solver tolerance 不是全部建模误差</p></td>
+</tr>
+<tr class="row-even"><td><p>物体突然停住/力归零</p></td>
+<td><p>actor/scene DIVERGED→刚体回退→query 清空</p></td>
+<td><p>不能用平稳图像证明稳定通过</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU solver 选不了</p></td>
+<td><p>binary 构建能力→设备→矩阵/预条件器条件</p></td>
+<td><p>API 有枚举不代表当前构建能力</p></td>
+</tr>
+<tr class="row-even"><td><p>step(0) 后有旧力</p></td>
+<td><p>active collision/force cache→是否真正正时间装配</p></td>
+<td><p>query refresh 不是重新求接触</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这些是源码驱动的阅读诊断，不是本仓库新增的实验计划或评分器。后续用 DexLab 的原始配置、失败记录和工况复用材料，再判断具体运行现象。</p>
+</section>
+<section id="id14">
+<h2>12. 带答案的阅读练习<a class="headerlink" href="#id14" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>μ_A=0.2、μ_B=0.8 的组合值是多少？B 静态会改成 A 吗？</strong> 0.4；静态例外作用于 penalty/falloff，不作用于 μ。</p></li>
+<li><p><strong>A 的 Coulomb 非零、viscous=0；B 正好反过来，得到什么摩擦？</strong> 两个几何平均分别为零，不会自动把不同机制相加配对。</p></li>
+<li><p><strong>改静态地面的 k 没有预期效果，应先查哪里？</strong> <code class="docutils literal notranslate"><span class="pre">CombineContactParams</span></code> 静态分支取 colliding k；再查地面的 threshold/smoothing 等仍继承 collider 的字段。</p></li>
+<li><p><strong>k=10⁹ Pa/m、有效接触面积 10⁻⁴ m²，对应线性区的平移斜率是多少？</strong> 10⁵ N/m。还需考虑 smooth ψ、距离梯度、sampling 和低维修正；不能直接称每点 stiffness=10⁹ N/m。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">C1Regularized</span></code> 在 r=ε/2 时的 Coulomb 幅值比例是多少？</strong> <code class="docutils literal notranslate"><span class="pre">2(1/2)−(1/2)²=3/4</span></code>；不是 1/2，也不是严格 sticking 的任意力。</p></li>
+<li><p><strong>normal damping 系数能当 restitution=0.5 直接填吗？</strong> 不能；单位 s/m，CoR 需给特征速度做原生拟合，结果仍依赖速度和离散情况。</p></li>
+<li><p><strong>BE、Newton、CG 三个名字分别控制什么？</strong> 时间离散、外层非线性迭代、内层线性系统；单独改其中一个不等于另外两个一起改变。</p></li>
+<li><p><strong>80 DoF island 的 linear AUTO 是 LDLT、CG 还是 CUDA？</strong> 该固定源码选 CG；≤50 才选 LDLT，不按有 GPU 自动选 CUDA。</p></li>
+<li><p><strong>设置 linear rel_tol 后为何不等于每轮阈值？</strong> EW1/2 自适应策略覆盖固定值，EW3 用其作下界；还需查 norm 与 solver 类型。</p></li>
+<li><p><strong>max_iter 到达但 residual 未达标，应记 Converged 吗？</strong> 不，应记 STOPPED，并保留近似状态与误差。DIVERGED 另外可能回退。</p></li>
+<li><p><strong>Global abs_tol 与 PerActorWeighted abs_tol 能直接横比吗？</strong> 不能；前者混合 raw 分量，后者按 actor 特征负荷归一化，零惯性又有 fallback。</p></li>
+<li><p><strong>ContactPoint.force 还要乘 int_weight 或除 h 吗？</strong> 都不要；它已是权重后的 N。冲量需要时间积分；int_weight 是空间面积/长度。</p></li>
+<li><p><strong>查询 actor 恰好是 B，ContactPoint.force 是作用在 B 上吗？</strong> 不是，字段固定为 B 对 A；需要角色换号或使用原生 total getter。</p></li>
+<li><p><strong>τ_COM 转 wrist sensor 时为什么仅旋转不够？</strong> 两个原点不同时还需 <code class="docutils literal notranslate"><span class="pre">(c−o)×F</span></code> 移点项，然后统一旋转。</p></li>
+<li><p><strong>step(0) 后 scene residual=0 可以用来宣布收敛吗？</strong> 不可以，该分支把 stats 清成 NONE，且没有新 contact solve。</p></li>
+<li><p><strong>源码默认 Newton 和几何平均能否关闭 DexLab 历史 #124？</strong> 不能；还需要历史 wheel/core/binding 身份、实际配置与执行链证据。源码课程与原批次验收是两个范围。</p></li>
+</ol>
+<p><a class="reference internal" href="validation-e3.html"><span class="std std-doc">本章验收记录</span></a>列出检查和限制。下一项优先 E4 传感器/渲染，补足 A6 并承接本章 B5 的力观测；E6 已获得本章先修，可另行展开特色、可微和扩展；E5 仍等 E4。暂不开展新的原生实验。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/767bd8e00374f810029baa94370b381f3fee1861/docs/contact-solvers-forces.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/e6014f64107f006d0a61aade22d9886d/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="control-robotics.html"><small>上一篇</small>E2 · 驱动、机器人、运动学与任务接口</a>
+        
+        
+        <a class="next" href="sensors-rendering.html"><small>下一篇</small>E4 传感器、渲染与可视化 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E3 · 接触、隐式积分、求解器与力观测</a><ul>
+<li><a class="reference internal" href="#id1">1. 先分清四个问题</a></li>
+<li><a class="reference internal" href="#id2">2. 从连续动力学到实际装配</a></li>
+<li><a class="reference internal" href="#id3">3. 检测几何、积分采样与有方向的接触</a><ul>
+<li><a class="reference internal" href="#colliding-collider">colliding 与 collider</a></li>
+<li><a class="reference internal" href="#id4">过滤、双向与同步</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#combine-mode">4. 材料组合：逐字段核对，而非一个 combine mode</a></li>
+<li><a class="reference internal" href="#id5">5. 法向罚接触与耗散：力密度到合力</a><ul>
+<li><a class="reference internal" href="#penalty">平滑 penalty 的方程与量纲</a></li>
+<li><a class="reference internal" href="#coulomb">两种 Coulomb 正则化</a></li>
+<li><a class="reference internal" href="#stage-start">黏性项、恢复与 stage-start 近似</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#backward-euler">6. Backward Euler：隐式不等于无误差</a></li>
+<li><a class="reference internal" href="#id6">7. 一步仿真的源码路径</a></li>
+<li><a class="reference internal" href="#warm-start">8. 非线性算法、线性算法与 warm start</a><ul>
+<li><a class="reference internal" href="#id7">非线性层</a></li>
+<li><a class="reference internal" href="#id8">线性层</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id9">9. 残差、终止、发散与可报告证据</a></li>
+<li><a class="reference internal" href="#id10">10. 力、冲量和采样时点</a><ul>
+<li><a class="reference internal" href="#id11">注册什么，得到什么</a></li>
+<li><a class="reference internal" href="#frame">世界力矩、传感器 frame 与冲量</a></li>
+<li><a class="reference internal" href="#id12">有力值不等于有有效结果</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id13">11. 从异常现象定位到配置层</a></li>
+<li><a class="reference internal" href="#id14">12. 带答案的阅读练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

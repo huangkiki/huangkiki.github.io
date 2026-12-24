@@ -1,0 +1,27 @@
+# Continuous collision detection
+
+<p class="concept-page-summary">Continuous collision detection searches for first impact along motion within a step.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: CCD</p>
+
+CCD targets missed collisions of thin or fast objects, not generic static jams or wrong contact laws.
+
+## A concrete distinction
+
+The RoboDojo jam case tests CCD separately from iterations, depenetration speed and timestep.
+
+## Common confusion
+
+- Enabling CCD does not guarantee non-penetration for every model or timestep.
+
+## Relations
+
+- **Related** · [Non-penetration](non-penetration.md)
+- **Related** · [Timestep](timestep.md)
+- **Related** · [Speculative contact](speculative-contact.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+
+[← Back to concept atlas](index.md)

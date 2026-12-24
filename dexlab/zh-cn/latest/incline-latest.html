@@ -1,0 +1,803 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>斜面实验最新稳定版复测 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'incline-latest';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="incline-latest">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/incline-latest.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>斜面实验最新稳定版复测<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p>十个引擎于 2026-11-27 核对稳定版并按原配置复测。RaiSim 于 2026-11-30 更新为实测 2.19.0。每个引擎有九个计分工况和一个禁用支撑碰撞的对照。</p>
+<p>同一个 4 cm、64 g 的方块从静止开始，每次模拟 2 s。三个步长是 2、1、0.5 ms。15°、摩擦系数 0.5 时应静止。35°、摩擦系数 0.5 时应滑动。15°、摩擦系数 0 时应无摩擦地加速。</p>
+<p>先核对状态和力在同一步能否对上，再看运动和受力是否达标。每通过一例加一分，未达标和无效各计零分。禁碰撞对照单独核对。</p>
+<p><a class="reference internal" href="visual-comparisons.html#incline"><span class="std std-ref">十引擎总分</span></a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/releases/download/milestone-2026-11-27-incline-stable-versions/dexlab-incline-native-2026-11-27.zip">下载 11 月 27 日的时序与校验清单</a> · <a href="historical-retests.html#incline-retest">RaiSim 2.19.0 复测证据</a></p>
+<section id="id2">
+<h2>每组工况的结果<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>引擎版本</p></th>
+<th class="head"><p>静止</p></th>
+<th class="head"><p>滑动</p></th>
+<th class="head"><p>名义零摩擦</p></th>
+<th class="head text-right"><p>分数</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SuperDex 1.0.1</p></td>
+<td><p>通过 / 通过 / 未达标</p></td>
+<td><p>通过 / 通过 / 通过</p></td>
+<td><p>通过 / 通过 / 通过</p></td>
+<td class="text-right"><p>8/9</p></td>
+</tr>
+<tr class="row-odd"><td><p>PhysX 5.9.1</p></td>
+<td><p>通过 / 通过 / 通过</p></td>
+<td><p>记录无效 / 通过 / 通过</p></td>
+<td><p>通过 / 通过 / 未达标</p></td>
+<td class="text-right"><p>7/9</p></td>
+</tr>
+<tr class="row-even"><td><p>Genesis 1.5.0</p></td>
+<td><p>通过 / 通过 / 通过</p></td>
+<td><p>通过 / 通过 / 通过</p></td>
+<td><p>未达标 / 未达标 / 未达标</p></td>
+<td class="text-right"><p>6/9</p></td>
+</tr>
+<tr class="row-odd"><td><p>Drake 1.59.0</p></td>
+<td><p>通过 / 通过 / 通过</p></td>
+<td><p>未达标 / 未达标 / 未达标</p></td>
+<td><p>通过 / 通过 / 通过</p></td>
+<td class="text-right"><p>6/9</p></td>
+</tr>
+<tr class="row-even"><td><p>RaiSim 2.19.0</p></td>
+<td><p>通过 / 通过 / 通过</p></td>
+<td><p>未达标 / 未达标 / 未达标</p></td>
+<td><p>通过 / 通过 / 通过</p></td>
+<td class="text-right"><p>6/9</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chaos 5.8.4</p></td>
+<td><p>未达标 / 未达标 / 未达标</p></td>
+<td><p>未达标 / 通过 / 通过</p></td>
+<td><p>通过 / 通过 / 通过</p></td>
+<td class="text-right"><p>5/9</p></td>
+</tr>
+<tr class="row-even"><td><p>MuJoCo 4.0.1</p></td>
+<td><p>未达标 / 未达标 / 未达标</p></td>
+<td><p>未达标 / 未达标 / 未达标</p></td>
+<td><p>通过 / 通过 / 通过</p></td>
+<td class="text-right"><p>3/9</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bullet 3.2.7</p></td>
+<td><p>通过 / 通过 / 未达标</p></td>
+<td><p>未达标 / 未达标 / 未达标</p></td>
+<td><p>未达标 / 通过 / 未达标</p></td>
+<td class="text-right"><p>3/9</p></td>
+</tr>
+<tr class="row-even"><td><p>Newton Physics 1.8.0</p></td>
+<td><p>未达标 / 未达标 / 通过</p></td>
+<td><p>记录无效 / 记录无效 / 记录无效</p></td>
+<td><p>记录无效 / 记录无效 / 记录无效</p></td>
+<td class="text-right"><p>1/9</p></td>
+</tr>
+<tr class="row-odd"><td><p>SOFA 26.06.00</p></td>
+<td><p>未达标 / 未达标 / 未达标</p></td>
+<td><p>未达标 / 未达标 / 未达标</p></td>
+<td><p>未达标 / 未达标 / 未达标</p></td>
+<td class="text-right"><p>0/9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>每列按 2、1、0.5 ms 排列。</p>
+<p>Chaos 从 UE 5.7.1 的 3/9 提升到 UE 5.8.4 的 5/9。新版三条 35° 滑动轨迹都通过了状态与冲量的核对。1 ms 和 0.5 ms 也达到了物理判据。2 ms 的方块在 0.5 s 时仍有四个接触点，法向支撑力为 0.48458 N，沿坡摩擦力为 −0.24229 N。评分窗口的合力偏差为 0.03337 N RMS，超过 0.01 N 上限。要定位支撑力偏低的原因，需要在同一个求解步对齐各接触点的速度冲量和位置修正。</p>
+</section>
+<section id="id3">
+<h2>禁碰撞对照<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>九个引擎的对照按预期被拒绝。Chaos 的方块在 15° 斜面上从静止释放，2000 步全程零接触，最终高度 −19.61037 m。原速度检查在第 1431 步首次越界，2 s 时最大偏差为 0.00034517 m/s，高于 0.0001 m/s 的既定上限。</p>
+<p>Chaos 以单精度保存每步速度。用原生步长、厘米单位和逐步单精度累加复算，和整条原生速度曲线的最大差为 3.6e-15 m/s。5.7.1 和 5.8.4 的状态及接触 CSV 逐字节一致，两版的对照记录都保留为无效。</p>
+</section>
+<section id="id4">
+<h2>首次观测到的偏差<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>单步越过力或轨迹误差的阈值是定位线索。该工况的最终结论使用协议规定的完整时间窗口。</p>
+<p>Newton Physics 的六条无效记录首先在「位置增量」与「步末速度乘步长」的核对中越界。越界时都有原生接触和受力。下一判因步骤是对齐同一子步的位置和速度写回。PhysX 的无效记录在 0.938 s 首次越界。按解析斜面法向计算，冲量垂直于法向的最大分量为 0.10090 nN·s。改用原生接触法向核算，同一分量为 0.01505 nN·s。两个法向相差约 2.19e-7 rad。</p>
+<p>Genesis 的三条名义零摩擦记录在第一次受支撑时都读回了 0.01 的接触摩擦系数，沿坡摩擦力指向上坡。评分窗口内下滑加速度少了约 0.09476 m/s²，与 15° 斜面上摩擦系数 0.01 的解析值相符。</p>
+<section id="mujoco">
+<h3>MuJoCo<a class="headerlink" href="#mujoco" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>初始条件</p></th>
+<th class="head text-right"><p>时刻 (s)</p></th>
+<th class="head"><p>最早观测项</p></th>
+<th class="head text-right"><p>测量 / 阈值</p></th>
+<th class="head"><p>同步状态或力</p></th>
+<th class="head"><p>结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>1.472</p></td>
+<td><p>静止位移</p></td>
+<td class="text-right"><p>1.00082 / 1 mm</p></td>
+<td><p>4 接触 · Fₙ 0.606447 N · Fₜ -0.162497 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>1.508</p></td>
+<td><p>静止位移</p></td>
+<td class="text-right"><p>1.00023 / 1 mm</p></td>
+<td><p>4 接触 · Fₙ 0.606447 N · Fₜ -0.162497 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>1.5265</p></td>
+<td><p>静止位移</p></td>
+<td class="text-right"><p>1.00024 / 1 mm</p></td>
+<td><p>4 接触 · Fₙ 0.606447 N · Fₜ -0.162497 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.196</p></td>
+<td><p>转角</p></td>
+<td class="text-right"><p>0.011904 / 0.01 rad</p></td>
+<td><p>2 接触 · Fₙ 0.507276 N · Fₜ -0.253638 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.273</p></td>
+<td><p>转角</p></td>
+<td class="text-right"><p>0.0102801 / 0.01 rad</p></td>
+<td><p>1 接触 · Fₙ 0.703488 N · Fₜ -0.338388 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.2055</p></td>
+<td><p>转角</p></td>
+<td class="text-right"><p>0.0102052 / 0.01 rad</p></td>
+<td><p>1 接触 · Fₙ 0.36362 N · Fₜ -0.18045 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="superdex">
+<h3>SuperDex<a class="headerlink" href="#superdex" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>初始条件</p></th>
+<th class="head text-right"><p>时刻 (s)</p></th>
+<th class="head"><p>最早观测项</p></th>
+<th class="head text-right"><p>测量 / 阈值</p></th>
+<th class="head"><p>同步状态或力</p></th>
+<th class="head"><p>结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>1.5865</p></td>
+<td><p>静止位移</p></td>
+<td class="text-right"><p>1.00006 / 1 mm</p></td>
+<td><p>6 接触 · Fₙ 0.606447 N · Fₜ -0.162497 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="genesis">
+<h3>Genesis<a class="headerlink" href="#genesis" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>初始条件</p></th>
+<th class="head text-right"><p>时刻 (s)</p></th>
+<th class="head"><p>最早观测项</p></th>
+<th class="head text-right"><p>测量 / 阈值</p></th>
+<th class="head"><p>同步状态或力</p></th>
+<th class="head"><p>结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0 · 2 ms</p></td>
+<td class="text-right"><p>0.004</p></td>
+<td><p>接触摩擦系数</p></td>
+<td class="text-right"><p>0.01 / 0</p></td>
+<td><p>4 接触 · Fₙ 0.727736 N · Fₜ -0.00727736 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 1 ms</p></td>
+<td class="text-right"><p>0.002</p></td>
+<td><p>接触摩擦系数</p></td>
+<td class="text-right"><p>0.01 / 0</p></td>
+<td><p>4 接触 · Fₙ 0.657257 N · Fₜ -0.00657257 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0 · 0.5 ms</p></td>
+<td class="text-right"><p>0.001</p></td>
+<td><p>接触摩擦系数</p></td>
+<td class="text-right"><p>0.01 / 0</p></td>
+<td><p>4 接触 · Fₙ 0.623247 N · Fₜ -0.00623247 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="newton-physics">
+<h3>Newton Physics<a class="headerlink" href="#newton-physics" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>初始条件</p></th>
+<th class="head text-right"><p>时刻 (s)</p></th>
+<th class="head"><p>最早观测项</p></th>
+<th class="head text-right"><p>测量 / 阈值</p></th>
+<th class="head"><p>同步状态或力</p></th>
+<th class="head"><p>结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>静止速度</p></td>
+<td class="text-right"><p>1.17761 / 1 mm/s</p></td>
+<td><p>4 接触 · Fₙ 0.606354 N · Fₜ -0.162484 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>1.698</p></td>
+<td><p>静止位移</p></td>
+<td class="text-right"><p>1.00002 / 1 mm</p></td>
+<td><p>4 接触 · Fₙ 0.605837 N · Fₜ -0.161957 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.002</p></td>
+<td><p>位置增量与速度对账</p></td>
+<td class="text-right"><p>59.228 / 53.775 nm</p></td>
+<td><p>4 接触，z 位移 -3991.65 vs -3932.42 nm</p></td>
+<td><p>记录无效</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.003</p></td>
+<td><p>位置增量与速度对账</p></td>
+<td class="text-right"><p>55.753 / 53.771 nm</p></td>
+<td><p>4 接触，z 位移 -2987.68 vs -2931.93 nm</p></td>
+<td><p>记录无效</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.001</p></td>
+<td><p>位置增量与速度对账</p></td>
+<td class="text-right"><p>61.931 / 53.771 nm</p></td>
+<td><p>4 接触，z 位移 -495.464 vs -433.532 nm</p></td>
+<td><p>记录无效</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 2 ms</p></td>
+<td class="text-right"><p>0.046</p></td>
+<td><p>位置增量与速度对账</p></td>
+<td class="text-right"><p>57.261 / 55.994 nm</p></td>
+<td><p>4 接触，z 位移 -60457.7 vs -60400.5 nm</p></td>
+<td><p>记录无效</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0 · 1 ms</p></td>
+<td class="text-right"><p>0.002</p></td>
+<td><p>位置增量与速度对账</p></td>
+<td class="text-right"><p>57.342 / 56.571 nm</p></td>
+<td><p>4 接触，z 位移 -1315.03 vs -1257.69 nm</p></td>
+<td><p>记录无效</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 0.5 ms</p></td>
+<td class="text-right"><p>0.001</p></td>
+<td><p>位置增量与速度对账</p></td>
+<td class="text-right"><p>59.763 / 56.571 nm</p></td>
+<td><p>4 接触，z 位移 -329.688 vs -269.925 nm</p></td>
+<td><p>记录无效</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="physx">
+<h3>PhysX<a class="headerlink" href="#physx" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>初始条件</p></th>
+<th class="head text-right"><p>时刻 (s)</p></th>
+<th class="head"><p>最早观测项</p></th>
+<th class="head text-right"><p>测量 / 阈值</p></th>
+<th class="head"><p>同步状态或力</p></th>
+<th class="head"><p>结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.938</p></td>
+<td><p>法向冲量方向</p></td>
+<td class="text-right"><p>0.100897 / 0.100000 nN·s</p></td>
+<td><p>4 接触，原生法向 (0.5735766, 0, 0.8191519)</p></td>
+<td><p>记录无效</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 0.5 ms</p></td>
+<td class="text-right"><p>0.921</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.0104006 / 0.01 N</p></td>
+<td><p>4 接触 · Fₙ 0.596046 N · Fₜ -2.68976e-08 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="drake">
+<h3>Drake<a class="headerlink" href="#drake" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>初始条件</p></th>
+<th class="head text-right"><p>时刻 (s)</p></th>
+<th class="head"><p>最早观测项</p></th>
+<th class="head text-right"><p>测量 / 阈值</p></th>
+<th class="head"><p>同步状态或力</p></th>
+<th class="head"><p>结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.867641 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 1.22585 N · Fₜ -0.753624 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.198963 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 0.335636 N · Fₜ -0.169587 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.207688 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 0.326262 N · Fₜ -0.168959 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="chaos">
+<h3>Chaos<a class="headerlink" href="#chaos" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>初始条件</p></th>
+<th class="head text-right"><p>时刻 (s)</p></th>
+<th class="head"><p>最早观测项</p></th>
+<th class="head text-right"><p>测量 / 阈值</p></th>
+<th class="head"><p>同步状态或力</p></th>
+<th class="head"><p>结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.224</p></td>
+<td><p>转角</p></td>
+<td class="text-right"><p>0.0100792 / 0.01 rad</p></td>
+<td><p>4 接触 · Fₙ 0.606444 N · Fₜ -0.162498 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.312</p></td>
+<td><p>静止位移</p></td>
+<td class="text-right"><p>1.00094 / 1 mm</p></td>
+<td><p>4 接触 · Fₙ 0.606432 N · Fₜ -0.162509 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.623</p></td>
+<td><p>静止位移</p></td>
+<td class="text-right"><p>1.00019 / 1 mm</p></td>
+<td><p>4 接触 · Fₙ 0.606511 N · Fₜ -0.162445 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.0332199 / 0.01 N</p></td>
+<td><p>4 接触 · Fₙ 0.484584 N · Fₜ -0.242292 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="bullet">
+<h3>Bullet<a class="headerlink" href="#bullet" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>初始条件</p></th>
+<th class="head text-right"><p>时刻 (s)</p></th>
+<th class="head"><p>最早观测项</p></th>
+<th class="head text-right"><p>测量 / 阈值</p></th>
+<th class="head"><p>同步状态或力</p></th>
+<th class="head"><p>结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.014463 / 0.01 N</p></td>
+<td><p>3 接触 · Fₙ 0.613046 N · Fₜ -0.151681 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.242</p></td>
+<td><p>转角</p></td>
+<td class="text-right"><p>0.0100975 / 0.01 rad</p></td>
+<td><p>1 接触 · Fₙ 0.963964 N · Fₜ -0.481931 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.335</p></td>
+<td><p>转角</p></td>
+<td class="text-right"><p>0.0101218 / 0.01 rad</p></td>
+<td><p>2 接触 · Fₙ 0.503738 N · Fₜ -0.25186 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.38519 / 0.01 N</p></td>
+<td><p>2 接触 · Fₙ 0.858786 N · Fₜ -0.429335 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0 · 2 ms</p></td>
+<td class="text-right"><p>1.18</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.221127 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 0.38532 N · Fₜ 2.77556e-17 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.45985 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 0.146596 N · Fₜ 6.93889e-18 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sofa">
+<h3>SOFA<a class="headerlink" href="#sofa" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>初始条件</p></th>
+<th class="head text-right"><p>时刻 (s)</p></th>
+<th class="head"><p>最早观测项</p></th>
+<th class="head text-right"><p>测量 / 阈值</p></th>
+<th class="head"><p>同步状态或力</p></th>
+<th class="head"><p>结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.182</p></td>
+<td><p>静止位移</p></td>
+<td class="text-right"><p>1.00201 / 1 mm</p></td>
+<td><p>1 接触 · Fₙ 0.771246 N · Fₜ -0.385623 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.363</p></td>
+<td><p>静止位移</p></td>
+<td class="text-right"><p>1.00428 / 1 mm</p></td>
+<td><p>1 接触 · Fₙ 0.76908 N · Fₜ -0.38454 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.27513 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 0.443916 N · Fₜ 0.059495 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.502</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.213765 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 0.323099 N · Fₜ -0.161549 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.300926 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 0.24514 N · Fₜ -0.12257 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.611096 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 1.06088 N · Fₜ -0.530439 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0 · 2 ms</p></td>
+<td class="text-right"><p>1.076</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.36373 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 0.242717 N · Fₜ 6.93889e-18 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 1 ms</p></td>
+<td class="text-right"><p>1.346</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.363333 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 0.243114 N · Fₜ 6.93889e-18 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0 · 0.5 ms</p></td>
+<td class="text-right"><p>1.6655</p></td>
+<td><p>力平衡（单步）</p></td>
+<td class="text-right"><p>0.361772 / 0.01 N</p></td>
+<td><p>1 接触 · Fₙ 0.244675 N · Fₜ -6.93889e-18 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="raisim">
+<h3>RaiSim<a class="headerlink" href="#raisim" title="链接到此标题。">#</a></h3>
+<p>2.19.0 同协议复测的 10 个状态文件及 10 个接触文件与 2.18.1 对应文件的 SHA256 逐一相同。两版均为 6/9，以下首次超限读数相同。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>初始条件</p></th>
+<th class="head text-right"><p>时刻 (s)</p></th>
+<th class="head"><p>最早观测项</p></th>
+<th class="head text-right"><p>测量 / 阈值</p></th>
+<th class="head"><p>同步状态或力</p></th>
+<th class="head"><p>结果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.056</p></td>
+<td><p>转角</p></td>
+<td class="text-right"><p>0.0107059 / 0.01 rad</p></td>
+<td><p>4 接触 · Fₙ 0.514293 N · Fₜ -0.253814 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.055</p></td>
+<td><p>转角</p></td>
+<td class="text-right"><p>0.0102451 / 0.01 rad</p></td>
+<td><p>4 接触 · Fₙ 0.514298 N · Fₜ -0.253824 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.055</p></td>
+<td><p>转角</p></td>
+<td class="text-right"><p>0.0101602 / 0.01 rad</p></td>
+<td><p>4 接触 · Fₙ 0.514295 N · Fₜ -0.253822 N</p></td>
+<td><p>未达标</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="visual-comparisons.html"><small>上一篇</small>对比实验：从画面到判据</a>
+        
+        
+        <a class="next" href="incline-extension.html"><small>下一篇</small>Chaos、Bullet 与 SOFA 的斜面对照 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">斜面实验最新稳定版复测</a><ul>
+<li><a class="reference internal" href="#id2">每组工况的结果</a></li>
+<li><a class="reference internal" href="#id3">禁碰撞对照</a></li>
+<li><a class="reference internal" href="#id4">首次观测到的偏差</a><ul>
+<li><a class="reference internal" href="#mujoco">MuJoCo</a></li>
+<li><a class="reference internal" href="#superdex">SuperDex</a></li>
+<li><a class="reference internal" href="#genesis">Genesis</a></li>
+<li><a class="reference internal" href="#newton-physics">Newton Physics</a></li>
+<li><a class="reference internal" href="#physx">PhysX</a></li>
+<li><a class="reference internal" href="#drake">Drake</a></li>
+<li><a class="reference internal" href="#chaos">Chaos</a></li>
+<li><a class="reference internal" href="#bullet">Bullet</a></li>
+<li><a class="reference internal" href="#sofa">SOFA</a></li>
+<li><a class="reference internal" href="#raisim">RaiSim</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,282 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E2 验收记录 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/physx/docs/validation/e2';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../../_static/site-search.css">
+<script src="../../../../_static/language_data.js"></script>
+<script src="../../../../_static/searchtools.js"></script>
+<script src="../../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/physx/docs/validation/e2">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../../concepts/index.html">Concepts</a>
+  <a href="../../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../../zh-cn/latest/learn/physx/docs/validation/e2.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e2">
+<h1>E2 验收记录<a class="headerlink" href="#e2" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="../curriculum.html"><span class="std std-doc">PhysX contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>任务：<a class="reference external" href="https://github.com/huangkiki/physx-atlas/issues/3">PhysX Atlas #3</a>。交付：<a class="reference internal" href="../control-robotics.html"><span class="std std-doc">控制、机器人与任务接口</span></a>、<a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/examples/e2_control_robotics.cpp">原生 C++ 片段</a>、中英文学习入口、课程/roadmap、源码地图与身份清单。</p>
+<p>开始时默认分支 <code class="docutils literal notranslate"><span class="pre">main</span></code> 为 <code class="docutils literal notranslate"><span class="pre">1d6eb4cfedf572c9a25f5aae87baea66798b87dd</span></code>，E1 的课程与验收记录实际存在；#3 未关闭且没有进行中 PR。本项分支为 <code class="docutils literal notranslate"><span class="pre">docs/e2-control-robotics</span></code>。本记录对应包含它的 Git 提交；远端交付状态以随后核实的 commit/Issue/PR 为准。</p>
+<section id="id1">
+<h2>对照验收<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>要求</p></th>
+<th class="head"><p>对应内容</p></th>
+<th class="head"><p>结论</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A3 控制输入到实际驱动</p></td>
+<td><p>第 1–5 节：状态/目标/外力分离、四种 force mode、隐式 drive、单位与公式、旧上限/电机包络、API→core→solver 路径</p></td>
+<td><p>固定源码课程完成</p></td>
+</tr>
+<tr class="row-odd"><td><p>A5 机器人与运动学</p></td>
+<td><p>第 6–7 节：原生建模/资产映射、joint frame/DOF、mimic、FK、COM 到工具点 Jacobian、应用 IK 与动力学计算责任</p></td>
+<td><p>源码课程完成；未运行宿主导入或 IK</p></td>
+</tr>
+<tr class="row-even"><td><p>A7 任务接口</p></td>
+<td><p>第 8 节：整数物理步计数、控制周期、回调缓冲、接近/闭合/保持/释放/故障状态与观测条件</p></td>
+<td><p>接口与任务逻辑课完成；未做任务实验</p></td>
+</tr>
+<tr class="row-odd"><td><p>原生片段与误区</p></td>
+<td><p>第 9–10 节、C++ 文件、7 道阅读题及答案</p></td>
+<td><p>保留原生类型，无新框架/包装器</p></td>
+</tr>
+<tr class="row-even"><td><p>版本与证据边界</p></td>
+<td><p>固定源码标签/commit 与 SDK 5.11.0 分开；宿主/绑定/Direct GPU 限制</p></td>
+<td><p>不推断历史 Isaac/UniSim 二进制配置</p></td>
+</tr>
+<tr class="row-odd"><td><p>双语入口与课程状态</p></td>
+<td><p>README 中英文、curriculum、roadmap、source map</p></td>
+<td><p>A3/A5/A7 标源码交付；E3/E4/E5 等继续待开发</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>原生 API 和量纲结论由作者结合固定声明与实现自审；没有宣称独立 reviewer 批准。特别核对了：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PxForceMode</span></code> 与 cache flag 不是同一概念，普通刚体力清理语义与持续 <code class="docutils literal notranslate"><span class="pre">cache.jointForce</span></code> 不同。</p></li>
+<li><p>Force/acceleration drive 的参数单位、implicit drive 分母及 PGS/TGS 参数分支；一维推导明确是说明性假设，未冒充完整 SDK 数值算法。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">maxForce</span></code> 在本版仍生效但已标记 deprecated；启用 <code class="docutils literal notranslate"><span class="pre">envelope.maxEffort&gt;0</span></code> 后走新包络路径，且限幅纳入 cache joint effort。</p></li>
+<li><p>Jacobian 的 COM/world/linear-first 行语义、固定基座省略 root 行、工具点迁移公式；没有虚构通用 IK API。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">computeJointForce</span></code> 不自动含重力、Coriolis、drive/阻尼；回调不是任意控制写入窗口。</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>检查<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>环境：Linux、Python 3.12.12、g++ 11.4.0。<code class="docutils literal notranslate"><span class="pre">sources.json</span></code> 累计 58 个固定源码文件（E2 新增 19 个）已与官方同一提交的 Git tree 和 Git blob 对照。源码链接累计 196 个，路径登记与行范围通过；链接数只是检查覆盖量，不是语义正确性的替代指标。</p>
+<p>C++ E2 片段依赖的 71 个公开头文件逐个按官方 Git blob 校验；Linux 预处理路径未使用未公开的 Switch 平台 include。没有下载/构建/链接 SDK 二进制，未运行引擎或示例。</p>
+<p>仓库根目录的实际命令（<code class="docutils literal notranslate"><span class="pre">PHYSX_SOURCE</span></code> 为包含 <code class="docutils literal notranslate"><span class="pre">physx/include</span></code> 的匹配固定源树或核验缓存）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--check
+python<span class="w"> </span>scripts/check_docs.py
+python<span class="w"> </span>scripts/check_source_links.py<span class="w"> </span>--source-root<span class="w"> </span><span class="s2">"</span><span class="nv">$PHYSX_SOURCE</span><span class="s2">"</span>
+g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-DNDEBUG<span class="w"> </span>-fsyntax-only<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-I<span class="w"> </span><span class="s2">"</span><span class="nv">$PHYSX_SOURCE</span><span class="s2">/physx/include"</span><span class="w"> </span>examples/e2_control_robotics.cpp
+</pre></div>
+</div>
+<p>结果：文档文件链接、源码 blob/链接/行范围、空白检查通过；C++ 语法/类型检查退出码 0、无诊断。新增示例为 C++，本项没有新增 Python 示例或修改检查脚本。新文档先纳入 staged diff 后再次检查空白；检查针对实际交付内容。</p>
+<p><code class="docutils literal notranslate"><span class="pre">check_docs.py</span></code> 不做远端 URL/锚点或浏览器渲染验收；源码检查证明身份和行范围，相关结论另由实际阅读支撑。CI 仍只执行其声明的文档检查，不能据 CI 绿灯推断 SDK 构建或物理运行成功。</p>
+</section>
+<section id="id3">
+<h2>未决与下一步<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>候选 gain/限位只是原生字段示例，未通过任何机器人/硬件任务调参或验证。未执行控制循环、资产导入、IK、抓取、GPU、训练或基准；应用必须提供模型、正确 frame/DOF 映射、SDK 初始化与错误处理。状态机中的阈值与研究评分后续复用 DexLab，不在本章新造数值或宣称实验完成。</p>
+<p>下一项建议 E3 接触/求解器/力观测，在 E2 已明确输入路径之后追踪结果的生成与读回；E4 仍为 E5 的未完成先修。下一次执行前应重新读取 main、Issue/PR 和依赖。本项不提前标记 E3 或完整物理课完成。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/docs/validation/e2.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../../_downloads/4674bb969c22a363edccb8c82fb50ded/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="e1.html"><small>Previous</small>E1 验收记录</a>
+        
+        
+        <a class="next" href="e3.html"><small>Next</small>E3 验收记录 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E2 验收记录</a><ul>
+<li><a class="reference internal" href="#id1">对照验收</a></li>
+<li><a class="reference internal" href="#id2">检查</a></li>
+<li><a class="reference internal" href="#id3">未决与下一步</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../../index.html#experiments">Findings</a>
+        <a href="../../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

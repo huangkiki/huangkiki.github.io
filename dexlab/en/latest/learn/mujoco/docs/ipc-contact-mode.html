@@ -1,0 +1,337 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPC接触模式：增广拉格朗日、CCD与有限推进 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/ipc-contact-mode';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/ipc-contact-mode">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/mujoco/docs/ipc-contact-mode.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="ipc-ccd">
+<h1>IPC接触模式：增广拉格朗日、CCD与有限推进<a class="headerlink" href="#ipc-ccd" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>本课解释固定3.15.0中<code class="docutils literal notranslate"><span class="pre">ipc</span></code> flag的实际实现。先读<a class="reference internal" href="flex-and-elasticity.html"><span class="std std-doc">flex</span></a>、<a class="reference internal" href="solvers-and-integration.html"><span class="std std-doc">原生solver与metric</span></a>及<a class="reference internal" href="force-observations.html"><span class="std std-doc">力观测</span></a>。当前模式标为experimental，下面是源码课程，没有执行IPC、验证防穿透或复现论文结果。</p>
+<section id="id1">
+<h2>1. 名称不能替代接触律<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>这个模式是discrete积分器上的<strong>barrier-free augmented-Lagrangian</strong>路径；源码明确说明以乘子和活动集合替代log barrier。不能因名称含IPC就把经典对数屏障公式、摩擦模型或任意软体支持套过来。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L15-L20">文件定义</a>。</p>
+<p>它并不替代弹性模型：elastic2d仍通过有效metric进入内层问题，边等式仍可通过原生constraint rows约束形变；IPC主要负责其拥有的接触、位置级外循环和CCD推进。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L735-L767">模式契约</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>必要条件/范围</p></th>
+<th class="head"><p>此固定树实际行为</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>integrator</p></td>
+<td><p>必须discrete</p></td>
+</tr>
+<tr class="row-odd"><td><p>solver</p></td>
+<td><p>必须CG；内层走单体matrix-free CG</p></td>
+</tr>
+<tr class="row-even"><td><p>flags</p></td>
+<td><p>不支持fwdinv或sleep</p></td>
+</tr>
+<tr class="row-odd"><td><p>flex</p></td>
+<td><p>受该模式处理的是dim=2；模型中受支持的flex统一走该模式</p></td>
+</tr>
+<tr class="row-even"><td><p>IPC拥有的接触</p></td>
+<td><p>支持flex之间/自接触，以及flex与静态plane/sphere/capsule/box/mesh</p></td>
+</tr>
+<tr class="row-odd"><td><p>保留原生rows的接触</p></td>
+<td><p>移动刚体接触及其他geom类型，不获得同样CCD承诺</p></td>
+</tr>
+<tr class="row-even"><td><p>摩擦</p></td>
+<td><p>IPC拥有的pair只有法向力，忽略该pair的friction/condim切向含义</p></td>
+</tr>
+<tr class="row-odd"><td><p>没有2D flex的模型</p></td>
+<td><p>仍执行位置级step，刚体接触保持原生rows</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>选项检查见<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L1715-L1739">forward</a>，几何支持和所有权见<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_continuous.c#L220-L225">continuous collision</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_continuous.c#L896-L906">owner谓词</a>。网格在相关静态特征查询中使用编译mesh/hull数据，不能把名称“mesh”扩大成任意非凸三角网格的所有连续碰撞情形。</p>
+</section>
+<section id="pinbody">
+<h2>2. 为什么pin到旋转body会被拒绝<a class="headerlink" href="#pinbody" title="Link to this heading">#</a></h2>
+<p>一部分flex点由三个slide表示；一般附着点用body的运动与点Jacobian进入求解。IPC的CCD扫掠假设是直线段，而hinge/ball/free的有限转动让点走弧线。因此附着链必须静态或只有slide，旋转关节会报错；自由flex点的slide frame也不能放在一个同时参与运动的关节树下面。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L617-L725">自由点/附着分类</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L739-L773">直线运动检查</a>。</p>
+<p>这是算法几何假设导致的支持边界，不是把关节名改成slide就能保持同样机器人运动。默认flex弹性支持的一般body附着，不自动等于IPC支持同样附着。</p>
+</section>
+<section id="id2">
+<h2>3. 位置、速度切线与接触残差<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>给定步长h&gt;0，求解用广义切线w表示步末速度，再由原生配置积分得到候选位置：</p>
+<div class="math notranslate nohighlight">
+\[
+a=(w-v_n)/h,\qquad q_{n+1}=q_n\oplus(hw).
+\]</div>
+<p>对于纯平移点，候选位移就是hw；有四元数的刚体仍通过配置空间积分。源码维护候选iterate和已接受的<code class="docutils literal notranslate"><span class="pre">xfree/wfree</span></code>两套值，不能把“内层求到候选加速度”当成状态已经提交。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L337-L386">切线与端点</a>。</p>
+<p>对pair在当前参考位置线性化几何间隙，记c为扣除rest standoff后的线性化长度，λ为法向乘子，k为基础接触刚度，kₐ为经过age衰减的刚度。内层单侧代价可写成：</p>
+<div class="math notranslate nohighlight">
+\[
+\phi(c;\lambda)=\tfrac12 k_a\,[\min(c-\lambda/k,0)]^2.
+\]</div>
+<p>c单位m，k单位N/m，λ单位N，所以λ/k是长度、φ单位J。乘子更新分支等价于：</p>
+<div class="math notranslate nohighlight">
+\[
+\lambda_{\rm next}=\max(0,\lambda-kc).
+\]</div>
+<p>这个表达只解释该固定实现的线性化法向AL步骤，不是所有MuJoCo接触统一采用的定律。k取自然频率平方乘pair中最小的正顶点质量；全pin情况有小正值兜底。衰减影响代价中的kₐ，而乘子更新使用基础k。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L81-L97">质量尺度</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L156-L189">更新</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L291-L335">单侧代价</a>。</p>
+<p>merit还包含以有效metric衡量的惯性偏离与原生constraint代价。其惯性部分在位置能量单位下为：</p>
+<div class="math notranslate nohighlight">
+\[
+\Phi_G=\tfrac12h^2(a-a_{\rm smooth})^\mathsf{T}
+\widehat M(a-a_{\rm smooth}).
+\]</div>
+<p>h²将广义加速度二次式转为能量尺度；刚体/弹性耦合通过同一个metric进入，不能只对flex顶点独立求penalty再事后覆盖刚体速度。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L271-L288">merit</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L563-L594">原生代价合并</a>。</p>
+</section>
+<section id="id3">
+<h2>4. 一步如何经过内层与外层<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>根据支持的flex、自由点与附着body建立owned DOF；预测无约束位移，查询swept候选。</p></li>
+<li><p>以跨步顶点乘子/age初始化pair活动集合，在当前已接受位置重新线性化法向和几何权重。</p></li>
+<li><p>把pair暂时发布为附加单侧constraint rows，保留原生刚体/等式rows。映射含h²，刚度相应缩放，内层调用<code class="docutils literal notranslate"><span class="pre">mj_fwdConstraintCG</span></code>。</p></li>
+<li><p>在候选方向上做merit线搜索；这只选一个能量方向，还未给出碰撞可行性证书。</p></li>
+<li><p>更新乘子与age，对已接受位置到候选位置的线段重新查询；CCD限制可提交比例，按最早接触规则纳入新候选。</p></li>
+<li><p>更新accepted tangent/位置，继续外循环，最终通过<code class="docutils literal notranslate"><span class="pre">mj_commit</span></code>提交端点、有效加速度、activation/history/time与plugins。</p></li>
+</ol>
+<p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L404-L458">临时rows</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L1057-L1102">内层求解与working-set扩充</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L1128-L1282">merit/CCD/提交</a>。临时rows在内层后恢复原来的数组指针/计数；并非最后<code class="docutils literal notranslate"><span class="pre">d.contact</span></code>或<code class="docutils literal notranslate"><span class="pre">efc</span></code>里一定留有每个IPC pair供通用contactForce接口逐个读取。</p>
+</section>
+<section id="ccd">
+<h2>5. CCD保护的是哪一段运动<a class="headerlink" href="#ccd" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mjc_advance</span></code>根据参与点位移建立间隙缩小速度上界，对正的初始gap做保守推进，使受支持pair的gap保留初始值的一部分。源码使用20%的gap floor，单pair最多32次推进迭代。自碰撞可消去同flex的共同平移，但两个flex间不能消去这个平均运动，否则会低估相对闭合速度。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_continuous.c#L678-L767">CCD实现</a>。</p>
+<p>这依赖初态和几何覆盖：<strong>g₀≤0的pair在CCD缩步分支直接跳过</strong>，交给接触求解处理；重合特征的法向还可能被置零以避免NaN。因此不能把模式描述成能自动修复任意初始自交/穿透，或对未被该路径拥有的移动刚体接触也提供相同保证。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_continuous.c#L734-L755">初始间隙分支</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_continuous.c#L488-L502">退化法向</a>。</p>
+<p>候选查询会考虑swept travel和当前BVH与试探位置的差异，但仍受constraint/contact flags、contype/conaffinity、selfcollide及支持的geom范围约束。主动过滤掉某pair，算法也不会替它阻止相交。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_continuous.c#L922-L985">候选过滤</a>。</p>
+</section>
+<section id="id4">
+<h2>6. 收敛、限额和不完整推进是三件事<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>内层CG用model的iterations/tolerance；外层另有固定上限1024、连续stall上限64和自己的速度阈值。不是把<code class="docutils literal notranslate"><span class="pre">opt.iterations=100</span></code>就得到“整个IPC恰好100次迭代”。源码累计内层solver_niter，但这个数也不是外层次数。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L937-L945">上限</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L1062-L1082">CG计数累加</a>。</p>
+<p>线搜索最多进行8轮试探，即使没满足下降也接受最后试探；CCD随后再约束可接受运动。外层满足完整推进且接受完整线搜索步或相应收敛条件才正常退出，也可能因stall/上限退出。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L1128-L1150">线搜索</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L1210-L1235">退出</a>。</p>
+<p>特别要看<strong>不完整推进</strong>：只提交了部分运动，time仍前进h；这会表现为运动变慢，不能用time增长正常判断成功。实现会通过<code class="docutils literal notranslate"><span class="pre">mju_warning</span></code>报告不完整推进，而它是日志警告，不是带Data的<code class="docutils literal notranslate"><span class="pre">mj_warning</span></code>计数。因此<a class="reference internal" href="cpu-batching.html"><span class="std std-doc">E5 rollout</span></a>检查<code class="docutils literal notranslate"><span class="pre">d.warning</span></code>的填充机制不能保证捕获这条IPC警告，应该保存结构化日志及模式适用性信息。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L1283-L1300">退出警告</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_util_errmem.c#L348-L355">日志实现</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mujoco.h#L999-L1028">两种warning API</a>。</p>
+</section>
+<section id="id5">
+<h2>7. 尺度、力观测与可恢复状态<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>当前常量按米尺度、毫米厚度、毫秒步长设置：gap cap为0.001m，基础检测band为0.003m，速度判据0.05m/s。实际pair band/standoff还按半径收窄，不是所有pair都恰好隔1mm。把模型单位整体变成厘米但不换算，不会保留同一无量纲算法。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L43-L62">常量</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_continuous.c#L623-L638">pair band</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_continuous.c#L481-L485">standoff</a>。</p>
+<p>normal multiplier和age跨步保存在<code class="docutils literal notranslate"><span class="pre">flexvert_lambda/flexvert_conage</span></code>，不是<code class="docutils literal notranslate"><span class="pre">mjtState</span></code>的任意组合都会覆盖。活动pair还在外循环中维护，其标识/age与聚合顶点存储有自己的转换；保存qpos/qvel甚至INTEGRATION都不能声明IPC精确续跑。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L119-L154">顶点状态</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L735-L743">模式状态声明</a>。</p>
+<p>有2D flex时，<code class="docutils literal notranslate"><span class="pre">mj_forward</span></code>跳过原constraint stage，qacc为free-flight；<code class="docutils literal notranslate"><span class="pre">mj_step</span></code>的IPC内层得到有效加速度/约束力后，再计算加速度阶段sensor，然后提交。因此该阶段用户/plugin sensor可以每步被评估两次。末尾qfrc_constraint包含原生rows与最后IPC内层rows的贡献；若运动只部分接受，它不应不加说明地解释成完整连续时间接触轨迹的平均力。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L1933-L1957">forward分支</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c#L1247-L1282">力与sensor重算</a>。</p>
+</section>
+<section id="id6">
+<h2>8. 带答案阅读练习<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>本版IPC的接触能量是log barrier吗？</strong> 不是；实现使用单侧AL二次代价、乘子和活动集合。</p></li>
+<li><p><strong>friction设很大，IPC布料就有大切向摩擦吗？</strong> 该模式拥有的pair是frictionless；保留原生rows的其他接触另论。</p></li>
+<li><p><strong>为什么不能pin到hinge链？</strong> 当前CCD扫直线，有限转动走弧线，不符合该路径假设，代码拒绝。</p></li>
+<li><p><strong>初始自交可以靠CCD保证修好吗？</strong> 不可以；非正gap不走正常CCD缩步保护，退化几何也有特殊处理。</p></li>
+<li><p><strong>time增加h说明运动全量完成吗？</strong> 不说明；不完整推进仍增加h，并打印日志警告。</p></li>
+<li><p><strong>rollout的Data warning检查能覆盖IPC不完整警告吗？</strong> 不保证；此处是mju_warning日志，不修改同一Data warning计数。</p></li>
+<li><p><strong>所有IPC接触都能从最终contact数组逐一取力吗？</strong> 不保证；IPC临时rows会恢复，需遵循实际观测接口与聚合力语义。</p></li>
+<li><p><strong>INTEGRATION数组能精确恢复IPC吗？</strong> 不能覆盖跨步乘子/age等全部内部状态，需明确恢复边界。</p></li>
+</ol>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/ipc-contact-mode.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="flex-and-elasticity.html"><small>Previous</small>Flex与弹性：从顶点归属到广义力与有效惯量</a>
+        
+        
+        <a class="next" href="backends-and-differentiation.html"><small>Next</small>后端内部与可微边界：同一模型字段，不同执行程序 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">IPC接触模式：增广拉格朗日、CCD与有限推进</a><ul>
+<li><a class="reference internal" href="#id1">1. 名称不能替代接触律</a></li>
+<li><a class="reference internal" href="#pinbody">2. 为什么pin到旋转body会被拒绝</a></li>
+<li><a class="reference internal" href="#id2">3. 位置、速度切线与接触残差</a></li>
+<li><a class="reference internal" href="#id3">4. 一步如何经过内层与外层</a></li>
+<li><a class="reference internal" href="#ccd">5. CCD保护的是哪一段运动</a></li>
+<li><a class="reference internal" href="#id4">6. 收敛、限额和不完整推进是三件事</a></li>
+<li><a class="reference internal" href="#id5">7. 尺度、力观测与可恢复状态</a></li>
+<li><a class="reference internal" href="#id6">8. 带答案阅读练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

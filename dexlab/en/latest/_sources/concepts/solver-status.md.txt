@@ -1,0 +1,27 @@
+# Solver status
+
+<p class="concept-page-summary">Solver status reports why a native algorithm stopped or returned its current result.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: STOPPED / CONVERGED</p>
+
+Hitting an iteration cap, meeting a stopping threshold and finding a physical solution are different claims.
+
+## A concrete distinction
+
+A SuperDex frictionless record reached STOPPED with a momentum residual beyond the frozen limit.
+
+## Common confusion
+
+- A normal API return does not imply numerical convergence or a valid task result.
+
+## Relations
+
+- **Related** · [Residual](residual.md)
+- **Related** · [Solver iteration](solver-iteration.md)
+- **Related** · [Convergence](convergence.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

@@ -1,0 +1,27 @@
+# 求解状态
+
+<p class="concept-page-summary">求解状态报告原生算法为何停止或返回当前结果。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：STOPPED / CONVERGED</p>
+
+达到迭代上限、满足停止阈值和找到物理解不是同一结论。
+
+## 看一个具体差别
+
+SuperDex 零摩擦记录在 STOPPED 状态下出现超限动量残差。
+
+## 容易混淆
+
+- API 正常返回不等于数值收敛或任务有效。
+
+## 概念关系
+
+- **相关** · [残差](residual.md)
+- **相关** · [求解迭代](solver-iteration.md)
+- **相关** · [收敛](convergence.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+- [DexLab 求解配置分层](../solver-taxonomy.md)
+
+[← 返回概念星图](index.md)

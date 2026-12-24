@@ -1,0 +1,27 @@
+# 动能
+
+<p class="concept-page-summary">动能是物体由于平动和转动速度而具有的能量。</p>
+<p class="concept-page-meta">动力学与守恒 · 进阶 · 别名：K</p>
+
+在多体系统中应按实际质量矩阵与全部速度计算，而不是只加质心平动项。
+
+## 看一个具体差别
+
+异常逃逸时只给物体势能变化会漏掉机器人连杆动能。
+
+## 容易混淆
+
+- 速度峰值不能直接替代动能预算。
+
+## 概念关系
+
+- **相关** · [质量矩阵](mass-matrix.md)
+- **相关** · [能量交换](energy-exchange.md)
+- **相关** · [恢复系数](restitution.md)
+
+## 依据与继续阅读
+
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

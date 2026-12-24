@@ -1,0 +1,324 @@
+{
+  "engine": "genesis",
+  "version": "1.5.0",
+  "backend": "gpu",
+  "scene": "boxpile",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 2000,
+  "timestep_s": 0.002,
+  "status": "diverged",
+  "evidence": {
+    "stage": "native full-horizon replay and independent timing",
+    "source_sha256": "5ad562dd2c7ffe43371b1946f6ca0003fe9ddee4841ecc89b9cc3a3edf0c6941",
+    "required_counts": {
+      "nbody": 30,
+      "ngeom": 32,
+      "nv": 174,
+      "nu": 0,
+      "nq": 203,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "control": "passive",
+    "initial_keyframe": null,
+    "checkpoints": [
+      {
+        "step": 0,
+        "first_dynamic_xyz_m": [
+          -0.3499999940395355,
+          -0.3499999940395355,
+          0.05999999865889549
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 0,
+        "minimum_body_z_m": 0.05999999865889549
+      },
+      {
+        "step": 200,
+        "first_dynamic_xyz_m": [
+          -0.5127013921737671,
+          -0.5496622920036316,
+          0.07988594472408295
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.054782379418611526
+      },
+      {
+        "step": 400,
+        "first_dynamic_xyz_m": [
+          -1.2046397924423218,
+          -1.2610942125320435,
+          0.10080909729003906
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.06267314404249191
+      },
+      {
+        "step": 600,
+        "first_dynamic_xyz_m": [
+          -1.5795890092849731,
+          -1.7136136293411255,
+          0.13421177864074707
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -0.05053361877799034
+      },
+      {
+        "step": 800,
+        "first_dynamic_xyz_m": [
+          -1.5788413286209106,
+          -1.7113813161849976,
+          0.12678854167461395
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -1.9418591260910034
+      },
+      {
+        "step": 1000,
+        "first_dynamic_xyz_m": [
+          -1.5764400959014893,
+          -1.7120811939239502,
+          0.11778164654970169
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -5.43318510055542
+      },
+      {
+        "step": 1200,
+        "first_dynamic_xyz_m": [
+          -1.5728319883346558,
+          -1.7145572900772095,
+          0.10369662195444107
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -10.524519920349121
+      },
+      {
+        "step": 1400,
+        "first_dynamic_xyz_m": [
+          -1.5707437992095947,
+          -1.7164875268936157,
+          0.09615310281515121
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -17.21586799621582
+      },
+      {
+        "step": 1600,
+        "first_dynamic_xyz_m": [
+          -1.5693718194961548,
+          -1.717766284942627,
+          0.09075592458248138
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -25.507251739501953
+      },
+      {
+        "step": 1800,
+        "first_dynamic_xyz_m": [
+          -1.5689018964767456,
+          -1.7191575765609741,
+          0.08774157613515854
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -35.39867401123047
+      },
+      {
+        "step": 2000,
+        "first_dynamic_xyz_m": [
+          -1.5687845945358276,
+          -1.7198313474655151,
+          0.08536863327026367
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -46.89013671875
+      }
+    ],
+    "timing_scope": "whole native step loop, synchronous, one scene",
+    "resource": {
+      "receipt_sha256": "07dc3f926364e51c54dcd20cfe4ae4fe0c2bca8a1a10d908f1bcfa6e381cf7fd",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 2109407232,
+      "service_wall_s": 126.54896593702142,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    },
+    "source_native_output_sha256": "d924a9a13fb2d78dfc1f86217f0304f4073a04c6a9da33f552dd965ef0911490",
+    "contact_statistics": "native rigid collider contacts",
+    "next_check": "Change only the MJCF plane drawing extent and replay through this crossing. Compare the last box/ground pair and the first broad-phase rejection, keeping dynamics fixed.",
+    "contact_readback": {
+      "mean_contact_count": 72.6655,
+      "observations": 2000,
+      "contact_definition": "native rigid collider contacts",
+      "checkpoints": [
+        {
+          "step": 1,
+          "contact_count": 12,
+          "minimum_z_m": 0.05995999649167061
+        },
+        {
+          "step": 200,
+          "contact_count": 12,
+          "minimum_z_m": 0.054782379418611526
+        },
+        {
+          "step": 400,
+          "contact_count": 16,
+          "minimum_z_m": 0.06267314404249191
+        },
+        {
+          "step": 600,
+          "contact_count": 62,
+          "minimum_z_m": -0.05053361877799034
+        },
+        {
+          "step": 800,
+          "contact_count": 83,
+          "minimum_z_m": -1.9418591260910034
+        },
+        {
+          "step": 1000,
+          "contact_count": 83,
+          "minimum_z_m": -5.43318510055542
+        },
+        {
+          "step": 1200,
+          "contact_count": 93,
+          "minimum_z_m": -10.524519920349121
+        },
+        {
+          "step": 1400,
+          "contact_count": 97,
+          "minimum_z_m": -17.21586799621582
+        },
+        {
+          "step": 1600,
+          "contact_count": 99,
+          "minimum_z_m": -25.507251739501953
+        },
+        {
+          "step": 1800,
+          "contact_count": 104,
+          "minimum_z_m": -35.39867401123047
+        },
+        {
+          "step": 2000,
+          "contact_count": 110,
+          "minimum_z_m": -46.89013671875
+        }
+      ],
+      "failure": {
+        "first_below_floor_step": 591,
+        "geom_id": 20,
+        "geom_kind": "box",
+        "native_body_or_link_id": 18,
+        "original_xyz_m": [
+          -0.13,
+          -0.24,
+          0.28
+        ],
+        "history": [
+          {
+            "step": 588,
+            "xyz_m": [
+              -3.2928435802459717,
+              -2.804753303527832,
+              0.012065958231687546
+            ],
+            "scene_contact_count": 56,
+            "touching_native_body_or_link_ids": []
+          },
+          {
+            "step": 589,
+            "xyz_m": [
+              -3.3042516708374023,
+              -2.81246018409729,
+              0.007069326937198639
+            ],
+            "scene_contact_count": 54,
+            "touching_native_body_or_link_ids": []
+          },
+          {
+            "step": 590,
+            "xyz_m": [
+              -3.3156917095184326,
+              -2.8201990127563477,
+              0.002032695570960641
+            ],
+            "scene_contact_count": 57,
+            "touching_native_body_or_link_ids": []
+          },
+          {
+            "step": 591,
+            "xyz_m": [
+              -3.3271639347076416,
+              -2.827969789505005,
+              -0.0030439356341958046
+            ],
+            "scene_contact_count": 62,
+            "touching_native_body_or_link_ids": []
+          }
+        ]
+      },
+      "interval_s": 0.002,
+      "resource": {
+        "receipt_sha256": "3a3d2dfbb0b1257e57b9161b4b9b65b2314dbbbf012b7fb1b4d93c5bf8b4f967",
+        "limits": {
+          "memory.max": "17179869184",
+          "memory.high": "16106127360",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "128",
+          "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+        },
+        "peak_memory_bytes": 1679998976,
+        "service_wall_s": 39.71521267099888,
+        "workload_exit_code": 0,
+        "swap_limit_bytes": 0
+      }
+    },
+    "crossing_contacts": "The descending body had no native contact partners on the four frames ending at the crossing.",
+    "floor_extent_check": {
+      "center_xy_m": [
+        -3.3271639347076416,
+        -2.827969789505005
+      ],
+      "plane_visual_half_extents_m": [
+        3.0,
+        3.0
+      ],
+      "interpretation": "At crossing, the body is beyond the plane's visual extent and has no contact partners. The source MuJoCo half space extends beyond its drawing."
+    }
+  },
+  "native_backend": "Genesis RigidSolver, one environment",
+  "samples_us": [
+    7371.347357
+  ],
+  "median_us_per_step": 7371.347357,
+  "mad_us_per_step": null,
+  "wall_seconds_per_simulated_second": 3.6856736784999997,
+  "reason_en": "At step 591, source geometry 20's center crossed below z = −0.001 m (0.00203 to -0.00304 m). Timings cover a divergent trajectory.",
+  "reason_zh": "第 591 步，源几何体 20 的中心高度由 0.00203 降至 -0.00304 米，首次低于地面 1 毫米。该计时涵盖了偏离轨迹。",
+  "ncon": 72.6655
+}

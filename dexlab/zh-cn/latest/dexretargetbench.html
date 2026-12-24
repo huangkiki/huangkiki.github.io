@@ -1,0 +1,350 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DexRetargetBench：机器人手跟上时，物体真的跟着走了吗？ · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'dexretargetbench';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="dexretargetbench">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/dexretargetbench.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-12-07">2026-12-07</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="dexretargetbench">
+<h1>DexRetargetBench：机器人手跟上时，物体真的跟着走了吗？<a class="headerlink" href="#dexretargetbench" title="链接到此标题。">#</a></h1>
+<p>DexRetargetBench 问了一个比“手部姿态像不像”更严格的问题：给定一段人手与物体的示范，方法能否让仿真机器人手在闭环物理中把物体带动到相同的位置、姿态和关节状态？项目固定了 50 个任务、两只 Sharpa Wave 手、MuJoCo/MJWarp 物理和共同计分器，只把算法留给参赛者。<a class="reference external" href="https://dexretargetbench.github.io/">作者项目页</a> · <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/tree/68d7f7687cba3c991c87719b8cd7aae156b4f362">固定版本代码</a> · <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/suites/v0.4/release.json">Suite v0.4</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>人手参考</p></th>
+<th class="head"><p>机器人闭环 rollout</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/DexRetargetBench/DexRetargetBench.github.io/blob/8943bb3ace94bbbfe91f75ac0c249ebc7a323f96/assets/media/compare/human/oakink2/scene_03__A004++seq__30dbe27df1594aeb88dc__2023-04-26-19-57-17__st07.jpg"><img alt="同一任务中的人手与两根标记杆" src="_images/human-oakink2-scene03-st07.jpg" /></a></p></td>
+<td><p><a class="reference external" href="https://github.com/DexRetargetBench/DexRetargetBench.github.io/blob/8943bb3ace94bbbfe91f75ac0c249ebc7a323f96/assets/media/compare/robot/oakink2/scene_03__A004++seq__30dbe27df1594aeb88dc__2023-04-26-19-57-17__st07.jpg"><img alt="同样任务和时钟下的 Sharpa Wave 机器人 rollout" src="_images/robot-oakink2-scene03-st07.jpg" /></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>图出自 DexRetargetBench 项目页，按原图展示。打开<a class="reference external" href="https://dexretargetbench.github.io/#compare">原版同步比较</a>可同时播放两侧视频并拖动时间轴。官网样例只解释输入与输出，不附方法名或排行榜分数。</em></p>
+<section id="benchmark">
+<h2>这项 benchmark 具体做了什么？<a class="headerlink" href="#benchmark" title="链接到此标题。">#</a></h2>
+<p>过去的物理重定向方法经常各自选择示范片段、物体质量、摩擦、机器人手、物理引擎和成功门槛。项目页整理的代表工作里，有的在 PhysX、Genesis 或 MuJoCo 中运行，有的使用 Inspire、XHand、LEAP、WUJI 或 Sharpa Wave，成功条件也从固定位姿误差、ADD-AUC 到任务事件各不相同。把这些数字直接排在一起，会同时比较算法、机器人硬件、接触参数和裁判。</p>
+<p>DexRetargetBench 把这些因素拆成四个封存对象：</p>
+<ol class="arabic simple">
+<li><p><strong>Demo</strong>：五种公开数据源统一预处理成 30 Hz 的人手、物体和静态场景参考。物体表面点、质量、惯量和场景接触参数随任务固定。</p></li>
+<li><p><strong>Robot</strong>：当前 suite 只有 <code class="docutils literal notranslate"><span class="pre">vw_free_sharpa_wave</span></code>。每只手由一个自由腕部位姿和 22 个手指关节控制，机器人各连杆启用重力补偿。</p></li>
+<li><p><strong>Task</strong>：一个 demo 与一个 robot 装配成完整 MJCF。物体从参考第 0 帧、速度为零开始，没有预热；评分也从第 0 帧开始。</p></li>
+<li><p><strong>Controller</strong>：方法在自己的仓库和环境中完成 IK、训练或规划，只通过 Unix socket 接收 bench 的观测，并返回每个关节的目标值。它不能重置、施加外力、修改物体状态或提前结束 episode。</p></li>
+</ol>
+<p>仿真时钟由 bench 推进。控制周期由方法声明，但必须是物理步长的整数倍；记录网格却对所有方法固定为 30 Hz。这样算法可以使用不同的推理频率，只要最终控制流能落入同一物理世界和同一评分时钟。</p>
+<p>50 个任务每五类各取 10 个，总时长 11.8 分钟：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>数据源</p></th>
+<th class="head text-right"><p>时长范围</p></th>
+<th class="head"><p>主要交互</p></th>
+<th class="head"><p>物理化边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ARCTIC</p></td>
+<td class="text-right"><p>21.2–29.6 s</p></td>
+<td><p>双手操作铰接物体</p></td>
+<td><p>桌面、铰链摩擦和部分物体物理由 benchmark 设定</p></td>
+</tr>
+<tr class="row-odd"><td><p>OakInk2</p></td>
+<td class="text-right"><p>5.5–27.4 s</p></td>
+<td><p>两件物体协同，部分含手内转动</p></td>
+<td><p>标题、液体、螺纹和形变没有完整物理模型</p></td>
+</tr>
+<tr class="row-even"><td><p>TACO</p></td>
+<td class="text-right"><p>2.8–6.6 s</p></td>
+<td><p>一手工具作用于另一手物体</p></td>
+<td><p>只复现工具与目标的刚体运动，不代表原动作完成</p></td>
+</tr>
+<tr class="row-odd"><td><p>HOT3D</p></td>
+<td class="text-right"><p>3.5–13.7 s</p></td>
+<td><p>双手搬运单件刚体</p></td>
+<td><p>物体质量、质心和惯量不是 HOT3D 测量值</p></td>
+</tr>
+<tr class="row-even"><td><p>DexterHand</p></td>
+<td class="text-right"><p>20.0 s</p></td>
+<td><p>单手在指间转动刚体</p></td>
+<td><p>手物从第一帧已接触；合成网格和标称惯性</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>项目页的无障碍树显示 50 个任务中 <strong>39 个双手、19 个多物体、11 个铰接物体、13 个手内操作</strong>。这不是通用灵巧操作系统测试：任务由人手轨迹和选定物体组成，不包含未见任务、零样本泛化或真机部署。</p>
+</section>
+<section id="id1">
+<h2>分数只看“手像不像”吗？<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>不看。核心跟踪指标先从物体几何计算。设物体 <span class="math notranslate nohighlight">\(o\)</span> 有表面点 <span class="math notranslate nohighlight">\(x_{o,k}\)</span>，第 <span class="math notranslate nohighlight">\(t\)</span> 帧仿真位姿为 <span class="math notranslate nohighlight">\(T_{o,t}\)</span>，参考位姿为 <span class="math notranslate nohighlight">\(T^{ref}_{o,t}\)</span>，则</p>
+<div class="math notranslate nohighlight">
+\[
+d_{o,t}
+=
+\frac{1}{|X_o|}
+\sum_{x_{o,k}\in X_o}
+\left\|
+T_{o,t}x_{o,k}
+-
+T^{ref}_{o,t}x_{o,k}
+\right\|_2 .
+\]</div>
+<p><span class="math notranslate nohighlight">\(d_{o,t}\)</span> 不是两个刚体原点之间的距离，而是对应表面点的平均位移。一个物体在每帧都必须满足表面平均误差不超过 <strong>5 cm</strong>、每部分朝向误差不超过 <strong>30°</strong>，有铰链时关节角误差也不能超过 <strong>30°</strong>；只有完整 rollout 的每一帧都满足，SR 才为 1。</p>
+<div class="math notranslate nohighlight">
+\[
+\mathrm{AUC}_{10}
+=
+\frac{1}{T}
+\sum_{t=1}^{T}
+\max\left(1-\frac{d_t}{0.10\ \mathrm{m}},0\right).
+\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(d_t\)</span> 是该帧所有受评部分的平均表面点距离。失败或缺失帧按 0 计。<code class="docutils literal notranslate"><span class="pre">AUC10-All</span></code> 保留所有声明轨迹，<code class="docutils literal notranslate"><span class="pre">AUC10-SR</span></code> 只取成功轨迹，因此二者不能替代 SR：前者奖励“大多数时候还算接近”，后者要求整段都不越界。</p>
+<p>项目还记录腕部与手指加速度、jerk、接触覆盖率、200 ms 内短暂接触/脱离次数和接触力波动。构建效率定义为准备与训练墙钟时间除以对应人手片段时长，单位为秒/秒。跟踪准确率、动作质量和效率是三组独立证据，不合成一个总分。</p>
+</section>
+<section id="id2">
+<h2>公平性靠哪些结构保证？<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>最关键的约束是<strong>方法不能拥有世界</strong>。控制器读取 bench 提供的观测，只能发送关节目标；物理状态、接触、物体扰动和终止都由 bench 记录。正式计分使用原生物理记录，不使用方法自己上传的状态。</p>
+<p>每次评估必须在运行前声明方法、任务、seed 和条件。缺失轨迹、崩溃、超时和初始碰撞仍进入分母。同一比较组使用相同 cases 和 seeds；不同物理步长、后端、初始化或扰动会被视为不同条件。<code class="docutils literal notranslate"><span class="pre">method-sim</span></code> 可以导入方法自己仿真器中的轨迹，用同一套指标评分，但标为自报且不进入排行榜。</p>
+<p>官网当前最有用的一条公开负例来自 quickstart：示例控制器只把双手悬停，不碰物体，作者报告 <strong>SR = 0%</strong>，但 <code class="docutils literal notranslate"><span class="pre">AUC10-All</span></code> 约为 <strong>60%</strong>。物体因一开始就在参考附近而得到一部分面积分数。这条结果说明两个指标各回答不同问题，也提醒读者不能只看 AUC 宣称任务成功。</p>
+</section>
+<section id="id3">
+<h2>现在能证明什么，不能证明什么？<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>截至 <strong>2026-12-07</strong>，项目页排行榜仍写着 <em>No entries yet</em>，没有公开的基方法分数、训练 seed 对比或真机结果。因此目前能证明的是接口、包格式、共享任务和评分代码已经组成一个可运行的 benchmark；还不能证明 5 cm/30° 和 AUC10 能把真实能力不同的方法稳定排在正确顺序，也不能证明榜单第一名产生的机器人数据更有利于策略训练。</p>
+<p>几处容易忽略的边界：</p>
+<ul class="simple">
+<li><p><strong>不是泛化测试。</strong> 方法提前拿到每个 task，可以为单条示范训练或规划；拟合该示范正是目标。</p></li>
+<li><p><strong>物理值不是数据源测量值。</strong> 物体质量、惯量、摩擦、桌面和铰链参数是共同 benchmark 假设。它们保证各方法使用同一世界，不等于复现了原始真实物体。</p></li>
+<li><p><strong>单一机器人。</strong> Suite v0.4 只有两只 Sharpa Wave 手和自由浮动腕；腕部没有力/力矩上限，机器人也做重力补偿。结果不能直接外推到带臂、具名执行器限幅或另一只灵巧手。</p></li>
+<li><p><strong>指标不直接检查原抓取是否被保留。</strong> 项目自己的设计文档明确列出这一缺口；接触指标提供上下文，但不回答“原示范中的哪几个接触是任务所必需的”。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">sim-dr</span></code> 不是现成的公平鲁棒性排名。</strong> 各方法训练时使用的域随机化本来就不同，部分力脉冲是否触发还依赖该方法把物体带到的状态。</p></li>
+<li><p><strong>没有数据效用验证。</strong> Benchmark 评的是重定向轨迹本身，不训练下游策略，也不测生成数据带来的策略收益或 sim-to-real 改善。</p></li>
+</ul>
+</section>
+<section id="dexlab">
+<h2>DexLab 应该借什么？<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<p><strong>判断为 pilot，借评测契约，不立即接入整套 50-task 榜单。</strong> 最有价值的是它把“方法进程、物理世界、真实记录和评分器”分开的做法，以及 SR 与 AUC10 的分工。DexLab 正在审查 Wuji 评分语义时，可以先用一条已有成功保持记录、一条点接触失败和一条 idle/无接触负例，做一次离线指标审计：负例必须被拒绝；成功记录若不能通过，要先定位是参考、表面点、时间网格还是当前任务定义不兼容。</p>
+<p>第一步不应下载全部数据或训练 Sharpa Wave 策略。离线审计不需要新物理 rollout，能先回答“这套指标是否补上现有评分器的语义漏洞”。只有正例、负例和时间窗口都可对齐，才值得把 H2R 风格的控制器 socket、声明前置的评估集和 <code class="docutils literal notranslate"><span class="pre">method-sim</span></code> 隔离移植到 DexLab 的新任务。</p>
+<p>暂不采用的部分包括：把 5 cm/30° 直接当成所有 DexLab 任务门槛、把 Sharpa Wave 的自由腕结果当成 Wuji/OpenArm 能力、把排行榜空缺当成方法效果，以及用 <code class="docutils literal notranslate"><span class="pre">AUC10-All</span></code> 替代任务成功。</p>
+</section>
+<section id="id4">
+<h2>可核查来源<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p>项目页：<a class="reference external" href="https://dexretargetbench.github.io/">DexRetargetBench</a></p></li>
+<li><p>固定网页版本：<a class="reference external" href="https://github.com/DexRetargetBench/DexRetargetBench.github.io/tree/8943bb3ace94bbbfe91f75ac0c249ebc7a323f96"><code class="docutils literal notranslate"><span class="pre">8943bb3</span></code></a></p></li>
+<li><p>固定代码版本：<a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/tree/68d7f7687cba3c991c87719b8cd7aae156b4f362"><code class="docutils literal notranslate"><span class="pre">68d7f76</span></code></a></p></li>
+<li><p>Suite v0.4：<a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/suites/v0.4/release.json">发布记录</a> · <a class="reference external" href="https://github.com/DexRetargetBench/DexRetargetBench.github.io/blob/8943bb3ace94bbbfe91f75ac0c249ebc7a323f96/assets/js/tasks.js">50 个任务数据</a></p></li>
+<li><p>评测协议：<a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/docs/evaluation/protocol.md">Protocol</a> · <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/docs/evaluation/metrics.md">Metrics</a></p></li>
+<li><p>实现：<a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/src/h2r_bench/evaluation/server.py">Server</a> · <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/src/h2r_bench/evaluation/metrics.py">Scoring</a> · <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/conf/evaluation/dr/shared.yaml">DR</a></p></li>
+<li><p>数据开放：<a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/docs/datasets/download.md">下载说明</a></p></li>
+</ul>
+<p><strong>核查范围 · 2026-12-07。</strong> 本文核对项目页、固定网页数据、固定代码、suite release、协议、指标、随机化配置和数据集说明；没有下载完整 50-task 数据，没有安装 benchmark，没有复跑 quickstart，也没有验证任何方法或真机效果。官网 quickstart 的数值属于作者说明。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="embodiverse-evaluation.html"><small>上一篇</small>EmbodiVerse 的机器人换了身体，还能把活干完吗？</a>
+        
+        
+        <a class="next" href="dat-geometric-safety.html"><small>下一篇</small>DAT：没有穿透，为什么布料还会被卡住？ <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">DexRetargetBench：机器人手跟上时，物体真的跟着走了吗？</a><ul>
+<li><a class="reference internal" href="#benchmark">这项 benchmark 具体做了什么？</a></li>
+<li><a class="reference internal" href="#id1">分数只看“手像不像”吗？</a></li>
+<li><a class="reference internal" href="#id2">公平性靠哪些结构保证？</a></li>
+<li><a class="reference internal" href="#id3">现在能证明什么，不能证明什么？</a></li>
+<li><a class="reference internal" href="#dexlab">DexLab 应该借什么？</a></li>
+<li><a class="reference internal" href="#id4">可核查来源</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

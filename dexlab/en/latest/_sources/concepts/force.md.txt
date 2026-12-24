@@ -1,0 +1,33 @@
+# Force
+
+<p class="concept-page-summary">Force changes linear momentum and is defined by point, direction and time.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: generalized force</p>
+
+Control commands, actuator outputs, contact forces and generalized joint forces are different interfaces.
+
+## A concrete distinction
+
+A 10 N force limit does not mean every contact actually carries 10 N.
+
+## Common confusion
+
+- Commanded force, pre-clamp force and joint-side net force are not interchangeable.
+
+## Relations
+
+- **Related** · [Impulse](impulse.md)
+- **Related** · [Contact normal](contact-normal.md)
+- **Related** · [Torque](torque.md)
+- **Related** · [Joint limit](joint-limit.md)
+- **Related** · [Work](work.md)
+- **Related** · [Actuator saturation](actuator-saturation.md)
+- **Related** · [Gravity](gravity.md)
+- **Related** · [PADMM](solver-padmm.md)
+- **Related** · [DVI](solver-dvi.md)
+
+## Sources and further reading
+
+- [MuJoCo actuator force limits](https://mujoco.readthedocs.io/en/stable/modeling.html#force-limits)
+- [DexLab contact response](../contact-response.md)
+
+[← Back to concept atlas](index.md)

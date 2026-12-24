@@ -1,0 +1,32 @@
+# Mass matrix
+
+<p class="concept-page-summary">The mass matrix maps acceleration to generalized inertial force and encodes joint coupling.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: M(q)</p>
+
+Contact solving, inverse dynamics and effective inertia all depend on its conditioning and coupling.
+
+## A concrete distinction
+
+Motors across the closed chain alter the output joint's effective mass matrix through constraints.
+
+## Common confusion
+
+- The mass matrix is not a diagonal list of body masses.
+
+## Relations
+
+- **Related** · [Inertia](inertia.md)
+- **Related** · [Armature](armature.md)
+- **Related** · [Degrees of freedom](degrees-of-freedom.md)
+- **Related** · [Kinetic energy](kinetic-energy.md)
+- **Related** · [Effective inertia](effective-inertia.md)
+- **Related** · [Near-incompressibility](near-incompressibility.md)
+- **Related** · [PADMM](solver-padmm.md)
+- **Related** · [DVI](solver-dvi.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← Back to concept atlas](index.md)

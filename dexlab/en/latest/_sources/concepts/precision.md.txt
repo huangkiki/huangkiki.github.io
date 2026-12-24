@@ -1,0 +1,27 @@
+# Precision
+
+<p class="concept-page-summary">Precision describes the floating-point representation of state, parameters and operations.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: FP32 / FP64</p>
+
+FP32 can affect small quantities, long runs and ill-conditioned problems, but one penetration does not identify precision as the cause.
+
+## A concrete distinction
+
+With identical default contact parameters, MuJoCo and MJWarp maximum intrusions differed by only about 0.000151 mm.
+
+## Common confusion
+
+- Attribute engine, contact parameters and precision separately.
+
+## Relations
+
+- **Related** · [Residual](residual.md)
+- **Related** · [Penetration](penetration.md)
+- **Related** · [FP64](solver-fp64.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

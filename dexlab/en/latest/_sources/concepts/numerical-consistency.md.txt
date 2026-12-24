@@ -1,0 +1,29 @@
+# Numerical consistency
+
+<p class="concept-page-summary">Numerical consistency checks whether recorded forces, velocities, impulses and states agree under the same model and epochs.</p>
+<p class="concept-page-meta">Validation and evidence · Core · Also: implementation consistency</p>
+
+It rules out record, sign and epoch errors; it does not prove real-material accuracy.
+
+## A concrete distinction
+
+Momentum residuals and contact-force sums belong to this layer; video does not decide acceptance.
+
+## Common confusion
+
+- Consistency is not physical-correctness approval.
+
+## Relations
+
+- **Related** · [Native readback](readback.md)
+- **Related** · [Evidence boundary](evidence-boundary.md)
+- **Related** · [Why can a converged contact solver lift a block off the table?](../complementarity-contact-models.md)
+- **Related** · [What do we mean when we discuss the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+- **Related** · [Momentum](momentum.md)
+- **Related** · [Residual](residual.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

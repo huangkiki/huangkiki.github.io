@@ -1,0 +1,26 @@
+# 活动集
+
+<p class="concept-page-summary">活动集是当前进入求解的有效约束集合。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：active set</p>
+
+接触建立、限位触发或力饱和会改变活动集，使力和加速度出现分段变化。
+
+## 看一个具体差别
+
+限位附近的“力矩不连续”可能来自活动约束切换，而不是 FP32 错误。
+
+## 容易混淆
+
+- 活动集变化不是普通数值噪声，不能靠平滑画线消除。
+
+## 概念关系
+
+- **相关** · [关节限位](joint-limit.md)
+- **相关** · [接触切换](contact-switching.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,696 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dexterous manipulation evidence ledger · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'research-ledger';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="research-ledger">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/research-ledger.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="dexterous-manipulation-evidence-ledger">
+<h1>Dexterous manipulation evidence ledger<a class="headerlink" href="#dexterous-manipulation-evidence-ledger" title="Link to this heading">#</a></h1>
+<p><strong>Decisions:</strong> prioritize native ManiSkill integration (#47) and independent in-hand rotation scoring (#48). Reuse evaluation and input-audit protocols from other methods; defer unqualified runtimes, custom engine forks and hardware-dependent training. Two optional, budgeted follow-ups cover <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/52">action replay (#52)</a> and <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/53">synthetic tactile history (#53)</a>. Neither precedes core contact/cloth repair.</p>
+<p>On 2026-10-05, refreshed <strong>38 historical paper abstract pages and19 repository entrypoints</strong>. This is not38 full method reviews or19 reproductions. Unknown source, drive, observation and asset-license fields remain explicit in the <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/dexterity-papers.json">paper ledger</a> and <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/dexterity-sources.json">repository ledger</a>.</p>
+<section id="paper-revisions-and-review-depth">
+<h2>Paper revisions and review depth<a class="headerlink" href="#paper-revisions-and-review-depth" title="Link to this heading">#</a></h2>
+<p>The table lists paper identities. Selected method/source audits and abstract-only defer decisions are distinguished below. Unresolved implementation and asset fields block adoption, not the recording of a research decision.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>论文 / Paper</p></th>
+<th class="head"><p>版本 / Revision</p></th>
+<th class="head"><p>更新日期 / Revision date</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2410.00425v2">ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI</a></p></td>
+<td><p>v2</p></td>
+<td><p>2025/05/30</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2410.23004v1">DexGraspNet 2.0: Learning Generative Dexterous Grasping in Large-scale Synthetic Cluttered Scenes</a></p></td>
+<td><p>v1</p></td>
+<td><p>2024/10/30</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2410.24185v2">DexMimicGen: Automated Data Generation for Bimanual Dexterous Manipulation via Imitation Learning</a></p></td>
+<td><p>v2</p></td>
+<td><p>2025/03/06</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2411.04776v1">TacEx: GelSight Tactile Simulation in Isaac Sim – Combining Soft-Body and Visuotactile Simulators</a></p></td>
+<td><p>v1</p></td>
+<td><p>2024/11/07</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2411.06183v3">Sampling-Based Model Predictive Control for Dexterous Manipulation on a Biomimetic Tendon-Driven Hand</a></p></td>
+<td><p>v3</p></td>
+<td><p>2025/08/04</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2412.16490v3">BODex: Scalable and Efficient Robotic Dexterous Grasp Synthesis Using Bilevel Optimization</a></p></td>
+<td><p>v3</p></td>
+<td><p>2025/09/03</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2502.08844v1">MuJoCo Playground</a></p></td>
+<td><p>v1</p></td>
+<td><p>2025/02/12</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2502.20396v2">Sim-to-Real Reinforcement Learning for Vision-Based Dexterous Manipulation on Humanoids</a></p></td>
+<td><p>v2</p></td>
+<td><p>2025/09/01</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2503.21860v1">ManipTrans: Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning</a></p></td>
+<td><p>v1</p></td>
+<td><p>2025/03/27</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2504.12908v2">Taccel: Scaling Up Vision-based Tactile Robotics via High-performance GPU Simulation</a></p></td>
+<td><p>v2</p></td>
+<td><p>2025/09/12</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2504.18829v2">Dexonomy: Synthesizing All Dexterous Grasp Types in a Grasp Taxonomy</a></p></td>
+<td><p>v2</p></td>
+<td><p>2025/09/03</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2505.01458v2">A Survey of Robotic Navigation and Manipulation with Physics Simulators in the Era of Embodied AI</a></p></td>
+<td><p>v2</p></td>
+<td><p>2026/06/09</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2505.11032v3">DexGarmentLab: Dexterous Garment Manipulation Environment with Generalizable Policy</a></p></td>
+<td><p>v3</p></td>
+<td><p>2025/10/12</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2505.12748v2">TeleOpBench: A Simulator-Centric Benchmark for Dual-Arm Dexterous Teleoperation</a></p></td>
+<td><p>v2</p></td>
+<td><p>2025/09/15</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2505.24853v1">DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation</a></p></td>
+<td><p>v1</p></td>
+<td><p>2025/05/30</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2506.17198v1">Dex1B: Learning with 1B Demonstrations for Dexterous Manipulation</a></p></td>
+<td><p>v1</p></td>
+<td><p>2025/06/20</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2507.00833v2">HumanoidGen: Data Generation for Bimanual Dexterous Manipulation via LLM Reasoning</a></p></td>
+<td><p>v2</p></td>
+<td><p>2025/11/16</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2509.23075v3">In-Hand Manipulation of Articulated Tools with Dexterous Robot Hands with Sim-to-Real Transfer</a></p></td>
+<td><p>v3</p></td>
+<td><p>2026/03/05</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2511.09484v3">SPIDER: Scalable Physics-Informed Dexterous Retargeting</a></p></td>
+<td><p>v3</p></td>
+<td><p>2026/09/26</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2512.02011v2">Learning Dexterous Manipulation Skills from Imperfect Simulations</a></p></td>
+<td><p>v2</p></td>
+<td><p>2026/02/25</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2602.09013v2">Dexterous Manipulation Policies from RGB Human Videos via 3D Hand-Object Trajectory Reconstruction</a></p></td>
+<td><p>v2</p></td>
+<td><p>2026/02/11</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2602.13444v1">FlowHOI: Flow-based Semantics-Grounded Generation of Hand-Object Interactions for Dexterous Robot Manipulation</a></p></td>
+<td><p>v1</p></td>
+<td><p>2026/02/13</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2602.15828v1">Dex4D: Task-Agnostic Point Track Policy for Sim-to-Real Dexterous Manipulation</a></p></td>
+<td><p>v1</p></td>
+<td><p>2026/02/17</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2602.20466v1">Grasp to Act: Dexterous Grasping for Tool Use in Dynamic Settings</a></p></td>
+<td><p>v1</p></td>
+<td><p>2026/02/24</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2602.21625v2">Tacmap: Bridging the Tactile Sim-to-Real Gap via Geometry-Consistent Penetration Depth Map</a></p></td>
+<td><p>v2</p></td>
+<td><p>2026/05/12</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2603.00446v1">HydroShear: Hydroelastic Shear Simulation for Tactile Sim-to-Real Reinforcement Learning</a></p></td>
+<td><p>v1</p></td>
+<td><p>2026/02/28</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2603.03960v1">Structural Action Transformer for 3D Dexterous Manipulation</a></p></td>
+<td><p>v1</p></td>
+<td><p>2026/03/04</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2603.04531v3">PTLD: Sim-to-real Privileged Tactile Latent Distillation for Dexterous Manipulation</a></p></td>
+<td><p>v3</p></td>
+<td><p>2026/06/18</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2603.05312v1">UltraDexGrasp: Learning Universal Dexterous Grasping for Bimanual Robots with Synthetic Data</a></p></td>
+<td><p>v1</p></td>
+<td><p>2026/03/05</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2603.22876v2">Grounding Sim-to-Real Generalization in Robotic Manipulation: An Empirical Study with Vision-Language-Action Models</a></p></td>
+<td><p>v2</p></td>
+<td><p>2026/06/29</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2606.11767v2">Blind Dexterous Grasping via Real2Sim2Real Tactile Policy Learning</a></p></td>
+<td><p>v2</p></td>
+<td><p>2026/06/11</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2606.31037v2">Labimus: A Simulation and Benchmark for Humanoid Dexterous Manipulation in Chemical Laboratory</a></p></td>
+<td><p>v2</p></td>
+<td><p>2026/07/01</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2607.00033v2">Learning Dexterous Manipulation Using Contact Wrench Guidance From Human Demonstration</a></p></td>
+<td><p>v2</p></td>
+<td><p>2026/08/14</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2607.07287v2">TouchWorld: A Predictive and Reactive Tactile Foundation Model for Dexterous Manipulation</a></p></td>
+<td><p>v2</p></td>
+<td><p>2026/07/09</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2608.18618v1">LabDex: A Hierarchical Benchmark for Dexterous Manipulation in Laboratories</a></p></td>
+<td><p>v1</p></td>
+<td><p>2026/08/19</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.01453v1">Does Imitation Learning Preserve Temporal Robustness in Dexterous Manipulation? An Expert-Learner Comparison Across Task Execution Speeds</a></p></td>
+<td><p>v1</p></td>
+<td><p>2026/09/01</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.05206v1">Morphology and actuation as inductive biases in robotic hand manipulation</a></p></td>
+<td><p>v1</p></td>
+<td><p>2026/09/04</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.07747v3">Dex-X: Learning Visual-Tactile Dexterous Manipulation From Human Videos with Simulated Interaction</a></p></td>
+<td><p>v3</p></td>
+<td><p>2026/10/01</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="repository-and-license-evidence">
+<h2>Repository and license evidence<a class="headerlink" href="#repository-and-license-evidence" title="Link to this heading">#</a></h2>
+<p>A pinned SHA identifies a source entrypoint, not a paper-matched runnable release. License metadata does not grant asset redistribution rights; absence of a root license does not exclude terms elsewhere.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>仓库 / Repository</p></th>
+<th class="head"><p>固定源码 / Source</p></th>
+<th class="head"><p>审查 / Review</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>mani-skill/ManiSkill</p></td>
+<td><p><a class="reference external" href="https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/README.md">62ff3a5896</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p>JYChen18/BODex</p></td>
+<td><p><a class="reference external" href="https://github.com/JYChen18/BODex/blob/06b9a3c90870d33bde9d6c665d4ed2819471407e/README.md">06b9a3c908</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-even"><td><p>JYChen18/DexGraspBench</p></td>
+<td><p><a class="reference external" href="https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/README.md">d9ea6cf282</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p>NVlabs/dexmimicgen</p></td>
+<td><p><a class="reference external" href="https://github.com/NVlabs/dexmimicgen/blob/940e8a1b3ad70eb1925ada6b364b197de6bb2af9/README.md">940e8a1b3a</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-even"><td><p>MandiZhao/dexmachina</p></td>
+<td><p><a class="reference external" href="https://github.com/MandiZhao/dexmachina/blob/adae5bf620c57723d185b2757ee3ce9656927c20/README.md">adae5bf620</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p>Taccel-Simulator/Taccel</p></td>
+<td><p><a class="reference external" href="https://github.com/Taccel-Simulator/Taccel/blob/cb23bc251b531ba6908a3788c2f91423cd543149/README.md">cb23bc251b</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-even"><td><p>MMintLab/hydroshear</p></td>
+<td><p><a class="reference external" href="https://github.com/MMintLab/hydroshear/blob/f815b82fdf3451852acd918933020a82cede1f3b/README.md">f815b82fdf</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p>DH-Ng/TacEx</p></td>
+<td><p><a class="reference external" href="https://github.com/DH-Ng/TacEx/blob/adceed41afb7cb48f9ec1f66a662fb8e5a06627f/README.md">adceed41af</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-even"><td><p>wayrise/DexGarmentLab</p></td>
+<td><p><a class="reference external" href="https://github.com/wayrise/DexGarmentLab/blob/e4e298e696bae5d866ded3b31e0ae27becea5376/README.md">e4e298e696</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p>x-robotics-lab/dexscrew</p></td>
+<td><p><a class="reference external" href="https://github.com/x-robotics-lab/dexscrew/blob/3bde4e3a4d973743921c75719ca88167de144e83/README.md">3bde4e3a4d</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-even"><td><p>Genesis-Embodied-AI/genesis-world</p></td>
+<td><p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/02908fe6474d8b073b662347a8794614fa250658/README.md">02908fe647</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p>InternRobotics/UltraDexGrasp</p></td>
+<td><p><a class="reference external" href="https://github.com/InternRobotics/UltraDexGrasp/blob/e0f9784a9bf3030995b635c21ef8621ca3477ea8/README.md">e0f9784a9b</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-even"><td><p>cyjdlhy/TeleOpBench</p></td>
+<td><p><a class="reference external" href="https://github.com/cyjdlhy/TeleOpBench/blob/4cc410d149ce63c86f485b257cba3b3e0ec031d6/README.md">4cc410d149</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p>dexx-code/dexx-code</p></td>
+<td><p><a class="reference external" href="https://github.com/dexx-code/dexx-code/blob/88728c83c983b623ed1da0e2a203dc983fd8866b/README.md">88728c83c9</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-even"><td><p>facebookresearch/project_superdex</p></td>
+<td><p><a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/README.md">1d7150946f</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p>google-deepmind/mujoco</p></td>
+<td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/07dfe91655630418a39bf863e454b0ad9fb8fbc0/README.md">07dfe91655</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-even"><td><p>google-deepmind/mujoco_playground</p></td>
+<td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco_playground/blob/ef4fefc13033c0468af4ef651847f5348af0c7d7/README.md">ef4fefc130</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p>isaac-sim/IsaacLab</p></td>
+<td><p><a class="reference external" href="https://github.com/isaac-sim/IsaacLab/blob/a710e671a2a28492ebdbc433972190b7d7730670/README.md">a710e671a2</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+<tr class="row-even"><td><p>newton-physics/newton</p></td>
+<td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/009158e62b862b3b9d829397d6db583515ae1271/README.md">009158e62b</a></p></td>
+<td><p>README / metadata</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="remaining-work">
+<h2>Remaining work<a class="headerlink" href="#remaining-work" title="Link to this heading">#</a></h2>
+<p>#46 remains open until this research delivery passes review and release. Runtime adoption still requires each record’s unresolved solver, source and asset checks. #47/#48 remain unimplemented.</p>
+</section>
+<section id="maniskill-source-audit-upstream-success-is-not-physical-acceptance">
+<h2>ManiSkill source audit: upstream success is not physical acceptance<a class="headerlink" href="#maniskill-source-audit-upstream-success-is-not-physical-acceptance" title="Link to this heading">#</a></h2>
+<p>Pinned source: <code class="docutils literal notranslate"><span class="pre">62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3</span></code>. Static inspection only; no new task is running yet. ManiSkill1 <a class="reference external" href="https://arxiv.org/abs/2107.14483v5">v5</a> emphasizes object generalization; ManiSkill2 <a class="reference external" href="https://arxiv.org/abs/2302.04659v1">v1</a> extends task/controller diversity. Neither makes current MS3 assets or solvers paper-matched by default.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/pick_cube.py">PickCube</a>: goal proximity plus robot static defines success. Hold/release and physical support need separate scoring. Non-state extra observations still include grasp status and goal position; RGB selection alone does not prove vision-only input.</p></li>
+<li><p><a class="reference external" href="https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/tabletop/push_cube.py">PushCube</a>: planar proximity and an upper height bound are insufficient to reject below-table penetration. Add that explicit negative.</p></li>
+<li><p><a class="reference external" href="https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/envs/tasks/dexterity/rotate_single_object_in_hand.py">Rotation</a>: registered Level0–3 use AllegroHandRightTouch. Angle accumulation is unsigned. A mathematical128-step oscillation crosses4π with zero net rotation; this is a formula counterexample, not an executed physics exploit. Score signed palm-relative progress, drops and contact transitions independently. Report its clipped PD effort estimate separately from measured torque.</p></li>
+<li><p><a class="reference external" href="https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/agents/robots/allegro_hand/allegro.py">Hand controller</a>: PD position/delta targets differ from actual joint state. <a class="reference external" href="https://github.com/mani-skill/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/mani_skill/agents/robots/allegro_hand/allegro_touch.py">Touch observations</a> expose contact impulse magnitudes; they are not calibrated tactile images. Audit all observation keys.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/maniskill-task-audit.json">Source audit</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/maniskill-angle-counterexample.json">Algebraic negative</a>. #47/#48 must retain upstream success alongside independent scoring, and test reset isolation. Installed solver identity and asset terms remain qualification requirements.</p>
+</section>
+<section id="synthesis-retargeting-and-data-reuse-decisions">
+<h2>Synthesis, retargeting and data: reuse decisions<a class="headerlink" href="#synthesis-retargeting-and-data-reuse-decisions" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/dexterity-method-decisions.json">method ledger</a> records the candidates, source locators, unknowns and proposed budgets. None has been reproduced here.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Verified boundary</p></th>
+<th class="head"><p>Reuse and falsifiable probe</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Dexonomy</p></td>
+<td><p>Historical MuJoCo3.3.3; six-axis loads differ from final-pose checks. Default5cm/15deg is not DexLab acceptance. The hard-mode comment conflicts with execution: noslip2/impratio10 remain; friction decreases.</p></td>
+<td><p>Reuse grasp taxonomy/loading protocol; compare3 grasp types with fixed object/hand/loads and record directional failures plus effective parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dex1B</p></td>
+<td><p>Scale does not establish executable trajectories or contact coverage; implementation/solver/asset audit pending.</p></td>
+<td><p>Defer bulk data; count generated, executable and independently valid samples, retaining rejected cases.</p></td>
+</tr>
+<tr class="row-even"><td><p>SPIDER</p></td>
+<td><p>Pinned README distinguishes saved-state replay from control-replay equivalence; code/data terms separate.</p></td>
+<td><p>Reuse replay audit: compare free dynamics under fixed actions against pose playback; prohibit object state injection during scoring.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CHORD</p></td>
+<td><p>AppendixB includes object/contact observations and internal object assistance; whole-body observations differ. Reset warm-up matters even when assistance has zero policy-action dimensions.</p></td>
+<td><p>Reuse wrench/assistance logging; record every phase and exclude undisclosed assistance from independent acceptance.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Protocol research only: no training or bulk assets. Proposed probes are capped at10 cases, one qualified worker and30min; stop for missing provenance or failed physical scoring. Add separate executable Issues/dependencies before running optional expansions.</p>
+</section>
+<section id="tactile-models-are-not-interchangeable-physics-backends">
+<h2>Tactile models are not interchangeable physics backends<a class="headerlink" href="#tactile-models-are-not-interchangeable-physics-backends" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Work / inspected revision</p></th>
+<th class="head"><p>Reuse boundary</p></th>
+<th class="head"><p>Minimal disproof test</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/2603.00446v1">HydroShear v1</a></p></td>
+<td><p>Path-dependent shear observation, flat elastomer and compliant-contact assumptions; teacher/student inputs differ.</p></td>
+<td><p>Same pose through different paths and detach/recontact: check history/reset independently from rigid dynamics.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/html/2602.21625v2">Tacmap v2</a></p></td>
+<td><p>Geometric tactile map; sensing geometry is distinct from physical collision geometry.</p></td>
+<td><p>Vary sensing resolution only; compare map error and net force separately.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/2603.04531v3">PTLD v3</a></p></td>
+<td><p>Requires privileged real-world data collection before tactile deployment; not zero-data transfer.</p></td>
+<td><p>Audit teacher/critic/collector/actor input keys; remove prohibited pose information from deployment replay.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/html/2411.04776v1">TacEx v1</a></p></td>
+<td><p>Gel physics, optical rendering and marker synthesis are separate modules; historical slipping observations do not indict current PhysX.</p></td>
+<td><p>Compare force/deformation and optical signals under the same imposed trajectory.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/2504.12908v2">Taccel v2</a></p></td>
+<td><p>ABD/FEM IPC and kinematic constraints require separate contact and actuation qualification.</p></td>
+<td><p>Fixed-mesh indentation/shear/unload; record residuals, force, penetration and stage costs.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A restricted independently implemented geometric occupancy observer now has <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/synthetic-tactile.md">three bounded experimental batches</a>. This does not adopt or qualify upstream tactile runtimes, shear memory or hardware precision. Upstream input/solver/licensing boundaries remain in the <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/dexterity-method-decisions.json">method ledger</a>.</p>
+</section>
+<section id="grasp-evaluation-and-bimanual-generation">
+<h2>Grasp evaluation and bimanual generation<a class="headerlink" href="#grasp-evaluation-and-bimanual-generation" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Evidence boundary</p></th>
+<th class="head"><p>Decision and falsifiable probe</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/2412.16490v3">BODex v3</a></p></td>
+<td><p>Paper gravity-hold limits are5cm/15deg above3s; geometric penetration and synthesis speed are distinct metrics.</p></td>
+<td><p>Reuse loading protocol, retain DexLab thresholds; compare identical grasps under frozen physical parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/README.md">DexGraspBench source</a></p></td>
+<td><p>README changes mass30g→100g and kp1→5 relative to BODex.</p></td>
+<td><p>Record both configurations; isolate mass and drive effects before comparing methods.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/2410.24185v2">DexMimicGen v2</a></p></td>
+<td><p>Transformed segments execute open-loop; only successful complete episodes enter the generated dataset.</p></td>
+<td><p>Preserve attempted, executed and retained counts; score failed trajectories too.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/MandiZhao/dexmachina/blob/adae5bf620c57723d185b2757ee3ce9656927c20/README.md">DexMachina source</a> and <a class="reference external" href="https://arxiv.org/html/2505.24853v1">paper</a></p></td>
+<td><p>Installation requires custom Genesis/rl-games forks; training uses decaying virtual object assistance.</p></td>
+<td><p>Defer direct runtime adoption; reuse assistance logging, with zero auxiliary wrench during independent evaluation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These are research decisions, not newly supported tasks. Official stable-engine qualification, executable-source review and asset permissions remain prerequisites. Optional probes retain the10-case/30-minute cap; no training has started.</p>
+</section>
+<section id="cloth-and-tool-use-what-successful-videos-do-not-establish">
+<h2>Cloth and tool use: what successful videos do not establish<a class="headerlink" href="#cloth-and-tool-use-what-successful-videos-do-not-establish" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://arxiv.org/html/2505.11032v3">DexGarmentLab v3</a> uses particle PBD and adhesion/friction tuning. Its lack of attachment blocks does not establish friction-only grasping; AppendixI still discusses particle gaps, penetration and jitter. Reuse the task taxonomy, but test adhesion separately: fixed mesh/drive, independently varied adhesion/friction, open-hand release and residual attraction. The pinned README targets IsaacSim4.5.0, not our latest-stable qualification.</p>
+<p><a class="reference external" href="https://arxiv.org/html/2512.02011v2">DexScrew v2</a> separates a privileged simulation oracle, proprioceptive student, real teleoperation and tactile behavior cloning. This is the paper linked by the repository, not the separate articulated-tools paper. Reuse stage-specific input audits and separate signed rotation, axial progress and full completion. Defer hardware reproduction until real data is available; progress ratio must not be relabeled task success.</p>
+<p>Both remain reference-only, with asset and runtime qualification pending. No cloth or tool training has been run for this audit.</p>
+</section>
+<section id="embodiment-and-actuation">
+<h2>Embodiment and actuation<a class="headerlink" href="#embodiment-and-actuation" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://arxiv.org/html/2411.06183v3">Tendon-hand MPC v3</a> distinguishes joint targets, tendon commands and estimated joint state. Its VLM tunes objective weights from video while MPC uses measured object state; this is not direct RGB-only control. Reuse that interface audit and test estimation delay and actuator limits separately, recording deadline misses as well as retention.</p>
+<p><a class="reference external" href="https://arxiv.org/html/2609.05206v1">The morphology study v1</a> separates kinematics, actuation and their composition. It reports historical MuJoCo3.10.0; its ACBH model and experiment code are available on request, so a full public reproduction is not established. Reuse finite-difference checks of actuator-to-joint and joint-to-tip maps on already licensed models. Structural conditioning cannot substitute for dynamic task acceptance.</p>
+<p>Both remain protocol references. Exact source, asset permissions and independent runtime evidence are unresolved; no additional hand model or training is introduced.</p>
+</section>
+<section id="precision-composition-and-point-based-policies">
+<h2>Precision, composition and point-based policies<a class="headerlink" href="#precision-composition-and-point-based-policies" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://arxiv.org/html/2606.31037v2">Labimus v2</a>: reuse separate completion, precision and stage diagnostics. Its dry-powder approximation uses rigid micro-elements; this does not qualify our granular physics. Test a completed but out-of-tolerance negative in an existing task.</p></li>
+<li><p><a class="reference external" href="https://arxiv.org/html/2608.18618v1">LabDex v1</a>: reuse atomic/compositional boundaries and action/state provenance. Shared real/sim task labels do not prove matched dynamics; exact solver remains unverified. Test a two-stage episode whose second stage fails.</p></li>
+<li><p><a class="reference external" href="https://arxiv.org/html/2602.15828v1">Dex4D v1</a>: teacher/full geometry and student/partial paired-point inputs differ. Reuse visibility auditing, not a raw-RGB claim. Test target loss without ground-truth replacement.</p></li>
+</ul>
+<p>All three remain reference-only; proposed probes use existing assets with the same10-case/30-minute cap. Full laboratory, granular and policy-training adoption is deferred.</p>
+</section>
+<section id="remaining-candidates-screened-not-reproduced">
+<h2>Remaining candidates: screened, not reproduced<a class="headerlink" href="#remaining-candidates-screened-not-reproduced" title="Link to this heading">#</a></h2>
+<p>These entries were screened from pinned abstracts only. They remain references or deferred implementations; the probes are our proposals, not reported experimental results. Detailed unknowns are retained in the method ledger.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Candidate / 候选</p></th>
+<th class="head"><p>Decision / 决策</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2502.08844v1">MuJoCo Playground</a></p></td>
+<td><p>reference runtime design; defer another task integration until ManiSkill qualification</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2505.01458v2">Physics simulator survey</a></p></td>
+<td><p>reference taxonomy only; not an engine qualification source</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2505.12748v2">TeleOpBench</a></p></td>
+<td><p>reuse operator/interface timing protocol; defer complete benchmark</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2507.00833v2">HumanoidGen</a></p></td>
+<td><p>reuse explicit annotation provenance; defer generation stack</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2509.23075v3">Articulated-tool refinement</a></p></td>
+<td><p>reuse articulation sensitivity protocol; defer hardware-dependent learning</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2602.09013v2">VIDEOMANIP</a></p></td>
+<td><p>reuse reconstruction-versus-execution audit; defer training</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2602.13444v1">FlowHOI</a></p></td>
+<td><p>reference HOI representation; defer generative pipeline</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2602.20466v1">Grasp-to-Act</a></p></td>
+<td><p>reuse dynamic-load retention protocol; defer learned controller</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2603.03960v1">Structural Action Transformer</a></p></td>
+<td><p>reference joint-role representation; defer policy training</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2603.05312v1">UltraDexGrasp</a></p></td>
+<td><p>reuse grasp-strategy grouping; defer bulk dataset</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2603.22876v2">Sim-to-real generalization study</a></p></td>
+<td><p>reuse factorial calibration design; defer hardware ranking</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2606.11767v2">Blind tactile grasping</a></p></td>
+<td><p>reuse contact-event calibration protocol; defer absent hardware data</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2607.07287v2">TouchWorld</a></p></td>
+<td><p>reference separate planning/feedback clocks; defer foundation-model stack</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.01453v1">Temporal robustness study</a></p></td>
+<td><p>reuse speed-conditioned paired evaluation; defer training</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.07747v3">Dex-X</a></p></td>
+<td><p>reference tactile-supervision provenance; defer executable adoption</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="three-selected-visual-data-methods">
+<h2>Three selected visual/data methods<a class="headerlink" href="#three-selected-visual-data-methods" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Reuse decision and boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/2410.23004v1">DexGraspNet2.0</a>, §3.2–3.3</p></td>
+<td><p>Reuse object/clutter splits and proposal accounting. Single-view depth produces a grasp pose, followed by lift evaluation; no continuous RGB-control claim. Compare collision rejection, lift and sustained hold separately.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/html/2503.21860v1">ManipTrans</a>, §3–4</p></td>
+<td><p>Reuse effective gravity/friction/threshold logging. Training relaxes physics and termination; freeze nominal evaluation before scoring. Defer training.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/html/2502.20396v2">Humanoid vision RL</a>, perception setup</p></td>
+<td><p>Reuse fixed calibrated-camera and tracked-feature provenance. Head depth and third-view segmented3D features are not raw RGB-only inputs. Test occlusion without replacing lost features with simulator truth.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These targeted paper audits do not establish source or asset clearance, installed solver versions or runtime reproduction.</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="benchmark.html"><small>Previous</small>Benchmark and independent acceptance</a>
+        
+        
+        <a class="next" href="chord-native.html"><small>Next</small>Run and inspect a native CHORD task <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Dexterous manipulation evidence ledger</a><ul>
+<li><a class="reference internal" href="#paper-revisions-and-review-depth">Paper revisions and review depth</a></li>
+<li><a class="reference internal" href="#repository-and-license-evidence">Repository and license evidence</a></li>
+<li><a class="reference internal" href="#remaining-work">Remaining work</a></li>
+<li><a class="reference internal" href="#maniskill-source-audit-upstream-success-is-not-physical-acceptance">ManiSkill source audit: upstream success is not physical acceptance</a></li>
+<li><a class="reference internal" href="#synthesis-retargeting-and-data-reuse-decisions">Synthesis, retargeting and data: reuse decisions</a></li>
+<li><a class="reference internal" href="#tactile-models-are-not-interchangeable-physics-backends">Tactile models are not interchangeable physics backends</a></li>
+<li><a class="reference internal" href="#grasp-evaluation-and-bimanual-generation">Grasp evaluation and bimanual generation</a></li>
+<li><a class="reference internal" href="#cloth-and-tool-use-what-successful-videos-do-not-establish">Cloth and tool use: what successful videos do not establish</a></li>
+<li><a class="reference internal" href="#embodiment-and-actuation">Embodiment and actuation</a></li>
+<li><a class="reference internal" href="#precision-composition-and-point-based-policies">Precision, composition and point-based policies</a></li>
+<li><a class="reference internal" href="#remaining-candidates-screened-not-reproduced">Remaining candidates: screened, not reproduced</a></li>
+<li><a class="reference internal" href="#three-selected-visual-data-methods">Three selected visual/data methods</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

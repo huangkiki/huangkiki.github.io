@@ -1,0 +1,45 @@
+# Residual
+
+<p class="concept-page-summary">A residual measures how far a numerical result departs from its governing equations or record identity.</p>
+<p class="concept-page-meta">Numerical stepping · Core · Also: constraint residual / force residual</p>
+
+Residuals have different units and epochs and cannot be collapsed into one score.
+
+## A concrete distinction
+
+Momentum residuals, contact-force ledger residuals and rod-length residuals answer different questions.
+
+## Common confusion
+
+- A low residual does not prove a model matches real material.
+
+## Relations
+
+- **Related** · [Numerical consistency](numerical-consistency.md)
+- **Related** · [Tolerance](tolerance.md)
+- **Related** · [Solver iteration](solver-iteration.md)
+- **Related** · [Precision](precision.md)
+- **Related** · [Solver status](solver-status.md)
+- **Related** · [Newton](solver-newton.md)
+- **Related** · [CG](solver-cg.md)
+- **Related** · [BFGS](solver-bfgs.md)
+- **Related** · [SR1](solver-sr1.md)
+- **Related** · [GMRES](solver-gmres.md)
+- **Related** · [LDLT](solver-ldlt.md)
+- **Related** · [LU](solver-lu.md)
+- **Related** · [MINRES](solver-minres.md)
+- **Related** · [ASYNC_CG](solver-async-cg.md)
+- **Related** · [AUGMENTED_CG](solver-augmented-cg.md)
+- **Related** · [PARALLEL_CG](solver-parallel-cg.md)
+- **Related** · [CUDA_CG](solver-cuda-cg.md)
+- **Related** · [CUDA_GMRES](solver-cuda-gmres.md)
+- **Related** · [EXPERIMENTAL_CUDA_SPARSE_CHOLESKY](solver-experimental-cuda-sparse-cholesky.md)
+- **Related** · [EXPERIMENTAL_CUDA_SPARSE_LDLT](solver-experimental-cuda-sparse-ldlt.md)
+- **Related** · [EXPERIMENTAL_CUDA_SPARSE_LU](solver-experimental-cuda-sparse-lu.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

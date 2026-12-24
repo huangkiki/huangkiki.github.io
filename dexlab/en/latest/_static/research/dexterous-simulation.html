@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-content_root="../../"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="2024–2026灵巧操作仿真：从接触、触觉与策略证据出发，补充RLT/CAP精细插接边界与可复核评测方法。" name="description"/><title>当我们在讨论灵巧操作仿真时，我们在讨论什么？</title><style>
+/* Research blog: presentation only. The article and its filters stay unchanged. */
+:root {
+  color-scheme: light;
+  --ink: #282b26;
+  --muted: #60675a;
+  --paper: #fafaf6;
+  --wash: #f0f1eb;
+  --line: #dcded4;
+  --accent: #4f664c;
+  --warm: #775a3d;
+  --serif: Georgia, "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", serif;
+  --sans: Arial, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.95 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #dce5d3; color: var(--ink); }
+a {
+  color: var(--accent);
+  text-decoration-color: #a5b29b;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+a:hover { color: var(--ink); text-decoration-color: currentColor; }
+:where(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+button, input, select { font: inherit; }
+button, a, input, select, summary { touch-action: manipulation; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+
+/* The existing navigation becomes a quiet reading rail, then wraps on mobile. */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  max-width: none;
+  padding: 18px max(40px, calc((100vw - 1360px) / 2));
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  backdrop-filter: blur(14px);
+}
+.brand { color: var(--ink); font: 600 1.5625rem/1.4 var(--serif); letter-spacing: normal; text-decoration: none; white-space: nowrap; }
+.brand span { color: inherit; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.site-nav a { color: var(--muted); font-size: .875rem; text-decoration: none; padding: 8px 0; }
+.site-nav a:first-child { color: var(--accent); font-weight: 600; }
+.site-nav a:hover, .site-nav a:focus-visible { color: var(--ink); text-decoration: underline; }
+.dex-site-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 240px);
+  min-height: 44px;
+  padding: 0 4px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--paper) 88%, white);
+}
+.dex-site-search:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px; }
+.dex-site-search svg { flex: none; }
+.dex-site-search input { min-width: 0; min-height: 40px; flex: 1; padding: 0; border: 0; outline: 0; color: var(--ink); background: transparent; }
+.dex-site-search input::placeholder { color: var(--muted); opacity: .9; }
+.dex-site-search button { min-width: 44px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; color: var(--accent); background: transparent; font-weight: 700; font-size: .75rem; cursor: pointer; }
+.dex-site-search button:hover { color: var(--ink); background: var(--wash); }
+.section-nav {
+  position: fixed;
+  top: 160px;
+  left: max(40px, calc((100vw - 1440px) / 2 + 40px));
+  width: 190px;
+  max-height: calc(100dvh - 192px);
+  overflow-y: auto;
+  padding-top: 0;
+  padding-right: 16px;
+  padding-bottom: 0;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+  scrollbar-width: thin;
+  scrollbar-color: #a7afa0 var(--paper);
+}
+.section-nav > summary { display: none; }
+.nav-groups { display: contents; }
+.nav-group + .nav-group { position: relative; margin-top: 14px; }
+.nav-group + .nav-group::before { display: block; height: 1px; margin-bottom: 14px; background: var(--line); content: ""; }
+.nav-group-title { display: block; margin-bottom: 5px; color: var(--ink); font-size: .6875rem; font-weight: 700; letter-spacing: .06em; }
+.nav-links { display: flex; flex-direction: column; gap: 4px; }
+.nav-links a { color: var(--muted); font-size: .8125rem; line-height: 1.55; text-decoration: none; padding: 3px 0; }
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); text-decoration: underline; }
+.nav-links a[aria-current="location"] { color: var(--ink); font-weight: 600; }
+main {
+  width: calc(100% - 310px);
+  max-width: 1100px;
+  margin: 0 auto 0 max(270px, calc((100vw - 1440px) / 2 + 270px));
+  padding: 24px 40px 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+:where(h1, h2, h3, p, ul, ol, blockquote) { overflow-wrap: anywhere; }
+p, ul, ol { max-width: 740px; margin: 16px 0; }
+li { margin: 8px 0; }
+h1, h2, h3 { text-wrap: pretty; }
+h1 {
+  font: 400 3.25rem/1.42 var(--serif);
+  letter-spacing: -.025em;
+  margin: 22px 0 26px;
+}
+h1 span { color: inherit; }
+h2 { font-size: 1.625rem; font-weight: 600; line-height: 1.55; margin: 0 0 18px; }
+h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.65; margin: 28px 0 12px; }
+.eyebrow { color: var(--muted); font-size: .75rem; letter-spacing: .03em; }
+.hero { max-width: 840px; padding: 12px 0 32px; }
+.lead { font-size: 1.125rem; line-height: 1.95; color: #565f51; max-width: 700px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0 36px; }
+.chip, .tag { font-size: .75rem; color: var(--muted); }
+.hero-side { max-width: 740px; border-block: 1px solid var(--line); padding: 24px 0; }
+.hero-side h2 { font-size: 1rem; margin-bottom: 18px; }
+.loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.loop b { font-size: .75rem; color: var(--muted); letter-spacing: .06em; font-weight: 400; }
+.loop span { display: block; font-size: .9375rem; margin-top: 5px; }
+.hero-side p { color: var(--muted); font-size: .8125rem; margin: 18px 0 0; }
+.stats { max-width: 840px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0 0 64px; }
+.stat b { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.stat span { display: block; font-size: .75rem; line-height: 1.8; color: var(--muted); margin-top: 8px; }
+.guide-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; max-width: 900px; margin: 0 0 64px; border-top: 1px solid var(--line); }
+.guide-route { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 0 20px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.guide-route-index { color: var(--muted); font: .8125rem/1.55 var(--serif); }
+.guide-route-copy strong { display: block; font-size: 1.125rem; line-height: 1.55; }
+.guide-route-copy small { display: block; margin-top: 4px; color: var(--muted); font-size: .8125rem; line-height: 1.75; }
+.guide-route:hover strong, .guide-route:focus-visible strong { color: var(--accent); text-decoration: underline; }
+.section { min-width: 0; margin-bottom: 64px; }
+.section-heading { max-width: 900px; margin: 0 0 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+.section-heading h2 { margin: 10px 0 14px; }
+.section-heading p { max-width: 740px; color: var(--muted); font-size: .875rem; margin: 0; }
+.section > .section { margin-top: 40px; margin-bottom: 40px; }
+.section > .section > h3 { max-width: 740px; }
+
+/* Evidence stays intact, presented as editorial notes rather than dashboard tiles. */
+.funnel-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; max-width: 900px; }
+.funnel { display: flex; flex-direction: column; gap: 12px; }
+.stage { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 12px 16px; background: var(--wash); }
+.stage:nth-child(2) { width: 92%; }
+.stage:nth-child(3) { width: 84%; }
+.stage:nth-child(4) { width: 76%; background: #e1e8d9; }
+.stage b { font: 400 1.625rem/1.3 var(--serif); font-variant-numeric: tabular-nums; }
+.stage small { display: block; font-size: .75rem; color: var(--muted); }
+.method h3 { margin-top: 0; }
+.method p { font-size: .875rem; }
+.method .tiny { font-size: .8125rem; color: var(--muted); }
+.layers, .deep-grid, .routes { max-width: 900px; }
+.layers, .deep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+.layer, .deep-card, .route { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.layer:nth-child(-n+2), .deep-card:nth-child(-n+2) { padding-top: 0; }
+.deep-card:only-child, .deep-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.layer h3, .deep-card h3, .route h3 { margin-top: 10px; }
+.number { font: .8125rem var(--serif); color: var(--muted); }
+.terms { font-size: .875rem; color: var(--accent); }
+.layer small, .deep-card small { color: var(--muted); font-size: .8125rem; }
+.card-top { display: flex; justify-content: space-between; gap: 16px; font-size: .75rem; color: var(--muted); }
+.card-top .eyebrow { letter-spacing: 0; }
+.metric { font: 400 2rem/1.4 var(--serif); color: var(--accent); margin-top: 14px; }
+.unit { font-size: .8125rem; color: var(--muted); margin: 6px 0 14px; }
+.note-link { color: var(--muted); font-size: .8125rem; }
+.boundary { color: var(--warm); }
+.routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+.route { border-top: 1px solid var(--line); border-bottom: 0; }
+.route:first-child { padding-top: 24px; }
+.route b { font: 400 1.5rem/1.4 var(--serif); color: var(--muted); }
+.route .exit { font-size: .875rem; color: var(--warm); }
+.callout, .full-body blockquote {
+  max-width: 740px;
+  margin: 28px 0;
+  padding: 20px 0;
+  border-block: 1px solid var(--line);
+  color: #46553e;
+  font: 1.1875rem/1.9 var(--serif);
+}
+
+/* Searchable reference material is still fully available in the document flow. */
+.filterbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 24px 0 12px; }
+input, select { border: 1px solid #aeb5a5; border-radius: 5px; background: var(--paper); padding: 10px 12px; color: var(--ink); min-width: 0; max-width: 100%; font-size: .875rem; caret-color: var(--accent); }
+input { flex: 1 1 220px; }
+input::placeholder { color: var(--muted); opacity: 1; }
+select { cursor: pointer; }
+.filter-count { font-size: .8125rem; color: var(--muted); margin: 12px 0 24px; }
+.paper-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.paper { min-width: 0; padding: 24px 0; border-top: 1px solid var(--line); }
+.paper-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: .75rem; color: var(--muted); }
+.deep-tag { color: var(--accent); font-weight: 600; }
+.paper h3 { margin: 12px 0 8px; }
+.paper-title { font-size: .8125rem; color: var(--muted); line-height: 1.8; }
+.paper p { font-size: .875rem; }
+.paper p strong { display: block; font-size: .75rem; color: var(--ink); margin-bottom: 4px; }
+.paper small { display: block; font-size: .75rem; color: var(--muted); line-height: 1.85; }
+.empty { color: var(--muted); padding: 24px 0; }
+.table-wrap { max-width: 100%; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #a7afa0 var(--wash); }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; line-height: 1.85; font-variant-numeric: tabular-nums; }
+th { color: #505c48; background: var(--wash); font-weight: 600; }
+td, th { padding: 15px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td small { display: block; font-size: .75rem; color: var(--muted); margin-top: 8px; }
+.table-wrap td:first-child { min-width: 200px; }
+.table-wrap td:nth-child(2), .table-wrap td:nth-child(3) { min-width: 220px; }
+.table-wrap td:last-child { min-width: 118px; }
+details.full { border-block: 1px solid var(--line); }
+summary { cursor: pointer; padding: 18px 0; font-weight: 600; list-style-position: inside; }
+.full-body { padding: 12px 0 28px; min-width: 0; overflow-wrap: anywhere; }
+.full-body h1 { font-size: 2rem; margin-top: 24px; }
+.full-body h2 { max-width: 740px; margin-top: 40px; font-size: 1.5rem; }
+.full-body h3 { max-width: 740px; margin-top: 28px; }
+.full-body table { display: block; overflow-x: auto; max-width: 100%; margin: 24px 0; scrollbar-width: thin; scrollbar-color: #a7afa0 var(--wash); }
+.full-body td { min-width: 160px; }
+.equation-text { max-width: 740px; padding: 24px 16px; background: var(--wash); text-align: center; font-size: 1rem; overflow-wrap: anywhere; }
+.export { display: flex; gap: 12px 24px; flex-wrap: wrap; margin: 28px 0; }
+.export a { font-size: .8125rem; padding-block: 4px; }
+.footer { max-width: 740px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+.site-author { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; margin: 20px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: .8125rem; }
+.site-author-profile { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: start; }
+.site-author-monogram { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font: 400 1rem/1 var(--serif); letter-spacing: .08em; }
+.site-author-kicker { margin: 0 0 4px; color: var(--muted); font-size: .625rem; font-weight: 700; letter-spacing: .14em; }
+.site-author-name { display: block; color: var(--ink); font: 400 1.5rem/1.25 var(--serif); text-decoration: none; }
+.site-author-project { margin: 8px 0 0; line-height: 1.8; }
+.site-author-project strong { color: var(--ink); font-weight: 650; }
+.site-author-contact { display: grid; gap: 6px; min-width: 220px; }
+.site-author-contact a { display: grid; gap: 1px; padding: 8px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.site-author-contact small { color: var(--muted); font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; }
+.site-author-contact strong { color: var(--accent); font-size: .75rem; font-weight: 650; overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) {
+  header { padding: 12px 32px; flex-wrap: wrap; gap: 12px; }
+  .site-nav { width: 100%; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-nav { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; width: auto; max-height: none; padding: 18px 32px; margin-top: 20px; border-left: 0; border-block: 1px solid var(--line); overflow: visible; }
+  .nav-group + .nav-group { margin-top: 0; }
+  .nav-group + .nav-group::before { display: none; }
+  .nav-links { flex-direction: column; gap: 2px; }
+  main { width: auto; max-width: 900px; margin: auto; padding: 28px 32px 56px; }
+  h1 { font-size: 2.75rem; }
+}
+
+@media (max-width: 760px) {
+  .guide-map, .layers, .deep-grid, .routes { grid-template-columns: minmax(0, 1fr); }
+  .layers, .deep-grid, .routes { gap: 0; }
+  .layer:nth-child(-n+2), .deep-card:nth-child(-n+2) { padding-top: 24px; }
+  .layer:first-child, .deep-card:first-child { padding-top: 0; }
+  .deep-card:only-child, .deep-card:last-child:nth-child(odd) { grid-column: auto; }
+  .route { padding-top: 22px; }
+}
+
+@media (max-width: 600px) {
+  header { padding: 12px 22px; gap: 10px; }
+  .brand { font-size: 1.5rem; letter-spacing: normal; }
+  .dex-site-search { order: 3; width: 100%; }
+  .site-nav { order: 2; width: 100%; gap: 4px 16px; padding-bottom: 0; border-bottom: 0; }
+  .site-nav a { font-size: .8125rem; }
+  .site-author { grid-template-columns: 1fr; gap: 14px; }
+  .site-author-contact { min-width: 0; }
+  .section-nav { display: block; padding: 0; }
+  .section-nav > summary { display: flex; min-height: 46px; align-items: center; padding: 12px 22px; color: var(--ink); font-size: .8125rem; font-weight: 600; }
+  .nav-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; padding: 0 22px 16px; }
+  .nav-group-title { font-size: .625rem; }
+  .nav-links { gap: 1px; padding: 0; margin: 0; }
+  .nav-links a { font-size: .75rem; }
+  main { padding: 22px 22px 40px; }
+  h1 { text-wrap: balance; font-size: 2rem; line-height: 1.5; letter-spacing: -.02em; margin: 18px 0 22px; }
+  h2, .section-heading h2 { font-size: 1.375rem; }
+  h3 { font-size: 1.125rem; }
+  .hero { padding-top: 4px; }
+  .hero .eyebrow { font-size: .75rem; }
+  .lead { font-size: 1rem; }
+  .loop, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .stats { margin-bottom: 44px; }
+  .section { margin-bottom: 44px; }
+  .guide-route { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 16px 0; }
+  .funnel-grid, .paper-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .paper-grid { gap: 0; }
+  .stage:nth-child(4) { width: 84%; }
+  .filterbar input { flex-basis: 100%; }
+  .filterbar select { flex: 1; }
+  .callout, .full-body blockquote { font-size: 1.0625rem; }
+  .full-body h1 { font-size: 1.625rem; }
+  .full-body h2 { font-size: 1.375rem; }
+  td, th { padding: 12px 14px; }
+  .export { gap: 10px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media print {
+  header, .filterbar, .filter-count, .export { display: none; }
+  body { background: white; color: black; }
+  main { display: block; width: 100%; max-width: none; margin: 0; padding: 0; }
+  h1 { font-size: 2rem; }
+  .paper-grid { display: block; }
+  .paper[hidden] { display: block !important; }
+  .layer, .deep-card, .paper, .route { break-inside: avoid; }
+  .table-wrap, .full-body table { overflow: visible; }
+  a { color: inherit; }
+}
+</style>
+<link rel="stylesheet" href="../site-search.css">
+<script src="../documentation_options.js"></script>
+<script src="../doctools.js"></script>
+<script src="../sphinx_highlight.js"></script>
+<script src="../translations.js"></script>
+<script src="../language_data.js"></script>
+<script src="../searchtools.js"></script>
+<script src="../site-search.js"></script>
+<style>
+/* Hide private repository links while keeping public site clean */
+.site-header .github-link,
+.global-site-footer-meta a[href^="https://github.com/huangkiki/Dexlab"],
+a.lab-button[href^="https://github.com/huangkiki/Dexlab"],
+p:has(> a.lab-button[href^="https://github.com/huangkiki/Dexlab"]) {
+  display: none !important;
+}
+a[href^="https://github.com/huangkiki/Dexlab"] {
+  pointer-events: none !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  cursor: default !important;
+}
+</style></head><body>
+<header><a class="brand" href="../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a><form class="dex-site-search" action="../../search.html" method="get" role="search" data-site-search><label class="visually-hidden" for="guide-site-search">搜索 DexLab</label><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/></svg><input id="guide-site-search" name="q" type="search" placeholder="搜索全站" autocomplete="off" enterkeyhint="search"/><button type="submit">搜索</button><div class="site-search-results" id="site-search-results" hidden><p role="status"></p><ul></ul></div></form><nav class="site-nav" aria-label="网站导航"><a href="#top" aria-current="page">研究导读</a><a href="../../concepts/index.html">概念</a><a href="../../results.html">实验</a><a href="../../distillation.html">蒸馏</a><a href="../../learning.html">仿真学习</a><a href="../../about.html">文档</a></nav></header>
+<details class="section-nav" open><summary>阅读目录 · 核心导读、证据索引与五个研究专题</summary><nav aria-label="本文目录" class="nav-groups"><div class="nav-group"><span class="nav-group-title">核心导读</span><div class="nav-links"><a href="#funnel">筛选口径</a><a href="#layers">六层问题</a><a href="#evidence">七篇证据</a><a href="#routes">起步路线</a></div></div><div class="nav-group"><span class="nav-group-title">证据索引</span><div class="nav-links"><a href="#papers">38 篇论文</a><a href="#projects">仓库与层级</a><a href="#full">完整论证</a></div></div><div class="nav-group"><span class="nav-group-title">任务与执行</span><div class="nav-links"><a href="#october-layer-1">任务与接触</a><a href="#october-layer-2">本体与执行器</a><a href="#closing-loop-transmission">闭环传动</a><a href="#felis-policy-contract">Felis 策略合同</a><a href="#robodojo-astra">RoboDojo / Astra</a><a href="#robodojo-simulator-audit">仿真可信度审计</a><a href="#precision-insertion-rlt-cap">RLT / CAP</a></div></div><div class="nav-group"><span class="nav-group-title">物理与感知</span><div class="nav-links"><a href="#october-layer-3">物理与求解</a><a href="#raisim-physics-boundary">RaiSim 判因</a><a href="#october-layer-4">传感与观测</a><a href="#shared-dexterous-tracking">多示范共享</a><a href="#simulation-benchmarks-2026">Benchmark 方法</a></div></div><div class="nav-group"><span class="nav-group-title">数据与技能</span><div class="nav-links"><a href="#october-layer-5">数据与策略</a><a href="#coap">COAP</a><a href="#capx-aspire">CaP-X / ASPIRE</a></div></div><div class="nav-group"><span class="nav-group-title">评测与收益</span><div class="nav-links"><a href="#robot-world-models-2026">机器人世界模型</a><a href="#october-layer-6">校准与收益</a><a href="#corl-2026-dexlab-lessons">CoRL 研究筛选</a><a href="#robocoliseum">RoboColiseum</a></div></div></nav></details>
+<main id="top"><section class="hero"><div><div class="eyebrow">2024.09.10 — 2026.09.10 · 2026.09.14补充HydroShear · 2026.11.18补充RaiSim · 2026.11.19补充Felis策略合同 · 2026.11.30补充机器人世界模型</div><h1>当我们在讨论<br/><span>灵巧操作仿真</span>时，<br/>我们在讨论什么？</h1><p class="lead">在可控的虚拟环境里，探索灵巧手如何完成操作、为什么失败、哪些方法更有效，再检验这些结果能否在真实机器人上成立。</p><div class="chips"><span class="chip">多指 / 双手</span><span class="chip">接触与触觉</span><span class="chip">数据与迁移</span><span class="chip">来源可追溯</span></div></div><aside class="hero-side"><h2>仿真是一整条闭环</h2><div class="loop"><div><b>WORLD</b><span>接触如何演化</span></div><div><b>OBSERVATION</b><span>机器人看见什么</span></div><div><b>ACTION</b><span>动作如何执行</span></div><div><b>VALIDATION</b><span>真机获得什么</span></div></div><p>引擎、画面和FPS各回答一部分。选型从具体接触失效与验收方法开始。</p></aside></section>
+<div class="stats"><div class="stat"><b>38 → 29 → 7</b><span>候选论文 → 核心 → 全文精读</span></div><div class="stat"><b>19</b><span>仓库快照 · 18技术项目 + 1网页</span></div><div class="stat"><b>20</b><span>笔记映射 · 含3条历史线索</span></div><div class="stat"><b>3</b><span>可执行研究路线 · 尚未复现</span></div></div>
+<nav aria-label="研究导读分类" class="guide-map"><a class="guide-route" href="#funnel"><span class="guide-route-index">01</span><span class="guide-route-copy"><strong>核心导读</strong><small>先筛证据 → 六层问题 → 七篇关键证据 → 三条起步路线</small></span></a><a class="guide-route" href="#papers"><span class="guide-route-index">02</span><span class="guide-route-copy"><strong>证据索引</strong><small>38 篇论文、19 个仓库快照与完整调研正文</small></span></a><a class="guide-route" href="#october-layer-1"><span class="guide-route-index">03</span><span class="guide-route-copy"><strong>任务与执行</strong><small>任务与接触、本体与执行器、闭环传动、Felis 策略合同、RoboDojo / Astra、仿真可信度审计、RLT / CAP</small></span></a><a class="guide-route" href="#october-layer-3"><span class="guide-route-index">04</span><span class="guide-route-copy"><strong>物理与感知</strong><small>物理与求解、传感与观测、多示范共享、benchmark 方法</small></span></a><a class="guide-route" href="#october-layer-5"><span class="guide-route-index">05</span><span class="guide-route-copy"><strong>数据与技能</strong><small>数据与策略、COAP、CaP-X / ASPIRE</small></span></a><a class="guide-route" href="#october-layer-6"><span class="guide-route-index">06</span><span class="guide-route-copy"><strong>评测与收益</strong><small>校准与真实收益、CoRL 研究筛选、RoboColiseum</small></span></a></nav>
+<section class="section" id="funnel"><div class="section-heading"><div class="eyebrow">01 / SCREENING</div><h2>先筛证据，再分问题</h2><p>投入精力的漏斗与技术系统的层次分开；七篇精读由机制互补选出。</p></div><div class="funnel-grid"><div class="funnel"><div class="stage"><div>可审计候选<small>官方标题、v1日期与摘要核验</small></div><b>38</b></div><div class="stage"><div>核心问题层<small>多指 / 双手 + 共享接触与触觉机制</small></div><b>29</b></div><div class="stage"><div>完整精读层<small>全文、图表、公式与局限</small></div><b>7</b></div><div class="stage"><div>决策层<small>假设、基线、退出条件</small></div><b>3</b></div></div><aside class="method"><h3>范围与阅读口径</h3><p>时间窗按arXiv首次提交日期；原六篇保留9月10日核验的版本，HydroShear在9月14日复核后补入。9篇邻接工作单列背景。</p><p>原Obsidian关键词匹配222个文件，本次累计连接20条笔记线索，其中17篇可定位、3条为历史记录。GitHub保留原18仓库快照，新增HydroShear。</p><p class="tiny">这是定向范围调研，未宣称穷尽arXiv。HydroShear作为共享触觉机制纳入；其夹爪实验不当作多指全手验证。本次未运行训练或真机实验。</p></aside></div></section>
+<section class="section" id="layers"><div class="section-heading"><div><div class="eyebrow">02 / THE SYSTEM</div><h2>六层问题，六种验收</h2></div><p>每层都可能产生迁移误差。单独增加物理保真或样本量，无法替代对其他层的检查。</p></div><div class="layers"><article class="layer"><div class="number">01</div><h3>任务与接触</h3><p class="terms">保持、滑移、滚动、换指、释放</p><p>先说明要完成什么接触过程，再定义成功。</p><small>BODex · Labimus · LabDex</small></article><article class="layer"><div class="number">02</div><h3>本体与执行器</h3><p class="terms">形态、驱动耦合、饱和、延迟</p><p>URDF之外，还要固定腕部约束、增益与控制时钟。</p><small>DexMachina · Tendon Hand MPC</small></article><article class="layer"><div class="number">03</div><h3>物理与接触求解</h3><p class="terms">刚柔耦合、摩擦、非穿透</p><p>只为会改变策略行为的物理误差支付计算成本。</p><small>Taccel · TacEx · SuperDex</small></article><article class="layer"><div class="number">04</div><h3>传感与观测</h3><p class="terms">净力、深度、凝胶、光学图像</p><p>给策略什么，以及真机能否用同一方式取得。</p><small>Tacmap · PTLD · Dex-X</small></article><article class="layer"><div class="number">05</div><h3>数据与策略</h3><p class="terms">扩增、重定向、探索、筛选</p><p>样本量之外，衡量接触类型与有效轨迹的覆盖。</p><small>DexMimicGen · SPIDER · CHORD</small></article><article class="layer"><div class="number">06</div><h3>校准与真实收益</h3><p class="terms">失败预测、排序一致、采集成本</p><p>最终验收仿真是否改善真实机器人行为。</p><small>DexScrew · TeleOpBench</small></article></div><div class="callout">先问：<strong>哪个真实任务、哪种接触失效，需要仿真改善？</strong><br/>再问：用什么实验确认改善来自仿真，以及为此花了多少成本？</div><aside class="method" id="sandbox"><h3>仿真作为sandbox，benchmark是其中一环</h3><p>同一套仿真，可以用来试接触策略、生成数据、重放失败，也可以固定条件比较方法。前者是实验沙盒的用途；固定任务、重置、动作与观测、预算和计分协议，就形成其中的benchmark。评测发现失败后，再回到沙盒改变条件、查找原因。</p><p>这些用途对各种仿真都重要。灵巧操作需要进一步记录多指力分配、黏着与滑移历史，以及换指和恢复过程。即使暂时没有真机，沙盒也能用于调试与方法比较；外推到真实机器人则需要额外验证。</p></aside></section>
+<section class="section" id="evidence"><div class="section-heading"><div><div class="eyebrow">03 / CLOSE READING</div><h2>七篇论文，七个关键取舍</h2></div><p>原六篇保持原有阅读顺序，补入HydroShear。论文笔记合计62幅图、36张表；公式沿各笔记的原登记口径。</p></div><div class="deep-grid"><article class="deep-card"><div class="card-top"><span class="eyebrow">评测</span><a href="https://arxiv.org/abs/2412.16490">BODex ↗</a></div><h3>抓取能否扛住扰动？</h3><div class="metric">79.9%</div><div class="unit">仿真 SSR；真机为81%（20物体×5次）</div><p>六方向重力测试验证稳定抓取。基准main与原论文baseline参数不同；它不直接证明长程操作能力。</p><a class="note-link" href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FBODex">完整论文笔记 · 8图 / 4表 ↗</a></article><article class="deep-card"><div class="card-top"><span class="eyebrow">接触触觉</span><a href="https://arxiv.org/abs/2504.12908">Taccel ↗</a></div><h3>触觉保真值多少算力？</h3><div class="metric">18.30×</div><div class="unit">低分辨率双触觉插入的实时倍率</div><p>H100 80GB、4096环境对应特定配置；全手17块凝胶属于另一组吞吐测试。不要把净力、凝胶形变和光学图像视为同一种触觉。</p><a class="note-link" href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FTaccel">完整论文笔记 · 8图 / 2表 ↗</a></article><article class="deep-card"><div class="card-top"><span class="eyebrow">数据</span><a href="https://arxiv.org/abs/2410.24185">DexMimicGen ↗</a></div><h3>少量示范如何扩增？</h3><div class="metric">60 → 21K</div><div class="unit">源示范到合成仿真轨迹</div><p>真机实验另外采集40条真实轨迹，测试20次得到90%。真实收益包含采集闭环，不能概括成全部视觉策略零样本迁移。</p><a class="note-link" href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FDexMimicGen">完整论文笔记 · 7图 / 3表 ↗</a></article><article class="deep-card"><div class="card-top"><span class="eyebrow">策略</span><a href="https://arxiv.org/abs/2505.24853">DexMachina ↗</a></div><h3>跨手型要复刻什么？</h3><div class="metric">物体功能</div><div class="unit">以物体目标指导接触探索</div><p>评估按物体部件计算ADD-AUC；悬浮腕与特权观测限定结论。仓库已存在评测代码，README中的TODO有滞后。</p><a class="note-link" href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FDexMachina">完整论文笔记 · 8图 / 0表 ↗</a></article><article class="deep-card"><div class="card-top"><span class="eyebrow">真机闭环</span><a href="https://arxiv.org/abs/2512.02011">DexScrew ↗</a></div><h3>不完美仿真如何有用？</h3><div class="metric">95%</div><div class="unit">螺丝刀平均进度比，10次试验</div><p>简化仿真学指步，再用真实触觉与历史信息补齐。95%不是95%的任务全部成功；螺丝刀预先插入。</p><a class="note-link" href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FDexScrew">完整论文笔记 · 6图 / 7表 ↗</a></article><article class="deep-card"><div class="card-top"><span class="eyebrow">数据</span><a href="https://arxiv.org/abs/2609.07747">Dex-X ↗</a></div><h3>视频缺失的触觉如何补？</h3><div class="metric">28 / 30</div><div class="unit">真机cube成功次数</div><p>六类仿真专家平均65.9%，与真机cube指标分开。仍需运动参考和资产；公开GitHub入口是网页模板，算法代码未确认发布。</p><a class="note-link" href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FDex-X">完整论文笔记 · 8图 / 10表 ↗</a></article><article class="deep-card" id="hydroshear"><div class="card-top"><span class="eyebrow">触觉观测</span><a href="https://arxiv.org/abs/2603.00446">HydroShear ↗</a></div><h3>触觉为什么需要接触历史？</h3><div class="metric">112 / 120</div><div class="unit">四任务真机完成次数 · 并行夹爪</div><p>用30个真实样本标定、40个样本检查marker场。模型保留黏着与滑移历史，输出进入策略观测；底层动力学仍由Isaac Gym/TacSL负责。它补上触觉机制，不直接证明多指换指能力。</p><a class="note-link" href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FHydroShear">完整论文笔记 · 17图 / 10表 ↗</a></article></div></section>
+<section class="section" id="papers"><div class="section-heading"><div><div class="eyebrow">04 / PAPER EXPLORER</div><h2>38篇论文的筛选账本</h2></div><p>可按技术主题、阅读层级筛选；每篇保留纳入理由、结论边界与官方来源。</p></div><div class="filterbar"><input aria-label="搜索论文" id="paper-search" placeholder="搜索论文、任务或关键词，例如 tactile / 抓取" type="search"/><select aria-label="阅读层级" id="decision"><option value="all">全部阅读层级</option><option>精读</option><option>核心</option><option>背景</option></select><select aria-label="技术主题" id="layer"><option value="all">全部技术主题</option><option>平台</option><option>接触触觉</option><option>数据</option><option>本体</option><option>真机闭环</option><option>策略</option><option>评测</option><option>触觉观测</option></select></div><p aria-live="polite" class="filter-count" id="paper-count"></p><div class="paper-grid"><article class="paper" data-decision="精读" data-layer="数据"><div class="paper-head"><span class="tag deep-tag">精读</span><span>2024-10-31</span></div><h3><a href="https://arxiv.org/abs/2410.24185">DexMimicGen ↗</a></h3><p class="paper-title">DexMimicGen: Automated Data Generation for Bimanual Dexterous Manipulation via Imitation Learning</p><span class="chip">数据</span><p><strong>为何纳入</strong> 双臂示范变换、同步和任务成功过滤；仿真用于扩增</p><p class="boundary"><strong>阅读边界</strong> 真实执行采集后训练；不是纯合成视觉策略直接迁移</p><small>全文+图表公式核验 · arXiv:2410.24185</small></article><article class="paper" data-decision="精读" data-layer="策略"><div class="paper-head"><span class="tag deep-tag">精读</span><span>2025-05-30</span></div><h3><a href="https://arxiv.org/abs/2505.24853">DexMachina ↗</a></h3><p class="paper-title">DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation</p><span class="chip">策略</span><p><strong>为何纳入</strong> 从动作像人到物体功能一致；虚拟物体控制器课程</p><p class="boundary"><strong>阅读边界</strong> 悬浮双手、特权状态、仿真评测；不推出真机手型总排名</p><small>全文+图表公式核验 · arXiv:2505.24853</small></article><article class="paper" data-decision="精读" data-layer="接触触觉"><div class="paper-head"><span class="tag deep-tag">精读</span><span>2025-04-17</span></div><h3><a href="https://arxiv.org/abs/2504.12908">Taccel ↗</a></h3><p class="paper-title">Taccel: Scaling Up Vision-based Tactile Robotics via High-performance GPU Simulation</p><span class="chip">接触触觉</span><p><strong>为何纳入</strong> 统一刚柔接触与触觉信号；直接回答精度—吞吐权衡</p><p class="boundary"><strong>阅读边界</strong> 低分辨率双指速度不可套用于全手高密触觉</p><small>全文+图表公式核验 · arXiv:2504.12908</small></article><article class="paper" data-decision="精读" data-layer="真机闭环"><div class="paper-head"><span class="tag deep-tag">精读</span><span>2025-12-01</span></div><h3><a href="https://arxiv.org/abs/2512.02011">DexScrew ↗</a></h3><p class="paper-title">Learning Dexterous Manipulation Skills from Imperfect Simulations</p><span class="chip">真机闭环</span><p><strong>为何纳入</strong> 简化仿真学指步，真机采集补触觉与螺纹动力学</p><p class="boundary"><strong>阅读边界</strong> 95% 是进度比；起始状态已装好螺母或插好工具</p><small>全文+图表公式核验 · arXiv:2512.02011</small></article><article class="paper" data-decision="精读" data-layer="数据"><div class="paper-head"><span class="tag deep-tag">精读</span><span>2026-09-07</span></div><h3><a href="https://arxiv.org/abs/2609.07747">Dex-X ↗</a></h3><p class="paper-title">Dex-X: Learning Visual-Tactile Dexterous Manipulation From Human Videos with Simulated Interaction</p><span class="chip">数据</span><p><strong>为何纳入</strong> 最新视频→仿真交互→触觉补全→视觉触觉策略</p><p class="boundary"><strong>阅读边界</strong> 仍需物体资产与动作参考；任务、分布与模态条件需分开</p><small>全文+图表公式核验 · arXiv:2609.07747</small></article><article class="paper" data-decision="精读" data-layer="评测"><div class="paper-head"><span class="tag deep-tag">精读</span><span>2024-12-21</span></div><h3><a href="https://arxiv.org/abs/2412.16490">BODex ↗</a></h3><p class="paper-title">BODex: Scalable and Efficient Robotic Dexterous Grasp Synthesis Using Bilevel Optimization</p><span class="chip">评测</span><p><strong>为何纳入</strong> 接触力可行性优化与统一动态抓取验证</p><p class="boundary"><strong>阅读边界</strong> main 与论文 baseline 物理参数不同；静态抓取不等于操作</p><small>全文+图表公式核验 · arXiv:2412.16490</small></article><article class="paper" data-decision="核心" data-layer="接触触觉"><div class="paper-head"><span class="tag">核心</span><span>2024-11-07</span></div><h3><a href="https://arxiv.org/abs/2411.04776">TacEx ↗</a></h3><p class="paper-title">TacEx: GelSight Tactile Simulation in Isaac Sim -- Combining Soft-Body and Visuotactile Simulators</p><span class="chip">接触触觉</span><p><strong>为何纳入</strong> 软体、触觉成像与 Isaac Lab 集成</p><p class="boundary"><strong>阅读边界</strong> 模块组合的成本与仿真到真机证据分别检查</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2411.04776</small></article><article class="paper" data-decision="核心" data-layer="接触触觉"><div class="paper-head"><span class="tag">核心</span><span>2025-05-16</span></div><h3><a href="https://arxiv.org/abs/2505.11032">DexGarmentLab ↗</a></h3><p class="paper-title">DexGarmentLab: Dexterous Garment Manipulation Environment with Generalizable Policy</p><span class="chip">接触触觉</span><p><strong>为何纳入</strong> 柔性衣物、15 类场景及结构对应扩增</p><p class="boundary"><strong>阅读边界</strong> 不能用刚体抓取成功率衡量布料任务</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2505.11032</small></article><article class="paper" data-decision="核心" data-layer="评测"><div class="paper-head"><span class="tag">核心</span><span>2025-05-19</span></div><h3><a href="https://arxiv.org/abs/2505.12748">TeleOpBench ↗</a></h3><p class="paper-title">TeleOpBench: A Simulator-Centric Benchmark for Dual-Arm Dexterous Teleoperation</p><span class="chip">评测</span><p><strong>为何纳入</strong> 30 项双臂遥操作仿真任务及镜像真机比较</p><p class="boundary"><strong>阅读边界</strong> 遥操作评价与自主策略泛化不是同一问题</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2505.12748</small></article><article class="paper" data-decision="核心" data-layer="数据"><div class="paper-head"><span class="tag">核心</span><span>2025-07-01</span></div><h3><a href="https://arxiv.org/abs/2507.00833">HumanoidGen ↗</a></h3><p class="paper-title">HumanoidGen: Data Generation for Bimanual Dexterous Manipulation via LLM Reasoning</p><span class="chip">数据</span><p><strong>为何纳入</strong> 原子灵巧操作与空间约束生成示范</p><p class="boundary"><strong>阅读边界</strong> LLM 规划质量与物理执行成功须分开</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2507.00833</small></article><article class="paper" data-decision="核心" data-layer="评测"><div class="paper-head"><span class="tag">核心</span><span>2026-06-30</span></div><h3><a href="https://arxiv.org/abs/2606.31037">Labimus ↗</a></h3><p class="paper-title">Labimus: A Simulation and Benchmark for Humanoid Dexterous Manipulation in Chemical Laboratory</p><span class="chip">评测</span><p><strong>为何纳入</strong> 粉体、铰接仪器与精度容差的实验室仿真</p><p class="boundary"><strong>阅读边界</strong> 完成操作不保证称量结果满足实验要求</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2606.31037</small></article><article class="paper" data-decision="核心" data-layer="评测"><div class="paper-head"><span class="tag">核心</span><span>2026-08-19</span></div><h3><a href="https://arxiv.org/abs/2608.18618">LabDex ↗</a></h3><p class="paper-title">LabDex: A Hierarchical Benchmark for Dexterous Manipulation in Laboratories</p><span class="chip">评测</span><p><strong>为何纳入</strong> 原子技能→组合技能→长程实验的跨平台协议</p><p class="boundary"><strong>阅读边界</strong> 摘要级核验；尚不据此宣称全部代码可运行</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2608.18618</small></article><article class="paper" data-decision="核心" data-layer="本体"><div class="paper-head"><span class="tag">核心</span><span>2026-09-04</span></div><h3><a href="https://arxiv.org/abs/2609.05206">Morphology and actuation ↗</a></h3><p class="paper-title">Morphology and actuation as inductive biases in robotic hand manipulation</p><span class="chip">本体</span><p><strong>为何纳入</strong> 分开分析运动学映射与驱动映射的条件数</p><p class="boundary"><strong>阅读边界</strong> 限定两种手和任务；人体相似度不是控制便利性的充分条件</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2609.05206</small></article><article class="paper" data-decision="核心" data-layer="真机闭环"><div class="paper-head"><span class="tag">核心</span><span>2026-06-10</span></div><h3><a href="https://arxiv.org/abs/2606.11767">Blind Dexterous Grasping ↗</a></h3><p class="paper-title">Blind Dexterous Grasping via Real2Sim2Real Tactile Policy Learning</p><span class="chip">真机闭环</span><p><strong>为何纳入</strong> 接触事件校准、触觉编码、专家聚合</p><p class="boundary"><strong>阅读边界</strong> 20 个实物总体成功率 27%；无视觉仍有真机校准</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2606.11767</small></article><article class="paper" data-decision="核心" data-layer="真机闭环"><div class="paper-head"><span class="tag">核心</span><span>2025-09-27</span></div><h3><a href="https://arxiv.org/abs/2509.23075">Articulated Tool Sim2Real ↗</a></h3><p class="paper-title">In-Hand Manipulation of Articulated Tools with Dexterous Robot Hands with Sim-to-Real Transfer</p><span class="chip">真机闭环</span><p><strong>为何纳入</strong> 仿真基础策略加触觉/力反馈修正关节工具</p><p class="boundary"><strong>阅读边界</strong> 真实示范参与；不能标为完全零真机数据</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2509.23075</small></article><article class="paper" data-decision="核心" data-layer="接触触觉"><div class="paper-head"><span class="tag">核心</span><span>2026-02-25</span></div><h3><a href="https://arxiv.org/abs/2602.21625">Tacmap ↗</a></h3><p class="paper-title">Tacmap: Bridging the Tactile Sim-to-Real Gap via Geometry-Consistent Penetration Depth Map</p><span class="chip">接触触觉</span><p><strong>为何纳入</strong> 共用几何穿透深度表示连接仿真与真实触觉</p><p class="boundary"><strong>阅读边界</strong> 表示对齐并非完整凝胶剪切动力学求解</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2602.21625</small></article><article class="paper" data-decision="核心" data-layer="策略"><div class="paper-head"><span class="tag">核心</span><span>2026-02-17</span></div><h3><a href="https://arxiv.org/abs/2602.15828">Dex4D ↗</a></h3><p class="paper-title">Dex4D: Task-Agnostic Point Track Policy for Sim-to-Real Dexterous Manipulation</p><span class="chip">策略</span><p><strong>为何纳入</strong> 任务无关点轨迹条件技能在部署时组合</p><p class="boundary"><strong>阅读边界</strong> 目标点轨迹来源与在线跟踪质量也是系统前提</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2602.15828</small></article><article class="paper" data-decision="核心" data-layer="真机闭环"><div class="paper-head"><span class="tag">核心</span><span>2026-03-04</span></div><h3><a href="https://arxiv.org/abs/2603.04531">PTLD ↗</a></h3><p class="paper-title">PTLD: Sim-to-real Privileged Tactile Latent Distillation for Dexterous Manipulation</p><span class="chip">真机闭环</span><p><strong>为何纳入</strong> 用真实特权传感数据蒸馏触觉状态估计，绕开触觉模拟</p><p class="boundary"><strong>阅读边界</strong> 不需要触觉模拟不等于不需要真实数据</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2603.04531</small></article><article class="paper" data-decision="核心" data-layer="策略"><div class="paper-head"><span class="tag">核心</span><span>2026-06-22</span></div><h3><a href="https://arxiv.org/abs/2607.00033">CHORD ↗</a></h3><p class="paper-title">Learning Dexterous Manipulation Using Contact Wrench Guidance From Human Demonstration</p><span class="chip">策略</span><p><strong>为何纳入</strong> 接触扳手空间指导；规模化双手操作基准</p><p class="boundary"><strong>阅读边界</strong> 4739 项构建任务与1831项评测任务必须分开</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2607.00033</small></article><article class="paper" data-decision="核心" data-layer="数据"><div class="paper-head"><span class="tag">核心</span><span>2026-03-05</span></div><h3><a href="https://arxiv.org/abs/2603.05312">UltraDexGrasp ↗</a></h3><p class="paper-title">UltraDexGrasp: Learning Universal Dexterous Grasping for Bimanual Robots with Synthetic Data</p><span class="chip">数据</span><p><strong>为何纳入</strong> 双手通用抓取与合成数据扩展</p><p class="boundary"><strong>阅读边界</strong> 抓取覆盖度不能直接外推连续工具操作</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2603.05312</small></article><article class="paper" data-decision="核心" data-layer="数据"><div class="paper-head"><span class="tag">核心</span><span>2026-02-09</span></div><h3><a href="https://arxiv.org/abs/2602.09013">VideoManip ↗</a></h3><p class="paper-title">Dexterous Manipulation Policies from RGB Human Videos via 3D Hand-Object Trajectory Reconstruction</p><span class="chip">数据</span><p><strong>为何纳入</strong> RGB 视频重建手物轨迹后在仿真中学策略</p><p class="boundary"><strong>阅读边界</strong> 几何重建和接触校准仍是关键依赖</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2602.09013</small></article><article class="paper" data-decision="核心" data-layer="真机闭环"><div class="paper-head"><span class="tag">核心</span><span>2025-02-27</span></div><h3><a href="https://arxiv.org/abs/2502.20396">Humanoid Vision Sim2Real RL ↗</a></h3><p class="paper-title">Sim-to-Real Reinforcement Learning for Vision-Based Dexterous Manipulation on Humanoids</p><span class="chip">真机闭环</span><p><strong>为何纳入</strong> real-to-sim 调参、奖励设计、分治蒸馏与视觉表示</p><p class="boundary"><strong>阅读边界</strong> 三项任务证据；自动调参不同于无需硬件标定</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2502.20396</small></article><article class="paper" data-decision="核心" data-layer="数据"><div class="paper-head"><span class="tag">核心</span><span>2025-06-20</span></div><h3><a href="https://arxiv.org/abs/2506.17198">Dex1B ↗</a></h3><p class="paper-title">Dex1B: Learning with 1B Demonstrations for Dexterous Manipulation</p><span class="chip">数据</span><p><strong>为何纳入</strong> 十亿级示范、几何约束生成与动态任务测试</p><p class="boundary"><strong>阅读边界</strong> 示范数据单位、有效接触和任务覆盖比总量更重要</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2506.17198</small></article><article class="paper" data-decision="核心" data-layer="数据"><div class="paper-head"><span class="tag">核心</span><span>2024-10-30</span></div><h3><a href="https://arxiv.org/abs/2410.23004">DexGraspNet2 ↗</a></h3><p class="paper-title">DexGraspNet 2.0: Learning Generative Dexterous Grasping in Large-scale Synthetic Cluttered Scenes</p><span class="chip">数据</span><p><strong>为何纳入</strong> 杂乱场景的大规模抓取合成与深度恢复</p><p class="boundary"><strong>阅读边界</strong> 抓取场景和测试协议需与 BODex 分开</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2410.23004</small></article><article class="paper" data-decision="核心" data-layer="本体"><div class="paper-head"><span class="tag">核心</span><span>2024-11-09</span></div><h3><a href="https://arxiv.org/abs/2411.06183">Tendon Hand MPC ↗</a></h3><p class="paper-title">Sampling-Based Model Predictive Control for Dexterous Manipulation on a Biomimetic Tendon-Driven Hand</p><span class="chip">本体</span><p><strong>为何纳入</strong> 腱绳手采样 MPC；仿真作为在线预测模型</p><p class="boundary"><strong>阅读边界</strong> 任务目标仍需适配，非完全免调参通用控制</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2411.06183</small></article><article class="paper" data-decision="背景" data-layer="真机闭环"><div class="paper-head"><span class="tag">背景</span><span>2026-03-24</span></div><h3><a href="https://arxiv.org/abs/2603.22876">Grounding Sim2Real ↗</a></h3><p class="paper-title">Grounding Sim-to-Real Generalization in Robotic Manipulation: An Empirical Study with Vision-Language-Action Models</p><span class="chip">真机闭环</span><p><strong>为何纳入</strong> 一般机器人 VLA 仿真到真机实证研究</p><p class="boundary"><strong>阅读边界</strong> 当前官方标题已写 Robotic；不作为多指手专属核心证据</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2603.22876</small></article><article class="paper" data-decision="背景" data-layer="评测"><div class="paper-head"><span class="tag">背景</span><span>2026-09-01</span></div><h3><a href="https://arxiv.org/abs/2609.01453">ParcelStow temporal robustness ↗</a></h3><p class="paper-title">Does Imitation Learning Preserve Temporal Robustness in Dexterous Manipulation? An Expert-Learner Comparison Across Task Execution Speeds</p><span class="chip">评测</span><p><strong>为何纳入</strong> 任务速度变化暴露阶段性失效</p><p class="boundary"><strong>阅读边界</strong> 作为时间鲁棒性方法参考，不作为多指灵巧手代表</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2609.01453</small></article><article class="paper" data-decision="背景" data-layer="策略"><div class="paper-head"><span class="tag">背景</span><span>2026-03-04</span></div><h3><a href="https://arxiv.org/abs/2603.03960">SAT ↗</a></h3><p class="paper-title">Structural Action Transformer for 3D Dexterous Manipulation</p><span class="chip">策略</span><p><strong>为何纳入</strong> 结构化动作建模</p><p class="boundary"><strong>阅读边界</strong> 本文调研重点是仿真链条，策略架构仅侧链</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2603.03960</small></article><article class="paper" data-decision="背景" data-layer="数据"><div class="paper-head"><span class="tag">背景</span><span>2026-02-13</span></div><h3><a href="https://arxiv.org/abs/2602.13444">FlowHOI ↗</a></h3><p class="paper-title">FlowHOI: Flow-based Semantics-Grounded Generation of Hand-Object Interactions for Dexterous Robot Manipulation</p><span class="chip">数据</span><p><strong>为何纳入</strong> 人手物体交互生成</p><p class="boundary"><strong>阅读边界</strong> 动作生成不自动保证闭环物理执行</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2602.13444</small></article><article class="paper" data-decision="背景" data-layer="真机闭环"><div class="paper-head"><span class="tag">背景</span><span>2026-07-08</span></div><h3><a href="https://arxiv.org/abs/2607.07287">TouchWorld ↗</a></h3><p class="paper-title">TouchWorld: A Predictive and Reactive Tactile Foundation Model for Dexterous Manipulation</p><span class="chip">真机闭环</span><p><strong>为何纳入</strong> 预测与反应触觉模型</p><p class="boundary"><strong>阅读边界</strong> 触觉世界模型不等价于可验证的接触求解器</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2607.07287</small></article><article class="paper" data-decision="背景" data-layer="策略"><div class="paper-head"><span class="tag">背景</span><span>2026-02-24</span></div><h3><a href="https://arxiv.org/abs/2602.20466">G2A ↗</a></h3><p class="paper-title">Grasp to Act: Dexterous Grasping for Tool Use in Dynamic Settings</p><span class="chip">策略</span><p><strong>为何纳入</strong> 面向工具用途的动态抓取</p><p class="boundary"><strong>阅读边界</strong> 补充任务语义，非仿真平台或接触建模主线</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2602.20466</small></article><article class="paper" data-decision="背景" data-layer="平台"><div class="paper-head"><span class="tag">背景</span><span>2025-02-12</span></div><h3><a href="https://arxiv.org/abs/2502.08844">MuJoCo Playground ↗</a></h3><p class="paper-title">MuJoCo Playground</p><span class="chip">平台</span><p><strong>为何纳入</strong> 批量仿真与学习环境基础设施</p><p class="boundary"><strong>阅读边界</strong> 平台能力不等于任一多指任务可直接复现</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2502.08844</small></article><article class="paper" data-decision="背景" data-layer="平台"><div class="paper-head"><span class="tag">背景</span><span>2024-10-01</span></div><h3><a href="https://arxiv.org/abs/2410.00425">ManiSkill3 ↗</a></h3><p class="paper-title">ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI</p><span class="chip">平台</span><p><strong>为何纳入</strong> GPU 物理与渲染并行的机器人任务框架</p><p class="boundary"><strong>阅读边界</strong> 吞吐结果取决于任务、观测和配置</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2410.00425</small></article><article class="paper" data-decision="背景" data-layer="平台"><div class="paper-head"><span class="tag">背景</span><span>2025-05-01</span></div><h3><a href="https://arxiv.org/abs/2505.01458">Robotic Simulation Survey ↗</a></h3><p class="paper-title">A Survey of Robotic Navigation and Manipulation with Physics Simulators in the Era of Embodied AI</p><span class="chip">平台</span><p><strong>为何纳入</strong> 仿真器领域全景索引</p><p class="boundary"><strong>阅读边界</strong> 综述是检索入口，不作为具体功能实现的唯一依据</p><small>官方摘要/元数据；局部原文或已有笔记交叉 · arXiv:2505.01458</small></article><article class="paper" data-decision="核心" data-layer="数据"><div class="paper-head"><span class="tag">核心</span><span>2025-04-26</span></div><h3><a href="https://arxiv.org/abs/2504.18829">Dexonomy ↗</a></h3><p class="paper-title">Dexonomy: Synthesizing All Dexterous Grasp Types in a Grasp Taxonomy</p><span class="chip">数据</span><p><strong>为何纳入</strong> 按抓取类型而非仅总量扩展数据；BODex官方推荐后继</p><p class="boundary"><strong>阅读边界</strong> 31类型、9.5M抓取；类型覆盖不代表接触时序覆盖</p><small>官方摘要/元数据；追溯重点项目引用 · arXiv:2504.18829</small></article><article class="paper" data-decision="核心" data-layer="策略"><div class="paper-head"><span class="tag">核心</span><span>2025-03-27</span></div><h3><a href="https://arxiv.org/abs/2503.21860">ManipTrans ↗</a></h3><p class="paper-title">ManipTrans: Efficient Dexterous Bimanual Manipulation Transfer via Residual Learning</p><span class="chip">策略</span><p><strong>为何纳入</strong> 通用轨迹模仿器与任务残差；重要功能重定向对照</p><p class="boundary"><strong>阅读边界</strong> 基准跨平台再实现需区分论文原始系统</p><small>官方摘要/元数据；追溯重点项目引用 · arXiv:2503.21860</small></article><article class="paper" data-decision="核心" data-layer="数据"><div class="paper-head"><span class="tag">核心</span><span>2025-11-12</span></div><h3><a href="https://arxiv.org/abs/2511.09484">SPIDER ↗</a></h3><p class="paper-title">SPIDER: Scalable Physics-Informed Dexterous Retargeting</p><span class="chip">数据</span><p><strong>为何纳入</strong> 物理采样与虚拟接触课程生成动态可行轨迹</p><p class="boundary"><strong>阅读边界</strong> 2.4M是帧，不是完整示范；10倍加速需保留任务与硬件条件</p><small>官方摘要/元数据；追溯重点项目引用 · arXiv:2511.09484</small></article><article class="paper" data-decision="精读" data-layer="触觉观测"><div class="paper-head"><span class="tag deep-tag">精读</span><span>2026-02-28</span></div><h3><a href="https://arxiv.org/abs/2603.00446">HydroShear ↗</a></h3><p class="paper-title">HydroShear: Hydroelastic Shear Simulation for Tactile Sim-to-Real Reinforcement Learning</p><span class="chip">触觉观测</span><p><strong>为何纳入</strong>有历史的剪切观测、真实标定和策略验证；共享触觉机制补入核心层</p><p class="boundary"><strong>阅读边界</strong>双平面GelSight Mini并行夹爪；标定触觉模型不等于唯一辨识真实材料或全动力学；无全手实验，无去历史等逐因素定量消融。</p><small>2026-09-14复核既有全文笔记、17幅图、10张表、公式与公开代码；未运行训练 · arXiv:2603.00446</small></article></div><p class="empty" hidden="" id="no-papers">没有匹配的论文，请调整关键词或筛选条件。</p></section>
+<section class="section" id="projects"><div class="section-heading"><div><div class="eyebrow">05 / REPRODUCIBILITY</div><h2>名字背后的软件层级</h2></div><p>区分物理引擎、任务环境、传感组件与方法管线。提交ID链接锁定核验快照；公开入口不等于完整复现。</p></div><div class="filterbar"><input aria-label="搜索开源项目" id="repo-search" placeholder="搜索项目、引擎、发布内容或限制" type="search"/></div><p aria-live="polite" class="filter-count" id="repo-count"></p><div class="table-wrap"><table><thead><tr><th>仓库 / 所在层</th><th>可见发布内容</th><th>复现边界</th><th>核验快照</th></tr></thead><tbody><tr class="repo-row"><td><a href="https://github.com/NVlabs/dexmimicgen">NVlabs/dexmimicgen</a><small>数据/环境 · robosuite / MuJoCo</small></td><td>环境、数据下载、BC-RNN配置<small>入口：scripts/generate_training_config.py</small></td><td>确认发布内容；在线生成器完整性不能从论文推定<small>许可：NVIDIA Source Code License；数据CC-BY4.0</small></td><td><a href="https://github.com/NVlabs/dexmimicgen/blob/940e8a1b3ad70eb1925ada6b364b197de6bb2af9/README.md"><code>940e8a1b3a</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/MandiZhao/dexmachina">MandiZhao/dexmachina</a><small>功能重定向 · 定制Genesis + rl_games</small></td><td>手资产、训练、ADD-AUC评测<small>入口：dexmachina/rl/eval_rl_games.py</small></td><td>README TODO滞后，评测代码与数据入口实际存在<small>许可：MIT</small></td><td><a href="https://github.com/MandiZhao/dexmachina/blob/adae5bf620c57723d185b2757ee3ce9656927c20/README.md"><code>adae5bf620</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/Taccel-Simulator/Taccel">Taccel-Simulator/Taccel</a><small>接触/触觉 · ABD-IPC / Warp</small></td><td>源码、传感构建、插入和Tac-Man示例<small>入口：examples/peg.py</small></td><td>精度、网格和环境数影响端到端速度<small>许可：MIT</small></td><td><a href="https://github.com/Taccel-Simulator/Taccel/blob/cb23bc251b531ba6908a3788c2f91423cd543149/README.md"><code>cb23bc251b</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/x-robotics-lab/dexscrew">x-robotics-lab/dexscrew</a><small>仿真到真机 · IsaacGym + XHand</small></td><td>专家、学生、部署；真机训练连到skill-teleop<small>入口：configs/train/XHandHoraScrewDriver.yaml</small></td><td>旧依赖；训练步数多种口径需run级追溯<small>许可：MIT</small></td><td><a href="https://github.com/x-robotics-lab/dexscrew/blob/3bde4e3a4d973743921c75719ca88167de144e83/README.md"><code>3bde4e3a4d</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/JYChen18/BODex">JYChen18/BODex</a><small>抓取合成 · cuRobo / QP / Coal</small></td><td>合成和规划入口、资产链接<small>入口：example_grasp/plan_batch_env.py</small></td><td>README推荐后继Dexonomy；用途受分组件许可约束<small>许可：自有CC-BY-NC4.0；cuRobo NVIDIA</small></td><td><a href="https://github.com/JYChen18/BODex/blob/06b9a3c90870d33bde9d6c665d4ed2819471407e/README.md"><code>06b9a3c908</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/JYChen18/DexGraspBench">JYChen18/DexGraspBench</a><small>抓取评测 · MuJoCo</small></td><td>标准评测、示例数据、baseline分支<small>入口：README.md</small></td><td>main质量100g、kp5；原论文30g、kp1<small>许可：需逐项查看LICENSE/依赖</small></td><td><a href="https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/README.md"><code>d9ea6cf282</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/DH-Ng/TacEx">DH-Ng/TacEx</a><small>触觉扩展 · IsaacSim4.5 / IsaacLab2.1.1 / UIPC</small></td><td>GelSight Mini、Taxim、FOTS与软体集成<small>入口：README.md</small></td><td>beta；论文GIPC与当前UIPC路线有版本差别<small>许可：MIT及第三方组件条款</small></td><td><a href="https://github.com/DH-Ng/TacEx/blob/adceed41afb7cb48f9ec1f66a662fb8e5a06627f/README.md"><code>adceed41af</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/wayrise/DexGarmentLab">wayrise/DexGarmentLab</a><small>柔性操作 · IsaacSim4.5</small></td><td>任务环境、资产、数据生成、HALO及基线<small>入口：README.md</small></td><td>15场景；柔性体和资产下载有额外依赖<small>许可：代码及HuggingFace资产分别核对</small></td><td><a href="https://github.com/wayrise/DexGarmentLab/blob/e4e298e696bae5d866ded3b31e0ae27becea5376/README.md"><code>e4e298e696</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/cyjdlhy/TeleOpBench">cyjdlhy/TeleOpBench</a><small>遥操作评测 · 动捕 / VR / IK / MeshCat</small></td><td>相机与VisionPro遥操作流程<small>入口：README.md</small></td><td>README入口不等于已验收所有30任务和4模态<small>许可：本次未完整核对许可</small></td><td><a href="https://github.com/cyjdlhy/TeleOpBench/blob/4cc410d149ce63c86f485b257cba3b3e0ec031d6/README.md"><code>4cc410d149</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/InternRobotics/UltraDexGrasp">InternRobotics/UltraDexGrasp</a><small>多策略抓取数据 · BODex_api / cuRobo</small></td><td>多种抓取rollout与物体配置<small>入口：rollout.py</small></td><td>README主要给生成管线；不据此声称全策略训练复现<small>许可：Apache2.0；派生依赖保留原许可</small></td><td><a href="https://github.com/InternRobotics/UltraDexGrasp/blob/e0f9784a9bf3030995b635c21ef8621ca3477ea8/README.md"><code>e0f9784a9b</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/facebookresearch/project_superdex">facebookresearch/project_superdex</a><small>物理/任务平台 · 自有Physics / Robotics / Studio / Lab</small></td><td>核心模块、示例；Lab早期预览<small>入口：README.md</small></td><td>Teleop Q4 2026为计划；按模块分别评价<small>许可：核心Apache2.0；资产/文档CC-BY4.0，mesh CLI GPLv3等</small></td><td><a href="https://github.com/facebookresearch/project_superdex/blob/06b5d2b9d65c40b65ac280dbb844294b75678664/README.md"><code>06b5d2b9d6</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/google-deepmind/mujoco">google-deepmind/mujoco</a><small>物理引擎 · MuJoCo / 加速后端生态</small></td><td>动力学、接触、模型接口<small>入口：README.md</small></td><td>引擎与学习任务框架分开选择；不替代系统标定<small>许可：Apache2.0</small></td><td><a href="https://github.com/google-deepmind/mujoco/blob/0b5d32047d17ccd14760938240bd76e5c07841a1/README.md"><code>0b5d32047d</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/google-deepmind/mujoco_playground">google-deepmind/mujoco_playground</a><small>学习环境 · MJX / MuJoCo Warp</small></td><td>训练环境、视觉与灵巧操作入口<small>入口：README.md</small></td><td>后端和资产版本需固定；不同任务不是同一吞吐条件<small>许可：Apache2.0</small></td><td><a href="https://github.com/google-deepmind/mujoco_playground/blob/4057c147714b6ac09b395377f1a1724bbeacc4d3/README.md"><code>4057c14771</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/isaac-sim/IsaacLab">isaac-sim/IsaacLab</a><small>学习框架 · Isaac Sim生态</small></td><td>任务、传感、控制和策略训练接口<small>入口：README.md</small></td><td>有平台不等于自动获得某论文的手资产/传感配置<small>许可：核心及底层组件分别核对</small></td><td><a href="https://github.com/isaac-sim/IsaacLab/blob/99f1423e5d4a26216c0eedeb2aa78099a8c3a7d1/README.md"><code>99f1423e5d</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/haosulab/ManiSkill">haosulab/ManiSkill</a><small>操作学习平台 · SAPIEN</small></td><td>GPU物理/渲染、任务和数据工具<small>入口：README.md</small></td><td>v2/v3、任务/渲染设置区分；指标不能无配置比较<small>许可：核心及资产许可分别核对</small></td><td><a href="https://github.com/haosulab/ManiSkill/blob/62ff3a5896b4d5b4cf0ac4c8d79afe600c9404a3/README.md"><code>62ff3a5896</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/Genesis-Embodied-AI/Genesis">Genesis-Embodied-AI/Genesis</a><small>物理/仿真平台 · Genesis</small></td><td>多物理求解与机器人接口<small>入口：README.md</small></td><td>论文的定制fork不可直接替换为当前上游<small>许可：Apache2.0及资产条款</small></td><td><a href="https://github.com/Genesis-Embodied-AI/Genesis/blob/b3c6c73a7a671fc486df5d69c9f481a91b1d57b6/README.md"><code>b3c6c73a7a</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/newton-physics/newton">newton-physics/newton</a><small>物理引擎 · Warp / MuJoCo Warp等</small></td><td>GPU物理、可扩展求解器与机器人示例<small>入口：README.md</small></td><td>求解器、可微性、平台支持须按具体功能验证<small>许可：Apache2.0；文档CC-BY4.0</small></td><td><a href="https://github.com/newton-physics/newton/blob/5cdf9cbf629a523513da685eeb355d6aaf21f472/README.md"><code>5cdf9cbf62</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/dexx-code/dexx-code">dexx-code/dexx-code</a><small>项目网页 · HTML/CSS页面模板</small></td><td>论文展示页面；未见训练算法入口<small>入口：README.md</small></td><td>排除出可运行算法项目；保留最新论文观察<small>许可：网站模板CC-BY-SA4.0不代表算法许可</small></td><td><a href="https://github.com/dexx-code/dexx-code/blob/0cb9766bd274cf0d9ece7ee821fe7cc8943630b5/README.md"><code>0cb9766bd2</code> ↗</a></td></tr><tr class="repo-row"><td><a href="https://github.com/MMintLab/hydroshear">MMintLab/hydroshear</a><small>触觉观测/任务训练 · IsaacGym / Preview TacSL</small></td><td>模型、demo、四类任务、教师/学生训练、play；README提供插入checkpoint下载命令<small>入口：scripts/experiments/hydroshear/train_student_aacd.py</small></td><td>有历史的marker位移观测；未见该生成力直接耦合刚体积分器；未发现HydroShear四参数拟合脚本<small>许可：本仓库MIT；IsaacGym及其他依赖另遵其许可</small></td><td><a href="https://github.com/MMintLab/hydroshear/blob/f815b82fdf3451852acd918933020a82cede1f3b/README.md"><code>f815b82fdf</code> ↗</a><small>2026-09-14</small></td></tr></tbody></table></div><p class="filter-count">原18仓库保留2026-09-10快照；HydroShear于9月14日复核。许可按代码、资产、数据与依赖分别记录。</p></section>
+<section class="section" id="routes"><div class="section-heading"><div><div class="eyebrow">06 / NEXT EXPERIMENTS</div><h2>把调研收束到三个实验</h2></div><p>以下是建议的实验设计。没有把论文结果当作本次复现实测。</p></div><div class="routes"><article class="route"><b>A</b><h3>预测真实抓取失效</h3><p>BODex / DexGraspBench起步。固定一个手与10–20个物体，测试摩擦、质量和延迟；记录滑移、掉落与仿真/真机排序。</p><p class="exit">退出条件：仿真无法预测真机失败时，先定位资产与控制误差，暂停扩数据。</p></article><article class="route"><b>B</b><h3>比较触觉的必要精度</h3><p>同任务、同预算比较无触觉、指尖力、几何深度与软体触觉。Taccel/TacEx、HydroShear、Tacmap、PTLD提供互补路线。</p><p class="exit">退出条件：图像相似度提高而真机策略没有改善时，回到任务所需状态与标定。</p></article><article class="route"><b>C</b><h3>降低真实数据成本</h3><p>分别比较示范扩增、功能重定向与简化仿真辅助采集；记录GPU时、真机人时、有效轨迹率及接触类型覆盖。</p><p class="exit">退出条件：样本更多但未见任务收益停滞时，优先补接触策略与失败恢复示范。</p></article></div></section>
+<section class="section" id="full"><div class="section-heading"><div><div class="eyebrow">07 / FULL REPORT</div><h2>完整论证与来源</h2></div><p>展开阅读两年的变化、五种技术路线、指标口径与既有笔记关联；HydroShear和sandbox用途补充在原结构中。</p></div><details class="full"><summary>展开完整调研正文与引用</summary><div class="full-body"><h1>当我们在讨论灵巧操作仿真时，我们在讨论什么？</h1>
+<blockquote>
+<p>核心判断
+我们讨论的是：<strong>在可控的虚拟环境里，探索灵巧手如何完成操作、为什么失败、哪些方法更有效，再检验这些结果能否在真实机器人上成立。</strong> 仿真的对象既有物理状态，也有传感信号、执行器、控制时钟、任务分布和评价协议。引擎名字、画面逼真度和FPS，只能回答其中一部分。</p>
+</blockquote>
+<p>本报告把灵巧操作限定为多指手或双手通过接触完成抓取、重定向、手内调整、工具使用、柔性物体处理和组合操作。普通夹爪、通用VLA和世界模型通常作为邻接证据，单列背景；HydroShear因其可共享的触觉机制纳入核心分析，保留并行夹爪的实验边界。<strong>“用了仿真”不等于“研究了仿真”；“动作像人”不等于“接触能完成任务”。</strong></p>
+<p>阅读入口：<a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-%E5%88%86%E5%B1%82%E7%AD%9B%E9%80%89%E4%B8%8E%E8%AF%81%E6%8D%AE%E8%B4%A6%E6%9C%AC">完整筛选账本</a> · <a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-GitHub%E9%A1%B9%E7%9B%AE%E4%B8%8E%E5%A4%8D%E7%8E%B0%E8%B7%AF%E7%BA%BF">项目核验与路线</a> · <a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-%E5%B7%B2%E6%9C%89%E7%AC%94%E8%AE%B0%E6%98%A0%E5%B0%84">已有笔记映射</a>。HTML在本目录的附件中，目录链接见文末。</p>
+<h2>1. 调研范围与筛选漏斗</h2>
+<p>时间窗为 <strong>2024-09-10—2026-09-10</strong>，按arXiv <strong>v1首次提交日期</strong>决定纳入；精读使用截至检索日可见的明确版本。首轮仓库按2026-09-10公开状态核验，可早于论文时间窗创立；HydroShear于2026-09-14补核。不把较新的会议年份或更新日期冒充新论文。</p>
+<p>这是围绕问题的定向范围调研，不是穷尽arXiv的系统综述。检索采用arXiv限定域关键词、论文引用回溯、项目主页到官方仓库追踪，以及现有Obsidian全文检索。没有把搜索引擎命中总数虚报为已筛选论文数。</p>
+<table>
+<thead>
+<tr>
+<th>入口/阶段</th>
+<th align="right">实际数量</th>
+<th>通过条件</th>
+<th>去向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>arXiv可审计候选</td>
+<td align="right">38篇</td>
+<td>已核对官方标题、v1日期、摘要和来源链接</td>
+<td>全部逐项登记</td>
+</tr>
+<tr>
+<td>核心问题层</td>
+<td align="right">29篇</td>
+<td>多指/双手任务及直接相关的共享组件，涉及仿真物理、感知、数据、控制或验证</td>
+<td>按问题分层比较</td>
+</tr>
+<tr>
+<td>邻接背景层</td>
+<td align="right">9篇</td>
+<td>通用基础设施、一般操作评测或策略/世界模型侧链</td>
+<td>不冒充灵巧仿真核心证据</td>
+</tr>
+<tr>
+<td>完整精读层</td>
+<td align="right">7篇</td>
+<td>机制互补、证据可取、能代表不同技术取舍</td>
+<td>原6篇，补接已有HydroShear完整笔记</td>
+</tr>
+<tr>
+<td>GitHub独立入口</td>
+<td align="right">19个仓库</td>
+<td>官方主页/论文/组织链接+README/源码核验</td>
+<td>18个技术项目，1个项目网页仓库</td>
+</tr>
+<tr>
+<td>Obsidian独立入口</td>
+<td align="right">222个关键词匹配文件（9月10日）</td>
+<td>包括日报、概念与重复引用；不计作222篇研究论文</td>
+<td>累计20条映射：17篇可定位，3条保留为历史线索</td>
+</tr>
+<tr>
+<td>可执行决策层</td>
+<td align="right">3条实验路线</td>
+<td>明确任务、假设、基线、配置与退出条件</td>
+<td>实验设计，尚未执行复现</td>
+</tr>
+</tbody></table>
+<p>这里的漏斗有两种“分层”：<strong>先按证据筛选投入精力，再按技术层解释问题</strong>。它们不是把29篇排成单一分数榜。七篇精读不代表七个最好的算法；Dex-X代码未确认公开仍被选中，是为了分析最新论文的机制和证据边界。</p>
+<p><strong>9月14日补漏：</strong> 原37篇候选、6篇精读之外，接入9月13日已单独整理的HydroShear；保留原检索时间窗，不把本次补充描述为重新穷尽检索。</p>
+<p>精读组合：<a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FBODex">BODex</a>（抓取物理验证）、<a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FTaccel">Taccel</a>（接触触觉求解）、<a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FHydroShear">HydroShear</a>（有历史的触觉观测）、<a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FDexMimicGen">DexMimicGen</a>（示范扩增）、<a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FDexMachina">DexMachina</a>（功能重定向）、<a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FDexScrew">DexScrew</a>（不完美仿真与真机闭环）、<a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FDex-X">Dex-X</a>（视频到视觉触觉策略）。</p>
+<h2>2. 六层问题：先确定你希望仿真帮什么忙</h2>
+<table>
+<thead>
+<tr>
+<th>技术层</th>
+<th>真正要问的问题</th>
+<th>最小实验/可测量量</th>
+<th>代表线索</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>任务与接触</td>
+<td>手需要保持、滑动、滚动、换指还是释放接触？目标是物体姿态还是工艺精度？</td>
+<td>接触模式、阶段完成、扰动恢复、精度容差</td>
+<td>BODex、Labimus、LabDex</td>
+</tr>
+<tr>
+<td>本体与执行器</td>
+<td>关节和电机是一一对应吗？腕部能自由移动吗？摩擦、腱绳、回差、饱和与延迟怎么进入动作？</td>
+<td>力矩/速度限幅、控制增益、负载响应、动作频率</td>
+<td>DexMachina、Tendon Hand MPC、Morphology and actuation</td>
+</tr>
+<tr>
+<td>物理求解</td>
+<td>接触和形变用什么状态与近似？什么误差会改变策略行为？</td>
+<td>穿透、滑移阈值、力分配、软体形变、时间步敏感性</td>
+<td>Taccel、TacEx、SuperDex</td>
+</tr>
+<tr>
+<td>传感与观测</td>
+<td>给策略的是物体真值、指尖净力、压力图还是光学触觉？真机能否取得？</td>
+<td>噪声、遮挡、迟滞、频率、标定误差、观测延迟</td>
+<td>HydroShear、Tacmap、PTLD、Dex-X、Blind Grasping</td>
+</tr>
+<tr>
+<td>数据与策略</td>
+<td>用仿真规划、探索、筛选还是扩增？新增样本是否带来新接触策略？</td>
+<td>有效轨迹率、类型覆盖、物体划分、学习曲线、端到端GPU时</td>
+<td>DexMimicGen、Dexonomy、Dex1B、SPIDER、CHORD</td>
+</tr>
+<tr>
+<td>校准与真机验证</td>
+<td>仿真中的排序、失败和收益能否预测真实世界？</td>
+<td>独立试验、未见对象、跨参数曲线、sim/real排序一致性</td>
+<td>DexScrew、TeleOpBench、视觉Sim2Real RL</td>
+</tr>
+</tbody></table>
+<p>以下是报告的系统分析记号，不是某篇论文提出的新定理：</p>
+<div aria-label="物理演化、传感生成与控制执行" class="equation-text"><div>xₜ₊₁ = Fθ(xₜ, uₜ)</div><div>oₜ = Hφ(x≤ₜ) + εₜ</div><div>uₜ = Cψ(π(o≤ₜ, g), xₜ)</div></div>
+<p><i>x</i>是物理状态，<i>Fθ</i>是物理演化，<i>Hφ</i>是可依赖状态历史的传感生成（实现中可用递推状态压缩历史），<i>Cψ</i>是把策略动作变成执行器输入的控制链，<i>g</i>是任务目标。真实迁移失败可能来自任何一段；调大摩擦随机化无法保证补偿错误的控制延迟，也不能消除视觉观测中的特权泄漏。</p>
+<h3>Sandbox与benchmark：仿真还能用来做什么</h3>
+<p>仿真也可以作为sandbox：执行动作、生成数据、重放失败，并改变接触、观测或控制条件来比较替代方案。Benchmark是其中冻结任务分布、初态、接口、预算和计分协议的一环，而不是另一种独立用途。例如DexGraspBench把候选抓取放到相同加载条件下比较；发现某类失效后，又可回到沙盒中改变条件追查原因。可重置、可观测、可干预对各类仿真都重要；灵巧操作尤其要保留接触预载、剪切历史和控制状态。即使暂时没有真机，这些能力也能用于方法比较和调试；是否能外推到真实任务需要另外检验。</p>
+<h3>接触模式比“有没有手”更能定义难度</h3>
+<p>抓住一个静态物体、在手里转动、双手交接、用刮板保持工具—桌面接触，是不同约束问题。多指手可能只是充当一个高维夹爪，也可能真的需要指间换接触。数据与评测必须说明它究竟覆盖哪种情况。</p>
+<p>BODex的六方向抗重力测试适合筛掉不稳抓取，但不包含长程技能链。DexScrew的螺母预装、螺丝刀预插，所以其结果不能直接等同于从散件完成装配。Labimus进一步指出，做完称量动作并不意味着达到实验容差。<a href="https://arxiv.org/html/2412.16490v3#S5">BODex §V</a>、<a href="https://arxiv.org/html/2512.02011v2">DexScrew局限</a>、<a href="https://arxiv.org/abs/2606.31037">Labimus</a>。</p>
+<h3>本体资产是实验条件，不只是一个URDF文件</h3>
+<p>需要同时审查碰撞网格、质量惯量、关节限位、驱动耦合、控制增益和腕部约束。DexMachina对手资产做过质量/惯量与碰撞处理，并采用6-DoF悬浮腕；其手型差异是在这一组建模和控制条件下观察到的。腱绳手的采样MPC则说明仿真也可以用作<strong>在线短时预测模型</strong>，不必都走离线大规模RL。对手型的研究应拆开运动学雅可比和驱动矩阵，外观越像人并不保证控制条件数更好。<a href="https://arxiv.org/html/2505.24853v1#A1">DexMachina附录</a>、<a href="https://arxiv.org/abs/2411.06183">Tendon Hand MPC</a>、<a href="https://arxiv.org/abs/2609.05206">Morphology and actuation</a>。</p>
+<h3>接触求解和触觉生成必须分别验收</h3>
+<p>触觉相机图像逼真，可以来自渲染模型；力分配合理，需要动力学和材料参数支持。指尖净力、接触位置、几何压痕、凝胶形变、光学图像属于不同抽象层。</p>
+<p>Taccel用刚柔统一求解保留凝胶形变；Tacmap把仿真和真实信号映射到共同几何深度表示；PTLD用真实特权传感与触觉数据学习状态估计，绕开触觉模拟。这三条路各自降低不同误差，并不互相否定。<a href="https://arxiv.org/html/2504.12908v2">Taccel</a>、<a href="https://arxiv.org/abs/2602.21625">Tacmap</a>、<a href="https://arxiv.org/abs/2603.04531">PTLD</a>。</p>
+<p>HydroShear补上了“接触历史”这一层：它跟踪物体表面点在接触中的累积量，经摩擦限幅描述黏着与滑移，再汇聚成marker位移场。因此，相同的当前位姿，经历不同的横移、滑动或重新接触后，可能产生不同触觉。在已核查的公开任务中，它从Isaac Gym/TacSL推进后的位姿生成观测，没有把输出回写为刚体接触力来替换底层solver。恢复中途状态时，也不能只恢复物体pose而丢掉这段历史。</p>
+<p>它用30个真实标定样本（按压、组合剪切、受控滑动各10个）拟合有效参数，另用40个样本测试dilation、shear、twist与roll。四项真机任务合计112/120次成功；这些是带两块GelSight Mini的并行夹爪实验，其中插入与抽屉任务分别从已抓持物体、已夹住把手的状态开始。结果支持这组条件下的触觉迁移，不能直接当作多指全手换指能力。局部剪切场计算比原FOTS快、比重实现FOTS慢，也不宜概括为全面提速。方法、分项结果和代码边界见<a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FHydroShear">HydroShear完整笔记</a>及<a href="https://arxiv.org/html/2603.00446v1#S4">原文实验</a>。</p>
+<h2>3. 两年的变化：从抓得住，到接触经验如何规模化</h2>
+<h3>2024下半年：先把数据与评价接起来</h3>
+<p>DexMimicGen把少量示范变成可执行的新轨迹，DexGraspNet2扩大杂乱场景抓取数据，BODex把抓取几何与接触力可行性、执行姿态和动态筛选连接起来。TacEx则展示在既有Isaac平台中插入触觉和软体模块的路线。共同关注点是让仿真成为<strong>有任务语义、可重复利用的数据生产和验证设施</strong>。<a href="https://arxiv.org/abs/2410.24185">DexMimicGen</a>、<a href="https://arxiv.org/abs/2410.23004">DexGraspNet2</a>、<a href="https://arxiv.org/abs/2412.16490">BODex</a>、<a href="https://arxiv.org/abs/2411.04776">TacEx</a>。</p>
+<h3>2025：开始明确拆解“规模”与“物理可行”</h3>
+<p>DexMachina、ManipTrans和SPIDER将人类运动转换为机器人真正能执行的交互；Dexonomy强调31类抓取类型，Dex1B扩大示范数量；DexGarmentLab把柔性衣物纳入场景；Taccel为刚柔接触与高密触觉支付额外算力。另一端，DexScrew反过来证明：可以让仿真只负责学适当的指步，把难以模拟的细节交给真实数据闭环。<a href="https://arxiv.org/abs/2503.21860">ManipTrans</a>、<a href="https://arxiv.org/abs/2504.18829">Dexonomy</a>、<a href="https://arxiv.org/abs/2511.09484">SPIDER</a>、<a href="https://arxiv.org/abs/2506.17198">Dex1B</a>、<a href="https://arxiv.org/abs/2505.11032">DexGarmentLab</a>。</p>
+<h3>2026截至9月10日：表示、校准和功能评价继续细分</h3>
+<p>Dex4D以点轨迹条件组合技能；Tacmap与PTLD选择不同触觉对齐路线；CHORD在物体接触扳手空间提供指导；实验室基准把精度与长程任务纳入评价。最新Dex-X将仿真当作视频中缺失触觉监督的补全环节，但其部署仍需要运动参考，较大物体几何变化下成功率也明显下降。<a href="https://arxiv.org/abs/2602.15828">Dex4D</a>、<a href="https://arxiv.org/abs/2607.00033">CHORD</a>、<a href="https://arxiv.org/abs/2608.18618">LabDex</a>、<a href="https://arxiv.org/html/2609.07747v2">Dex-X v2</a>。</p>
+<p>这是本报告对所选样本的归纳，<strong>不是按年份证明整个领域已经完成某个阶段</strong>。2026年的新结果仍包括预印本与初始发布，工程稳定性要另外检查。</p>
+<h2>4. 五种使用仿真的方式，分别在优化什么</h2>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>仿真负责</th>
+<th>真实世界仍负责</th>
+<th>合适的问题</th>
+<th>主要风险</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>高保真接触</td>
+<td>凝胶、摩擦、非穿透、力学演化</td>
+<td>材料和传感器标定</td>
+<td>剪切滑移、触觉设计、非凸接触研究</td>
+<td>计算成本和参数不可辨识</td>
+</tr>
+<tr>
+<td>共用观测表示</td>
+<td>构造可与真实对齐的几何/力信息</td>
+<td>从传感器到共用表示的标定</td>
+<td>快速触觉RL、表示迁移</td>
+<td>共用表示丢失对任务重要的状态</td>
+</tr>
+<tr>
+<td>物理约束数据生成</td>
+<td>变换、规划、执行、失败过滤</td>
+<td>资产构建、演示或标定</td>
+<td>扩增示范、跨物体初始条件</td>
+<td>“数据增多”但接触策略和错误不变</td>
+</tr>
+<tr>
+<td>功能重定向与课程</td>
+<td>用物体目标指导接触探索</td>
+<td>真实驱动与感知转换</td>
+<td>人类视频/动捕到机器人技能</td>
+<td>训练特权、虚拟辅助和部署条件混淆</td>
+</tr>
+<tr>
+<td>简化仿真＋真实补齐</td>
+<td>学低成本、可复用技能</td>
+<td>触觉、恢复、精细动力学</td>
+<td>仿真难以覆盖的高价值技能</td>
+<td>真机人时及预先布置被漏算</td>
+</tr>
+</tbody></table>
+<p>这张表是基于上面论文的技术归纳。选型应从任务失败机制出发：如果失败发生在首次触碰的位置，优先看几何和标定；如果每次接触都对、动作一加速就掉落，优先看执行器与时钟；如果只在胶垫切向滑动时失效，才有理由增加该部分的物理保真度。</p>
+<h2>5. 最容易被读错的数字</h2>
+<table>
+<thead>
+<tr>
+<th>工作/说法</th>
+<th>原文实际口径</th>
+<th>能支持什么</th>
+<th>不能直接支持什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DexMimicGen：21K示范、真机90%</td>
+<td>60条源示范生成仿真数据；真机另由4条源示范辅助采集40条真实轨迹，20次测试</td>
+<td>指定任务上的采集与学习收益</td>
+<td>所有任务纯仿真视觉零样本迁移</td>
+</tr>
+<tr>
+<td>Taccel：18.30倍实时</td>
+<td>H100 80G、低分辨率双触觉插入；全手17块凝胶是另一组条件</td>
+<td>该配置下的仿真吞吐</td>
+<td>任意全手高密触觉均以该速度运行</td>
+</tr>
+<tr>
+<td>HydroShear：93.33%</td>
+<td>四项真机任务合计112/120；另用30个真实样本标定传感模型</td>
+<td>已标定传感器与指定任务初态下的触觉策略迁移</td>
+<td>多指全手能力、无需真实标定，或替换底层接触solver</td>
+</tr>
+<tr>
+<td>DexMachina：手型效果</td>
+<td>按物体部件的ADD-AUC、仿真悬浮腕、特定示范与再实现</td>
+<td>特定设置下功能重定向与手型适配</td>
+<td>实物硬件综合排名、完整任务成功概率</td>
+</tr>
+<tr>
+<td>BODex：79.9% SSR、81%真机</td>
+<td>仿真六向重力测试；真实20物体×5次</td>
+<td>抓取稳定与真实抓取可行</td>
+<td>手内操作、连续工具使用可靠率</td>
+</tr>
+<tr>
+<td>DexScrew：95%</td>
+<td>螺丝刀平均进度比95.00±13.24%，10试验</td>
+<td>任务推进显著改善</td>
+<td>95%的独立任务全部成功</td>
+</tr>
+<tr>
+<td>Dex-X：65.9%、93%</td>
+<td>65.9%为六类仿真专家均值；93.3%为真机cube28/30</td>
+<td>指定任务的视触觉迁移</td>
+<td>六类都93%、任意物体93%</td>
+</tr>
+<tr>
+<td>Dex1B / SPIDER / CHORD</td>
+<td>分别有“示范”“帧”“任务”单位；CHORD构建4739项、评测1831项</td>
+<td>不同维度的规模扩展</td>
+<td>直接比较三个总数大小得出能力排序</td>
+</tr>
+</tbody></table>
+<p>数字来源为对应精读笔记的完整表格与实验定位；其他来源为<a href="https://arxiv.org/abs/2506.17198">Dex1B摘要</a>、<a href="https://arxiv.org/abs/2511.09484">SPIDER摘要</a>、<a href="https://arxiv.org/abs/2607.00033">CHORD摘要</a>。新项目的摘要承诺、论文实验与本次实际复现是三个层次；本次没有重跑上述实验。</p>
+<p>还应避免一个乐观偏差：看到了27%的盲抓真实成功率，仍然可以认为其触觉校准路线有研究价值；没有必要把它改写成“稳定解决盲抓”。<a href="https://arxiv.org/abs/2606.11767">Blind Dexterous Grasping</a>。</p>
+<h2>6. 项目名字背后的软件层级</h2>
+<ul>
+<li><strong>MuJoCo / Genesis / Newton / SuperDex Physics</strong>：主要回答物理世界如何表示和演化。后端、接触方式与支持特性需按版本检查。</li>
+<li><strong>Isaac Lab / ManiSkill / MuJoCo Playground / SuperDex Lab</strong>：主要组织任务、观测、动作、并行环境与学习接口。</li>
+<li><strong>Taccel / TacEx / HydroShear</strong>：将触觉传感和接触物理纳入仿真链条，具体耦合方式不同；HydroShear在已核查路径中生成有历史的触觉观测。</li>
+<li><strong>BODex / Dexonomy / DexMimicGen / DexMachina / DexScrew</strong>：主要承载某条方法或数据、策略管线，不能仅按“谁的引擎更先进”比较。</li>
+</ul>
+<p>依据为本次官方README和源码入口核验，详见<a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-GitHub%E9%A1%B9%E7%9B%AE%E4%B8%8E%E5%A4%8D%E7%8E%B0%E8%B7%AF%E7%BA%BF">灵巧操作仿真-GitHub项目与复现路线</a>。尤其要保留三个版本事实：</p>
+<ol>
+<li><strong>SuperDex</strong>：核心Physics/Robotics/Studio与Lab早期预览可见；README把Teleop写为Q4 2026计划，不能当作已发布能力。<a href="https://github.com/facebookresearch/project_superdex/blob/06b5d2b9d65c40b65ac280dbb844294b75678664/README.md">官方README</a>。</li>
+<li><strong>TacEx</strong>：2024论文写GIPC组合，当前代码README以UIPC集成描述实现，并限定Isaac Sim4.5/IsaacLab2.1.1；论文与当前软件不能无版本地混用。<a href="https://github.com/DH-Ng/TacEx/blob/adceed41afb7cb48f9ec1f66a662fb8e5a06627f/README.md">官方README</a>。</li>
+<li><strong>DexGraspBench</strong>：main将物体质量从30g改100g、kp从1改5；论文原版在baseline分支。一次同名benchmark运行未必复现原论文。<a href="https://github.com/JYChen18/DexGraspBench/blob/d9ea6cf282de1f463c20fa54b4f68d7025bad40e/README.md">官方README</a>。</li>
+</ol>
+<h2>7. 我建议的三条起步路线</h2>
+<p>这些是调研后的实验设计，不是已经获得的实验结论。统一要求：固定仓库SHA、资产校验值、时间步/子步、控制频率、控制增益、观测延迟、随机化范围、种子、终止和成功条件。</p>
+<h3>A. 先判断：仿真能否预测真实抓取失效？</h3>
+<p>采用BODex/DexGraspBench建立可解释基线；同时把Dexonomy作为抓取类型扩展的后继路线。先只选择一个手和10—20个覆盖薄片、长条、圆滑和重心偏置的物体，而不是立即生成百万数据。</p>
+<p>以物体为单位划分训练/校准与测试；测试低/高摩擦、质量变化和控制延迟。记录成功率、滑移起始时刻、穿透、力矩峰值和失败类别。若仿真排序不能预测真机排序，应先定位资产/控制误差，暂不扩大数据规模。</p>
+<h3>B. 再判断：什么层次的触觉值得模拟？</h3>
+<p>在相同手、物体与动作下比较无触觉、指尖力、几何深度表示、软体触觉四种输入；Taccel/TacEx用于高保真对照，HydroShear用于接触历史与剪切观测对照，Tacmap用于表示路线，PTLD作为真实蒸馏路线。</p>
+<p>先做接触事件时间、滑移阈值与表示误差测试，再比较相同训练预算的策略收益。分别报告每环境实时率和聚合步数、显存、渲染与学习总耗时。若图像更像但真实策略不改善，说明应回到任务所需状态，而不是继续优化渲染相似度。</p>
+<h3>C. 最后判断：仿真如何降低真实数据成本？</h3>
+<p>任务可由少量源示范覆盖时，采用DexMimicGen式扩增；已有大量人类动作时，比较DexMachina/ManipTrans/SPIDER的功能重定向；关键物理难以模拟时，采用DexScrew式技能采集。Dex-X作为视频—触觉补全的前沿观察项，先解决代码公开与参考依赖。</p>
+<p>统一记账：人类标注/采集时长、真实机器人运行时长、生成尝试数、成功保留数、GPU时与未见任务收益。接触类型覆盖不足时，优先增加不同策略与失败恢复示范，而非重复同一条轨迹的轻微位姿扰动。</p>
+<h3>最小验收表</h3>
+<table>
+<thead>
+<tr>
+<th>验收项</th>
+<th>推荐记录</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>成功</td>
+<td>每对象、每条件的成功次数/总次数，区间及种子</td>
+<td>小样本百分比容易过度解释</td>
+</tr>
+<tr>
+<td>泛化</td>
+<td>未见几何、材质、任务、初始姿态分别测试</td>
+<td>不把“新位置”当“新技能”</td>
+</tr>
+<tr>
+<td>接触</td>
+<td>滑移、掉落、力峰、非穿透、接触切换</td>
+<td>失败定位比最终均值更能指导改进</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>物理步、控制步、传感时间戳、推理耗时</td>
+<td>保证闭环时序可迁移</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>仿真/渲染/学习总时间+真机人时</td>
+<td>避免只优化局部FPS</td>
+</tr>
+<tr>
+<td>外部有效性</td>
+<td>sim/real趋势与策略排序的一致性</td>
+<td>让仿真成为可信测试工具</td>
+</tr>
+</tbody></table>
+<h2>8. 从已有Obsidian笔记中补上的连接</h2>
+<p>现有笔记分别讨论接触求解、数据闭环、灵巧手触觉和世界模型，本报告将它们连到具体的可测量接口。</p>
+<ul>
+<li><a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%9C%9F%E5%AE%9E%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%95%B0%E6%8D%AE%E9%97%AD%E7%8E%AF%E4%B8%AD%EF%BC%8C%E7%8E%B0%E4%BB%A3%E4%BB%BF%E7%9C%9F%E4%B8%8E%E7%89%A9%E7%90%86%E6%B1%82%E8%A7%A3%E5%99%A8%E7%A9%B6%E7%AB%9F%E8%BF%98%E8%83%BD%E8%B4%A1%E7%8C%AE%E4%BB%80%E4%B9%88">真实数据闭环中的仿真定位</a> → DexScrew提供“学技能—辅助采集—真实补齐”的具体实例。</li>
+<li><a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FHydroShear">HydroShear</a> → 有历史的剪切观测为“接触状态怎样进入触觉、如何标定和重置”提供具体例子。</li>
+<li><a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FTacmap">Tacmap</a>、<a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FPTLD">PTLD</a> → 触觉可以通过共用表示或真实蒸馏对齐，仿真不必复制传感器所有细节。</li>
+<li><a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FTouchWorld">TouchWorld</a> → 预测/反应模型与接触求解器解决不同问题；未来接触预测要经过可干预、可重复的物理测试。</li>
+<li><a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FCHORD">CHORD</a>、<a href="obsidian://open?vault=Obsidian&amp;file=%E8%AE%BA%E6%96%87%E7%AC%94%E8%AE%B0%2F1-%E6%9C%BA%E5%99%A8%E4%BA%BA%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%2FDex4D">Dex4D</a> → 技能可以在物体效果、点轨迹和扳手空间组织，而不只在机器人关节空间模仿。</li>
+</ul>
+<p>所有既有笔记都作为线索或解读来源；关键外部事实优先回到官方arXiv/仓库。共20条重点映射，其中17篇可定位、3条仅保留为历史线索；来源状态及纳入方式见<a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-%E5%B7%B2%E6%9C%89%E7%AC%94%E8%AE%B0%E6%98%A0%E5%B0%84">灵巧操作仿真-已有笔记映射</a>。</p>
+<h2>9. 仍未被这些证据解决的问题</h2>
+<ol>
+<li><strong>已有标定能否预测新的接触？</strong> HydroShear用按压、剪切和滑动拟合，再测试twist/roll；但新的法向负载或重新接触仍需另验。尤其是不发生滑移的轨迹，无法唯一确定从未触发限幅的摩擦参数。下一步应看留出接触条件的预测，而不只是原轨迹拟合误差。</li>
+<li><strong>成功示范覆盖了哪些恢复机会？</strong> DexMimicGen保留执行成功的示范，但轨迹总量不能说明策略是否学过“换指刚开始滑落”的状态。可以在同一换指阶段施加固定扰动，比较等量正常示范与成功恢复片段训练后的条件恢复率；这项检验尚未由当前结果回答。</li>
+<li><strong>增加哪部分复杂度才值得？</strong> HydroShear、Taccel与DexScrew分别投入触觉历史、刚柔求解和真实补齐，现有论文的不同任务与预算不足以排出优先级。需要选定同一任务和硬件，分别按相同交互量、相同算力与人时上限比较留出真机表现，才能指导下一笔投入。</li>
+</ol>
+<p>因此，下一次讨论“灵巧操作仿真选什么”时，最有用的起点是：<strong>想改善哪个真实任务、哪种接触失效，以及准备如何检验仿真是否确实帮上了忙。</strong></p>
+<h2>10. 交付与证据边界</h2>
+<ul>
+<li>首轮新增6篇完整论文笔记，覆盖45幅Figure、26张Table与57组陈列公式，另登记行内关系式；本次接入已有HydroShear完整笔记，增加17幅图、10张表及公式索引，合计7篇、62幅图和36张表。公式沿各笔记口径登记；含公式/超参数疑点，不擅自改写为已证实结论。</li>
+<li>候选清单逐项注明核心/背景/精读和原因；未精读的论文明确写摘要/元数据级核验。</li>
+<li>GitHub记录19个仓库快照：首轮18个及11个具体代码/配置入口，另补HydroShear传感器与任务调用链核查。快照不等于已运行，API限流后以官方原始README、git或页面提交ID补核。</li>
+<li>未进行大规模训练、真机试验或软件性能复测；三条路线是后续研究设计。</li>
+<li>自包含HTML无需外部JS/CSS；原6篇论文笔记使用在线原图，HydroShear图像已有本地归档，离线HTML总结不依赖这些原图。</li>
+</ul>
+<h3>附件与继续阅读</h3>
+<ul>
+<li><a href="#top">自包含HTML总结</a></li>
+<li><a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-%E5%88%86%E5%B1%82%E7%AD%9B%E9%80%89%E4%B8%8E%E8%AF%81%E6%8D%AE%E8%B4%A6%E6%9C%AC">38篇候选、纳入理由与证据等级</a></li>
+<li><a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-GitHub%E9%A1%B9%E7%9B%AE%E4%B8%8E%E5%A4%8D%E7%8E%B0%E8%B7%AF%E7%BA%BF">19个仓库快照与代码入口</a></li>
+<li><a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-%E5%B7%B2%E6%9C%89%E7%AC%94%E8%AE%B0%E6%98%A0%E5%B0%84">20条重点映射：17篇可定位、3条历史线索</a></li>
+</ul>
+<h3>从一小时课程开始</h3>
+<ul>
+<li><a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-%E7%AC%AC1%E5%B0%8F%E6%97%B6%E5%AD%A6%E4%B9%A0">第1小时：六层问题框架、交互模型、自测与实验卡片</a>（60分钟，离线HTML课程）</li>
+</ul>
+</div></details><div class="export"><a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E5%BD%93%E6%88%91%E4%BB%AC%E5%9C%A8%E8%AE%A8%E8%AE%BA%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F%E6%97%B6%EF%BC%8C%E6%88%91%E4%BB%AC%E5%9C%A8%E8%AE%A8%E8%AE%BA%E4%BB%80%E4%B9%88">Obsidian主笔记 ↗</a><a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-%E5%88%86%E5%B1%82%E7%AD%9B%E9%80%89%E4%B8%8E%E8%AF%81%E6%8D%AE%E8%B4%A6%E6%9C%AC">完整证据账本 ↗</a><a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-GitHub%E9%A1%B9%E7%9B%AE%E4%B8%8E%E5%A4%8D%E7%8E%B0%E8%B7%AF%E7%BA%BF">项目复现路线 ↗</a><a href="obsidian://open?vault=Obsidian&amp;file=%E9%A1%B9%E7%9B%AE%E7%AC%94%E8%AE%B0%2F%E7%81%B5%E5%B7%A7%E6%93%8D%E4%BD%9C%E4%BB%BF%E7%9C%9F-%E5%B7%B2%E6%9C%89%E7%AC%94%E8%AE%B0%E6%98%A0%E5%B0%84">既有笔记映射 ↗</a></div></section>
+<!-- October supplement: appended to the unmodified September report. -->
+<section class="section" id="october-2026">
+<div class="section-heading"><div><div class="eyebrow">TOPICS / LAYERED SUPPLEMENT</div><h2>专题增补：沿着六层问题继续读</h2></div><p>2026-11-03 整理 · 承接 2026-10-02—11-02 的月度推荐。14 篇与 DexLab 相关工作，另列 1 篇 PDE 背景参考。</p></div>
+<div class="callout"><strong>先看 DiffContact、RoboJEPA、Rollback。</strong> 再用 DiffGIPC 检查耦合导数、HandsOn 拆分失败阶段、SuperMimic 追问模型梯度是否真的改善原生目标。</div>
+<p>本节是基于原文框架的增补，保留上方 38 篇候选、29 篇核心与 7 篇精读的 9 月口径。这里的“相关”指对 DexLab 研究问题有用；通用世界模型、腿式与人形工作均保留其任务边界，不改称多指手实证。以下是文献判断与建议，尚未在 DexLab 复现。</p>
+<p>相关性沿用本次推荐评分：14 篇为 4/4，PDE 参考为 3/4；它衡量与研究方向的关联，不是论文质量或方法性能排名。Rollback、RoboJEPA、DiffContact 已有全文笔记；另三篇重点核对相关正文与图表；八篇补读依据摘要及可得正文定向筛选。</p>
+<div class="export"><a href="#october-layer-1">任务与接触</a><a href="#october-layer-2">本体与执行器</a><a href="#october-layer-3">物理与接触求解</a><a href="#october-layer-4">传感与观测</a><a href="#october-layer-5">数据与策略</a><a href="#october-layer-6">校准与真实收益</a></div>
+
+<section class="section" id="october-layer-1"><h3>01 / 任务与接触 · 任务结束之前，哪一步先失败？</h3><div class="deep-grid">
+<article class="deep-card" id="october-handson">
+<div class="card-top"><span class="eyebrow">重点展开 · 4/4</span><span>2026-10-19</span></div>
+<h3><a href="https://arxiv.org/abs/2610.26765v1">HandsOn ↗</a></h3>
+<p>沿着 BODex、Labimus 和 LabDex 的问题继续看：66 项任务分 Core-50 与 Transfer-16，用接触建立、协调和目标保持等阶段解释失败。最佳训练多任务策略的 Core-50 成功率为 29.1%。DexLab 可先借鉴阶段诊断，再考虑扩任务库。</p><p class="boundary"><strong>阅读边界：</strong>Agent 评测披露了门锁指令与原生判据不一致、抬箱豁免 12 N 阈值等例外；应逐任务记录。真机片段是定性演示，不能当作已计分的迁移对照。</p>
+<small>首次提交：2026-10-19 · 核查版本：2610.26765v1</small></article>
+<article class="deep-card" id="october-bidex-100">
+<div class="card-top"><span class="eyebrow">按需补读 · 4/4</span><span>2026-10-18</span></div>
+<h3><a href="https://arxiv.org/abs/2610.25459v2">BiDex-100 ↗</a></h3>
+<p>106 项双手任务把泛化、语言指令、少示范、长时域和记忆放进同一任务矩阵。接在原文“先定义任务与成功”之后，可用来检查现有任务是否只覆盖短时抓持。</p><p class="boundary"><strong>阅读边界：</strong>跨本体动作接口、调用预算、试验方差和仿真可靠性仍须分别核查。任务数不代表接触类型覆盖完整。</p>
+<small>首次提交：2026-10-18 · 核查版本：2610.25459v2</small></article>
+</div></section>
+<section class="section" id="october-layer-2"><h3>02 / 本体与执行器 · 跨本体共享什么，落到关节时还缺什么？</h3><div class="deep-grid">
+<article class="deep-card" id="october-rynnworld-latent">
+<div class="card-top"><span class="eyebrow">按需补读 · 4/4</span><span>2026-10-27</span></div>
+<h3><a href="https://arxiv.org/abs/2610.36791v1">RynnWorld-Latent ↗</a></h3>
+<p>用三维潜动作连接人类、机器人和仿真视频，为原文的跨手型讨论补充动作表示路线。它主要连接本体接口与数据层，适合比较不同本体之间能共享的运动信息。</p><p class="boundary"><strong>阅读边界：</strong>潜动作仍需要目标本体的动作解码与执行约束；跨本体视频预测不等于驱动耦合、饱和或控制延迟已建模。本轮没有新增执行器标定证据。</p>
+<small>首次提交：2026-10-27 · 核查版本：2610.36791v1</small></article>
+</div></section>
+<section class="section" id="october-layer-3"><h3>03 / 物理与接触求解 · 接触切换附近，什么梯度才有用？</h3><div class="deep-grid">
+<article class="deep-card" id="october-diffcontact">
+<div class="card-top"><span class="eyebrow">优先精读 · 4/4</span><span>2026-10-26</span></div>
+<h3><a href="https://arxiv.org/abs/2610.35852v1">DiffContact ↗</a></h3>
+<p>承接 Taccel 与接触模式讨论：保留硬接触前向，在反向使用中心路径松弛的敏感度，让优化器获得跨模式的更新方向。作者报告约 10 万控制样本、不到 2 分钟桌面 CPU 训练的腿式策略。</p><p class="boundary"><strong>阅读边界：</strong>要分开检查局部导数一致性与更新后原生前向代价是否下降。有限松弛梯度不是硬接触映射的精确导数；点足实验也不能直接覆盖多指抗扭或网格接触。</p>
+<small>首次提交：2026-10-26 · 核查版本：2610.35852v1</small></article>
+<article class="deep-card" id="october-diffgipc">
+<div class="card-top"><span class="eyebrow">重点展开 · 4/4</span><span>2026-10-13</span></div>
+<h3><a href="https://arxiv.org/abs/2610.19091v1">DiffGIPC ↗</a></h3>
+<p>沿着刚柔耦合路线，把 FEM 形变体与每体 12 自由度的仿射体放进同一耦合伴随系统。对夹持布料这样的任务，导数需要保留两边接触与摩擦的相互影响。</p><p class="boundary"><strong>阅读边界：</strong>约 150× 峰值对应完整 FEM 对照，约 4133× 还含表示差异。方向有限差分检查限于声明的参数点和窗口，共享案例取前 10 帧；不是全轨迹、全方向保证。</p>
+<small>首次提交：2026-10-13 · 核查版本：2610.19091v1</small></article>
+</div></section>
+<section class="section" id="october-layer-4"><h3>04 / 传感与观测 · 预测什么，才能区分不同动作的后果？</h3><div class="deep-grid">
+<article class="deep-card" id="october-dexplicit">
+<div class="card-top"><span class="eyebrow">按需补读 · 4/4</span><span>2026-10-22</span></div>
+<h3><a href="https://arxiv.org/abs/2610.30781v1">DeXplicit ↗</a></h3>
+<p>从原文“给策略什么观测”向预测接口延伸：先预测物体中心的三维运动与形变，再生成视频。这个分解有助于分开检查物理状态预测和渲染误差。</p><p class="boundary"><strong>阅读边界：</strong>三维或视频预测结果不等于接触力正确，也不能替代闭环策略收益。它没有替代原文的触觉历史与传感标定。</p>
+<small>首次提交：2026-10-22 · 核查版本：2610.30781v1</small></article>
+<article class="deep-card" id="october-slot-jepa">
+<div class="card-top"><span class="eyebrow">按需补读 · 4/4</span><span>2026-10-20</span></div>
+<h3><a href="https://arxiv.org/abs/2610.28074v1">Slot-JEPA ↗</a></h3>
+<p>用对象槽、时序记忆和最优传输距离，让潜空间的规划接口更贴近对象运动。可接到原文“观测是否包含任务所需状态”的问题上。</p><p class="boundary"><strong>阅读边界：</strong>表征、记忆和代价共同改变，需要消融区分来源；对象级潜预测尚不等于多指接触验证。</p>
+<small>首次提交：2026-10-20 · 核查版本：2610.28074v1</small></article>
+<article class="deep-card" id="october-swim">
+<div class="card-top"><span class="eyebrow">按需补读 · 4/4</span><span>2026-10-27</span></div>
+<h3><a href="https://arxiv.org/abs/2610.36662v1">SWIM ↗</a></h3>
+<p>从逆动力学学习状态权重，为 JEPA 监督保留与动作相关的信息。它给“用什么距离衡量想象错误”提供了一种行为驱动的选择。</p><p class="boundary"><strong>阅读边界：</strong>需要状态监督；行为数据中动作可预测的信息不必然覆盖未来任务需求，也不是物理接触量的直接测量。</p>
+<small>首次提交：2026-10-27 · 核查版本：2610.36662v1</small></article>
+</div></section>
+<section class="section" id="october-layer-5"><h3>05 / 数据与策略 · 更多轨迹、可微模型，怎样变成更好的动作？</h3><div class="deep-grid">
+<article class="deep-card" id="october-robojepa">
+<div class="card-top"><span class="eyebrow">优先精读 · 4/4</span><span>2026-10-07</span></div>
+<h3><a href="https://arxiv.org/abs/2610.10515v1">RoboJEPA ↗</a></h3>
+<p>用冻结视觉特征训练跨 12 平台、规模达 8B 的动作条件潜预测器。短 rollout 训练没有清晰的长时域规划提升趋势；延长 rollout 并提高分辨率后趋势改善，提示训练信号应对齐规划用途。</p><p class="boundary"><strong>阅读边界：</strong>时域与分辨率同时改变，不能只归因于时域。真机每模型—任务 30 次，VLA 参考的目标和控制接口不同；潜误差不是接触力误差，也不构成公平通用排名。</p>
+<small>首次提交：2026-10-07 · 核查版本：2610.10515v1</small></article>
+<article class="deep-card" id="october-supermimic">
+<div class="card-top"><span class="eyebrow">重点展开 · 4/4</span><span>2026-10-20</span></div>
+<h3><a href="https://arxiv.org/abs/2610.28480v1">SuperMimic ↗</a></h3>
+<p>共享动力学模型、短时域 BPTT 与模型／策略共同更新，降低大规模人形动作跟踪成本。作者报告单 GPU 3 小时在其动作集上超过大规模既有跟踪基线。它为仿真与模型共同改进提供学习机制。</p><p class="boundary"><strong>阅读边界：</strong>前向预测、局部动作响应与更新后的原生目标收益须分别检查。人形 tracking 不等于灵巧手操作；低预测误差不保证梯度方向正确，也不能直接搬用训练成本。</p>
+<small>首次提交：2026-10-20 · 核查版本：2610.28480v1</small></article>
+<article class="deep-card" id="october-lewam">
+<div class="card-top"><span class="eyebrow">按需补读 · 4/4</span><span>2026-10-08</span></div>
+<h3><a href="https://arxiv.org/abs/2610.12818v1">LeWAM ↗</a></h3>
+<p>联合学习潜动力学与动作生成，再用动力学评价候选动作。可与原文的策略学习路线并读，比较直接执行与规划各自贡献。</p><p class="boundary"><strong>阅读边界：</strong>区分直接策略、动作先验和规划打分。这里指 arXiv:2610.12818，不是另一篇同名工作。</p>
+<small>首次提交：2026-10-08 · 核查版本：2610.12818v1</small></article>
+<article class="deep-card" id="october-dex-one2many">
+<div class="card-top"><span class="eyebrow">按需补读 · 4/4</span><span>2026-10-08</span></div>
+<h3><a href="https://arxiv.org/abs/2610.12470v1">Dex-One2Many ↗</a></h3>
+<p>接在 DexMimicGen、DexMachina 的少示范与功能重定向之后：从单人类视频的关系图构造多样重置与阶段奖励，让任务关系约束仿真学习。</p><p class="boundary"><strong>阅读边界：</strong>单视频不等于没有重建与仿真资产成本；先检验重置是否物理可达，再比较接触类型覆盖与真实数据成本。</p>
+<small>首次提交：2026-10-08 · 核查版本：2610.12470v1</small></article>
+<article class="deep-card" id="october-donic">
+<div class="card-top"><span class="eyebrow">按需补读 · 4/4</span><span>2026-10-21</span></div>
+<h3><a href="https://arxiv.org/abs/2610.29997v1">DONIC ↗</a></h3>
+<p>按双手接触角色设计奖励，结合 PPO 与成功轨迹回收。延续原文“动作像人不等于接触能完成任务”的判断，可对照实际支撑、接触迁移和失败恢复。</p><p class="boundary"><strong>阅读边界：</strong>参考轨迹跟踪与自主完成任务应分开报告；角色奖励与成功回收不能替代接触测量或独立结果判定。</p>
+<p><a href="../../donic-bimanual-tracking.html">双手跟踪分能看出交接成功吗？ →</a></p>
+<small>首次提交：2026-10-21 · 核查版本：2610.29997v1</small></article>
+</div></section>
+<section class="section" id="october-layer-6"><h3>06 / 校准与真实收益 · 回到同一决策点，换个动作是否真的更好？</h3><div class="deep-grid">
+<article class="deep-card" id="october-rollback">
+<div class="card-top"><span class="eyebrow">优先精读 · 4/4</span><span>2026-10-26</span></div>
+<h3><a href="https://arxiv.org/abs/2610.36068v1">Rollback ↗</a></h3>
+<p>保存世界模型上下文，回退到真实轨迹中的决策点并搜索其他动作，再用新真机转移适配模型。同底座 RISE 对照在三项真机任务上提升 10.67、11.11、11.85 个百分点，分母为 150、90、135。</p><p class="boundary"><strong>阅读边界：</strong>同起点比较须核查隐藏状态与重复波动。48 张 H200 的系统和前期预热不是最低配置；64 条冰壶保真度轨迹参与过适配，不证明未见轨迹泛化。传统模拟器也可以保存与恢复状态。</p>
+<small>首次提交：2026-10-26 · 核查版本：2610.36068v1</small></article>
+</div></section>
+<aside class="scope"><h3>背景参考 / diff-soup · 3/4</h3>
+<p><a href="https://arxiv.org/abs/2610.37333v1">diff-soup ↗</a>（首次提交 2026-10-27；v1）：JAX 稀疏 PDE 求解与多 GPU 可微推断，可借鉴计算组织与成本分析。论文主要展示一般刚性 PDE 与反应器，尚未验证 DexLab 所需的接触、摩擦或多指操作；因此单列背景。</p></aside>
+<h3>回到原文的三条实验路线</h3>
+<div class="routes"><article class="route"><b>A</b><h3>预测真实抓取失效</h3><p>HandsOn 与 BiDex-100 补任务及阶段覆盖；DiffContact 与 DiffGIPC 补接触敏感度检查。先固定失败定义，再问求解器或模型是否真的解释了失败。</p></article>
+<article class="route"><b>B</b><h3>比较触觉的必要精度</h3><p>DeXplicit、Slot-JEPA 与 SWIM 补预测表示的对照。这些视觉／状态方法没有新增与 HydroShear 等价的触觉标定证据，不能替代原文的同任务、同预算传感比较。</p></article>
+<article class="route"><b>C</b><h3>降低真实数据成本</h3><p>Dex-One2Many、DONIC、RynnWorld-Latent 补数据与跨本体路线；Rollback、RoboJEPA、LeWAM 和 SuperMimic 补模型与策略路线。继续记录有效轨迹率、GPU 时、真机人时和未见任务收益。</p></article></div>
+<p>短时模型还要过一关：<a href="../../physicsnemo-contact-surrogates.html">位置预测准了，接触事件也准吗？</a> 从 PhysicsNeMo 的壳面穿越到 Wuji 的食指卸载，分开核对动作输入、事件读数和搜索覆盖。</p>
+<div class="export"><a href="https://github.com/huangkiki/Dexlab/discussions/293">DexLab 具体借鉴与证据讨论 ↗</a><a href="dexterous-simulation-2026-09-14.html">查看未增补的 9 月原版</a><a href="../../index.html">返回 DexLab 主页</a><a href="#top">回到开头</a></div>
+</section>
+<!-- Focused literature addition; original screening counts and scripts are unchanged. -->
+<section class="section" id="shared-dexterous-tracking">
+<div class="section-heading"><div><div class="eyebrow">TOPIC / SHARED DYNAMICS</div><h2>多条示范，怎样共用策略与动力学模型？</h2></div><p>2026-11-03 专题增补 · 数据与策略 / 物理演化 / 验证</p></div>
+<div class="callout"><strong>多示范共享策略已有直接先例；共享可微动力学模型是另一层机制。</strong> 先看复用了什么，再比较累计数据转换、冻结策略覆盖与未见条件泛化。</div>
+<p>此前 10 月增补已介绍 DONIC 和 SuperMimic。本节补入 FlashDexRetarget、ReDexT、Dex-SuperMimic 与 Weave 接入，保持原有 38 篇候选、19 个仓库与 14 篇 10 月工作的历史口径。以下是外部文献和实现核查，不是 DexLab 复现。</p>
+<p>同一只手拿起瓶子、转动瓶子和放下瓶子，可以共享控制经验；动作目标不同，部分接触动力学仍然相同。但物体形状、质量、摩擦或关节结构改变时，共享模型也需要相应条件与状态表示。这条路线连接第五层“数据与策略”、第三层“物理演化”和第六层“验证”。</p>
+<p><strong>共享策略</strong>让同一套参数根据当前状态与参考动作选择控制；<strong>共享 world model</strong>学习状态和实际动作如何产生下一状态，并可通过想象 rollout 的梯度训练策略。前者可以只用 FlashSAC 或 PPO，二者并不绑定。物理仿真吞吐、经验复用和可微优化带来的收益应分别比较。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工作与核查入口</th>
+<th>共享什么、怎样学习</th>
+<th>结果应该怎样理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/html/2610.01849v2">FlashDexRetarget · v2</a></td>
+<td>多参考 FlashSAC；左右手各有 actor–critic，每侧参数跨示范共享。几何、距离和未来参考帮助区分交互。</td>
+<td>已有多示范联合训练，没有 SuperMimic 式可微 WM。论文的 CHORD 对照使用 PPO，不能将其加速比移植到当前 FlashCHORD。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2610.29997v1">DONIC · v1</a></td>
+<td>PPO + BC、接触角色奖励与成功轨迹回收；共享双手跟踪策略。</td>
+<td>最大训练集合为 3,420 条参考。同一冻结 checkpoint 分别评估未见轨迹与未见物体，与训练期间累计转换数不同。</td>
+</tr>
+<tr>
+<td><a href="https://aim-uofa.github.io/ReDexT/">ReDexT · 官方项目页</a></td>
+<td>共享残差策略根据执行反馈修正 IK 命令，支持冻结执行和整批适应。</td>
+<td>每种手分别训练一套策略，跨该手的轨迹共享；共享适应后的结果不是零样本泛化。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/CumulusAlpha/Dex-Supermimic/blob/2becb7380fed86171056f9bf4338b2a6a0c14b01/README.md">Dex-SuperMimic · 仓库快照</a></td>
+<td>学习到的 WM、想象 rollout 与策略更新用于 Wuji 手转方块、转笔。</td>
+<td>三个任务配置不等于一个权重联合完成三个任务，也没有建立 CHORD 多示范规模的结果。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/btx0424/rethinking-supermimic/blob/c2b1126e1de9990354290c2c231481b29bc265db/README.md">rethinking-supermimic · 仓库快照</a></td>
+<td>接入 Weave / Weave XHand 手—物参考，提供基于学习模型的策略更新入口。</td>
+<td>数据与训练接口属于实现证据；所查 README 未报告新增手—物任务的成功率或加速基准。</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://holiday-robot.github.io/FlashDexRetarget/">FlashDexRetarget 项目页</a>报告 XHand 的 50 条示范中 90% 在 29 GPU 小时内转换成功，1,000 条示范中 600 多条在 60 GPU 小时内成功转换。这是作者的累计数据转换结果，不能直接解释成最终冻结策略在全部示范上的稳定成功率。不同论文的手型、初态、阈值和计算成本口径不同，本表不构成性能排名。</p>
+<h3>SuperCHORD 可以提出什么问题</h3>
+<p>“多示范共用策略”已有上述先例。将 CHORD 接触力旋量指导、共享手—物 WM 与参考条件策略结合起来，可以作为研究设想；本次定向检索不足以支持“首次”的主张，也没有建立 DexLab 的训练结果。</p>
+<p>有辨别力的比较是：每条示范独立训练、相同示范联合 FlashSAC、相同联合设置下通过 WM 梯度更新策略。先固定奖励来区分共享与模型的收益，再比较接触指导的增益。可以从同一种手与兼容物体表示开始，先按示范均匀采样；这是建议，不是已经冻结或执行的实验协议。</p>
+<p>统一记录总 GPU 小时、仿真交互量、累计转换数、最终 checkpoint 的训练集覆盖、未见轨迹与未见物体表现。模型还需检查前向误差、接触附近动作响应以及更新后原生仿真收益；低预测误差本身不能证明优化方向有用。首次阅读建议按 FlashDexRetarget → DONIC / ReDexT → 两个 SuperMimic 实现的顺序，分别理解共享训练、泛化和动力学模型优化。</p>
+<p>本专题核查于 2026-11-03，依据上述论文、官方项目页与固定仓库快照；没有重新完成所有论文的全文精读，也没有复测作者结果。</p>
+<div class="export"><a href="#october-donic">已有 DONIC 条目</a><a href="#october-supermimic">已有 SuperMimic 条目</a><a href="../../dexterous-hand-simulation.html">中文导读</a><a href="#top">回到开头</a></div>
+</section>
+<section class="section" id="simulation-benchmarks-2026">
+<div class="section-heading"><div><div class="eyebrow">TOPIC / SIMULATION BENCHMARKS</div><h2>现有仿真 benchmark：测什么，借什么？</h2></div><p>2026-11-11 专题增补 · 物理误差 / 任务能力 / 重复性 / 真实预测</p></div>
+
+<p><strong>2026-11-11 调研结论：优先借鉴评测方法，把接触模型误差、计算重复性、任务完成与真实预测能力分别报告。</strong> SimBenchmark、ContactBench、GPUSimBench、GAUGE 最贴近 DexLab 的物理诊断；DexGraspBench、ContactBench 1.0、HandsOn 提供操作任务设计；SIMPLER 提供仿真是否能帮助选择真实策略的验收思路。任务更多、成功率更高或 FPS 更大，各自只能支持对应范围的结论。</p>
+<p>本专题覆盖机器人操作与接触仿真，兼顾柔性物体、任务泛化和 GPU 性能；不把自动驾驶、导航或视频生成的所有 benchmark 收作同一排行榜。以下是代表性调研，不声称穷尽。内容是外部机制分析与迁移建议，没有新增 DexLab 物理实验，也没有改变已有验收协议或工作顺序。</p>
+<h3>用一次“拿起瓶子、转动、放下”区分评测对象</h3>
+<p>这是自拟的说明例子。瓶子没掉下来，可能是接触真的能承载，也可能是手腕运动、辅助约束或评分窗口掩盖了问题。瓶子转到了目标角度，也可能是整个手腕转动，尚未发生预期的手内换指。放到目标区域后立即计分，还可能接受尚在运动或仍被手指夹住的物体。</p>
+<p>同一段动作因此需要几种不同的检查：物体相对手掌的位姿、承载与接触切换、松手后的稳定状态、超时与失败原因，以及计算成本。若要据此选真实机器人策略，还需要在相同条件下对多种策略做仿真与真机配对。这个例子贯穿下面的取舍，不能用任一单项分数替代全部证据。</p>
+<h3>代表性 benchmark 地图</h3>
+<p>表中的“可借鉴”是本次分析，不代表已经接入 DexLab。论文覆盖、代码覆盖与排行榜使用的子集可能不同。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>评测对象</th>
+<th>工作与主要机制</th>
+<th>DexLab 可借鉴什么</th>
+<th>结论边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引擎数值与成本</td>
+<td><a href="https://leggedrobotics.github.io/SimBenchmark/about/methodology.html">SimBenchmark</a>：简单碰撞体、接触/多体场景，报告误差与实时倍率。</td>
+<td>在相同物理问题下画误差—成本曲线，说明控制、步长和预算。</td>
+<td>历史软件与 CPU 配置；不能照搬为当前 GPU 引擎排名。</td>
+</tr>
+<tr>
+<td>接触模型与算法</td>
+<td><a href="https://arxiv.org/html/2304.06372v3">ContactBench / Contact Models in Robotics</a>：统一实现不同接触问题及求解方法，检查互补性、摩擦和数值自洽。</td>
+<td>区分“模型选择改变了物理行为”和“同一模型求解不充分”。</td>
+<td>算法重实现不等于各官方引擎全部实现；论文明确讨论了实现差异。</td>
+</tr>
+<tr>
+<td>GPU 扩展与重复性</td>
+<td><a href="https://arxiv.org/html/2607.13059v1">GPUSimBench</a>：吞吐、显存、批内差异、重复运行差异及真实斜面碰撞分布。</td>
+<td>把并行环境数也当实验变量，检查扩容是否改变结果。</td>
+<td>两个扩展性场景和一个真实对照场景，单套软硬件；不覆盖全部接触、柔性或视觉工作负载。</td>
+</tr>
+<tr>
+<td>真实动力学参照</td>
+<td><a href="https://arxiv.org/html/2608.05948v1">GAUGE</a>：真实轨迹、物理参数与不确定度，涵盖刚体、绳、织物、体积软体。</td>
+<td>记录测量重复性、参数来源及机制相关的误差。</td>
+<td>22 个任务族不等于全部完成引擎评测；论文引擎实验用 14 个任务族。代码发布边界见下文。</td>
+</tr>
+<tr>
+<td>抓取稳定性</td>
+<td><a href="https://github.com/JYChen18/DexGraspBench">DexGraspBench</a>：MuJoCo 中的桌面提升、外力扰动、解析抓取指标与穿透检查。</td>
+<td>将初始几何、抓持过程、扰动保持和解析指标分开。</td>
+<td>当前主分支与论文 baseline 分支不同；稳定抓取不证明换指或长程操作。</td>
+</tr>
+<tr>
+<td>日常接触技能</td>
+<td><a href="https://jingyi-xiang.github.io/contactbench/">ContactBench 1.0</a>：8 类技能、36 项参考任务，可打印机构及阻力变化。</td>
+<td>用插入阻力、旋转需求等行为变量定义难度，同时报告进度与用力。</td>
+<td>与上面的求解器 ContactBench 无关；论文任务数、仿真实现数和已评测策略子集要分别计数。</td>
+</tr>
+<tr>
+<td>灵巧操作与迁移</td>
+<td><a href="https://arxiv.org/abs/2610.26765">HandsOn</a>：Core-50 与无目标任务示范的 Transfer-16，含组合与柔性任务。</td>
+<td>用任务阶段定位首次失败，区分接触建立、协调和已达目标的保持。</td>
+<td>论文的定性真机展示不构成全任务定量迁移；当前代码扩展也不能并入原论文数据口径。</td>
+</tr>
+<tr>
+<td>操作学习与采样</td>
+<td><a href="https://github.com/mani-skill/ManiSkill">ManiSkill3</a>：SAPIEN 上的操作任务、GPU 物理和视觉采样。</td>
+<td>规范任务接口，并分开测无视觉、带视觉和记录数据时的成本。</td>
+<td>框架吞吐不等于策略训练吞吐；同一底层引擎的不同框架不是独立引擎样本。</td>
+</tr>
+<tr>
+<td>多任务/元学习</td>
+<td><a href="https://github.com/Farama-Foundation/Metaworld">Meta-World</a>：相关操作任务上的多任务与元强化学习。</td>
+<td>分开训练任务与未见任务，比较学习预算和适应能力。</td>
+<td>学习能力基准，没有单独校准接触力和真实材料。</td>
+</tr>
+<tr>
+<td>视觉操作与示范</td>
+<td><a href="https://github.com/stepjam/RLBench">RLBench</a>：任务变体、示范生成和多种观测/动作模式。</td>
+<td>固定任务变体、相机与控制模式，再比较策略。</td>
+<td>路径规划产生的示范和任务成功判定，不是独立的物理真实性证明。</td>
+</tr>
+<tr>
+<td>知识迁移</td>
+<td><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO</a>：空间、物体、目标及混合知识迁移。</td>
+<td>保留受控分布变化，避免同时更换物体、目标和控制器后无法归因。</td>
+<td>常用 LIBERO-10 与完整 130 任务集合不是同一分母；成功率不测材料保真。</td>
+</tr>
+<tr>
+<td>连续任务链</td>
+<td><a href="https://github.com/mees/calvin">CALVIN</a>：语言指令串联，报告完成前 1 至 5 项的比例及平均链长。</td>
+<td>保留跨子任务物理状态，查看失败在哪一环累积。</td>
+<td>原脚本序列开头重置环境、每个子任务重置模型；物理连续与策略记忆连续要分开。</td>
+</tr>
+<tr>
+<td>双臂鲁棒性</td>
+<td><a href="https://robotwin-platform.github.io/leaderboard.html">RoboTwin 2.0</a>：clean / randomized 评测。</td>
+<td>固定训练数据后测随机化条件下的退化。</td>
+<td>随机化抗性并不自动等于真实迁移；须注明训练配置及随机化轴。</td>
+</tr>
+<tr>
+<td>场景与组合泛化</td>
+<td><a href="https://github.com/robocasa-benchmark/leaderboard">RoboCasa365</a>：Atomic-Seen、Composite-Seen、Composite-Unseen。</td>
+<td>将见过的基本技能与未见组合分开计分。</td>
+<td>365 项任务库与当前榜单的 50 个目标任务不同，不能互换成功率分母。</td>
+</tr>
+<tr>
+<td>家庭活动语义</td>
+<td><a href="https://arxiv.org/abs/2403.09227">BEHAVIOR-1K</a>：BDDL 初态/目标、OmniGibson 对象状态与活动。</td>
+<td>明确任务意图、对象状态和必要事件。</td>
+<td>部分活动涉及显式状态转换规则；语义完成不能一概解释为连续物理机制已验证。</td>
+</tr>
+<tr>
+<td>柔性物体策略</td>
+<td><a href="https://proceedings.mlr.press/v155/lin21a.html">SoftGym</a>：布、绳和流体等高维、部分可观测操作。</td>
+<td>定义形变任务与观测差异，检查覆盖、铺平等任务目标。</td>
+<td>主要比较策略学习；真实材料验证需要另外的测量参照。</td>
+</tr>
+<tr>
+<td>仿真对真实策略的预测</td>
+<td><a href="https://simpler-env.github.io/">SIMPLER</a>：控制和视觉对齐、仿真/真机配对评估。</td>
+<td>检查仿真是否保留策略优劣次序，并报告绝对成功率误差。</td>
+<td>结论依赖已测机器人、任务与策略；相关性高不等于接触参数正确。</td>
+</tr>
+<tr>
+<td>持续作业</td>
+<td><a href="https://github.com/huangkiki/Dexlab/discussions/302">HolidayFactory / DexLab 既有分析</a>：job 事件与跨 job 状态。</td>
+<td>先审计评分，再设计保持—卸载/重建接触—释放的短序列。</td>
+<td>DexLab 中仍是提案；持续状态、恢复和 run 级统计尚未因此完成。</td>
+</tr>
+</tbody>
+</table></div>
+<p>近期的 <a href="https://github.com/NVlabs/RoboLab">RoboLab</a> 与 <a href="https://arxiv.org/abs/2607.04434">RoboDojo</a> 也提供规模化任务评测入口，本次作广度索引，没有审计其完整评分实现。它们的任务目录可供后续选例；当前优先级仍是把已有接触实验的判据与失败解释做清楚。</p>
+<h3>最值得迁移的五个机制</h3>
+<p><strong>1. 同时问“解得准不准”和“选的物理模型对不对”。</strong> SimBenchmark 的 rolling 场景将速度与解析参照比较；ContactBench 进一步把接触律偏离、求解精度与步长敏感性拆开。对瓶子抓持，接触模型若缺少必要的抗扭作用，仅增加迭代不一定能保持住。DexLab 已有这种区别的直接证据：Wuji 合成夹球的抗扭接触改变了保持位移，但没有建立真实指垫参数或求解器失效。建议沿已有解析斜面与夹球记录，分别整理参考误差、同模型残差、步长/容差敏感性和耗时；理想刚性库仑关系只在所声明假设下作为参照，不用它无条件否定有意建模的柔顺接触。<a href="https://arxiv.org/html/2304.06372v3#S4">ContactBench §IV</a> · <a href="https://huangkiki.github.io/Dexlab/zh-cn/latest/wuji-contact.html">DexLab Wuji 证据</a></p>
+<p><strong>2. 向真实重复测量对齐，同时保留任务需要的观测。</strong> GAUGE 将几何、物理参数、真实轨迹和实验波动放在一起，避免把一个更细步长的仿真当成真值。其 §3.2 的刚体广义轨迹是位置，织物与体积软体使用各自形变表示；对 DexLab 的瓶子转动，还必须保留姿态、相对手掌旋转和接触事件。它使用的轨迹时间对齐也应与原时间轴误差分开，避免隐藏延迟。先借鉴测量与参数来源的组织方式；真实材料准确性仍要有相应的实物数据。<a href="https://arxiv.org/html/2608.05948v1#S3.SS2">GAUGE §3.2 与附录 B</a></p>
+<p><strong>3. 用并行规模与重复运行检查计算稳定性。</strong> GPUSimBench 区分同一批环境间的差异和独立运行间的差异。DexLab 若后续扩展 GPU 批量接触实验，可在相同初态、输入和计时边界下改变并行数，观察位姿误差、接触丢失及成功判定是否变化，再联合看吞吐和显存。源码中的 MuJoCo Warp 吞吐按“环境数 × 测试步数 / 墙钟时间”计算，包含显式同步；这不是单环境控制频率。还应单列冷启动/编译、稳态步进、观测/渲染和记录成本。这是建议的检查维度，不预设哪种引擎必然不确定。<a href="https://arxiv.org/html/2607.13059v1#S3">GPUSimBench §III–VII</a></p>
+<p><strong>4. 把成功过程、合理用力与评分漏洞放在同一张结果单上。</strong> DexGraspBench 提供保持与扰动协议，ContactBench 1.0 通过机构阻力改变行为要求，HandsOn 则把复杂任务分阶段观察。迁移到 DexLab 时，先复用现有夹球、释放和 LIBERO 记录审计评分：只进入目标区域、仍被夹持、隐藏支撑、错误事件顺序或直接改写评分状态，分别会不会被接受；合理成功又是否误拒。随后才设计接触阶段任务。ContactBench 1.0 同时报告成功、进度和峰值用力，但其具体力阈值不能直接成为另一只手的安全阈值。<a href="https://jingyi-xiang.github.io/contactbench/">ContactBench 1.0 实验</a> · <a href="https://github.com/huangkiki/Dexlab/blob/4867a8637b5999f4169a6dd8a36ecf6ffdede989/docs/current-work.md">DexLab 当前设计顺序</a></p>
+<p><strong>5. 最终检查仿真是否帮助作出正确选择。</strong> SIMPLER 的价值是比较同一批策略在仿真与真实环境中的表现。其指标代码同时提供 Pearson 相关性和 mean maximum rank violation（MMRV）：后者衡量仿真排错顺序时，涉及的真实表现差距有多大。DexLab 后续若具备配对真机条件，应在未用于调参的条件上同时看绝对成功率偏差、排序错误和不确定度。当前的物理诊断与脚本回放不能冒称这种策略评价已经完成。CALVIN 的链长统计可借来描述连续任务可靠性，但还要声明策略记忆和环境状态分别何时重置。<a href="https://github.com/simpler-env/SimplerEnv/blob/eddb5690749a1e34267807c0f7b5eede323918d7/simpler_env/utils/metrics.py#L134">SIMPLER 指标源码</a> · <a href="https://github.com/mees/calvin/blob/fa03f01f19c65920e18cf37398a9ce859274af76/calvin_models/calvin_agent/evaluation/evaluate_policy.py#L124">CALVIN 序列实现</a></p>
+<h3 id="throughput-cost-closed-loop">吞吐、成本与完整训练闭环：FPS 只回答其中一段</h3>
+<div class="callout"><strong>TL;DR：</strong> RaiSim 的对照最值得借鉴的不是“CPU 全面胜过 GPU”，而是把选择拆成小批量延迟、大批量吞吐、每美元成本和完整训练闭环。物理步更快，只在物理占端到端时间的主要部分时才可能转成训练收益。</div>
+<p>以 Wuji 批量任务为例，一轮包含“接触状态 → 策略动作 → 物理推进 → 新观测／奖励”。若一轮 100 ms、物理只占 20 ms，即使物理快 10×，理想情况下整轮也只从 100 ms 降到 82 ms；这个 100/20 ms 只说明算术关系，不是任何一方的实测。<a href="https://github.com/raisimTech/raisim2Lib/blob/f256e315b4c6196f55d15f27a9a16a776213db8b/docs/sections/BenchmarkNewton.md">作者的随机动作报告</a>在指定硬件与价格口径下报告：1 world 的吞吐为 RaiSim/Newton 的 95.77×（ANYmal）和 13.43×（Strandbeest），到 4,096 worlds 的 FPS/USD 仍为 3.40×／2.04×。计时每十步更新随机目标，包含目标生成与物理，但排除策略推理、观测、奖励、episode reset、渲染和记录。<a href="https://github.com/raisimTech/raisim2Lib/blob/f256e315b4c6196f55d15f27a9a16a776213db8b/docs/public/raisim_newton_random_actions.json">原始测量数据</a></p>
+<p>这也是一组不同数值工作的比较：RaiSim CPU 使用 FP64，Newton SolverMuJoCo / MuJoCo Warp 使用 FP32；求解器、约束与轨迹不同，轨迹平均接触数也不同。动作目标逐位相同只证明输入一致，不能把比率解释为接触正确性排名。对 DexLab，下一次获得授权的批量学习实验应分别记录物理稳态、观测／奖励、推理与传输、reset／恢复、记录／渲染五个时钟，再合成每个有效 transition 的成本；同时冻结并行规模、动作序列和任务判据，保留不同规模下的接触事件与首次失败层。</p>
+<p>迁移顺序应先用现有日志估算物理是否为端到端主瓶颈，再决定是否比较 1、少量 world 与填满设备的批量；本轮没有启动这类性能实验。只有物理占比高，且小批量候选路径保持接触／任务结果稳定时，才把后端迁移前移；若主要耗时在 reset、观测或策略侧，先换物理引擎不会解决主要问题。<a href="https://github.com/huangkiki/Dexlab/discussions/334">完整取舍与证据边界</a></p>
+<h3 id="mujoco-workload-spectrum">单线程 CPU 对照：2.36–147.16× 是一条瓶颈谱</h3>
+<p>RaiSim 的 MuJoCo 页面补足了单线程 CPU 视角：10 个有效 workload 的中位耗时比为 2.36–147.16×。接触密集项约为 2.4–4.8×，Strandbeest 闭环为 2.74×，布料为 11.92×，heightmap LiDAR 与 primitive ray 分别为 25.71×、147.16×。这些数字支持“不同瓶颈产生不同倍率”，不支持一个可跨任务搬运的全局引擎系数。<a href="https://github.com/raisimTech/raisim2Lib/blob/7cddae549d59f4ff3cbe05236f6c101fbab4894/docs/sections/Benchmark.md">固定文档</a> · <a href="https://github.com/raisimTech/raisim2Lib/blob/7cddae549d59f4ff3cbe05236f6c101fbab4894/docs/public/benchmark_results.json">原始结果</a></p>
+<p>同一个 <code>primitive_ray_scaling</code> workload 就能显示计时边界为何重要：完整 launcher 为 RaiSim 0.016 s、MuJoCo 2.427 s（147.16×）；JSON 的中位场景构建约 7.31 ms 对 1,535.95 ms（约 210×），纯 10,000-ray query 约 2.803 ms 对 836.698 ms（约 299×）。若任务只构建一次却持续扫描，构建与查询成本应分别决定优化目标；若每次 reset 都重建，构建成本才进入高频路径。</p>
+<p>MuJoCo 八块软体堆叠行必须排除：公开配置使用不同粒子、质量和碰撞半径，时间推进到 0.020 s、约第 20 步时 QACC 出现 <code>NaN/Inf/huge</code>。launcher 虽返回 0，作者没有用 9.17 s 对 0.445 s 生成速度比。现有证据只能定位到“软体接触／形变数值演化在 20 ms 内失去有限性”；要区分材料、几何、迭代或 solver 主因，还需匹配参数并保存第 0–20 步的 QACC、粒子间距、穿透、接触力、约束残差和能量。</p>
+<p>对 DexLab，下一步仍是先分解场景构建、持续物理、接触查询、LiDAR／ray、观测、策略、reset 和记录，再按主导瓶颈选优化层。这份 MuJoCo 3.13.0 单线程结果也不能与 Newton 页的 MuJoCo Warp 3.17.0 FP32 GPU 批量结果合成总排名。<a href="https://github.com/huangkiki/Dexlab/discussions/334#discussioncomment-19645295">失败 case 判因门槛与完整边界</a></p>
+<h3 id="raisim-physics-boundary">RaiSim：CPU 快速训练不等于全局物理更准</h3>
+<div class="callout"><strong>TL;DR：</strong> RaiSim 的论文影响力来自“足够快的动态接触 + 可用的训练工具链 + 真机迁移记录”，不是“所有接触都比其他引擎更准”。对 DexLab，它值得作为独立求解器对照，暂不值得成为所有任务的主物理后端。<br/><br/><strong>例子：</strong> 四足策略输出关节目标，RaiSim 推进关节动力学与地面接触冲量，再把新状态交给 PPO。快回路让策略能在普通 CPU 上并行采集；真机迁移还依赖执行器模型、域随机化、观测、控制和标定。<br/><br/><strong>它证明</strong> RaiSim 可以承载高影响力机器人学习工作。<strong>它不证明</strong> 其摩擦、形变、穿透或能量耗散在 DexLab 的所有任务上都优于其他引擎。</div>
+<p>RaiSim 不是另一个物理引擎的封装，而是自有的闭源多体仿真栈。公开文档与头文件可确认：刚体与关节体动力学、AABB broadphase、解析/SAT/MPR/GJK-EPA narrowphase，以及按约束行扫描、对摩擦接触使用二分法的接触求解。普通刚体接触会缓存上一轮冲量作为 warm start；接触以冲量报告，除以时间步才得到力。<a href="https://raisim.com/sections/Contact.html">Contact and Collision</a> · <a href="https://raisim.com/sections/CollisionDetection.html">Collision Detection</a></p>
+<p>公开 workspace 只提供 RaiSim 与 rayrai 的二进制、头文件、示例和包裹层，没有引擎源码与完整内部测试。因此这里能核对公开 API、配置与可观测语义，不能审计 solver kernel。论文还跨越 RaiSim v1、v2 和各自 fork；复现实验应使用论文仓库固定的依赖与设置，不能把当前版本行为反填旧结果。</p>
+<p>它也是原生 CPU 物理系统。<code>raisimGymTorch</code> 为每个环境创建一个 <code>raisim::World</code>，用 OpenMP 在 CPU 上并行 step、reset 和观测；PyTorch 策略可以在 CPU 或 GPU 上训练。GPU 主要承担神经网络和 rayrai 渲染，不是这套框架里的物理后端。<a href="https://github.com/raisimTech/raisim2Lib/tree/v2.16.0/raisimGymTorch">raisimGymTorch</a></p>
+<h4>为什么有一批论文反复使用它</h4>
+<ol>
+<li><strong>历史速度优势。</strong> 2018 年的逐接触求解论文报告，18-DOF 四足机器人多接触单步在单 CPU 核上少于 20 µs，并明显快于复杂场景中的 PGS；2019 年 ANYmal 工作报告“刚体 + 执行器网络”的完整混合仿真接近 500K steps/s，单 CPU、单 GPU 训练均不超过 11 小时。<a href="https://doi.org/10.1109/LRA.2018.2792536">Per-Contact Iteration</a> · <a href="https://arxiv.org/html/1901.08652">ANYmal 2019</a></li>
+<li><strong>接触可观测。</strong> 原生接口可读接触位置、法向、坐标系和冲量，适合把接触事件直接写进 reward、老师策略观测和失败记录。</li>
+<li><strong>训练与资产形成复用链。</strong> URDF、地形生成、C++ 向量环境和 <code>raisimGymTorch</code> 降低了从机器人模型到 PPO 试验的成本；后续团队常直接复用已有机器人资产和代码。</li>
+<li><strong>高影响力真机结果形成正反馈。</strong> 当一个引擎先支撑了动态四足、野外感知和长时任务，后续工作沿用它的风险低于重新搭建整套栈。这是工具与经验的优势，不是物理精度的单独证明。</li>
+</ol>
+<h4>工作谱系：哪些论文真正把 RaiSim 用作核心工具</h4>
+<p>下表是代表性样本，不是完整论文总数，也不把官网列名当作独立评审。论文的成功首先归属于各自的任务、控制、学习与硬件系统。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>工作</th><th>RaiSim 在系统中的角色</th><th>阅读边界</th></tr></thead>
+<tbody>
+<tr><td><a href="https://arxiv.org/html/1901.08652">Hwangbo et al., 2019</a></td><td>ANYmal 动态运动与恢复；刚体和接触推进，执行器网络补偿驱动差距</td><td>高速混合训练回路，不等于纯 RaiSim 速度或精度</td></tr>
+<tr><td><a href="https://arxiv.org/html/2010.11251v1">Lee et al., 2020</a> · <a href="https://arxiv.org/html/2201.08117">Miki et al., 2022</a> · <a href="https://doi.org/10.1126/scirobotics.ade2256">Choi et al., 2023</a></td><td>四足在野外、雪地、植被、泥地和沙地等条件下的策略训练</td><td>多种困难地面属于部署条件；仿真里的地形和材料模型仍要单独核对</td></tr>
+<tr><td><a href="https://arxiv.org/html/2107.04034v1">RMA, 2021</a></td><td>A1 的基座策略和环境适应模块全部在 RaiSim 中训练</td><td>支持快速模拟、随机化和在线适应；不证明接触参数自动正确</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2011.08811v2">Circus ANYmal, 2021</a></td><td>四足用四肢操纵瑜伽球，零样本上真机</td><td>作者明确说明当时模拟器不能模拟球的形变，并用接触速度惩罚绕开</td></tr>
+<tr><td><a href="https://arxiv.org/html/2202.05481v2">Concurrent policy/state estimator, 2022</a></td><td>策略、价值函数和状态估计器在 RaiSim 中联合训练</td><td>真机速度依赖估计器、控制器和整机系统，不是单独引擎读数</td></tr>
+<tr><td><a href="https://arxiv.org/html/2308.16820">Whole-body manipulation, 2023</a></td><td>300 个环境、Ryzen 9 5950X + RTX 3070，约 15 小时训练整身推物</td><td>仿真成功率与真机重物操作是不同条件；没有做引擎精度消融</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2112.03028">D-Grasp, 2022</a> · <a href="https://arxiv.org/abs/2309.03891">ArtiGrasp, 2024</a> · <a href="https://arxiv.org/abs/2504.05287">RobustDexGrasp, 2025</a></td><td>手–物接触策略、articulated object 与灵巧抓取；官方实现使用 RaiSim</td><td>展示多指手与复杂物体可用接触冲量训练；不是跨引擎材料准确性比较</td></tr>
+<tr><td><a href="https://doi.org/10.1038/s41586-026-11102-5">RAIBO2, Nature 2026</a></td><td>低耗散步态训练链的一部分</td><td>单次充电马拉松是整机、硬件损耗、电机和策略的共同结果</td></tr>
+<tr><td><a href="https://arxiv.org/html/2610.35852v1">DiffContact, 2026</a></td><td>用 1 ms 步长做快速前向 rollout，再在反向使用自定义接触梯度</td><td>论文注明标准 RaiSim 在滑动时可能偏离最大耗散，不是“标准版更准”的证据</td></tr>
+</tbody></table></div>
+<h4>为什么“采用得多”不能改写成“物理更准”</h4>
+<p>独立接触研究指出，标准 RaiSim 在滑动接触下不严格满足最大耗散原理，会低估能量耗散，并给出了修正。<a href="https://doi.org/10.1109/TRO.2024.3430711">Reconciling RaiSim</a> 与 <a href="https://arxiv.org/html/2304.06372v3">Contact Models in Robotics</a> 进一步说明，接触互补条件、摩擦锥、数值容差和时间步都会改变轨迹。</p>
+<p>因此，“更准”必须绑定到具体量：接触点、法向力、切向冲量、滑移、能量耗散、穿透还是任务成功率。接触参数未等效时，任何跨引擎数字都不能被读成精度排名。RaiSim 的直接优势更适合表述为：<strong>在动态刚体与关节体任务上，能在 CPU 上以较低工程成本得到足够快、能迁移的 rollout。</strong></p>
+<h4>对 DexLab 的接入边界</h4>
+<p>现阶段不把 RaiSim 扩成所有接触、布料、苹果与灵巧手任务的主后端。更有信息量的第一步，是在已有 <code>ContactPlane</code> 的静止、滑动和零摩擦 case 上增加可选适配器，并冻结：RaiSim 与 <code>raisim2Lib</code> 的精确 tag、原生库哈希和 FP64 配置；与记录一致的质量、惯量、碰撞形状、初态、重力、摩擦和时间步；积分方案、最大迭代数、每约束阈值，以及 episode reset 后的 warm-start 清理；接触点、法向、接触坐标系、<code>impulse / dt</code>、求解轮数、stall 状态和有限性检查。</p>
+<p>只有 RaiSim 产生可复现的求解器敏感差异、并暴露现有记录看不到的首个失效层时，才把它晋升为正式对照后端。若结论只是轨迹略有不同，保留研究页中的谱系与证据边界，不增加整套任务维护成本。</p>
+<h3 id="benchmark-gaming-audit">从“评分漏洞”到“榜单投机”：高分究竟识别了什么</h3>
+<div class="callout"><strong>TL;DR：</strong> 机器人榜单不需要篡改 scorer 也能被“hack”：模型可以不学榜单声称要考的能力，只利用任务编号、固定测试分布或贴近测试的训练数据，仍然拿到高分。<br/><br/><strong>例子：</strong> LIBERO 本来想考“机器人能否读懂指令并完成操作”，但一个不读语言、只查 task ID 的约 0.09B DINOv2+MLP，在 Spatial/Object/Goal 上仍得到 99.0%/100.0%/98.8%。这就像声称考阅读理解，学生不读文章，只记住“第 3 题选 B”也能拿满分。<br/><br/><strong>它证明</strong> LIBERO 总分本身不能证明语言理解能力。<strong>它不证明</strong> 高分 VLA 一定没有语言能力，也不证明所有 benchmark 都无效。对 DexLab，先审计 scorer，再做“去掉声称能力”的最小探针和训练支持内重采样，最后才扩展 persistent contact sequence。</div>
+<p>Jiang 等人的 <a href="https://arxiv.org/abs/2606.04233">What Are We Actually Benchmarking in Robot Manipulation?</a>（CoRL 2026 Oral, Best Paper Award Finalist）不是在证明“所有榜单都造假”。它更严格的结论是：<strong>总分可能同时由目标能力、任务捷径、长期适配的窄测试分布、训练数据距离和统计噪声产生，因而高分未必能唯一识别所声称的能力。</strong>直接改 scorer 是一层；即使 evaluator 按设计工作，协议仍可能允许不具备目标能力的系统得高分。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>诊断</th><th>论文的最小反证</th><th>被破坏的榜单解释</th></tr></thead>
+<tbody>
+<tr><td>缺失能力探针</td><td>LIBERO 上约 0.09B 的 DINOv2+MLP 不读语言，只用 task-ID embedding；Spatial/Object/Goal 为 99.0%/100.0%/98.8%。</td><td>高分本身不能证明语言理解、模型规模或广泛泛化；也不证明高分 VLA 没有这些能力。</td></tr>
+<tr><td>可检测性与配对统计</td><td>对只有总分的记录构造 paired Wald 方差上下包络，分成必然显著、必然不显著与无法判断。</td><td>新分数略高不自动构成进步；无法判断也不等于已证明不显著。</td></tr>
+<tr><td>训练支持内重采样</td><td>CALVIN 保持 1,000-sequence manifest，只重采样训练范围内 block pose；X-VLA/GR-1/RoboFlamingo 的 ATC 下降 1.027/0.749/0.498，95% CI 均不跨 0。</td><td>长期调参可能适配了窄测试分布。只换 sequence manifest 影响很小，当前证据不支持强样本记忆解释。</td></tr>
+<tr><td>数据来源依赖</td><td>SimplerEnv 中，每任务 120 条贴近官方 grid 的脚本仿真 demo 训练 22M policy，合计 91/96；X-VLA 报告 92/96。</td><td>同一总分未必证明从真实 BridgeData V2 到仿真测试的跨域泛化。这是偏向测试域的存在性反例，不是公平模型排名。</td></tr>
+</tbody></table></div>
+<p>DexLab 不应用又一个总分回应这些结果。<a href="https://github.com/huangkiki/Dexlab/discussions/302#discussioncomment-19558057">Discussion #302 补充</a>的最小顺序是：</p>
+<ol>
+<li>保留 region/tolerance、事件顺序、idle、隐藏支撑与 state injection 的 scorer mutation audit，先确认评分语义。</li>
+<li>对声称的语言、视觉、触觉或手内能力，去掉对应信号，或用 task ID、固定动作、特权状态替代。</li>
+<li>在已声明的训练支持内重采样物体初姿、支撑高度、相机、接触初态与语义对称条件，与 OOD 应激分开。</li>
+<li>披露 train/test 共享的资产、scene template、seed/grid、仿真器和生成器；预先冻结实例、分母和独立统计单位，发布逐 episode/run 成对结果。</li>
+</ol>
+<p>这些是单向反证：找到捷径能否定“分数必然证明能力”，未找到当前捷径不能完成 benchmark validity proof。RoboCasa/RoboTwin 2.0 的简单探针明显落后于榜首，只能说它们没被这一探针破掉。这是设计输入，不是 DexLab 新实验结果。</p>
+<h3>对 DexLab 的具体取舍</h3>
+<p>DexLab 已有独立评分、解析斜面、接触保持和任务/诊断分离的记录。本次调研补充的是：怎样给这些结果提供更明确的比较轴，以及哪些外部证据能够改变下一步决策；不把现有工作重新包装成一套新平台。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>借鉴顺序</th>
+<th>对应缺口与最小验证建议</th>
+<th>通过后能说什么；仍不能说什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>先审计评分与能力可识别性</strong></td>
+<td>基于当前 Wuji / LIBERO 记录准备合理成功和伪完成反例；再去掉一项声称能力并做一个训练支持内重采样，保存逐实例配对结果。</td>
+<td>可说明已检查反例下判据符合任务意图，且当前最小捷径未复现；不能说明所有漏洞已穷尽或能力已被完整识别。</td>
+</tr>
+<tr>
+<td><strong>再建立接触机制的误差—成本对照</strong></td>
+<td>在已有合格案例上分开改接触模型、步长或容差；保留绝对误差、敏感性、耗时和全部失败。</td>
+<td>可说明条件内的数值/任务取舍；不能推为全引擎或真实材料排名。</td>
+</tr>
+<tr>
+<td><strong>有批量运行需求时检查并行影响</strong></td>
+<td>冻结设备、版本、输入和随机性，改变批量规模并重复独立运行；把记录开/关作为受控变量。</td>
+<td>可界定该软件栈和场景的稳定区间；不能从终态差异直接断言某个 GPU 内核是原因。</td>
+</tr>
+<tr>
+<td><strong>评分可靠后做短连续序列</strong></td>
+<td>保持→卸载/重建接触→释放；明确环境、控制器、策略和传感历史的重置边界，以整条 run 统计。</td>
+<td>可检验错误如何跨阶段积累；不替代既有手内滚动/换指验收。</td>
+</tr>
+<tr>
+<td><strong>具备真实参照后检验选择价值</strong></td>
+<td>GAUGE 式重复测量与 SIMPLER 式多策略配对分开设计，留出条件，报告不确定度。</td>
+<td>可检验具体物理量或策略排序的外推；无真实记录时保持未验证。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些是候选设计，执行时仍需遵守 DexLab 已冻结的适用引擎矩阵、资源预算与完整验收；一个小例子不会缩小原有义务。现阶段暂缓引入完整家庭任务库、统一替换后端或把各种指标压成一个总分。如果已有评分在有力反例下可靠，而主要误差出现在柔性物体或真实策略排序，优先级才应转向相应的材料测量或 sim/real 配对。</p>
+<h3>发布状态、源码核查与证据边界</h3>
+<p>前一轮广度调研读取了论文相关章节、官方项目/评测文档及下列固定版本关键文件，未安装运行这些外部 benchmark、复测排行榜、训练策略或做硬件实验。2026-11-12 增补另外通读 Manipulation Benchmark Audit 全文/附录，并复算其当前公开 CPU 统计产物；没有重跑 policy、仿真 rollout 或真机。表中多数广度条目只核查官方描述，未逐项审计完整实现；“源码可见”也不等于“本轮运行通过”。</p>
+<p>GAUGE 的 <a href="https://huggingface.co/datasets/InternRobotics/GAUGE-Dataset/tree/main">Hugging Face 数据仓库</a> 可见资产、轨迹与元数据目录；本轮只核查目录，未下载或校验全量数据。其 GitHub 快照仅有说明、许可及媒体，README 仍写评测工具待发布，因此可以研究协议和数据组织，不能称为已核实可直接运行的完整工具链。ContactBench 1.0 则已存在官方项目页链接的仿真仓库：README 列出 22 个基础任务对应 73 个可运行行、另一个仅场景任务，并明确不含策略学习/评估管线；这些发布说明不等于本轮复现，也不能与论文的 36 项参考任务等同。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>固定快照</th>
+<th>本轮检查位置与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/leggedrobotics/SimBenchmark/tree/3fd17646352f4c1c2c3108f93dae00f2a2d60097">SimBenchmark <code>3fd1764635</code></a></td>
+<td><code>benchmark/include/RollingBenchmark.hpp</code>、MuJoCo rolling 实现：解析速度误差和耗时记录。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Simple-Robotics/ContactBench/tree/76fd04b8149fbc9360ff3a4fd2454c0fc7011c02">ContactBench <code>76fd04b814</code></a></td>
+<td><code>contact-problem.hxx</code>、<code>examples/cube.py</code>：不同互补性量与场景入口；论文采用 v3（2024-07-21）。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/zhanghuzhenyu/gpu_sim_bench/tree/7d39254e6642bef924166ac74e7c6940c713a471">GPUSimBench <code>7d39254e66</code></a></td>
+<td>公共默认值、MuJoCo Warp 计时、Genesis 斜面脚本；论文采用 v1。没有据此断言所有后端默认参数已等价。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/InternRobotics/GAUGE/tree/5a6207c22d1dc0bf321369875963e7fa259bcbfb">GAUGE <code>5a6207c22d</code></a></td>
+<td>仓库树、README 与论文 v1 的 §3、附录 B：发布范围、观测与误差定义。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/JYChen18/DexGraspBench/tree/d9ea6cf282de1f463c20fa54b4f68d7025bad40e">DexGraspBench <code>d9ea6cf282</code></a></td>
+<td><code>eval.yaml</code>、<code>fc_mocap.py</code>、<code>tabletop_mocap.py</code>：主分支阈值、六向外力与桌面评测入口。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Michaelwyx/contactbench-sim/tree/f51f6aab24ac72c8b4435643efe058c07d73c735">ContactBench 1.0 仿真 <code>f51f6aab24</code></a></td>
+<td>仓库树及 README：任务/变体、机构参数来源与策略管线发布边界；未审计全部机构实现。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/TsinghuaC3I/HandsOn/tree/fee28452fa50d3ee906445f1717ce2449cc83798">HandsOn <code>fee28452fa</code></a></td>
+<td>README、评估边界文件：区分原论文任务、PhysX/Wuji1 示范与后续 Newton/Wuji2 扩展；阶段结论归于论文报告。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/simpler-env/SimplerEnv/tree/eddb5690749a1e34267807c0f7b5eede323918d7">SIMPLER <code>eddb569074</code></a></td>
+<td><code>simpler_env/utils/metrics.py</code>：Pearson 与 MMRV；未把相关性解释为参数标定。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mees/calvin/tree/fa03f01f19c65920e18cf37398a9ce859274af76">CALVIN <code>fa03f01f19</code></a></td>
+<td><code>evaluate_policy.py</code>：默认 1,000 条序列、最多 5 个子任务、环境与模型不同的 reset 位置。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ripl/ManipulationBenchmarkAudit/tree/a5ad04ab0f26d46680c4d1c24911c728d37f7d16">Manipulation Benchmark Audit <code>a5ad04ab0f</code></a></td>
+<td><code>CLAIMS.md</code>、claim-to-artifact map、逐 episode/sequence 摘要与统计代码；本轮 <code>recompute_claims.py</code> 和 <code>validate_release.py --skip-exact-inputs</code> 通过。arXiv v1 的 LIBERO 19.8% 与 camera-ready 产物 144/789 = 18.3% 分开引用。</td>
+</tr>
+</tbody>
+</table></div>
+<p>与本次迁移判断直接相关的 DexLab 基线是 <a href="https://github.com/huangkiki/Dexlab/tree/4867a8637b5999f4169a6dd8a36ecf6ffdede989"><code>4867a8637b</code></a>：<code>docs/current-work.md</code>、<code>incline_score.py</code>、<code>pinch_score.py</code> 和 <code>libero_score_v2.py</code>。其中 LIBERO v2 明确把记录与数值诊断同物理有效性、学习策略评价分开。本专题延续这些边界；不改变原 38 篇论文、19 个仓库的历史计数。</p>
+
+<div class="export"><a href="../../dexterous-hand-simulation.html">中文导读</a><a href="https://huangkiki.github.io/Dexlab/en/latest/dexterous-hand-simulation.html">English guide</a><a href="#top">回到开头</a></div>
+</section>
+<section class="section" id="corl-2026-dexlab-lessons">
+<div class="section-heading"><div><div class="eyebrow">TOPIC / CORL SCREENING</div><h2>CoRL 2026 录取论文：DexLab 最应该先学什么？</h2></div><p>2026-11-12 专题增补 · 评测统计 / 接触诊断 / sim-real 校准</p></div>
+<div class="callout"><strong>TL;DR：</strong> 这届最值得 DexLab 学的不是又一个大 VLA 或 GPU 引擎，而是三个能让当前结果更可信的机制：<strong>用 seed 分布和方差分解决定评测预算；把低速精密修正与持续接触力分开诊断；先校准接触事件的时间和误报，再追求稠密触觉或复杂形变。</strong><br/><br/><strong>一个连贯例子：</strong> 以太网插头插入中，seed 冻结初始偏差、间隙、支撑和摩擦档位；日志分开接触进入/退出、微小动作、力历史和首个失败层；按到达→对齐→插入→坐实评分；最后用 seed 方差与同 seed 试次方差决定增加场景还是重复。<br/><br/><strong>证据边界：</strong> 本轮是论文和官方项目的静态审读，没有重跑作者代码、真机或 DexLab 新实验。</div>
+<h3>筛选方法</h3>
+<p>2026-11-12 按 <a href="https://2026.corl.org/program/accepted-papers">CoRL 2026 官方录取页</a>逐项筛查 687 篇录取论文，先按任务/接触、本体/执行、物理、观测、数据/策略、真实验证六层筛选，再精读与 DexLab 当前缺口最相关的论文。已单独整理的 Manipulation Benchmark Audit、SuperMimic 和 RLT/CAP 不重复计入推荐。优先级看能否改善物理失败归因、评测可识别性或 sim/real 证据，不看 oral/spotlight 头衔或模型规模。</p>
+<h3>优先借的五个机制</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>顺序</th><th>工作与作者证据</th><th>DexLab 应该借什么</th><th>不能外推什么</th></tr></thead>
+<tbody>
+<tr><td><strong>1. 随机挑战评测</strong></td><td><a href="https://arxiv.org/html/2611.12804v1">Stochastic Challenges</a>：两个实验室、Spot/Stretch、568 次真机试验；区分 seed 难度方差与同 seed 试次方差。</td><td>保存 <code>seed → task → repeat → outcome</code>；预先声明最小重要差值、显著性和 power；方法间保留配对 seed。</td><td>KALLAX 不是灵巧接触物理标定；跨团队场景重建方差未测，成功标签仍需审计。</td></tr>
+<tr><td><strong>2. 分开精度与力失败</strong></td><td><a href="https://arxiv.org/html/2608.01402v2">FACT</a> (Spotlight)：5 项真机任务、约 2,500 rollouts；作者报告 66% 平均成功，最强对照约 40.5%。</td><td>记录低幅动作、接触进入/退出、当前力和力历史；用 first-failing-layer 区分没对准与没维持正确力。</td><td>单机器人/F-T 传感器与架构特定设计，不证明多加力通道必然有效。</td></tr>
+<tr><td><strong>3. 先校准接触事件</strong></td><td><a href="https://arxiv.org/html/2606.11767v2">Blind Dexterous Grasping</a>：真实 onset/offset 校准后 onset 误差 426 ms→96 ms，FPR 4.2%→2.2%。</td><td>在 pinch/hold 记录上先报接触进入/退出时间、F1、FPR，保留空抓、滑移和脱落失败。</td><td>真机总抓取成功率仅 27%；事件一致性改善不等于稳定抓取已解决。</td></tr>
+<tr><td><strong>4. 柔性任务与分阶段评分</strong></td><td><a href="https://arxiv.org/html/2606.18097v3">WireCraft</a> (Spotlight)：连接器插入、clip routing、channel seating；铰接链/FEM 线缆和选定 UR5 数据。</td><td>借到达→插入/坐实的分阶段指标，为切割、绳/线操作冻结难度轴、失败类型、载荷和损伤代理。</td><td>线缆模型未定量标定，力未验证，不能称物理保真已证明。</td></tr>
+<tr><td><strong>5. 广度先验 vs 精密微调</strong></td><td><a href="https://arxiv.org/html/2606.26428v4">Play2Perfect</a> (Oral)：先 dexterous play 后精密装配，作者报告比 scratch 省 33× 样本。</td><td>借对称消融：物体/接触多样性预训练、精密任务微调、容差与阶段成功分开评估。</td><td>主成功容差 1 cm；紧配合、少量真机试次、位姿跟踪和外部技能编排不是完整自主装配。</td></tr>
+</tbody></table></div>
+<h3>有条件借鉴，不是当前第一顺位</h3>
+<ul>
+<li><a href="https://arxiv.org/html/2610.16308v1">PACE</a> (Oral)：将慢变持续接触、突发事件和未来接触后果分开；真正训练 chunk policy 时再复现。</li>
+<li><a href="https://arxiv.org/html/2606.12406v2">FACTR 2</a> (Oral)：从电机力矩估外部关节力矩；适合 HIL/真机无 F/T 采集，绝对标度仍需外部校准。</li>
+<li><a href="https://arxiv.org/html/2602.10093v1">UniVTAC</a>：3 种传感器、8 任务；有多种真实触觉传感器与统一任务时再导入，60 次真机 rollout 不代替物理校准。</li>
+<li><a href="https://arxiv.org/html/2607.13451v1">PGRD</a> / <a href="https://arxiv.org/html/2606.14188v1">CORD-SLS</a> (Spotlight)：等切割/绳/布成为主线；残差轨迹精度不等于材料/力可识别，平滑梯度也不是原始刚性接触梯度。</li>
+<li><a href="https://arxiv.org/html/2603.16536v2">Kamino</a> / <a href="https://github.com/OpenRoboKit/RoboKit">RoboKit</a>：只在闭环/模仿关节或批量运动学目标成为实际瓶颈时审计；它们不直接修复当前 scorer 和接触证据缺口。</li>
+</ul>
+<h3>对当前 DexLab 顺序的影响</h3>
+<ol>
+<li><strong>scorer semantics audit 仍然第一。</strong>如果伪完成也能得分，更大的 <em>K</em> 只会更精确地估计错误量。</li>
+<li><strong>通过后保存分层、配对原始结果。</strong>先用小型先导批估计 seed 方差与试次方差，再冻结预算；这是设计建议，不是新实验已获批或已完成。</li>
+<li><strong>短 persistent sequence 沿用同一合同。</strong>保持→卸载/重建接触→释放的整条 run 才是独立统计单位，链内帧/接触/阶段不能冒充独立样本。</li>
+<li><strong>暂不引入新大引擎/大任务库。</strong>只当可靠 scorer 和 first-failing-layer 指向闭环、柔性物体或触觉表示时，再做定向复现。</li>
+</ol>
+<p>表中数字是作者报告，不是 DexLab 实测。除公开项目页/仓库外，本轮没有安装运行外部系统。Stochastic Challenges 的完整统计推导、3 张图和 2 张表已另存 Obsidian 笔记。</p>
+<div class="export"><a href="../../dexterous-hand-simulation.html#corl-2026-dexlab-lessons">中文导读</a><a href="https://huangkiki.github.io/Dexlab/en/latest/dexterous-hand-simulation.html#corl-2026-dexlab-lessons">English guide</a><a href="https://2026.corl.org/program/accepted-papers">官方录取页</a><a href="#top">回到开头</a></div>
+</section>
+<section class="section" id="robodojo-astra">
+<div class="section-heading"><div><div class="eyebrow">SYSTEM / POLICY AND FEEDBACK</div><h2>RoboDojo / Astra：会纠正动作，离可靠接触控制还有多远？</h2></div><p>2026-11-11 蒸馏 · 本体与执行器 / 传感与观测 / 数据与策略 / 验证</p></div>
+<p><strong>最值得借鉴的是把模型决策、动作执行和独立评分拆开记录，再用受控扰动定位失败。</strong>这份工作支持把通用语言模型放进机器人动作闭环；它尚不足以支持用语言推理替代快速、连续的接触控制。对 DexLab，优先补齐已有策略适配的动作回执和可复算证据，再讨论扩大模型榜单。</p>
+<h3>从一次夹取看清谁在控制</h3>
+<p>以“夹起剪刀”为教学例子：模型从相机图像估计夹取位置，请求末端移动；工具层检查目标、把抓取点转换到机器人末端、规划并插值关节轨迹；执行后回传实际到达位置和图像，模型再决定修正、闭爪或抬升。最终由环境判定成功。这里的 <em>harness</em> 就是连接模型工具调用与机器人执行的本地程序；它的能力和限制会进入最终成绩。</p>
+<p><a href="https://arxiv.org/html/2609.24170v1#S3">论文 §3 与附录 A</a>说明主实验没有学习型动作策略，也不给物体真值位姿或深度；但提供机器人状态、几何说明，以及来自 wiki 的任务说明和阶段评分提示。<a href="https://github.com/RoboProbe/RoboProbe/blob/3c0bc68383a75bf3fa2d7bfc5ab1d1241c7e171e/policy/RoboDojo_Agent_L3_Inspect_EEF/policy.py#L545">当前源码</a>还明确安排先完成手臂移动，再改变夹爪，并同步双臂轨迹。这些是控制设计；“没有 VLA”不表示没有人工控制先验。</p>
+<p>25 Hz 是关节轨迹的执行频率，不能当作模型看图并重新决策的频率。动作块执行期间若接触状态改变，要分别检查动作表示能否表达修正、何时获得新观测、推理与传输用了多久、执行器是否跟上。仅凭失败画面无法把这些因素全部归因于“缺乏物理常识”。</p>
+<h3>高平均分究竟说明什么</h3>
+<div class="table-wrap"><table><thead><tr><th>证据</th><th>可以支持的判断</th><th>解释边界</th></tr></thead><tbody>
+<tr><td>作者发布 42 项任务、2,100 次试验；本轮从公开逐布局 JSON 复算得 Score 28.97、五维等权 SR 22.48%。</td><td>在该评测选出的样本中，系统能完成一部分任务。</td><td>过程 Score 不等于成功率；472/2,100 是另一个微平均口径。单种子和同一仿真器不建立跨场景可靠性。</td></tr>
+<tr><td>同一 JSON 中，精度维度 SR 4%，长时序 8.25%，16 项任务没有成功。</td><td>总分掩盖了明显的任务差异。</td><td>不能把总分解释成每类操作都约有两成把握，更不能外推为多指换指能力。</td></tr>
+<tr><td>报告说明真机试验因不安全动作和设备损坏中止；保留样本是诊断材料。</td><td>仿真成绩之后仍有实际控制与安全边界。</td><td>未完成官方 18 任务真机协议；其他本体和钢琴案例不能并入这张榜单。</td></tr>
+</tbody></table></div>
+<p>数字来源：<a href="https://github.com/RoboProbe/RoboProbe/blob/3c0bc68383a75bf3fa2d7bfc5ab1d1241c7e171e/results/l3_inspect_eef_official_2100/astra_task_layouts.json">固定版本逐布局结果</a>、<a href="https://robodojo-benchmark.com/report/gpt-6-astra-eval#zero-shot-real">作者报告的真机边界</a>。复算只核对已发布数据的算术，没有重跑机器人或验证原始采集过程。</p>
+<p><strong>“同一评分器”还不是“同等输入与预算”。</strong>论文明确说公开 VLA 没有补上相同的 wiki 提示重新评测。另有版本差异：论文 §3.3 写默认 100 次模型调用，当前<a href="https://github.com/RoboProbe/RoboProbe/blob/3c0bc68383a75bf3fa2d7bfc5ab1d1241c7e171e/results/l3_inspect_eef_official_2100/README.md">结果说明</a>与<a href="https://github.com/RoboProbe/RoboProbe/blob/3c0bc68383a75bf3fa2d7bfc5ab1d1241c7e171e/policy/RoboDojo_Agent_L3_Inspect_EEF/policy.py#L118">代码默认值</a>写 170，并披露按数字按压和模仿排序两个任务使用定向重跑条件。复现时必须逐任务核对实际配置，不能把论文、当前代码与所有历史试验拼成一个完全相同的条件。此处保留差异，不据此推定作弊或数字错误。</p>
+<h3>“从交互中适应”值得测，但因果解释要补对照</h3>
+<p><a href="https://arxiv.org/html/2609.24170v1#A3">示范实验</a>只检验特定的跨布局单示范输入，结果没有总体收益；这不能推出少样本学习普遍无效。<a href="https://arxiv.org/html/2609.24170v1#A4">扰动实验</a>则选用原本成功的八个布局，没有历史消融或相同扰动下的 VLA 对照，坐标取反后的工具边界也提供了线索。因此可观察到纠正动作，尚不能确认其原因是历史学习，更不能确认这种恢复优于其他控制器。</p>
+<p>对 DexLab，更有辨别力的问题是：<strong>在当前观测相同的条件下，保留交互历史是否真的提高恢复率？</strong>可先用已能稳定执行的任务，比较完整历史与仅当前观测；固定提示、动作转换、模型调用数和环境步数，再加入一种明确的坐标偏差。把语义选择、运动到达、接触保持和最终释放分开计分。只有跨重复试验的收益成立，才值得继续增加记忆机制。以上是候选设计，没有冻结或启动实验。</p>
+<h3 id="robodojo-bread-slip">烤面包失败诊断：闭爪命令不等于有效夹持</h3>
+<p><strong>2026-11-12 的 100 个离线 Code-as-Policy seed/layout 工况成功 19 个；81 个失败的回合级归因中，79 个是策略执行问题、2 个是策略机械问题。</strong>因此下方两段局部脱落不能把整批失败都改写成仿真器问题。它们共享“闭爪命令持续为 <code>0</code>、双指法向冲量从约 0.25 N·s 降到接近 0、空夹爪继续闭合”的末端现象，但第一失效链不同：layout 002 有邻片接触放大，layout 011 则先发生平面内转动和上缘余量损失。</p>
+<div class="deep-grid">
+<article class="deep-card"><h3>layout 002 · 邻片放大的滚边脱落</h3><img src="../robodojo-bread-slip/layout-002-preview.gif" alt="DexLab recorded replay" width="100%" loading="lazy"><p>接触点比质心高约 4.60 cm；释放附近相邻面包冲量约 0.062 N·s，随后先撞货架。浅夹持受到侧向挤压后，接触法线旋转，面包绕上缘滚出。</p></article>
+<article class="deep-card"><h3>layout 011 · 无明显外碰撞的浅夹持滑脱</h3><img src="../robodojo-bread-slip/layout-011-preview.gif" alt="DexLab recorded replay" width="100%" loading="lazy"><p>接触点只比面包上缘低约 1.4 cm；step 186→188，面包相对腕部的平面内转角约 6.93°→12.45°，OBB 代理上缘余量从 14.41→2.87 mm，之后法向冲量才塌缩。释放前没有邻片或货架冲量。</p></article>
+</div>
+<p>第一优先级是加深抓取、拒绝窄夹持、增加邻片净空并做低速试提。仿真侧的可验证缺口是：0.07 kg 刚体面包没有压缩、表面粗糙度或指垫顺应性；metadata 与对象加载路径使用的摩擦字段不同，最终 finger–bread 材质 pair 和 combine mode 尚未完整读回；现有记录只有 40 ms 窗内法向冲量峰值和 25 Hz 位姿微分，不含完整切向冲量。它们会影响边缘接触突变的可信度，但当前证据尚未建立 PhysX 求解器错误、真实面包标定或跨引擎排名。</p>
+<p><a href="../../robodojo-bread-slip.html">完整中英文报告、参数建议和机器可读指标</a>；其余历史实验按同一结构整理在<a href="../../failure-root-cause-atlas.html">Sim-to-Real Gap 七层证据链</a>。第三栏青色／橙色框是根据刚体位姿和包围盒绘制的诊断代理，不是 PhysX 原生碰撞网格导出。</p>
+<h3>DexLab 先学哪一步</h3>
+<p><a href="https://github.com/huangkiki/Dexlab/blob/4867a8637b5999f4169a6dd8a36ecf6ffdede989/docs/roboapi-poke.zh-CN.md">已有 Poke 适配</a>具备会话与工具回执，任务侧的观测和动作映射仍需逐项接入。沿用<a href="https://github.com/huangkiki/Dexlab/blob/4867a8637b5999f4169a6dd8a36ecf6ffdede989/docs/current-work.zh-CN.md">当前评分语义审计方向</a>，先为一个合格案例记录完整链条：模型看到什么 → 请求什么 → 工具接受、拒绝或改写什么 → 实际执行什么 → 原生状态如何变化 → 独立评分器判了什么。尤其要保存请求值与实际执行值、动作块时长、到达误差和退出原因；API 成功返回不能代替物理动作成功。</p>
+<p>之后再做历史对照和小扰动诊断，并同时报告失败、超时、主动放弃、基础设施错误，以及成本记录缺失。动作块时长和推理等待应分别计时。暂不扩充大规模任务榜单，不新增通用代理框架，也不把模型生成的钢琴控制程序视作已学会通用多指策略。若相同输入和预算的对照显示快速接触控制收益，或另一仿真器及真机重复了优势，再调整这一优先级。</p>
+<details class="full"><summary>核查范围与复算入口</summary><div class="full-body"><p>核查日期 2026-11-11；论文 arXiv:2609.24170v1，重点为 §3、§4.5、附录 A/C/D/H；报告网页为当日快照；RoboProbe commit <code>3c0bc68383a75bf3fa2d7bfc5ab1d1241c7e171e</code>。读取 EEF 动作转换、共享提示构建、结果选择和逐布局数据；公开 JSON 的 42 × 50 个槽位中复算 472 次成功、五维等权 SR 22.4833% 与 Score 28.9708。实际 layout ID 随槽位保留，13 个槽位使用 ID ≥ 50，不能假设每项都是布局 0–49。</p><p><a href="https://github.com/RoboProbe/RoboProbe/blob/3c0bc68383a75bf3fa2d7bfc5ab1d1241c7e171e/results/l3_inspect_eef_official_2100/efficiency.json">效率汇总</a>中 134 个 Astra 已评分 episode 缺 transcript，因此不把缺失调用成本记为零，也不把完整的成功率分母等同于完整的过程审计。<a href="https://huggingface.co/datasets/Solomonz/robodojo-ablation-bundle/tree/167a2d6a20ee79228a9720bf2918dbcf338b7a0c">公开扰动数据快照</a>仅抽查记录结构。本轮未复跑模型、物理任务、钢琴或真机；源码静态核对和结果算术复算不构成独立实验复现。原有 38 篇论文与 19 个仓库的筛选统计保持其历史范围。</p></div></details>
+<div class="export"><a href="https://robodojo-benchmark.com/report/gpt-6-astra-eval">原报告</a><a href="https://arxiv.org/html/2609.24170v1">论文 v1</a><a href="https://github.com/RoboProbe/RoboProbe/tree/3c0bc68383a75bf3fa2d7bfc5ab1d1241c7e171e">源码快照</a><a href="../../dexterous-hand-simulation.html#robodojo-astra">中文导读</a><a href="#top">回到开头</a></div>
+</section>
+
+<section class="section" id="robodojo-simulator-audit">
+<div class="section-heading"><div><div class="eyebrow">EVALUATION / SIMULATOR INTEGRITY</div><h2>RoboDojo 仿真可信度审计：先证明仿真收到参数，再讨论 Sim-to-Real</h2></div><p>2026-11-18 · 参数送达 / 数值可能性 / 求解守恒 / 评分语义</p></div>
+<p><a href="https://github.com/huangkiki/Dexlab/discussions/388">完整讨论与最小验证门槛 ↗</a> · <a href="https://p-b-p-b.github.io/blog/2026/what-does-robodojo-really-simulate/">技术博客原文 ↗</a></p>
+<div class="callout"><strong>最值得借的是把 Sim-to-Real Gap 拆成可逐层证伪的前置检查，而不是继续往下游调策略。</strong><br><code>对象/真机规格 → 任务参数与资产 → 引擎运行时读回 → 数值与求解 → 接触/物体响应 → 任务评分</code></div>
+<p>技术博客检查了 RoboDojo 的 Isaac Sim 仿真端。一个木琴任务要求琴槌实际击打八个琴键，但当前评分主要检查琴槌的 <code>beat</code> 点是否位于琴键上方、<code>z</code> 在 <code>0.01–0.036 m</code> 内，没有要求接触事件或冲量。<a href="https://github.com/RoboDojo-Benchmark/RoboDojo/blob/fbfbbcb3801397fa00dcffaef3ca64d97c3fe76f/task/RoboDojo/tasks/play_Xylophone.py#L19">源码 L19</a> 因此，让琴槌依次从所有琴键上方掠过、实际接触为零，也能累计击打阶段。<a href="https://p-b-p-b.github.io/blog/2026/what-does-robodojo-really-simulate/#scoring">作者运行负例</a> 这条时间线首先暴露的是评分语义缺口，早于“策略是否会工具操作”。</p>
+<div class="table-wrap"><table><thead><tr><th>关卡</th><th>要问的问题</th><th>最低证据</th></tr></thead><tbody>
+<tr><td><strong>参数送达</strong></td><td>配置里的摩擦、质量、惯量、限位和控制参数是否进入引擎？</td><td>配置值、资产导入值、运行时读回、生效时刻和改变该值后的可观测响应。</td></tr>
+<tr><td><strong>数值可能性</strong></td><td>这些值是否能对应现实物体或本体？</td><td>尺寸、密度、质量、惯量、关节范围、驱动力和控制器限幅。</td></tr>
+<tr><td><strong>求解与守恒</strong></td><td>改变不应改变结论的数值条件后，响应是否保持？</td><td><code>dt</code>/<code>dt/2</code>、重复运行、批量对照，以及穿透、冲量、速度和能量账。</td></tr>
+<tr><td><strong>评分语义</strong></td><td>分数检查的是任务，还是接近目标等代理量？</td><td>真实完成的 positive control；idle、无接触、隐藏支撑、错误 carry/reset 等 negative controls。</td></tr>
+</tbody></table></div>
+<h3>从一个非物理反弹追到第一失效层</h3>
+<p>钢瓶从 <code>0.92 m</code> 释放，以约 <code>3.0 m/s</code> 落入箱内；轻瓶被压在箱底，首次接触时钢瓶已经进入轻瓶内部。在单个 <code>4 ms</code> 步内，它反转为向上约 <code>3.5 m/s</code>，升到 <code>1.06 m</code>，比释放点高 <code>0.14 m</code>，随后落到箱外。</p>
+<p><strong>初始条件/动作 → 状态演化 → 失效 → 任务后果：</strong>钢瓶落到受压轻瓶上 → 深穿透后一步反向且速度更大 → 非物理反弹 → 瓶子未留在箱内。现有证据支持的第一失效层是<strong>接触/求解计算产生了非物理响应</strong>；质量、惯量和未送达的摩擦是可能的放大器，但修正设置后反弹仍可复现，因此不能把默认摩擦单独写成主因。下一步要读回每步接触距离、法向冲量、速度修正、求解迭代与步长对照；在这些量缺失前，内部机制仍应标记为待定。</p>
+<p>另外，出厂配置中的摩擦值没有进入引擎，运行时读回是默认 <code>0.5</code>；若干物体密度比钢或锇还高；更细步长反而让受稳定化影响的瓶体滑得更远。这些证据分别位于参数送达、数值可能性和求解稳定性，不应合并成一个“引擎不真”的结论。</p>
+<h3>DexLab 的优先顺序</h3>
+<p>不要先扩大榜单、换引擎或重排模型。先在一条已有合格记录上补齐四张短表：参数请求/读回、数值 plausibility、<code>dt</code> 与能量对照、evaluator 正负控制。可用“面包滑落”或“入槽接触逃逸”，只有现有日志缺少的量才补采。</p>
+<p>参数未送达就先修数据与场景生命周期；数值明显不可能就先查资产与本体；相同输入在不同步长/批量下给出相反响应就先查接触与求解；评分接受伪完成就先修 evaluator；以上都正常而固定输入下仍有可重复非物理响应，再做接触标定或求解器对照；只有仿真链路和真机测量都可信，剩余差异才属于材料、感知或 Sim-to-Real 迁移。</p>
+<p><strong>证据边界：</strong>作者深读 3 个任务，其他 51 个只做轻量检查；数值参照来自规格表和现实物体，不是实际真机测量；修复对照使用 20 个 layout 和手写解。结果支持评测链存在可复现缺口，不支持 54 个任务全部无效，也尚未证明某个特定引擎参数是全部异常的单一根因。本轮静态核对了 RoboDojo <code>fbfbbcb3801397fa00dcffaef3ca64d97c3fe76f</code> 的部分源码，没有独立重跑 Isaac Sim、作者修复或任务策略。</p>
+<div class="export"><a href="https://github.com/huangkiki/Dexlab/discussions/388">完整讨论与判因门槛 ↗</a><a href="https://p-b-p-b.github.io/blog/2026/what-does-robodojo-really-simulate/">技术博客原文 ↗</a><a href="../../dexterous-hand-simulation.html#robodojo-simulator-audit">中文导读</a><a href="#top">回到开头</a></div>
+</section>
+
+<section class="section" id="precision-insertion-rlt-cap">
+<div class="section-heading"><div><div class="eyebrow">SYSTEM / PRECISION INSERTION</div><h2>RLT 与 CAP：先分开目标锚定、关键阶段和真实交互成本</h2></div><p>2026-11-12 蒸馏 · 精细接触 / 在线强化 / 评测预算</p></div>
+<div class="callout"><strong>RLT 与 CAP 不是“哪个更精细”的替代关系。</strong>RLT 用轻量在线强化改进已有 VLA 的最后接触阶段；CAP 用三维接触点明确“在哪里交互”。DexLab 应先定位失败层，再选择机制。</div>
+<p>以 Ethernet 插接为例，找错接口或接触目标不明确更接近 CAP 的目标条件化问题；已经对准却反复试探、退回或接触后犹豫，更接近 RLT 的关键阶段改进问题；碰撞体卡住、力控失配或评分把“到达”误当“插入”，则必须先查几何、柔顺、观测与判据。机械间隙、位姿误差、控制分辨率和成功窗口不能统称为“1 mm 精度”。RLT 没有为 Ethernet 单独给出 1 mm 公差，CAP 也没有公开精密插接实验。</p>
+<div class="table-wrap"><table><thead><tr><th>工作</th><th>实际机制与数据</th><th>证据边界</th></tr></thead><tbody>
+<tr><td><a href="https://arxiv.org/abs/2604.23073">RL Token / RLT</a></td><td>每项任务先用 1–10 小时遥操作示范适配 VLA；冻结 VLA 后，小型 actor–critic 使用 RL token、状态与参考 action chunk 改进 5–20 秒 critical phase。论文的 400–1000 是在线 episode，作者另报约 15 分钟至 5 小时实际机器人运动数据。</td><td>Ethernet 基础策略已接近高成功率，主要收益是吞吐和减少试探。reset、人工奖励、干预、阶段切换、墙钟、失败与磨损仍须计成本。</td></tr>
+<tr><td><a href="https://arxiv.org/abs/2602.09017">Contact-Anchored Policies / CAP</a></td><td>三维 contact anchor 经深度反投影、正向运动学持续跟踪；20,365 条示范、约 23.1 小时，覆盖 Pick / Open / Close。EgoGym 用于 checkpoint 筛选与失败分析。</td><td>没有 Ethernet、peg-in-hole 或 1 mm 插接结果；Pick 上的 sim/real checkpoint 相关性不能外推到精密装配，也不能证明 CAP 是 RLT 的低数据替代。</td></tr>
+</tbody></table></div>
+<h3>DexLab 应保留的四层验收</h3>
+<p><strong>目标锚定：</strong>坐标系、深度、标定误差与目标更新；<strong>关键接触阶段：</strong>进入/退出、局部动作、接触和力；<strong>交互预算：</strong>示范、episode、机器人运动时间、墙钟、reset、干预、失败和磨损；<strong>完整任务：</strong>从抓取、搬运、对准到插入/锁止定位首次失败。critical-phase reset 与 home-position full-task 分开评测，成功率、完成时间、重试和接触力也分别报告。</p>
+<p>只有基础策略稳定到达目标附近、失败集中在最后接触阶段时，RLT 式局部在线强化才是合理候选；只有主要问题是“在哪里交互”时，CAP 式锚定才应优先。组合二者仍是未验证提案。本节是论文与公开入口的静态核查，没有运行策略、checkpoint、仿真或真机实验，也没有新增 DexLab 插接实现。</p>
+<div class="export"><a href="https://github.com/huangkiki/Dexlab/discussions/309">完整讨论与证据边界 ↗</a><a href="https://www.pi.website/research/rlt">RLT 官方项目页</a><a href="https://github.com/omarrayyann/EgoGym">EgoGym 公开入口</a><a href="../../dexterous-hand-simulation.html#精细插接不要把-rlt-与-cap-当作替代方案">中文导读</a><a href="#top">回到开头</a></div>
+</section>
+
+<section class="section" id="robocoliseum">
+<div class="section-heading"><div><div class="eyebrow">SYSTEM / ROBOCOLISEUM</div><h2>RoboColiseum：回放动作、检验响应，再比较完整任务</h2></div><p>2026-11-13 · Real2Sim / 状态归属 / 预算与评分</p></div>
+<p><strong>最值得借鉴的是把仿真可信度与模型评测接起来。</strong> 先固定真实发出的动作，让仿真自己算出机器人和物体的响应；再用独立条件检验拟合是否有效，最后在明确预算内比较完整任务。平台的场景规模与榜单不应替代这条证据链。<a href="https://github.com/huangkiki/Dexlab/discussions/329">完整讨论与取舍</a></p>
+<p>以“抓起杯子、转向、放下”为教学例子：记录关节与夹爪目标，同时保留实际到达、接触建立、持物和释放。如果逐帧写入杯子位姿，只能复现画面；让它通过接触动力学自行运动，才能检查同一输入是否产生相近响应。该例不是作者新增实验。RoboColiseum <a href="https://robocoliseum.ai/techreport/robocoliseum#en-sub-1-1">平台报告 §1</a>描述约 100 Hz 指令回放与 1 ms 物理子步，并把源后端拟合、冻结参数迁移和目标后端适配分开。</p>
+<h3>三个值得迁移的区分</h3>
+<p><strong>控制、接触与观测残差：</strong>强位置反馈能掩盖动力学误差；像素偏差也可能来自相机。DexLab 应保留请求与实测响应、接触事件、观测有效掩码；有效拟合参数与实测材料参数分开。</p>
+<p><strong>物理状态与渲染：</strong>改外观可以不改接触，但接口相同不保证动力学等价。DexLab 应保留状态所有者、坐标系、时钟、控制与求解配置；跨引擎结论必须保留参数转换与重新拟合条件。</p>
+<p><strong>进度、完整成功与成本：</strong>子步骤得分、整段任务完成和资源消耗回答不同问题。DexLab 应保留原生评分、完整成功率、推理调用、发出/实际完成的步数、仿真时间与墙钟，保留失败和超时分母。</p>
+<p>平台 <a href="https://robocoliseum.ai/techreport/robocoliseum#en-sub-1-4">§1.4</a>报告 16 项任务、22 组机器人—任务配对的 Pearson <code>r=0.9686</code>；<a href="https://sim-challenge-frontend.ks3-cn-beijing.ksyuncs.com/reports/robocoliseum/figure-fa13c3bb2eab.png">配对图</a>的拟合为 <code>sim=0.913×real+0.054</code>。这支持已测配置下的分数相关性，不能推出每项误差小于 10%，也不证明固定任务内的模型排名或新任务预测可靠。后两者需要独立留出条件、逐项误差和不确定性；校准一个砝码不能保证整台秤全量程准确，类比只用于说明拟合与验证的分离。</p>
+<h3>多引擎接口之后，还要追反作用与时序</h3>
+<p>报告 <a href="https://robocoliseum.ai/techreport/robocoliseum#en-sub-2-3">§2.3</a>说明 CPU MuJoCo 推进机器人，连杆状态驱动 libuipc 物体/柔性接触，IPC 接触力不回传 CPU。核查的 Genie Sim <code>083793f23876</code> <a href="https://github.com/AgibotTech/genie_sim/blob/083793f238762d336ce8570d22118a60a6830875/source/geniesim_ros/src/ros_ws/src/genie_sim_engine_libuipc/genie_sim_engine_libuipc/driver.py#L309">driver</a>已支持可选同步屏障与刚体代理：上一完成时刻的物体状态送入 CPU，本地代理接触可影响机器人，再把机器人状态交给 IPC。这不等于 IPC 原生反力回传或同一步联合求解；默认异步 <code>latest</code> 与显式 <code>barrier</code> 也不能混为同一时间协议。</p>
+<p>因此，拉布料的形状演示可以有价值，但要研究布料拉力如何拖慢手、改变腕力矩或触发失握，必须另查反作用如何进入机器人动力学。统一接口、更多子步和漂亮画面都不能替代这个证据。</p>
+<h3>评测协议随难度变化，历史结果要保留</h3>
+<p>Season II <a href="https://robocoliseum.ai/techreport/robocoliseum#en-sub-3-3">§3.3</a>描述 Agent 与 VLA/WAM 分榜、固定官方集与动态检查集、执行/推理预算及完整完成奖励；动态集不进入总分。它提供了比单一进度榜更完整的方向，但服务器具体阈值、原始结果与评分版本仍是复算所需条件。不要把 Season I 与 Season II 混成同一排名。</p>
+<p><a href="https://arxiv.org/html/2610.27865v1#S3.SS1">Agent2Act v1 §III-A</a>的主实验按任务等权聚合子步骤分，每个 case 运行一次；这不是完整成功率或重复运行稳定性。其<a href="https://github.com/AgibotTech/genie_sim/blob/083793f238762d336ce8570d22118a60a6830875/source/agent2act/docs/architecture.md#a-pure-motion-request">执行层</a>检查并转换模型动作，以后续观测形成反馈，环境独立判分。工具接受、发出动作和物理完成应分别记录。</p>
+<p><strong>DexLab 的优先顺序：先沿用评分语义审计，把一条已有合格记录的输入—响应—接触—评分链整理清楚，再设计独立条件和双重预算。</strong> 缺少实机数据时，内部一致性可以研究，但不称为 Real2Sim 标定。暂缓整个平台迁移；只有第一失效层明确需要新材料或接触能力时，再按既有 UniSim 分工论证接入。本轮为 2026-11-13 的报告、图表与固定源码核查，没有运行外部模型/仿真或改变 DexLab 物理实现；原论文与仓库筛选统计不变。</p>
+<div class="export"><a href="https://github.com/huangkiki/Dexlab/discussions/329">完整讨论与判因门槛 ↗</a><a href="../../dexterous-hand-simulation.html#robocoliseum">导读 / Reading companion</a><a href="#top">回到开头</a></div>
+</section>
+
+<section class="section" id="coap">
+<div class="section-heading"><div><div class="eyebrow">SYSTEM / COAP</div><h2>COAP：可审计状态、任务程序与首次失效层</h2></div><p>2026-11-16 · 显式状态 / 任务分层 / 代码改动门槛</p></div>
+<p><a href="https://github.com/huangkiki/Dexlab/discussions/335">完整讨论与验证门槛 ↗</a></p>
+<div class="callout"><strong>最值得借的不是“纯代码超过 VLA”，而是让状态、任务逻辑与诊断改动都可审计。</strong>DexLab 应先把这套表示接到一条已有失败记录，不整体切换代码策略、后端或评分路线。</div>
+<p>沿用已有的烤面包失败：闭爪命令持续为 <code>0</code>，法向冲量却衰减，面包从浅夹持处滑落。<a href="https://arxiv.org/abs/2610.12369">Code-Only-as-Policy（COAP）</a>式记录会把请求、实际到达、指—物相对位姿、接触建立/丢失、持物检查、搬运速度、物体响应和任务阶段串成一条状态链。这样“加深抓取”“拒绝窄夹持”“低速试提”“接触参数失配”才成为可区分的解释，而不是统称为策略失败。该例是解释，不是新增作者实验。</p>
+<h3>三个可迁移机制</h3>
+<p><strong>显式状态：</strong>机器人、环境和任务状态分开保存，测量带来源、误差与时间，决策前提不再藏在模型权重或上下文里。<strong>任务与共享原语分层：</strong>任务程序规定顺序、参数、恢复和终止，共享层提供感知、运动与抓/搬/推/放；DexLab 应保持任务、控制器、接触读回和评分各自的状态所有权。<strong>受控改动：</strong>完整 diff 先过数值与运动学检查，再以超过重跑噪声的验证收益决定合并；共享代码优先用默认关闭参数扩展，旧调用路径不变。</p>
+<p>作者在 RoboDojo 的 42 个仿真双臂任务上报告 <strong>70.24% SR</strong>，最强 WAM 为 29.64%、最强 VLA 为 27.96%；新任务运行的代码约 83% 来自共享库。失败分析把 62% 归到状态测量、37% 归到代码逻辑，分类口径是“最小的可阻止改动”。这些是一个公开 benchmark 配置下的作者报告，不是跨本体、跨引擎或真机常量。</p>
+<h3>证据边界与 DexLab 的最小验证</h3>
+<p>全部结果仍在仿真中；相机参数、机器人 mesh、物体尺寸和桌面高度来自 benchmark 常量，真机需重新测量。每项任务仍有专门代码和离线开发成本；失败标签也不是感知、控制器、求解与评分的独立物理根因占比。在已检查版本与公开 GitHub 搜索范围内未见作者代码库；与当前 RoboDojo/Astra 的输入、预算和评分版本不同，不能仅凭总分形成同条件排名。</p>
+<p><strong>第一步：</strong>选一条已有“面包滑落”或“入槽接触逃逸”合格记录，仅补 <code>任务阶段 → 请求动作 → 实际到达 → 接触/夹持状态 → 物体六维响应 → 判分</code>；每个量带 <code>value / source / time / uncertainty</code>，并区分 commanded、measured、estimated、scored。然后在同一初态只改抓取深度或搬运速度。验收是首次失效层更明确、状态链可复算、失败分母完整且旧路径无回归，不是成功率数字变大。</p>
+<p>若状态链不能改善归因或复现，就不建共享代码库；若主要误差仍来自评分或物理响应，继续评分审计或接触标定。暂不采用全自动 RSI、通用 task library，也不把代码成功率替代物理/真机验收。本节核查于 2026-11-16（论文 <code>2610.12369v1</code>），没有代码复现、模型运行、物理重跑或真机实验。</p>
+<div class="export"><a href="https://github.com/huangkiki/Dexlab/discussions/335">完整讨论与版本边界 ↗</a><a href="https://arxiv.org/abs/2610.12369">论文 v1</a><a href="../../dexterous-hand-simulation.html#coap">导读 / Reading companion</a><a href="#top">回到开头</a></div>
+</section>
+<section class="section" id="capx-aspire">
+<div class="section-heading"><div><div class="eyebrow">SYSTEM / CODE-AS-POLICY AGENTS</div><h2>CaP-X 与 ASPIRE：先验证反馈，再晋升技能</h2></div><p>2026-11-16 · 受控反馈 / 失败归因 / 技能准入</p></div>
+<p><a href="https://github.com/huangkiki/Dexlab/discussions/341">CaP-X 完整讨论 ↗</a> · <a href="https://github.com/huangkiki/Dexlab/discussions/342">ASPIRE 完整讨论 ↗</a></p>
+<div class="callout"><strong>CaP-X 是实验设计模板，ASPIRE 是技能记忆的准入协议。</strong>DexLab 先借“抽象层级与反馈通道受控”和“隔离复现后才晋升”，不先迁移整套 Agent。</div>
+<p>仍以“闭爪后法向冲量衰减、面包滑落”为例。高层反馈只留下“抓取函数已调用、最后失败”；结构化视觉差分可以说“搬运中物体先移动、后离开夹爪”；逐原语 trace 才能把闭爪命令、实际指宽、相对位姿、冲量和首次滑移放到同一时间轴。若提出“增加抓取深度并低速试提”，这仍是候选修复；只有验证者在不看原修复代码时，凭失败签名、触发条件和修复说明在留出场景复现，才能晋升为共享技能。</p>
+<h3>两个可迁移机制</h3>
+<p><strong>CaP-X 的受控反馈：</strong><a href="https://arxiv.org/abs/2603.22435">论文</a>把 API 从人工高层宏切到低层原语、单轮切到多轮，并比较终态文本、RGB 和结构化视觉差分。作者报告高层抽象提高分数、移除后下降，文本化视觉差分通常比直接交错原图更适合程序修复。策略比较因此必须登记抽象层、交互轮数、反馈表达、模型与采样预算。其固定源码仍主要从成功 trial 抽取函数，评分器若接受错误成功，技能库也会固化错误。</p>
+<p><strong>ASPIRE 的晋升门槛：</strong><a href="https://arxiv.org/abs/2607.00272">论文</a>把逐原语 trace、修复、独立验证和留出评测接起来。当前公开实现要求 fresh verifier 看不到提出者最终程序，以 5 个开发 seed、最多 2 次尝试、至少 4/5 成功作为单次晋升门槛；文档明确这证明文字能传递修复，不证明跨任务泛化。作者报告的消融中，细粒度执行引擎的主要收益大于后加的进化搜索。</p>
+<h3>DexLab 的优先顺序</h3>
+<p>先为一个已有失败案例建立反馈契约，并比较“终态/视觉进度”与“逐原语/接触状态”两种观察包的归因能力；再把根因整理成 <code>失败签名 → 触发前提 → 修复动作 → 适用边界 → 支持证据 → 反例/未测范围</code> 的 skill card；最后才评估技能库晋升、进化搜索或反向重跑。被测程序不能读取 reward、success 或 privileged state；开发与留出 seed 分开，<code>verified_once</code>、<code>transferred</code> 和 <code>refuted</code> 不得混写。</p>
+<p>最小验收不是平均成功率上升，而是首次失效层更明确、proposal 在隔离条件下可复现、反例能阻止错误触发、失败分母不变且留出结果未回流调参。若反馈没有改善归因，先改测量选择性；若主要误差来自评分或物理，仍回到 scorer audit 或接触标定。暂不默认引入进化搜索、通用技能平台或代码成功率替代物理/真机验收。</p>
+<p>核查于 2026-11-16：CaP-X <code>2603.22435v2</code> / 源码 <code>53e9966d</code>，ASPIRE <code>2607.00272v2</code> / 源码 <code>fa00f0ef</code>。没有运行外部 Agent、仿真、物理重跑或真机实验，全部性能数字均为作者报告。</p>
+<div class="export"><a href="https://github.com/huangkiki/Dexlab/discussions/341">CaP-X 讨论与证据边界 ↗</a><a href="https://github.com/huangkiki/Dexlab/discussions/342">ASPIRE 讨论与验证门槛 ↗</a><a href="../../dexterous-hand-simulation.html#capx-aspire">导读 / Reading companion</a><a href="#top">回到开头</a></div>
+</section>
+<section class="section" id="closing-loop-transmission">
+<div class="section-heading"><div><div class="eyebrow">BODY / CLOSED-CHAIN TRANSMISSION</div><h2>硬件限位、闭环传动与 reset：保真度不是一个开关</h2></div><p>2026-11-17 · 曲柄—推杆闭链 / 控制映射 / 数值稳定性</p></div>
+<p><a href="https://github.com/huangkiki/Dexlab/discussions/372">完整讨论与判因门槛 ↗</a> · <a href="https://kzakka.com/closing-the-loop/">Closing the Loop 原文 ↗</a></p>
+<div class="callout"><strong>最值得借的是按可观测后果逐层加模型：</strong>硬件限位 → 传动耦合 → 控制映射 → reset → 积分器/约束求解。不是给所有资产补上闭环，而是在某一层会改变控制器选择或任务结论时才支付对应成本。</div>
+<p>原文以 Unitree G1 脚踝为例。常见串行模型把 pitch 和 roll 当作两个独立关节，真实机构却由两个电机、曲柄和推杆形成闭链。一个具体画面是：仿真把脚踝写入机械止挡不允许的组合角；串行范围检查放行，实测的切角限位才应拒绝。若恢复闭链后 reset 只写脚踝角而不移动电机，杆长不一致又会让求解器产生校正力，把脚拉离书写姿态。即使 reset 一致，脚踝位置执行器、<code>implicitfast</code> 和 4 ms 步长放在一起，闭链误差仍可能增长。</p>
+<div class="table-wrap"><table><thead><tr><th>本体模型</th><th>多表示了什么</th><th>何时值得用</th></tr></thead><tbody>
+<tr><td>串行关节 + 实测切角限位</td><td>近似可达域；没有电机/杆件闭链状态</td><td>重定向、初始训练；先固定简单基线</td></tr>
+<tr><td>spatial tendon + equality</td><td>理想杆长、位姿相关传动、电机状态</td><td>力矩、惯量或控制增益会改变结论</td></tr>
+<tr><td>显式 rod body + connect</td><td>杆的质量、惯量、碰撞与端部自由度</td><td>这些因素进入被研究的任务或失败</td></tr>
+</tbody></table></div>
+<h3>三个可分开的首次失效层</h3>
+<p><strong>硬件限位：</strong>初始条件只用两个关节范围；状态演化允许“各自合法、组合不可达”的姿态；失效在串行检查通过而机械止挡应拒绝处；后果是重定向目标或策略动作在真机不可执行。作者报告其 LAFAN1 重定向中，机械限位之外的着地脚样本有 1.5% 超过 1°。</p>
+<p><strong>reset 一致性：</strong>初始条件是从动作帧写入 pitch/roll，却保持电机角不变；杆长出现不一致，软等式约束用校正力拉回机构；失效是脚被拉离目标、约束力产生瞬态；后果是策略从错误状态起步。应把电机角与速度同脚踝目标一起求解，而不是把“写了目标 qpos”当作 reset 完成。</p>
+<p><strong>积分器与约束求解：</strong>脚踝位置执行器加上 <code>implicitfast</code> 时，执行器阻尼进入积分的有效惯量，而约束力仍按另一有效系统计算。输出关节惯量小、强阻尼和闭链另一侧电机又放大差异，作者报告误差可在一秒内把连杆打开；<code>discrete</code> 在其测试组合中保持一致有效惯量并稳定。执行器改挂电机时，所测积分器稳定。这是特定 MuJoCo 版本、模型与执行器位置的运行结论，不是引擎总分。</p>
+<p><strong>不要把这个结果压成“2 ms 是安全线”。</strong> 作者在 MuJoCo 4.0.1 上报告，闭链误差在约 2 ms 及以上开始增长；<code>discrete</code> 让约束求解与状态更新共享有效惯量，稳定了该模型，并非给所有模型普遍保证。其 <code>qacc</code> 是这一步的速度差分 <code>(v⁺ - v) / h</code>，不是连续时间加速度。限位行切换、<code>forcerange</code> / <code>actuatorfrcrange</code> 饱和、armature／阻尼和接触正则化仍要分别观测。先读回精确引擎版本：MuJoCo 4.0.1 修复了 4.0.0 的稀疏 Cholesky 缺陷；该缺陷会在稀疏约束 Jacobian 上让 Newton 收敛变慢、产生错误加速度甚至发散。</p>
+<p>DexLab 的其他步长实验提供边界，而不是 G1 复现：LIBERO 的 2→1 ms 对照把留出物理诊断从 5/10 降到 3/10，原生步进成本约翻倍；冻结抓梗基准的 h、h/2、h/4 为 2/3 通过，也不能宣称单调收敛。小步长可以减少部分离散误差，同时改变接触采样、active set 与成本。G1 实验应先固定执行器位置、力限幅和接触／限位参数，再比较步长，并记录杆长残差、实际力、<code>qacc/qvel</code>、墙钟及独立的守恒账。</p>
+<p>传动还改变控制语义。作者报告：同一串行训练口径给每个脚踝关节 28.5 N·m/rad；直接给两个电机各 14.25 N·m/rad，名义站姿的等效 pitch 刚度约为 62、roll 约为 19。一个 6 秒舞蹈片段、256 组配对 rollout 中，失败率从约 16% 升到约 20%。这支持控制映射会改变行为，但只覆盖一个策略、一个片段和特定失败阈值。</p>
+<h3>DexLab 的优先顺序</h3>
+<p>先给已有资产补一张 <code>joints / tendons / equality / actuator placement / integrator / reset / soft-limit</code> 审计表；只有当失败指向组合限位、驱动耦合或控制映射时，才做“加切角的串行基线对一致初始化的 tendon 闭环”的受控比较。reset 与积分器必须是独立变量；只看是否掉下或最终误差是否变小，不能证明闭环值得。当前评分语义与 <a href="https://github.com/huangkiki/Dexlab/discussions/302">Discussion #302</a> 仍是更早的判因层。这里的“闭环”是运动学闭链，不是 <a href="https://github.com/huangkiki/Dexlab/discussions/334">Discussion #334</a> 所说的完整训练闭环。</p>
+<p><strong>证据边界：</strong>核查于 2026-11-17。读取了原文、公式、表格、<a href="https://kzakka.com/closing-the-loop/assets/g1_ankle_models.zip">随文模型包</a>与<a href="https://github.com/google-deepmind/mujoco/releases/tag/4.0.1">MuJoCo 4.0.1 发布说明</a>；五个 MJCF 都写有 <code>discrete</code>，并分别提供 serial、tendon、rod-body 以及执行器在脚踝/电机上的变体。包 SHA-256 为 <code>32eb7206e4996b7d76956590544039377fe3ec67e9387a7a2df2f7334f3529d5</code>。当前环境 MuJoCo 为 3.12，低于模型要求的 3.16；本轮没有运行硬件限位测量、256 组策略 rollout 或积分器扫描，性能与成功率仍是作者报告。文中的 DexLab 步长反例来自其他接触任务，不是 G1 复现。</p>
+<div class="export"><a href="https://github.com/huangkiki/Dexlab/discussions/372">完整讨论与证据边界 ↗</a><a href="https://kzakka.com/closing-the-loop/">原文与在线 MuJoCo 图 ↗</a><a href="https://kzakka.com/closing-the-loop/assets/g1_ankle_models.zip">MJCF 模型包 ↗</a><a href="../../dexterous-hand-simulation.html#closing-loop-transmission">导读 / Reading companion</a><a href="#top">回到开头</a></div>
+</section>
+<section class="section" id="felis-policy-contract">
+<div class="section-heading"><div><div class="eyebrow">BODY / ARTICULATED SPINE</div><h2>Felis：六电机主动脊柱是机制，事件触发的策略合同才是可迁移部分</h2></div><p>2026-11-19 · 主动脊柱 / 观测时序 / reset / release</p></div>
+<p><a href="https://github.com/huangkiki/Dexlab/discussions/416">完整讨论与证据边界 ↗</a> · <a href="https://frank-zy-dou.github.io/blog/felis/">Felis 项目页 ↗</a></p>
+<div class="callout"><strong>TL;DR：</strong>Felis 用腰部两轴主动脊柱和每腿一个髋电机组成六电机四足；项目页报告仿真中倒置释放约 0.66 s 后翻身落地。对 DexLab，暂不迁移主动脊柱，先借它把“事件时间、观测、动作历史、reset 与 PD 控制”写成同一个可审计合同。</div>
+<p>具体看一次倒置释放：项目说明在 2.5–3.5 m 的释放高度上，策略每 20 ms 读取姿态、角速度、六个关节的位置与速度、时间和释放高度，再输出六个关节位置目标，由每轴 PD 环执行。动作历史与时间相位在 release 时清空。如果机器人仍被手握住就开始运行，或晚 100 ms 才触发，即使网络和物理完全相同，也已经不是同一回合。</p>
+<p>这不是被动柔性关节。两轴腰部主动改变身体形状；在随质心运动的坐标系里，内部弯曲与扭转的时序可以改变整体姿态，不需要接触、尾巴或反作用轮。项目页的阅读列表也列出了更早的猫翻身与主动脊柱机器人，因此可防守的贡献是紧凑的系统集成，不是首次发现空中翻身。</p>
+<p>公开证据已经支持实机存在、明确的仿真到策略接口与动态演示；它尚不支持硬件成功率结论。释放条件、重复次数、失败分母、控制延迟、力矩跟踪、能耗与 sim-to-real 误差都没有公开。已核查仓库包含推理代码、三个小型 actor 和一致性数据，但明确不含训练代码、仿真资产与 3D 模型；核查树中也未见许可证。parity 只核对导出模型与参考 rollout 的动作，不是物理任务验收。</p>
+<p><strong>对 DexLab 的判断是 watch。</strong> 在具体操作失败证明“近端躯干或手腕运动能替代远端手指自由度”，且改变机构能区分失败解释之前，不新增主动脊柱运动任务。已有策略一旦依赖 release、接触建立、松手或 reset，则应分别记录事件时间、观测时间、模型输出、实际下发目标和控制模式；reset 不只要覆盖初始位姿，还要清空动作历史与时间状态。</p>
+<p><strong>证据边界：</strong>核查于 2026-11-19，依据渲染后的项目页与仓库提交 <code>605e9f6d07d8e4ce166ddd1988578a345dec665d</code>。本轮环境未安装 PyTorch，因此没有运行 parity 或策略示例；没有新增 DexLab 任务、训练、物理扫描或真机实验。</p>
+<div class="export"><a href="https://github.com/huangkiki/Dexlab/discussions/416">完整讨论与证据边界 ↗</a><a href="https://frank-zy-dou.github.io/blog/felis/">Felis 项目页 ↗</a><a href="https://github.com/Frank-ZY-Dou/Computational-Design-Fabrication/tree/main/Felis">推理代码与策略 ↗</a><a href="../../dexterous-hand-simulation.html#felis-policy-contract">导读 / Reading companion</a><a href="#top">回到开头</a></div>
+</section>
+<section class="section" id="robot-world-models-2026">
+<div class="section-heading"><div><div class="eyebrow">2026.11.30 / ROBOT WORLD MODELS</div><h2>世界模型已经走到策略学习，证据要分层看</h2></div><p>完整双语总览和固定来源目录，覆盖动作接口、策略优化、结构化状态与评测。</p></div>
+<p>Cosmos 需要分开讨论 Predict2.5、Cosmos 3、Sim-Bimanual、Transfer 和 Policy；Uranus、GE-Sim 2.0、DreamDojo、GigaWorld-1、BWM 等按动作和观测接口比较。World4RL、WMPO、World-Gymnast、WoVR 等已经研究模型内策略学习，不能把该方向概括为只能生成视频或评测。VLAW 的真实数据适配、Motus2 的动作参数更新和 TensorOrbit 的代码程序修改则是不同的学习闭环。</p>
+<p>总览结合原图、关键关系式和条件化结果表解释机制；目录逐项保留固定版本、输入输出、作者证据、结论边界及公开代码状态。视频质量、策略排序、模型内奖励和独立真机成功分别记账，研究收录不等于 DexLab 已运行或接入。</p>
+<p><a href="../../robot-world-models.html">阅读中文研究总览 ↗</a> · <a href="../../robot-world-model-catalogue.html">查看证据目录 ↗</a> · <a href="https://huangkiki.github.io/Dexlab/en/latest/robot-world-models.html">English synthesis ↗</a></p>
+</section>
+<footer class="footer">初版：2026-09-10 · 补充：2026-09-14 · 评测专题：2026-11-11 · CoRL 2026 与精细插接专题：2026-11-12 · RoboColiseum 专题：2026-11-13 · 吞吐与成本专题：2026-11-15 · COAP 与 Code-as-Policy Agent 专题：2026-11-16 · 闭环传动专题：2026-11-17 · 仿真可信度审计与 RaiSim 判因专题：2026-11-18 · Felis 策略合同专题：2026-11-19 · 机器人世界模型专题：2026-11-30 · arXiv / 官方仓库 / 既有Obsidian笔记。HTML自包含，可离线阅读；论文与GitHub外链需要网络，Obsidian链接打开本地笔记。本次未运行训练、性能复测或真机实验。<span class="site-author"><span class="site-author-profile"><span class="site-author-monogram" aria-hidden="true">KK</span><span><span class="site-author-kicker">DEXLAB / 作者</span><a class="site-author-name" href="https://github.com/huangkiki" rel="me">Kiki Huang</a><span class="site-author-project"><strong>DexLab 是我的个人研究项目。</strong>它探索智能体技能与仿真如何通过实验相互促进。</span></span></span><span class="site-author-contact"><a href="mailto:huangyue0719@outlook.com"><small>Email</small><strong>huangyue0719@outlook.com</strong></a><a href="https://github.com/huangkiki"><small>GitHub</small><strong>@huangkiki ↗</strong></a></span></span></footer></main>
+<script>
+const cards=[...document.querySelectorAll('.paper')],q=document.querySelector('#paper-search'),d=document.querySelector('#decision'),l=document.querySelector('#layer');
+function filterPapers(){let n=0;for(const c of cards){const keep=c.textContent.toLowerCase().includes(q.value.trim().toLowerCase())&&(d.value==='all'||c.dataset.decision===d.value)&&(l.value==='all'||c.dataset.layer===l.value);c.hidden=!keep;if(keep)n++}document.querySelector('#paper-count').textContent=`显示 ${n} / ${cards.length} 篇 · 精读7篇计入核心29篇；“核心”筛选显示其余22篇`;document.querySelector('#no-papers').hidden=n>0}
+[q,d,l].forEach(e=>e.addEventListener(e===q?'input':'change',filterPapers));filterPapers();
+const rows=[...document.querySelectorAll('.repo-row')],rq=document.querySelector('#repo-search');function filterRepos(){let n=0;rows.forEach(r=>{r.hidden=!r.textContent.toLowerCase().includes(rq.value.trim().toLowerCase());if(!r.hidden)n++});document.querySelector('#repo-count').textContent=`显示 ${n} / ${rows.length} 个仓库 · 其中Dex-X仓库为学术网页模板`};rq.addEventListener('input',filterRepos);filterRepos();
+const sectionMenu=document.querySelector('details.section-nav'),narrowMenu=matchMedia('(max-width: 600px)');function syncSectionMenu(){if(!sectionMenu)return;if(narrowMenu.matches)sectionMenu.removeAttribute('open');else sectionMenu.setAttribute('open','')}narrowMenu.addEventListener('change',syncSectionMenu);syncSectionMenu();
+const navItems=[...document.querySelectorAll('.section-nav a[href^="#"]')].map(a=>({a,target:document.querySelector(a.getAttribute('href'))})).filter(item=>item.target);let navFrame=0;function updateSectionNav(){navFrame=0;const marker=scrollY+Math.min(innerHeight*.3,240);let current=navItems[0];for(const item of navItems){if(item.target.offsetTop<=marker)current=item}navItems.forEach(item=>item.a.removeAttribute('aria-current'));current?.a.setAttribute('aria-current','location')}function scheduleSectionNav(){if(!navFrame)navFrame=requestAnimationFrame(updateSectionNav)}addEventListener('scroll',scheduleSectionNav,{passive:true});updateSectionNav();
+</script></body></html>

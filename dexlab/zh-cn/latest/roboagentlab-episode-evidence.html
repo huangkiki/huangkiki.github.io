@@ -1,0 +1,321 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoboAgentLab：怎样让机器人 Agent 的动作和结果对得上？ · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'roboagentlab-episode-evidence';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="roboagentlab-episode-evidence">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/roboagentlab-episode-evidence.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-11-27">2026-11-27</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="roboagentlab-agent">
+<h1>RoboAgentLab：怎样让机器人 Agent 的动作和结果对得上？<a class="headerlink" href="#roboagentlab-agent" title="链接到此标题。">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>速览</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>项目</p></td>
+<td><p>RoboAgentLab，基于 pi 的机器人 Agent 研究平台</p></td>
+</tr>
+<tr class="row-odd"><td><p>输入 → 输出</p></td>
+<td><p>任务、机器人观测、动作接口和预算 → 工具或程序执行、环境读回、会话与回合结果</p></td>
+</tr>
+<tr class="row-even"><td><p>公开状态</p></td>
+<td><p>平台代码、文档、两套交互数据和历史运行报告可读。项目页将配套论文标为待发布。动作单元模式能接入已有 Show-Harness LoRA</p></td>
+</tr>
+<tr class="row-odd"><td><p>核查基线</p></td>
+<td><p>2026-11-27，平台源码 <code class="docutils literal notranslate"><span class="pre">edef599</span></code>，10 月 1 日历史实验另有运行版本</p></td>
+</tr>
+<tr class="row-even"><td><p>DexLab 判断</p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">pilot</span></code></strong>。先在已有回放里验证动作、原生状态与独立评分能否逐条对账</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://roboagentlab.github.io/">官方项目页</a> · <a class="reference external" href="https://github.com/RoboAgentLab/RoboAgentLab/blob/edef599e5656454efa39fa1807963d90b399db3d/packages/embodied/README.md">固定版本的平台说明</a></p>
+<section id="id1">
+<h2>给它什么，它替你做什么？<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>给 Agent 一句“把桌上的碗放到目标位置”。在 LIBERO 仿真里，它可以看相机图，选择靠近、夹紧和抬起，动作执行后再看结果。它也可以调用检测器获得掩码，或用 Python 把几个原语组织成带条件的程序。相机图、检测结果和仿真器真值是三种不同的输入条件。真值能帮助定位执行问题，比较视觉能力时必须单独标出这项权限。<a class="reference external" href="https://roboagentlab.github.io/docs/modes.html">官方接口文档</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>实验里能换什么</p></th>
+<th class="head"><p>典型选择</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>观测 O1–O3</strong></p></td>
+<td><p>原始传感器、外部感知工具、仅仿真可用的特权状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>执行 A1–A3</strong></p></td>
+<td><p>选固定执行器做一个动作单元或技能、逐次组织工具调用、编写受限 Python 程序</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>决策者</strong></p></td>
+<td><p>API 大模型、自托管模型、微调学生，以及无模型的计划回放</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这三项分开配置，具体组合仍取决于机器人和服务。比较 A2 工具与 A3 Python 时，要固定场景、种子、观测权限、评分和预算，还要记录原语可用集合和每次调用能推进多少低层步。否则“调用少”可能仅仅表示一条调用完成了更多动作。官网的 Act / Build / Evolve 分别描述让 Agent 做任务、搭建研发流程、用反馈保留改进这三种角色。下面可在源码检查的是执行接口、记录和评测。 <a class="reference external" href="https://roboagentlab.github.io/#platform">平台架构</a> · <a class="reference external" href="https://roboagentlab.github.io/docs/modes.html">模式与支持矩阵</a></p>
+</section>
+<section id="id2">
+<h2>一次动作从哪来，谁来判结果？<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>pi 保存任务和会话</strong>。机器人扩展注册观测、工具及回合开始与结束。Skill 交代单位、操作顺序和如何处理反馈。服务端按自己的约束执行动作。</p></li>
+<li><p><strong>机器人 manifest 声明可用原语</strong>。例如移动末端的动作记录参数、是否改变环境、所属层级及依赖。能共享的环境侧原语，让工具调用和 Python 白名单走同一服务端方法。程序入口在启动时核对 manifest 和当前可用集合的摘要。部分 TypeScript 侧的 VLA 策略循环只作为 Agent 工具提供。</p></li>
+<li><p><strong>Python 服务执行并回传观测</strong>。一条动作可跨多个控制步，Agent 可在拿到图像、状态或错误后决定下一步。以代码模式及其可用原语为例，结束前的关键链路可以写成 <code class="docutils literal notranslate"><span class="pre">观测</span> <span class="pre">→</span> <span class="pre">Agent</span> <span class="pre">请求</span> <span class="pre">→</span> <span class="pre">服务执行</span> <span class="pre">→</span> <span class="pre">原生读回</span></code>。请求里的目标位姿和后端读回的实际位姿应分别保留。</p></li>
+<li><p><strong>回合记录保留不同的判法</strong>。Agent 的 <code class="docutils literal notranslate"><span class="pre">finish</span></code> 结束回合，同时保留它自己的说法。LIBERO 用环境的 <code class="docutils literal notranslate"><span class="pre">terminated</span></code>，RoboDojo 保留原生判定和单独的部分分数，部分真机配置由操作者给结论。HumanCLAW 的通用 <code class="docutils literal notranslate"><span class="pre">success</span></code> 字段映射到导航指标。跨环境比较前要先确认指标的语义。</p></li>
+</ol>
+<p><a class="reference external" href="https://github.com/RoboAgentLab/RoboAgentLab/blob/edef599e5656454efa39fa1807963d90b399db3d/packages/embodied/docs/adding-a-primitive.md">原语与程序接口</a> · <a class="reference external" href="https://github.com/RoboAgentLab/RoboAgentLab/blob/edef599e5656454efa39fa1807963d90b399db3d/packages/embodied/src/robot.ts">回合记录源码</a> · <a class="reference external" href="https://roboagentlab.github.io/docs/evaluation.html">官方评测文档</a></p>
+</section>
+<section id="id3">
+<h2>公开证据能回答什么？<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>平台的评测工具把任务和随机种子组成网格，每格保存一份会话与结果。重跑时保留配置一致且有效的完结记录，包括任务失败，允许重试无效格。比较两个模型时，应保留尝试总数，并单独公开有效任务失败、规划器错误和环境错误。角色分类里出现一篇论文、向导认得一个名字、预设实现了其设置、同条件复现得到原成绩，是四种不同的证据。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>公开材料</p></th>
+<th class="head"><p>数量或结果</p></th>
+<th class="head"><p>可支持的判断</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Policy Interactions</p></td>
+<td><p><strong>904</strong> 个已筛选的 Agent 轮次，<strong>848</strong> 个有公开图像</p></td>
+<td><p>可查看工具调用与反馈。数据卡区分轮次和完整回合</p></td>
+</tr>
+<tr class="row-odd"><td><p>Robotics R&amp;D Interactions</p></td>
+<td><p><strong>2,396</strong> 个研发轮次，<strong>184</strong> 个有公开图像</p></td>
+<td><p>可查看开发交互。基线提交、补丁、测试或结果缺证时保留空值</p></td>
+</tr>
+<tr class="row-even"><td><p>2026-10-01 HumanCLAW 诊断</p></td>
+<td><p>同一个沙发场景的两次尝试，原生 <code class="docutils literal notranslate"><span class="pre">NavSR&#64;20cm</span></code> 和 <code class="docutils literal notranslate"><span class="pre">InteractSR</span></code> 均为 <strong>2/2</strong>，正确坐上目标座面两次均未获视觉验收</p></td>
+<td><p>一个场景里的测量边界反例，分母是两次尝试</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>两套数据的默认 <code class="docutils literal notranslate"><span class="pre">train</span></code> 提供可读取的分片。要把它当训练监督，还需核对完整上下文、去重、工具定义、结果标签和使用许可。Policy 数据里的 LeRobot v3 子目录另存连续执行记录，保留不同动作空间及坐标约定。工具会话中提到某个文件，只能支持路径关联，精确对到控制帧仍需记录方提供连接键。Show-Harness 的已有权重用于动作单元路径，固定源码中的工具和代码学生路径有接口及 SFT 转换。文档尚未给出这两条路径的已训练适配器或等条件蒸馏成绩。<a class="reference external" href="https://huggingface.co/datasets/RoboAgentLab/pi-embodied-policy-interactions/blob/09820c16208cf6f06f0d4236dfa2db3c15d42c7e/README.md">Policy 数据卡</a> · <a class="reference external" href="https://huggingface.co/datasets/RoboAgentLab/pi-embodied-rd-interactions/blob/8b0e75515367ae12e6af459e0a8e464d449848f5/README.md">研发数据卡</a> · <a class="reference external" href="https://huggingface.co/showlab/Show-Harness-VLMs">Show-Harness 权重</a></p>
+</section>
+<section id="id4">
+<h2>同一个沙发，两个分数都绿了<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>两次运行使用同一沙发场景、自托管 Qwen3.8-27B、900 秒预算和额外的自身运动反馈。报告使用了各自冻结的历史代码版本，HumanCLAW 源码相同。原生 <code class="docutils literal notranslate"><span class="pre">InteractSR</span></code> 检查交互任务、主动停止、曾执行坐下，以及末次坐下末帧的骨盆与目标网格接触。把它想成“碰到这张沙发”的检查。判断身体是否真的由座面承托，还要知道接触的是哪里、方向与支撑是否持续。公开结果未给出逐步接触点或支撑力时序。<a class="reference external" href="https://github.com/RoboAgentLab/RoboAgentLab/blob/edef599e5656454efa39fa1807963d90b399db3d/packages/embodied/docs/reports/2026-10-01/report.md#humanclaw%E6%8C%87%E6%A0%87%E6%94%B9%E5%96%84%E4%B8%8E%E8%A7%86%E8%A7%89%E9%AA%8C%E6%94%B6%E5%88%86%E5%BC%80">作者报告与两张原始回放图</a> · <a class="reference external" href="https://github.com/RoboAgentLab/RoboAgentLab/blob/edef599e5656454efa39fa1807963d90b399db3d/packages/embodied/docs/reports/2026-10-01/results.json">结果 JSON</a></p>
+<ul class="simple">
+<li><p><strong>第一次</strong>。任务要求坐到指定沙发。回合执行 29 个决策步、3 次 SIT，28 个运动步中有 19 步碰撞，主动停止时距目标 AABB 约 8.6 cm。原生交互判定为真，回放中人位于沙发背侧，无法确认座面承托。现有证据最早能定位到坐下阶段的座面验收条件缺失。碰撞可能放大对位误差，具体哪一步走偏仍需姿态、实际位移和接触点时序。</p></li>
+<li><p><strong>第二次</strong>。同场景重新执行，38 个决策步、3 次 SIT，37 个运动步中有 17 步碰撞。最终目标距离为 0，原生交互判定仍为真，作者回放却把人定位在沙发旁圆桌附近，未验收为坐上目标座面。现有证据确认目标家具接近或接触的指标宽于座面验收。还需逐步查骨盆与沙发座面、靠背及圆桌的接触对象和支撑方向，才能判明何时失去正确对位以及最终由谁承托。</p></li>
+</ul>
+<p><img alt="作者第一次回放末帧，人位于沙发背侧" src="https://raw.githubusercontent.com/RoboAgentLab/RoboAgentLab/edef599e5656454efa39fa1807963d90b399db3d/packages/embodied/docs/reports/2026-10-01/humanclaw-run1-final.png" /></p>
+<p><img alt="作者第二次回放末帧，人位于沙发旁圆桌附近" src="https://raw.githubusercontent.com/RoboAgentLab/RoboAgentLab/edef599e5656454efa39fa1807963d90b399db3d/packages/embodied/docs/reports/2026-10-01/humanclaw-run2-final.png" /></p>
+<p>两张图来自作者用保存的物理后状态重建的回放。画面能检查位置，无法单凭末帧读出载荷或推断碰撞先后。</p>
+</section>
+<section id="dexlab">
+<h2>DexLab 先借哪一块？<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<p>DexLab 的 <a class="reference internal" href="contact-response.html"><span class="std std-doc">Wuji 接触响应诊断</span></a> 已有动作、原生接触记录和独立评分，也能检查干预前的逐 tick 观测。值得借鉴的是让读者在一次回放里追到<strong>某条动作请求、它对应的执行窗口、窗口里的原生读回以及原 scorer 的判定</strong>。保留记录哈希、单位、坐标系、时间基准和来源。Agent 会话中缺失的调用编号显式留空。</p>
+<p>最小试验只读已有证据。从冻结的 Wuji v4 诊断集选一段合格持握、一段已有卸载，沿用记录哈希和独立 scorer。用原报告的索引和时间戳核验每条命令关联的执行区间，并保留首次原生载荷变化及其条件。另用一份离线副本遮去一个连接键，检查界面是否将它显示为未知。<strong>验收</strong>是两段的原评分及分母完全一致、所有可解释连接都能回追、缺失连接不会被前后图像补猜。若原记录已能做到同样的定位，直接复用。若关键连接缺证，记录缺口并停止扩展。</p>
+<p>本轮核查了固定版本源码、项目文档、数据卡和作者报告，未重跑平台或 DexLab 仿真。现阶段先验证回放可归因性，沿用 DexLab 的仿真后端和评分。<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/current-work.md">DexLab 当前工作</a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="physicsnemo-contact-surrogates.html"><small>上一篇</small>PhysicsNeMo：位置预测准了，接触事件也准吗？</a>
+        
+        
+        <a class="next" href="real2worlds2real-collision-geometry.html"><small>下一篇</small>Real2Worlds2Real：先验收碰撞几何，再扩大训练世界 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">RoboAgentLab：怎样让机器人 Agent 的动作和结果对得上？</a><ul>
+<li><a class="reference internal" href="#id1">给它什么，它替你做什么？</a></li>
+<li><a class="reference internal" href="#id2">一次动作从哪来，谁来判结果？</a></li>
+<li><a class="reference internal" href="#id3">公开证据能回答什么？</a></li>
+<li><a class="reference internal" href="#id4">同一个沙发，两个分数都绿了</a></li>
+<li><a class="reference internal" href="#dexlab">DexLab 先借哪一块？</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

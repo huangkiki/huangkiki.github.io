@@ -1,0 +1,42 @@
+# Task success
+
+<p class="concept-page-summary">Task success means all defined final-state and process conditions are met.</p>
+<p class="concept-page-meta">Validation and evidence · Core · Also: task completion</p>
+
+Task completion, physical validity and record validity are separate dimensions.
+
+## A concrete distinction
+
+An object reaching its target does not prove persistent friction support or non-penetration.
+
+## Common confusion
+
+- Exit code 0 and video generation are not physical success.
+
+## Relations
+
+- **Related** · [Support](support.md)
+- **Related** · [Positive and negative controls](positive-negative-control.md)
+- **Related** · [SAPO under scrutiny: how much of the clipped gradient should survive?](../sapo-soft-adaptive-policy.md)
+- **Related** · [Robot world models: from action prediction to trustworthy training environments](../robot-world-models.md)
+- **Related** · [What do we mean when we discuss the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+- **Related** · <a href="../_static/research/dexterous-simulation.html">What do we mean when we discuss dexterous simulation?</a>
+- **Related** · [LIBERO: from a native task to a verifiable change](../libero-workflow.md)
+- **Related** · [Code as Policy: from model-written programs to verified robot skills](../code-as-policy.md)
+- **Related** · [Physical captions in DexLab: measure reference coverage before claiming video truth](../physcapbench.md)
+- **Related** · [Visual goal masks in DexLab: prove the progress signal before training GCRL](../mask-conditioned-gcrl.md)
+- **Related** · [Can a DONIC tracking score tell whether a handoff succeeded?](../donic-bimanual-tracking.md)
+- **Related** · [How does DMA use one controller to turn unfamiliar tools in hand?](../dexmimicanything-in-hand.md)
+- **Related** · [Can an EmbodiVerse agent finish the job in a new body?](../embodiverse-evaluation.md)
+- **Related** · [DexRetargetBench: when the robot hand tracks, does the object follow?](../dexretargetbench.md)
+- **Related** · [RoboAgentLab: can you trace an agent's command to the robot's outcome?](../roboagentlab-episode-evidence.md)
+- **Related** · [Cloth: one scene, different engines](../cloth-comparison.md)
+- **Related** · [How can we tell if a simulated cut fully separates tofu or banana?](../cut-push.md)
+- **Related** · [Held-out set](held-out.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+
+[← Back to concept atlas](index.md)

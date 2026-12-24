@@ -1,0 +1,28 @@
+# Damping
+
+<p class="concept-page-summary">Damping produces a generalized force opposing velocity and normally dissipates energy.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: viscous damping / kd</p>
+
+Damping can improve stability, while excessive damping makes contact, tracking and control responses sluggish.
+
+## A concrete distinction
+
+Once an actuator saturates, the clamped force may stop contributing its previous implicit damping.
+
+## Common confusion
+
+- Numerical damping is not real material damping and may not enter the energy ledger in the same term.
+
+## Relations
+
+- **Related** · [Artificial damping](artificial-damping.md)
+- **Related** · [Stiffness](stiffness.md)
+- **Related** · [Soft constraint](soft-constraint.md)
+- **Related** · [Restitution](restitution.md)
+
+## Sources and further reading
+
+- [MuJoCo actuator force limits](https://mujoco.readthedocs.io/en/stable/modeling.html#force-limits)
+- [DexLab contact response](../contact-response.md)
+
+[← Back to concept atlas](index.md)

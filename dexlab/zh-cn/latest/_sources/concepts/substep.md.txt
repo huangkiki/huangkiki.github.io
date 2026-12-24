@@ -1,0 +1,26 @@
+# 子步
+
+<p class="concept-page-summary">一个外层控制或交换周期内可以连续执行多个物理子步。</p>
+<p class="concept-page-meta">运动与时间 · 进阶 · 别名：物理子步</p>
+
+内部多做子步不等于跨求解器交换次数增加；时序必须分别记录。
+
+## 看一个具体差别
+
+50 Hz 控制周期内执行十次 2 ms 物理步，控制仍是 50 Hz。
+
+## 容易混淆
+
+- substeps 不是控制频率，也不是墙钟帧率。
+
+## 概念关系
+
+- **依赖** · [步长](timestep.md)
+- **相关** · [控制周期](control-period.md)
+- **相关** · [步长](timestep.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,326 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAT：没有穿透，为什么布料还会被卡住？ · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'dat-geometric-safety';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="dat-geometric-safety">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/dat-geometric-safety.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-12-07">2026-12-07</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="dat">
+<h1>DAT：没有穿透，为什么布料还会被卡住？<a class="headerlink" href="#dat" title="链接到此标题。">#</a></h1>
+<p>一块布被拧六圈后松手，本来应该迅速展开。Isotropic-DAT 却停在原地，Planar-DAT 能继续展开。两者都没有让布穿进自己或身体，区别是前者把“离开接触面”和“沿表面滑动”的位移也截短了。Anka H. Chen、Jerry Hsu、Youssef Ayman 和 Miles Macklin 的 Divide and Truncate（DAT）把接触安全拆成一个可独立检查的几何层：先确认当前状态无穿透，再把候选位移截在划分边界前。<strong>它保证的是几何上不穿透、不翻转，不保证接触力、能量、材料或任务行为正确。</strong> <a class="reference external" href="https://arxiv.org/abs/2604.15513v1">论文 v1</a> · <a class="reference external" href="https://doi.org/10.1145/3799902.3811143">SIGGRAPH 2026 正式版</a> · <a class="reference external" href="https://ankachan.github.io/Projects/DAT/">作者项目页和视频</a> · <a class="reference external" href="https://github.com/newton-physics/newton/tree/45916101008ed9c39637c09f84c911bcfd506465/newton/_src/solvers/vbd">Newton VBD 固定源码</a></p>
+<p><img alt="图 1 同一扭转布释放时刻，左为 Isotropic-DAT，右为 Planar-DAT" src="_images/dat-planar-vs-isotropic.jpg" /></p>
+<p><em>作者图 10 在 <span class="math notranslate nohighlight">\(t=10.03\)</span> s 的两个原始帧并列。读右下角的布端：Isotropic-DAT 仍被锁定，Planar-DAT 已向下展开。本文只裁切两侧空白并加标签，没有重绘场景。</em> <a class="reference external" href="https://arxiv.org/html/2604.15513v1#S5.F10">原图序列</a></p>
+<section id="id1">
+<h2>它吃进什么，交出什么？<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>DAT 不负责计算弹性、摩擦或动量。它接收当前无穿透状态 <span class="math notranslate nohighlight">\(X\)</span>、任意迭代优化器给出的候选位移 <span class="math notranslate nohighlight">\(\Delta X\)</span>，以及查询半径 <span class="math notranslate nohighlight">\(r_q\)</span> 内的顶点–三角形和边–边碰撞对。输出是被缩短后的位移，使更新后的状态仍留在各个图元分配的空间里。因此它可以接在 VBD、Newton 或别的优化器后，也可以处理布料、软体、刚体、杆状物和动画对象。</p>
+<p>以前的全局 CCD 线搜索会沿整条搜索方向找首次碰撞。只要网格一处早碰，整个系统一起缩步。保守推进和各向同性截断则给每个顶点一个球或管形安全区，虽然不必每次做 CCD，却把远离接触面的运动也拦住。DAT 的新意是把“向哪动”放进安全区域本身。</p>
+</section>
+<section id="id2">
+<h2>为什么一个平面能保留更多运动？<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>对顶点 <span class="math notranslate nohighlight">\(v\)</span> 和三角形 <span class="math notranslate nohighlight">\(t\)</span>，先找最近点，再令法向从三角形指向顶点。划分平面放在两者之间，顶点占法向正侧，三角形占负侧：</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+(\mathbf x-\mathbf p_{v,t})\cdot\mathbf n_{v,t}&amp;&gt;0
+&amp;&amp;\text{顶点侧},\\
+(\mathbf x-\mathbf p_{v,t})\cdot\mathbf n_{v,t}&amp;&lt;0
+&amp;&amp;\text{三角形侧}.
+\end{aligned}
+\end{split}\]</div>
+<p>每个图元收集所有邻居平面，取半空间的交集。各向同性版本只占一个有限小球，切向移动也可能碰到球壁；平面版本把空间完整分给了两侧，所以正在分离或沿表面滑动的位移可以原量通过。</p>
+<p>平面位置不是永远放在中点。顶点侧和三角形侧朝平面法向移动的最大分量分别是 <span class="math notranslate nohighlight">\(\delta_v\)</span> 和 <span class="math notranslate nohighlight">\(\delta_t\)</span>，论文令</p>
+<div class="math notranslate nohighlight">
+\[
+\lambda_{v,t}=
+\frac{\delta_t}{\delta_t+\delta_v}.
+\]</div>
+<p>如果两侧都不朝对方动，才取 0.5。这样，实际更快接近边界的一侧先获得截断约束，另一侧仍可运动。每条射线与安全边界求交得到比例 <span class="math notranslate nohighlight">\(t_i\)</span>，再乘松弛系数 <span class="math notranslate nohighlight">\(\gamma_r\)</span>：</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+t_v=
+\begin{cases}
+1,&amp;t_i&lt;0\ \text{or}\ t_i\geq1/\gamma_r,\\
+\gamma_r t_i,&amp;\text{otherwise}.
+\end{cases}
+\end{split}\]</div>
+<p>刚体顶点走的是曲线轨迹，论文用采样、二分和区间算术保证弧段也不越平面；四面体翻转则被写成“顶点不能越过对面平面”，直接复用同一约束。</p>
+</section>
+<section id="id3">
+<h2>结果到底测了什么？<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>表 1 的十个场景中，200 层布包含 <strong>4M 顶点、7.84M 三角形和超过 2,000 万同时接触对</strong>。Planar-DAT 在 <span class="math notranslate nohighlight">\(1/600\)</span> s 步长、10 次迭代下平均 <strong>12.6 ms/步</strong>，最大 18.1 ms。单步剖面里碰撞检测占 <strong>63.5%</strong>，平面截断只占 <strong>12.8%</strong>；方向感知增加的费用远小于检测本身。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>证据</p></th>
+<th class="head"><p>固定条件</p></th>
+<th class="head text-right"><p>Isotropic-DAT</p></th>
+<th class="head text-right"><p>Planar-DAT</p></th>
+<th class="head"><p>能读出什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>扭转布释放，图 10</p></td>
+<td><p><span class="math notranslate nohighlight">\(t=10\)</span> s 释放，<span class="math notranslate nohighlight">\(1/600\)</span> s</p></td>
+<td class="text-right"><p>卡住</p></td>
+<td class="text-right"><p>继续展开</p></td>
+<td><p>切向运动不能再被球界误伤</p></td>
+</tr>
+<tr class="row-odd"><td><p>随机位移，表 2 均值</p></td>
+<td><p>10 网格 × 100 次，900 万顶点位移</p></td>
+<td class="text-right"><p>1×</p></td>
+<td class="text-right"><p><strong>2.22× / 2.34×</strong></p></td>
+<td><p>线性 / 含旋转的位移保留比</p></td>
+</tr>
+<tr class="row-even"><td><p>相对全局 CCD，表 2 均值</p></td>
+<td><p>同上</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p><strong>265× / 289×</strong></p></td>
+<td><p>单处碰撞不再限制整张网格</p></td>
+</tr>
+<tr class="row-odd"><td><p>200 层布，图 6</p></td>
+<td><p>2,000 万以上接触对</p></td>
+<td class="text-right"><p>失败</p></td>
+<td class="text-right"><p><strong>12.6/18.1 ms/步</strong></p></td>
+<td><p>密集接触中的单步成本</p></td>
+</tr>
+<tr class="row-even"><td><p>两层布扭转，图 16</p></td>
+<td><p>500 次 VBD 迭代</p></td>
+<td class="text-right"><p>0.39–0.97 ms/迭代</p></td>
+<td class="text-right"><p>0.45–0.90 ms/迭代</p></td>
+<td><p>每迭代相近，收敛需时更有意义</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>2.22 倍和 265 倍是<strong>位移保留比</strong>，不是运行时加速。论文说密集场景总体至少快 2 倍，主要因为 Planar-DAT 能采用更大的稳定步长和更少迭代，而不是因为截断本身比 CCD 便宜很多。</p>
+</section>
+<section id="id4">
+<h2>哪些结论不能顺手带走？<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>第一，DAT 要求起始状态无穿透。它不会把已经交叠的网格“修好”。第二，查询半径外会退化为更保守的各向同性截断，大步长或远距离接近仍可能把阻尼带回来。第三，几何安全不等于物理正确；作者明确说，求解器没收敛就被截断时不保证动量或能量。第四，本文使用 OGC 接触能量，继承其在非凸边界处的连续性边界。第五，实验来自作者自己的 GPU VBD 实现，尚无独立复现、实物受力或材料标定。</p>
+<p>这也是对 DexLab 最关键的边界。对一个夹持或布料场景，DAT 可以帮助回答“是否发生几何穿透、翻转，以及为了安全丢了多少位移”；它不能替代接触冲量、驱动功、能量收支、摩擦参数或任务成功。</p>
+</section>
+<section id="dexlab">
+<h2>DexLab 先补哪个观测口？<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<p>最小值不是接一整套 Newton VBD，而是在现有时间序列旁做一次离线几何审计。固定拓扑、初态、步长、查询半径和接触过滤规则，复原每一步的 VT/EE 对，记录：</p>
+<ul class="simple">
+<li><p>每个顶点被哪个平面、以多少 <span class="math notranslate nohighlight">\(t_v\)</span> 截断；</p></li>
+<li><p>多少点落到查询半径外而退化为各向同性边界；</p></li>
+<li><p>截断前后的法向距离、切向位移和新增穿透/翻转数；</p></li>
+<li><p>截断造成的速度回算差、能量差与后续任务事件。</p></li>
+</ul>
+<p>受控穿越样例必须先全部被检出；原本无穿透的状态不能出现“接触对消失”；截断日志必须能解释每段被丢失的法向位移。若初始状态已穿透或拓扑与碰撞过滤器无法对齐，先停在这里。随后才比较几何安全与真实任务滑移。</p>
+<p><strong>判决为 pilot。</strong> DAT 值得作为现有接触研究的几何安全审计切片，但不值得被包装成接触物理或机器人任务精度的升级。 <a class="reference internal" href="contact-response.html"><span class="std std-doc">DexLab 接触响应</span></a> · <a class="reference internal" href="contributing.html"><span class="std std-doc">研究流程</span></a></p>
+</section>
+<section id="id5">
+<h2>证据来源与核查范围<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p>核查日期为 2026-12-07。完整阅读 arXiv <code class="docutils literal notranslate"><span class="pre">2604.15513v1</span></code> 的 14 页 PDF、16 张图、2 张表与 44 个编号公式；另静态检查 Newton 提交 <code class="docutils literal notranslate"><span class="pre">4591610</span></code> 的 VBD 源码。没有运行 200 层布、高速子弹或刚体旋转场景，也没有验证作者 GPU 实现之外的行为。Figure 10 的并列预览由两张原始帧裁切和加标签生成，没有重绘几何。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="dexretargetbench.html"><small>上一篇</small>DexRetargetBench：机器人手跟上时，物体真的跟着走了吗？</a>
+        
+        
+        <a class="next" href="nedo-learned-cloth-solver.html"><small>下一篇</small>NeDO 锐评：它加速了迭代步，但离“解决物理仿真”还有多远？ <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">DAT：没有穿透，为什么布料还会被卡住？</a><ul>
+<li><a class="reference internal" href="#id1">它吃进什么，交出什么？</a></li>
+<li><a class="reference internal" href="#id2">为什么一个平面能保留更多运动？</a></li>
+<li><a class="reference internal" href="#id3">结果到底测了什么？</a></li>
+<li><a class="reference internal" href="#id4">哪些结论不能顺手带走？</a></li>
+<li><a class="reference internal" href="#dexlab">DexLab 先补哪个观测口？</a></li>
+<li><a class="reference internal" href="#id5">证据来源与核查范围</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

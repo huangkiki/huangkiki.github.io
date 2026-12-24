@@ -1,0 +1,2321 @@
+{
+  "date": "2026-11-30",
+  "tasks": {
+    "normal-response": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
+      "outcome": {
+        "zh": "静态 7/12，瞬态联合 3/9。历史 PhysX 的静态 5 例和瞬态 3 例待复测。",
+        "en": "Static 7/12, joint transient 3/9. Five historical PhysX static and three transient cases await retesting."
+      },
+      "detail": "historical-retests.html",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "静态法向响应 · 5 个共同工况",
+            "en": "Static normal response · five matched cases"
+          },
+          "method": {
+            "zh": "按静态判据计分，包括初始拟合与确认。MuJoCo 专有的两次质量换算、待复测的 PhysX 历史路径在证据页单列。",
+            "en": "Scored by the static checks, including fit and confirmation. Two MuJoCo-only conversions and the historical PhysX path are listed separately in the evidence."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "initial": "fail",
+                "validation/reference": "pass",
+                "validation/mass01": "fail",
+                "validation/mass04": "fail",
+                "validation/h2": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "initial": "pass",
+                "validation/reference": "pass",
+                "validation/mass01": "pass",
+                "validation/mass04": "fail",
+                "validation/h2": "fail"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "瞬态响应 · 3 档相同步长",
+            "en": "Transient response · three matched steps"
+          },
+          "method": {
+            "zh": "同一 0.2 kg 方块、目标刚度和阻尼。静态与瞬态门槛都通过才得 1 分。",
+            "en": "Same 0.2 kg block, target stiffness and damping. One point only when both static and transient criteria pass."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1 · d=0.9",
+              "cases": {
+                "500us": "fail",
+                "250us": "fail",
+                "125us": "fail"
+              }
+            },
+            {
+              "label": "MuJoCo 4.0.1 · d=0.001",
+              "cases": {
+                "500us": "pass",
+                "250us": "pass",
+                "125us": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64 · load damping",
+              "cases": {
+                "500us": "fail",
+                "250us": "fail",
+                "125us": "fail"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "mass-size-transfer": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
+      "outcome": {
+        "zh": "30 项中静态通过 1 项，静态与瞬态联合通过 0 项。",
+        "en": "Of 30 runs, one passed the static checks and none passed the joint criteria."
+      },
+      "detail": "historical-retests.html",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "质量／尺寸迁移 · 10 个共同种子",
+            "en": "Mass/size transfer · ten matched seeds"
+          },
+          "method": {
+            "zh": "沿用固定配置、不重新调参。静态与瞬态门槛都通过才得 1 分。",
+            "en": "Fixed configurations with no retuning. One point only when both static and transient criteria pass."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1 · d=0.9",
+              "cases": {
+                "2026100500": "fail",
+                "2026100501": "fail",
+                "2026100502": "fail",
+                "2026100503": "fail",
+                "2026100504": "fail",
+                "2026100505": "fail",
+                "2026100506": "fail",
+                "2026100507": "fail",
+                "2026100508": "fail",
+                "2026100509": "fail"
+              }
+            },
+            {
+              "label": "MuJoCo 4.0.1 · d=0.001",
+              "cases": {
+                "2026100500": "fail",
+                "2026100501": "fail",
+                "2026100502": "fail",
+                "2026100503": "fail",
+                "2026100504": "fail",
+                "2026100505": "fail",
+                "2026100506": "fail",
+                "2026100507": "fail",
+                "2026100508": "fail",
+                "2026100509": "fail"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64 · load damping",
+              "cases": {
+                "2026100500": "fail",
+                "2026100501": "fail",
+                "2026100502": "fail",
+                "2026100503": "fail",
+                "2026100504": "fail",
+                "2026100505": "fail",
+                "2026100506": "fail",
+                "2026100507": "fail",
+                "2026100508": "fail",
+                "2026100509": "fail"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "transient-cost": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
+      "outcome": {
+        "zh": "重复响应联合通过 9/27。另跑 SuperDex 阻尼消融 6 例，联合通过 0/6。",
+        "en": "Joint response criteria passed in 9/27 repeats. The separate six-case SuperDex damping ablation had zero joint passes."
+      },
+      "detail": "historical-retests.html",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "重复响应实验 · 3 档步长 × 3 次",
+            "en": "Repeated response · three steps × three repeats"
+          },
+          "method": {
+            "zh": "按联合物理判据计分。耗时另行记录，重复运行不增加场景覆盖。",
+            "en": "Ranked by the joint physics criteria. Timing is recorded separately and repeats add no new scenario coverage."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1 · d=0.9",
+              "cases": {
+                "500us/1": "fail",
+                "250us/1": "fail",
+                "125us/1": "fail",
+                "500us/2": "fail",
+                "250us/2": "fail",
+                "125us/2": "fail",
+                "500us/3": "fail",
+                "250us/3": "fail",
+                "125us/3": "fail"
+              }
+            },
+            {
+              "label": "MuJoCo 4.0.1 · d=0.001",
+              "cases": {
+                "500us/1": "pass",
+                "250us/1": "pass",
+                "125us/1": "pass",
+                "500us/2": "pass",
+                "250us/2": "pass",
+                "125us/2": "pass",
+                "500us/3": "pass",
+                "250us/3": "pass",
+                "125us/3": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64 · load damping",
+              "cases": {
+                "500us/1": "fail",
+                "250us/1": "fail",
+                "125us/1": "fail",
+                "500us/2": "fail",
+                "250us/2": "fail",
+                "125us/2": "fail",
+                "500us/3": "fail",
+                "250us/3": "fail",
+                "125us/3": "fail"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "impact": {
+      "runtime": {
+        "zh": "MuJoCo 4.0.1 CPU FP64（双球三批）",
+        "en": "MuJoCo 4.0.1 CPU FP64 (three two-sphere cohorts)"
+      },
+      "outcome": {
+        "zh": "双球碰撞新跑 63 例，轨迹哈希与原版一致。末态和重叠同时合格的工况，刚度实验为 2/27，相位实验为 14/36（各含复用对照）。",
+        "en": "All 63 new two-sphere runs match the original trace hashes. Joint final-state and overlap passes were 2/27 for stiffness and 14/36 for phase, each including reused controls."
+      },
+      "detail": "historical-retests.html",
+      "comparisons": []
+    },
+    "tofu-cut": {
+      "runtime": "DexLab CPU TLMPM @ 140970f",
+      "outcome": {
+        "zh": "复测 5 例。3 个完整切割工况各形成 2 块、各占 50% 质量。浅切和未切对照均保持连通。",
+        "en": "Five cases retested. All three full cuts formed two equal-mass pieces. Partial and uncut controls remained connected."
+      },
+      "detail": "historical-retests.html"
+    },
+    "pinch-load": {
+      "runtime": {
+        "zh": "Genesis 1.5.0 与 1.4.3 · MuJoCo 4.0.1（独立的引导加载协议）",
+        "en": "Genesis 1.5.0 and 1.4.3 · MuJoCo 4.0.1 (separate guided-loading protocol)"
+      },
+      "outcome": {
+        "zh": "两套 Genesis 夹持配置同为 7/13，张指对照均 3/3。独立的 MuJoCo 引导加载 18 例中，3 例通过、9 例物理失败、6 例记录无效。",
+        "en": "Both Genesis configurations scored 7/13 grasps and passed all three open-gripper controls. The separate MuJoCo guided-loading test yielded three passes, nine physical failures and six invalid records across 18 cases."
+      },
+      "detail": "historical-retests.html#pinch-and-friction",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "Genesis 方块夹持 · 13 个力限工况",
+            "en": "Genesis block grasp · 13 force-limit cases"
+          },
+          "method": {
+            "zh": "相同方块、动作、力限和初始位置。完整夹持及释放各工况得 1 分。3 个张指对照单独报告。",
+            "en": "Same cube, action, force limits and initial positions. One point per case that met grasp and release criteria. Three open-gripper controls are reported separately."
+          },
+          "profiles": [
+            {
+              "label": "Genesis 1.5.0 · UniSim 1.7.12",
+              "cases": {
+                "dev-cap-0.2": "fail",
+                "dev-cap-0.4": "fail",
+                "dev-cap-0.8": "pass",
+                "dev-cap-10": "pass",
+                "dev-repeat-10": "pass",
+                "eval-left-cap-0.2": "fail",
+                "eval-left-cap-0.4": "fail",
+                "eval-left-cap-0.8": "pass",
+                "eval-left-cap-10": "pass",
+                "eval-right-cap-0.2": "fail",
+                "eval-right-cap-0.4": "fail",
+                "eval-right-cap-0.8": "pass",
+                "eval-right-cap-10": "pass"
+              }
+            },
+            {
+              "label": "Genesis 1.4.3 · native",
+              "cases": {
+                "dev-cap-0.2": "fail",
+                "dev-cap-0.4": "fail",
+                "dev-cap-0.8": "pass",
+                "dev-cap-10": "pass",
+                "dev-repeat-10": "pass",
+                "eval-left-cap-0.2": "fail",
+                "eval-left-cap-0.4": "fail",
+                "eval-left-cap-0.8": "pass",
+                "eval-left-cap-10": "pass",
+                "eval-right-cap-0.2": "fail",
+                "eval-right-cap-0.4": "fail",
+                "eval-right-cap-0.8": "pass",
+                "eval-right-cap-10": "pass"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "planar-friction": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
+      "outcome": {
+        "zh": "同一组 8 个滑动与对照工况，两个配置均通过 8/8。",
+        "en": "Both configurations passed the same eight sliding and control cases."
+      },
+      "detail": "historical-retests.html#pinch-and-friction",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "平面摩擦 · 8 个共同工况",
+            "en": "Planar friction · eight matched cases"
+          },
+          "method": {
+            "zh": "按原平面运动判据，每通过一例得 1 分。同分并列。",
+            "en": "One point per case that passes the original planar criteria. Ties share rank."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "dev-friction-forward": "pass",
+                "dev-friction-reverse": "pass",
+                "dev-friction-slow": "pass",
+                "dev-friction-slow-reverse": "pass",
+                "dev-friction-frictionless": "pass",
+                "dev-friction-rest": "pass",
+                "dev-friction-mass-transfer": "pass",
+                "dev-friction-half-step": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "dev-friction-forward": "pass",
+                "dev-friction-reverse": "pass",
+                "dev-friction-slow": "pass",
+                "dev-friction-slow-reverse": "pass",
+                "dev-friction-frictionless": "pass",
+                "dev-friction-rest": "pass",
+                "dev-friction-mass-transfer": "pass",
+                "dev-friction-half-step": "pass"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "wuji": {
+      "runtime": "MuJoCo 4.0.1 CPU FP64",
+      "outcome": {
+        "zh": "抗扭接触通过保持与释放，最大位移 1.025 mm。点接触达到 2.734 mm，超过 2 mm 门槛。三个掉落负对照及两组单指卸载对照均符合预期。",
+        "en": "Torsional contact passed hold and release at 1.025 mm peak displacement. Point contact reached 2.734 mm, above the 2 mm limit. Three drop controls and both single-finger unloading controls behaved as expected."
+      },
+      "detail": "historical-retests.html#wuji-hold-release",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "Wuji 保持与释放 · 1 个共同工况",
+            "en": "Wuji hold and release · 1 shared case"
+          },
+          "method": {
+            "zh": "同一夹持动作，两秒保持位移不超过 2 mm 且通过释放检查得 1 分。condim=4 为抗扭接触，condim=3 为点接触。",
+            "en": "The same grasp motion earns one point if it meets the 2 mm hold limit and passes release. condim=4 enables torsional contact and condim=3 uses point contact."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1 · condim=4",
+              "cases": {
+                "hold-release": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 4.0.1 · condim=3",
+              "cases": {
+                "hold-release": "fail"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "banana-cut": {
+      "runtime": "DexLab CPU TLMPM @ b85979b",
+      "outcome": {
+        "zh": "三种完整配置均逐刀形成 2、3、4 块。未切只剩 1 块，第三刀浅切保留 3 块。两组负对照都按原判据拒绝。",
+        "en": "All three full-cut configurations formed two, three, then four pieces. The uncut and shallow-third-cut controls remained at one and three pieces and were rejected as expected."
+      },
+      "detail": "historical-retests.html#banana-three-cut-retest"
+    },
+    "libero-workflow": {
+      "runtime": {
+        "zh": "MuJoCo 4.0.1 与 2.3.7 · robosuite 1.4.0",
+        "en": "MuJoCo 4.0.1 and 2.3.7 · robosuite 1.4.0"
+      },
+      "outcome": {
+        "zh": "十项各 50 条示范已复测，MuJoCo 4.0.1 通过 483/500。499 条共同示范上，4.0.1 通过 482/499，2.3.7 通过 494/499。",
+        "en": "All ten tasks were replayed with 50 demonstrations each. MuJoCo 4.0.1 passed 483/500 overall. On 499 verified shared demonstrations it passed 482/499 and MuJoCo 2.3.7 passed 494/499."
+      },
+      "detail": "historical-retests.html#libero-goal-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "LIBERO 奶油奶酪 · 49 条可核对的共同示范",
+            "en": "LIBERO cream cheese · 49 verified shared demonstrations"
+          },
+          "method": {
+            "zh": "同一示范、初始状态、动作与控制间隔。终态满足原生目标得 1 分。新版的 50 条复测中，有 49 条可逐项核对旧记录。",
+            "en": "Same demonstrations, initial states, actions and control periods. One point if the final native goal is satisfied. Historical records could be verified for 49 of the 50 retested demonstrations."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_1": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_2": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_3": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_4": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_1": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_2": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_3": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_4": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "LIBERO 字母汤罐 · 50 条共同示范",
+            "en": "LIBERO alphabet soup · 50 matched demonstrations"
+          },
+          "method": {
+            "zh": "同一示范、初始状态、动作与控制间隔。终态满足入篮目标得 1 分。",
+            "en": "Same demonstration, initial state, actions and control period. One point for reaching the final basket goal."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "fail",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "LIBERO 烧烤酱 · 50 条共同示范",
+            "en": "LIBERO BBQ sauce · 50 shared demonstrations"
+          },
+          "method": {
+            "zh": "同一示范、初始状态、动作和控制间隔。终态满足原生入篮目标得 1 分。",
+            "en": "Same demonstrations, initial states, actions and control periods. One point for satisfying the final native basket goal."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_0": "fail",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "fail",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "fail",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "LIBERO 沙拉酱 · 50 条共同示范",
+            "en": "LIBERO salad dressing · 50 shared demonstrations"
+          },
+          "method": {
+            "zh": "同一示范、初始状态、动作和控制间隔。终态满足原生入篮目标得 1 分。",
+            "en": "Same demonstrations, initial states, actions and control periods. One point for satisfying the final native basket goal."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "fail",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "fail",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "fail",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "LIBERO 番茄蘸酱 · 50 条共同示范",
+            "en": "LIBERO ketchup · 50 shared demonstrations"
+          },
+          "method": {
+            "zh": "相同初态、动作、模型文件和控制时钟。终态满足入篮目标得 1 分。两版从同一模型文件载入的酱瓶重量读回略有不同。",
+            "en": "Identical initial states, actions, model files and control clocks. One point per final containment goal. The two runtimes reported slightly different bottle weights from the same input model file."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "fail",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "fail",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "fail",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "fail",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "fail",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "fail",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "fail",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "LIBERO 番茄烹调酱 · 50 条共同示范",
+            "en": "LIBERO tomato sauce · 50 shared demonstrations"
+          },
+          "method": {
+            "zh": "相同初态、动作、模型和控制时钟。到回合结束时满足入篮目标得 1 分。",
+            "en": "Identical initial states, actions, models and control clocks. Each demonstration satisfying containment at the end is worth one point."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "fail",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "fail",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "LIBERO 黄油 · 50 条共同示范",
+            "en": "LIBERO butter · 50 shared demonstrations"
+          },
+          "method": {
+            "zh": "相同初态、动作、模型和控制时钟。到回合结束时满足入篮目标得 1 分。",
+            "en": "Identical initial states, actions, models and control clocks. Each demonstration satisfying containment at the end is worth one point."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "LIBERO 牛奶 · 50 条共同示范",
+            "en": "LIBERO milk · 50 shared demonstrations"
+          },
+          "method": {
+            "zh": "相同初态、动作、模型和控制时钟。到回合结束时满足入篮目标得 1 分。",
+            "en": "Identical initial states, actions, models and control clocks. Each demonstration satisfying containment at the end is worth one point."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "fail",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "fail",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "LIBERO 巧克力布丁 · 50 条共同示范",
+            "en": "LIBERO chocolate pudding · 50 shared demonstrations"
+          },
+          "method": {
+            "zh": "相同初态、动作、模型和控制时钟。到回合结束时满足入篮目标得 1 分。",
+            "en": "Identical initial states, actions, models and control clocks. Each demonstration satisfying containment at the end is worth one point."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "LIBERO 橙汁 · 50 条共同示范",
+            "en": "LIBERO orange juice · 50 shared demonstrations"
+          },
+          "method": {
+            "zh": "相同初态、动作、模型和控制时钟。到回合结束时满足入篮目标得 1 分。",
+            "en": "Identical initial states, actions, models and control clocks. Each demonstration satisfying containment at the end is worth one point."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "fail",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "fail",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "fail",
+                "demo_39": "pass",
+                "demo_40": "fail",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cloth": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64 · Newton Physics 1.8.0 / Warp 1.19.0",
+      "outcome": {
+        "zh": "7 个配置各跑 3 个开发工况，合计通过 13/21。拉伸 7/7，下垂 6/7，覆球 0/7。历史留出集和 PhysX 路径待复测。 另有原机器人抓布组合在 MuJoCo 4.0.1 加载时被拒，尚无可比回合。",
+        "en": "Seven configurations replayed three development cases each. They passed 13/21 overall: extension 7/7, sag 6/7 and sphere drape 0/7. Held-out and PhysX reruns are pending. The historical robot grasp configuration is blocked at model load on MuJoCo 4.0.1."
+      },
+      "detail": "historical-retests.html#cloth-development-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "布料复测 · 3 个开发工况",
+            "en": "Cloth retest · 3 development cases"
+          },
+          "method": {
+            "zh": "同一拉伸、下垂和覆球工况，步长 0.5 ms。每通过一个工况得 1 分。材料沿用各引擎原配置。历史留出批次另行报告。",
+            "en": "Same extension, sag and sphere drape at a 0.5 ms timestep. One point per case. Each engine uses its original material settings. Historical held-out runs are reported separately."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "Newton 1.8.0 · XPBD",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "Newton 1.8.0 · VBD",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "fail",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "Newton 1.8.0 · SemiImplicit",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "Newton 1.8.0 · Featherstone",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "Newton 1.8.0 · Style3D",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "apple": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
+      "outcome": {
+        "zh": "两个引擎均通过 14 秒标准场景和各自三档步长。已配对的扰动按原判据计分，MuJoCo 9/10，SuperDex 10/10。PhysX 路径待复测。",
+        "en": "Both engines passed the standard 14-second scene and their three timesteps. On matched perturbations, MuJoCo scored 9/10 and SuperDex 10/10. The PhysX path awaits retesting."
+      },
+      "detail": "historical-retests.html#apple-stem-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "苹果抓梗 · 1 个标准场景",
+            "en": "Apple-stem grasp · 1 shared standard scene"
+          },
+          "method": {
+            "zh": "同一标准苹果与抓持任务。通过 14 秒回合和 11–14 秒持续双侧梗部支撑等原判据得 1 分。各配置沿用原步长和控制设置。",
+            "en": "Same standard apple and grasp objective. One point for meeting the original criteria, including the complete 14-second run and bilateral stem support through 11–14 seconds. Each configuration uses its original timestep and control settings."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "standard-stem-hold": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "standard-stem-hold": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "苹果抓梗 · MuJoCo 三档步长",
+            "en": "Apple-stem grasp · Three MuJoCo timesteps"
+          },
+          "method": {
+            "zh": "同一标准任务、输入参数和判据。0.5、0.25、0.125 ms 每档通过得 1 分。两套运行环境的依赖版本随批次变化。",
+            "en": "Same standard task, input parameters and scoring thresholds, with one point per pass at 0.5, 0.25 and 0.125 ms. Supporting package versions vary with the runtime stack."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "500us": "pass",
+                "250us": "pass",
+                "125us": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 3.11.0",
+              "cases": {
+                "500us": "pass",
+                "250us": "fail",
+                "125us": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "苹果抓梗 · 已配对的 10 组扰动",
+            "en": "Apple-stem grasp · 10 matched perturbations"
+          },
+          "method": {
+            "zh": "10 组冻结扰动中已有 10 组完成双引擎复测。相同苹果质量、初始位置与转角，每个通过原判据的 14 秒抓梗任务得 1 分。两边沿用各自步长和控制设置。",
+            "en": "Both engines completed 10 of 10 frozen perturbations, with the same apple masses, positions and orientations. Passing the 14-second task and original criteria earns one point. Each configuration retains its original timestep and control settings."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "regression-000": "pass",
+                "regression-001": "pass",
+                "regression-002": "pass",
+                "regression-003": "pass",
+                "regression-004": "pass",
+                "regression-005": "pass",
+                "regression-006": "pass",
+                "regression-007": "pass",
+                "regression-008": "pass",
+                "regression-009": "fail"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "regression-000": "pass",
+                "regression-001": "pass",
+                "regression-002": "pass",
+                "regression-003": "pass",
+                "regression-004": "pass",
+                "regression-005": "pass",
+                "regression-006": "pass",
+                "regression-007": "pass",
+                "regression-008": "pass",
+                "regression-009": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "苹果抓梗 · SuperDex 三档步长",
+            "en": "Apple-stem grasp · Three SuperDex timesteps"
+          },
+          "method": {
+            "zh": "相同标准任务、输入参数和判据，2、1、0.5 ms 每档通过得 1 分。两个版本均使用 CPU FP64。",
+            "en": "Same standard task, input parameters and criteria. One point per pass at 2, 1 and 0.5 ms. Both versions used CPU FP64."
+          },
+          "profiles": [
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "2000us": "pass",
+                "1000us": "pass",
+                "500us": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.0 FP64",
+              "cases": {
+                "2000us": "pass",
+                "1000us": "pass",
+                "500us": "pass"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "raisim-bumi": {
+      "runtime": {
+        "zh": "RaiSim 2.19.0 · RaiSim 2.16.0（CPU FP64）",
+        "en": "RaiSim 2.19.0 · RaiSim 2.16.0 (CPU FP64)"
+      },
+      "outcome": {
+        "zh": "同一份固定 MuJoCo 策略在 2.19.0 完成 5/6 段，在 2.16.0 完成 4/6 段。",
+        "en": "The same fixed MuJoCo policy finished 5/6 clips on 2.19.0 and 4/6 on 2.16.0."
+      },
+      "detail": "historical-retests.html#bumi-fixed-actor-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "Bumi 固定策略 · 6 段共同参考动作",
+            "en": "Bumi fixed policy · 6 shared reference clips"
+          },
+          "method": {
+            "zh": "从每段动作起点重置，按原规则走完整段得 1 分。",
+            "en": "Each run resets at the start of the clip. Finishing the clip under the original rule earns one point."
+          },
+          "profiles": [
+            {
+              "label": "RaiSim 2.19.0",
+              "cases": {
+                "walk1_subject1": "pass",
+                "run1_subject5": "pass",
+                "jumps1_subject1": "pass",
+                "dance1_subject3": "pass",
+                "fallAndGetUp1_subject4": "fail",
+                "fight1_subject3": "pass"
+              }
+            },
+            {
+              "label": "RaiSim 2.16.0",
+              "cases": {
+                "walk1_subject1": "pass",
+                "run1_subject5": "pass",
+                "jumps1_subject1": "pass",
+                "dance1_subject3": "pass",
+                "fallAndGetUp1_subject4": "fail",
+                "fight1_subject3": "fail"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "banana-force": {
+      "runtime": "DexLab CPU TLMPM · 16236ef / 3be006e",
+      "outcome": {
+        "zh": "25 组全跑完。两版 20 次采样和 4 组敏感性均通过。64 倍粒子组在 0.5 s 时仍离砧板 0.065 mm，两版均未通过。",
+        "en": "All 25 cases ran. The 20 samples and four sensitivity cases passed on both sources. The 64× knife was still 0.065 mm above the board at 0.5 s, failing both versions."
+      },
+      "detail": "historical-retests.html#banana-force-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "香蕉单刀测力 · 25 个共同工况",
+            "en": "Banana cutting force · 25 matched cases"
+          },
+          "method": {
+            "zh": "原来的 20 次采样、4 个单因素变化和 1 个 64 倍粒子工况，每个通过得 1 分。64 倍组均未观察到砧板支撑。新版的续算分段也超过原资源门槛。",
+            "en": "One point per pass over 20 matched samples, four one-factor variations and one 64× case. Both 64× runs missed board support. The new replay also exceeded the original checkpoint segment count."
+          },
+          "profiles": [
+            {
+              "label": "DexLab CPU TLMPM · 16236ef",
+              "cases": {
+                "base-seed-0": "pass",
+                "base-seed-1": "pass",
+                "base-seed-2": "pass",
+                "base-seed-3": "pass",
+                "base-seed-4": "pass",
+                "base-seed-5": "pass",
+                "base-seed-6": "pass",
+                "base-seed-7": "pass",
+                "base-seed-8": "pass",
+                "base-seed-9": "pass",
+                "base-seed-10": "pass",
+                "base-seed-11": "pass",
+                "base-seed-12": "pass",
+                "base-seed-13": "pass",
+                "base-seed-14": "pass",
+                "base-seed-15": "pass",
+                "base-seed-16": "pass",
+                "base-seed-17": "pass",
+                "base-seed-18": "pass",
+                "base-seed-19": "pass",
+                "sensitivity-dt-6.25e-05": "pass",
+                "sensitivity-dt-0.00025": "pass",
+                "sensitivity-normal-0.05": "pass",
+                "sensitivity-normal-0.2": "pass",
+                "refined-centres": "fail"
+              }
+            },
+            {
+              "label": "DexLab CPU TLMPM · 3be006e",
+              "cases": {
+                "base-seed-0": "pass",
+                "base-seed-1": "pass",
+                "base-seed-2": "pass",
+                "base-seed-3": "pass",
+                "base-seed-4": "pass",
+                "base-seed-5": "pass",
+                "base-seed-6": "pass",
+                "base-seed-7": "pass",
+                "base-seed-8": "pass",
+                "base-seed-9": "pass",
+                "base-seed-10": "pass",
+                "base-seed-11": "pass",
+                "base-seed-12": "pass",
+                "base-seed-13": "pass",
+                "base-seed-14": "pass",
+                "base-seed-15": "pass",
+                "base-seed-16": "pass",
+                "base-seed-17": "pass",
+                "base-seed-18": "pass",
+                "base-seed-19": "pass",
+                "sensitivity-dt-6.25e-05": "pass",
+                "sensitivity-dt-0.00025": "pass",
+                "sensitivity-normal-0.05": "pass",
+                "sensitivity-normal-0.2": "pass",
+                "refined-centres": "fail"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "tofu-sequential-cut": {
+      "runtime": "DexLab CPU TLMPM · ee45965 / 0c5edcd",
+      "outcome": {
+        "zh": "两档细网格全切都完成 2→3 块。新版和历史源码均 2/2。半步长组的探测相对位移为 2.939 mm，峰值代理重叠为 0.044 mm。未切和第二刀浅切按预期各保留一块和两块。同批的香蕉细网格回归也通过。",
+        "en": "Both fine-grid full cuts formed two and then three pieces. The current and archived sources each passed 2/2. The half timestep produced 2.939 mm of relative probe motion and 0.044 mm of peak proxy overlap. The uncut and shallow second-cut controls retained one and two pieces, respectively. The fine-grid banana regression also passed."
+      },
+      "detail": "historical-retests.html#tofu-sequential-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "豆腐连续两刀 · 2 档共同步长",
+            "en": "Two tofu cuts · two matched timesteps"
+          },
+          "method": {
+            "zh": "同一 5 mm 网格、5 s 动作和原始验收，0.25、0.125 ms 每档通过得 1 分。速度探测、重叠与切割连通性均纳入判据。",
+            "en": "One point per pass at 0.25 and 0.125 ms with the same 5 mm grid, five-second action and acceptance. The checks include probe motion, overlap and cut connectivity."
+          },
+          "profiles": [
+            {
+              "label": "DexLab CPU TLMPM · ee45965",
+              "cases": {
+                "physics-001-tofu-fine": "pass",
+                "physics-002-tofu-half": "pass"
+              }
+            },
+            {
+              "label": "DexLab CPU TLMPM · 0c5edcd",
+              "cases": {
+                "physics-001-tofu-fine": "pass",
+                "physics-002-tofu-half": "pass"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "rss-wiping": {
+      "runtime": {
+        "zh": "Newton Physics 1.8.0 / MuJoCo Warp 3.17.0 + SuperDex 1.0.1 FP32",
+        "en": "Newton Physics 1.8.0 / MuJoCo Warp 3.17.0 + SuperDex 1.0.1 FP32"
+      },
+      "outcome": {
+        "zh": "Newton 1.8.0 完成三对。开启辅助固定 3/3，清洁率均为 95.5%。关闭后 0/3，海绵三次均滑脱。",
+        "en": "Three Newton 1.8.0 pairs completed. With latch assistance, all three passed and cleaned 95.5%. Without it, the sponge slipped out in all three and the score was 0/3."
+      },
+      "detail": "historical-retests.html#rss-wiping-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "海绵擦拭 · 3 次共同带锁定回合",
+            "en": "Sponge wiping · three matched assisted repeats"
+          },
+          "method": {
+            "zh": "同一场景、动作和判据。完成擦拭、清洁至少 90% 并归还海绵等条件得 1 分。新版的编译质量与惯量变化仅见于两处固定基座。无锁定对照见详情。",
+            "en": "One point per pass using the same scene, routine, 90% coverage and return criteria. Compiled mass and inertia differences on the new stack are confined to two fixed bases. The detail includes the no-latch control."
+          },
+          "profiles": [
+            {
+              "label": "Newton 1.8.0 + SuperDex 1.0.1 FP32",
+              "cases": {
+                "assisted-01": "pass",
+                "assisted-02": "pass",
+                "assisted-03": "pass"
+              }
+            },
+            {
+              "label": "Newton 1.6.0 + SuperDex 1.0.1 FP32",
+              "cases": {
+                "assisted-01": "pass",
+                "assisted-02": "pass",
+                "assisted-03": "pass"
+              }
+            },
+            {
+              "label": "Newton 1.6.0 + SuperDex 1.0.0 FP32",
+              "cases": {
+                "assisted-01": "pass",
+                "assisted-02": "pass",
+                "assisted-03": "pass"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "tofu-scoring": {
+      "runtime": "DexLab CPU TLMPM · ee45965 / 5599c59",
+      "outcome": {
+        "zh": "四组已复测。两档浅切均通过，两道切口各约 6 mm，底部始终连通。未切对照按预期被拒绝，连续两刀回归切成三块。",
+        "en": "All four cases ran. Both scoring timesteps passed with about 6 mm per cut and a connected base. The uncut control was rejected as expected and the two-cut regression formed three pieces."
+      },
+      "detail": "historical-retests.html#tofu-crossed-scoring-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "豆腐交叉浅切 · 两档共同步长",
+            "en": "Crossed tofu scoring · two matched timesteps"
+          },
+          "method": {
+            "zh": "5 mm 网格和 4.2 s 动作。切口够深且底部仍连通，每档得 1 分。",
+            "en": "Same 5 mm grid and 4.2-second action. Each timestep scores one point if the shallow incisions pass the depth checks and the base stays connected."
+          },
+          "profiles": [
+            {
+              "label": "DexLab CPU TLMPM · ee45965",
+              "cases": {
+                "physics-001-cross": "pass",
+                "physics-002-cross-half": "pass"
+              }
+            },
+            {
+              "label": "DexLab CPU TLMPM · 5599c59",
+              "cases": {
+                "physics-001-cross": "pass",
+                "physics-002-cross-half": "pass"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cloth-grasp": {
+      "runtime": {
+        "zh": "MuJoCo 4.0.1（原设置启动失败） · 3.14.0（历史实跑）",
+        "en": "MuJoCo 4.0.1 (original settings rejected) · 3.14.0 (historical run)"
+      },
+      "outcome": {
+        "zh": "两套原场景均在第一步前被 4.0.1 拒绝，原因是离散积分器已移除布边阻尼支持。3.14.0 的一个 9 秒历史场景通过。",
+        "en": "Both original scenes were rejected before the first step. MuJoCo 4.0.1 removed edge damping support from its discrete integrator. One archived nine-second 3.14.0 run passed."
+      },
+      "detail": "historical-retests.html#cloth-grasp-runtime"
+    },
+    "chaos-floor-control": {
+      "runtime": "Chaos · Unreal Editor 5.8.4 / 5.7.1",
+      "outcome": {
+        "zh": "两版的正常与禁碰撞对照均通过。正常组 0.429 s 首次撞地，静止于中心高度 10 cm。禁碰撞组 0.450 s 穿过地板，零 Hit。",
+        "en": "Both controls passed on both builds. The normal box hit at 0.429 s and settled at a center height of 10 cm. The disabled box crossed the floor at 0.450 s with zero Hit events."
+      },
+      "detail": "historical-retests.html#chaos-floor-control",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "Chaos 方块落地 · 2 组共同开关",
+            "en": "Chaos box drop · two matched switch settings"
+          },
+          "method": {
+            "zh": "同一场景和步长。正常组必须触发碰撞并静止于支撑高度，禁碰撞组必须无 Hit 且持续下落。每组通过得 1 分。",
+            "en": "One point per control with the same scene and timestep. With collision enabled, the box must hit and settle at support height. With collision disabled, it must keep falling with no Hit events."
+          },
+          "profiles": [
+            {
+              "label": "Chaos UE 5.8.4",
+              "cases": {
+                "collision-enabled": "pass",
+                "collision-disabled": "pass"
+              }
+            },
+            {
+              "label": "Chaos UE 5.7.1",
+              "cases": {
+                "collision-enabled": "pass",
+                "collision-disabled": "pass"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "cut-push": {
+      "runtime": "DexLab CPU TLMPM · ee45965 / 052d193",
+      "outcome": {
+        "zh": "四组弹性、两组黏性侧推全部通过，两版分别同得 4/4 和 2/2。四组无侧推对照均按预期拒绝，一组 1 秒黏性探针也完成。",
+        "en": "All four elastic and both viscous pushes passed. Both sources scored 4/4 and 2/2, respectively. All four no-push controls rejected as expected, and the one-second viscosity probe also completed."
+      },
+      "detail": "historical-retests.html#cut-push-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "切割后侧推 · 4 个共同弹性工况",
+            "en": "Cut and push · four matched elastic cases"
+          },
+          "method": {
+            "zh": "两种材料各两档步长。达到原有连通、1 mm 独立侧移和 0.001 N·s 正向冲量门槛才计 1 分。",
+            "en": "One point per pass over two materials and two steps. The original checks include connectivity, 1 mm of relative motion and 0.001 N·s of impulse in the push direction."
+          },
+          "profiles": [
+            {
+              "label": "DexLab CPU TLMPM · ee45965",
+              "cases": {
+                "physics-001-tofu": "pass",
+                "physics-002-banana": "pass",
+                "physics-003-tofu-half": "pass",
+                "physics-004-banana-half": "pass"
+              }
+            },
+            {
+              "label": "DexLab CPU TLMPM · 052d193",
+              "cases": {
+                "physics-001-tofu": "pass",
+                "physics-002-banana": "pass",
+                "physics-003-tofu-half": "pass",
+                "physics-004-banana-half": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "黏性豆腐侧推 · 2 档共同步长",
+            "en": "Viscous tofu push · two matched timesteps"
+          },
+          "method": {
+            "zh": "相同 5 Pa·s 黏性、5 mm 网格、6 秒动作和验收。切成三块，并达到相对侧移和正向冲量门槛，每档得 1 分。",
+            "en": "One point per pass using the same 5 Pa·s viscosity, 5 mm grid, six-second action and checks for three pieces, relative displacement and positive impulse."
+          },
+          "profiles": [
+            {
+              "label": "DexLab CPU TLMPM · ee45965",
+              "cases": {
+                "viscosity-002-tofu": "pass",
+                "viscosity-003-tofu-half": "pass"
+              }
+            },
+            {
+              "label": "DexLab CPU TLMPM · 052d193",
+              "cases": {
+                "viscosity-002-tofu": "pass",
+                "viscosity-003-tofu-half": "pass"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "amp-lift": {
+      "runtime": "MjLab 1.6.1 · MuJoCo 3.11.0 · MuJoCo Warp 3.11.0",
+      "outcome": {
+        "zh": "三次 0.20 s 探针均完成。同设置不开记录器复跑，0.02 s 的同一项足底力读数也越过一致性门槛。60 秒回合暂无成绩。",
+        "en": "Three 0.20-second probes completed. On a fresh unrecorded repeat, the same foot-force observation also exceeded the tolerance at 0.02 s. No 60-second score is available."
+      },
+      "detail": "historical-retests.html#amp-lift-modern-probe"
+    },
+    "garment-fold": {
+      "runtime": "MuJoCo 4.0.1 · Newton Physics 1.8.0 / Warp 1.19.0 · SuperDex 1.0.1 FP64 · SOFA 26.06.00 · libuipc 0.0.30 · Bullet C++ 3.25 · RaiSim 2.19.0",
+      "label": {
+        "zh": "七引擎实测",
+        "en": "Seven-engine test"
+      },
+      "outcome": {
+        "zh": "七种原生配置各跑三组。MuJoCo 通过正向折叠，SuperDex 提前中止。其余五个完整正向回合均未通过原判据。",
+        "en": "Seven native configurations attempted three cases each. MuJoCo passed the fold. SuperDex stopped early and the five other complete fold runs failed their original checks."
+      },
+      "detail": "garment-fold.html",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "T 恤折半 · 同一完整工况",
+            "en": "T-shirt half-fold · one matched case"
+          },
+          "method": {
+            "zh": "同时通过抬升、翻折、松手、对齐、停稳和几何检查得 1 分。SuperDex 提前中止，见实验详情。",
+            "en": "One point for passing lift, carry, release, alignment, settling and geometry checks. See the report for the early SuperDex stop."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "fold": "pass"
+              }
+            },
+            {
+              "label": "Newton Physics 1.8.0 · VBD",
+              "cases": {
+                "fold": "fail"
+              }
+            },
+            {
+              "label": "SOFA 26.06.00",
+              "cases": {
+                "fold": "fail"
+              }
+            },
+            {
+              "label": "libuipc 0.0.30 · IPC",
+              "cases": {
+                "fold": "fail"
+              }
+            },
+            {
+              "label": "Bullet C++ 3.25",
+              "cases": {
+                "fold": "fail"
+              }
+            },
+            {
+              "label": "RaiSim 2.19.0 · XPBD",
+              "cases": {
+                "fold": "fail"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "incline_profiles": {
+    "RaiSim": {
+      "engine": "RaiSim",
+      "version": "2.19.0",
+      "cases": [
+        {
+          "id": "static-d0.9-h0.002",
+          "regime": "static",
+          "status": "pass",
+          "timestep_s": 0.002
+        },
+        {
+          "id": "static-d0.9-h0.001",
+          "regime": "static",
+          "status": "pass",
+          "timestep_s": 0.001
+        },
+        {
+          "id": "static-d0.9-h0.0005",
+          "regime": "static",
+          "status": "pass",
+          "timestep_s": 0.0005
+        },
+        {
+          "id": "sliding-d0.9-h0.002",
+          "regime": "sliding",
+          "status": "fail",
+          "timestep_s": 0.002
+        },
+        {
+          "id": "sliding-d0.9-h0.001",
+          "regime": "sliding",
+          "status": "fail",
+          "timestep_s": 0.001
+        },
+        {
+          "id": "sliding-d0.9-h0.0005",
+          "regime": "sliding",
+          "status": "fail",
+          "timestep_s": 0.0005
+        },
+        {
+          "id": "frictionless-d0.9-h0.002",
+          "regime": "frictionless",
+          "status": "pass",
+          "timestep_s": 0.002
+        },
+        {
+          "id": "frictionless-d0.9-h0.001",
+          "regime": "frictionless",
+          "status": "pass",
+          "timestep_s": 0.001
+        },
+        {
+          "id": "frictionless-d0.9-h0.0005",
+          "regime": "frictionless",
+          "status": "pass",
+          "timestep_s": 0.0005
+        }
+      ]
+    }
+  }
+}

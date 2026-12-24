@@ -1,0 +1,33 @@
+# 100 sweeps
+
+<p class="concept-page-summary">100 sweeps is a solver or runtime option whose role and activation conditions are determined by the full profile.</p>
+<p class="concept-page-meta">Solver and numerical options · Advanced · Also: 100 sweeps</p>
+
+This concept treats `100 sweeps` as an independent token. It is currently registered in Newton Physics (Update/budget options); shared naming does not imply shared semantics, implementation, precision or computational budget.
+
+## Registered contexts
+
+- **Newton Physics** · Update/budget options
+
+## A concrete distinction
+
+Read the full profile, actual runtime path and role before claiming that `100 sweeps` executed or that two occurrences are equivalent.
+
+## Common confusion
+
+- Equal token names do not guarantee equal semantics, and an engine registration does not define the token by itself.
+
+## Relations
+
+- **Related** · [Solver iteration](solver-iteration.md)
+- **Related** · [Tolerance](tolerance.md)
+
+## Sources and further reading
+
+- [DexLab Newton Physics record](https://github.com/huangkiki/Dexlab/blob/main/docs/newton-incline-results.md)
+- [DexLab Newton Physics record](https://github.com/huangkiki/Dexlab/blob/main/docs/newton-contact.md)
+- [DexLab Newton Physics record](https://github.com/huangkiki/Dexlab/blob/main/docs/site/en/coverage.md)
+- [Newton Physics official source](https://newton-physics.github.io/newton/1.6.0/api/_generated/newton.solvers.SolverKamino.html)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

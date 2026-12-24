@@ -1,0 +1,31 @@
+# 非穿模
+
+<p class="concept-page-summary">非穿模是对几何不相交范围的承诺，不是动力学正确性的总称。</p>
+<p class="concept-page-meta">接触与约束 · 核心 · 别名：无穿透 / penetration-free</p>
+
+截断、投影或约束可以阻止穿模，却仍可能改变动量、能量或人工阻尼。
+
+## 看一个具体差别
+
+DAT 以几何安全为核心，DexLab 仍需独立核对接触冲量、驱动功和能量收支。
+
+## 容易混淆
+
+- 不穿模不等于动量守恒，也不等于真实材料接触力准确。
+
+## 概念关系
+
+- **对照** · [穿模](penetration.md)
+- **相关** · [能量交换](energy-exchange.md)
+- **相关** · [动量](momentum.md)
+- **相关** · [人工阻尼](artificial-damping.md)
+- **相关** · [连续碰撞检测](ccd.md)
+- **相关** · [B-IPC 锐评：把批量 IPC 提速一个数量级，但它解决了哪一层瓶颈？](../bipc-batched-ipc.md)
+- **相关** · [接触求解器四大门派（凸优化牛顿 / PGS-TGS / XPBD-VBD / IPC）](contact-solver-families.md)
+
+## 依据与继续阅读
+
+- [DAT 论文](https://arxiv.org/abs/2604.15513v1)
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+
+[← 返回概念星图](index.md)

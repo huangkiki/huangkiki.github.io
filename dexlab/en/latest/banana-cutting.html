@@ -1,0 +1,316 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three sequential banana cuts · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'banana-cutting';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="banana-cutting">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/banana-cutting.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="three-sequential-banana-cuts">
+<h1>Three sequential banana cuts<a class="headerlink" href="#three-sequential-banana-cuts" title="Link to this heading">#</a></h1>
+<p><strong>Historical protocol archive. See the <a class="reference internal" href="cut-push.html"><span class="std std-doc">current showcase</span></a> for continuous cut-to-push motion and per-frame contact forces/displacements. Numbers and GIFs below retain their historical inputs; they are not the latest task.</strong></p>
+<p>A force-driven blade descends and withdraws at three positions, cutting a curved peeled-banana shape into four pieces. Surface and particle views replay the same physical states. Pause, scrub or switch representations to inspect each cut.</p>
+<section class="cutting-player" aria-label="Three banana cuts">
+<header><h3>Three banana cuts</h3><div class="cutting-view-switch" aria-label="Representation"><button type="button" data-cutting-view="surface" data-src="_static/cutting/banana/surface.gif" aria-pressed="true">Surface</button><button type="button" data-cutting-view="particles" data-src="_static/cutting/banana/particles.gif" aria-pressed="false">Particles</button></div></header>
+<img src="_static/cutting/banana/surface.gif" alt="Three banana cuts" width="100%" loading="lazy">
+<p>Three sequential cuts with persistent separation.</p>
+</section><p>At 6.2 s, the outer piece receives a known diagnostic impulse to test independent motion. This is not a robotic pushing policy. See also <a class="reference internal" href="cutting.html"><span class="std std-doc">tofu halving</span></a>.</p>
+<p>The displayed new record uses a 5 mm grid and 2,480 native particles, ending with four pieces and 2.350 mm relative motion. The original 6 mm default and historical controls remain below; <a class="reference internal" href="tofu-comparison.html"><span class="std std-doc">additional fine-sampling records</span></a> are listed separately.</p>
+<section id="implementation-and-parameters">
+<h2>Implementation and parameters<a class="headerlink" href="#implementation-and-parameters" title="Link to this heading">#</a></h2>
+<p>This is an independent CPU TLMPM implementation of mechanisms in <a class="reference external" href="https://arxiv.org/abs/2609.27342v2">BladeMaster v2</a>. Cuts are at x = −30, 0 and 30 mm, in three 2 s cycles within a 7 s record. A bounded PD force drives the blade, material reactions change its velocity, and board support impulses are recorded separately.</p>
+<p>The blade is 1 × 80 × 40 mm with a 5 mm symmetric bevel at the cutting edge. Contact uses the actual closest point and normal of this convex prism; rendering uses the same geometry. The retained tofu baseline uses its original rectangular blade.</p>
+<p>Each particle stores successive cut sides as ternary digits. Opposing assigned sides in any previous cut prevent grid momentum exchange; unassigned material can still bridge a partial incision. A new cut resets contact-work progress but retains earlier side assignments. An independent scorer reconstructs the transfer graph and checks progressive 2→3→4 components, rather than inferring separation from colours or visible gaps.</p>
+<p>The authored banana geometry is 120 mm long, with a maximum diameter of about 24 mm, sampled using equal-volume particles. Density is 1,100 kg/m³, Young’s modulus 6 kPa and Poisson ratio 0.35. Other contact/drive parameters follow the <a class="reference internal" href="cutting.html"><span class="std std-doc">tofu experiment</span></a>; the task’s transfer blend is recorded below and in each manifest. <strong>These are synthetic parameters, not a real-banana calibration.</strong> Changing timestep also changes penalty stiffness, so it is a sensitivity check.</p>
+</section>
+<section id="qualification-records">
+<h2>Qualification records<a class="headerlink" href="#qualification-records" title="Link to this heading">#</a></h2>
+<!-- banana-results:start -->
+<p>Defaults: Δx=6 mm; dt=0.25 ms; FLIP=0.95; normal scale=0.1. Sensitivities: half-step: dt=0.000125 s; refined: Δx=0.005 m.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case / 案例</p></th>
+<th class="head"><p>Result / 任务</p></th>
+<th class="head text-right"><p>Components / 分量</p></th>
+<th class="head text-right"><p>Overlap / 重叠 (mm)</p></th>
+<th class="head text-right"><p>Probe / 相对位移 (mm)</p></th>
+<th class="head text-right"><p>Peak force / 峰值反力 (N)</p></th>
+<th class="head text-right"><p>Time / 记录 (s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">018-final-full</span></code></p></td>
+<td><p>Pass / 通过</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>0.754</p></td>
+<td class="text-right"><p>3.807</p></td>
+<td class="text-right"><p>0.03071</p></td>
+<td class="text-right"><p>214.63</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">013-final-half-step</span></code></p></td>
+<td><p>Pass / 通过</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>0.531</p></td>
+<td class="text-right"><p>4.034</p></td>
+<td class="text-right"><p>0.05387</p></td>
+<td class="text-right"><p>427.21</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">014-final-refined</span></code></p></td>
+<td><p>Pass / 通过</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>1.145</p></td>
+<td class="text-right"><p>2.350</p></td>
+<td class="text-right"><p>0.06982</p></td>
+<td class="text-right"><p>363.93</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">015-final-uncut</span></code></p></td>
+<td><p>Rejected / 拒绝</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.616</p></td>
+<td class="text-right"><p>0.464</p></td>
+<td class="text-right"><p>0.00000</p></td>
+<td class="text-right"><p>201.47</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">016-final-partial</span></code></p></td>
+<td><p>Rejected / 拒绝</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>0.733</p></td>
+<td class="text-right"><p>0.740</p></td>
+<td class="text-right"><p>0.03043</p></td>
+<td class="text-right"><p>212.14</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">017-tofu-regression</span></code></p></td>
+<td><p>Pass / 通过</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>0.633</p></td>
+<td class="text-right"><p>3.221</p></td>
+<td class="text-right"><p>0.07661</p></td>
+<td class="text-right"><p>24.63</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Full-cut transfer graphs progress through 2, 3 and 4 components; default final mass fractions are 32.78%, 32.78%, 17.22%, 17.22%. Uncut and partial-last-cut controls fail the four-piece task while passing numerical checks. Limits remain: momentum error ≤10⁻⁹ N·s, det F≥0.05, overlap ≤one proxy radius, relative motion ≥1 mm and other pieces’ x drift ≤3 mm.</p>
+<p>All 18 bounded invocations consume 3610.32 s including guard waits. Final-batch source hashes match. Development penetration failures and one inverted-material run are retained. Transfer damping/contact coefficients were development choices; this batch qualifies numerical/task behaviour, not held-out food generalization or cutting-force convergence.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/banana-cut/evidence.json">Complete metrics, configurations and failures</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/releases/tag/v0.62.0">Raw data and replay downloads</a>.</p>
+<!-- banana-results:end -->
+</section>
+<section id="how-the-surface-is-made">
+<h2>How the surface is made<a class="headerlink" href="#how-the-surface-is-made" title="Link to this heading">#</a></h2>
+<p>A dense peeled-fruit skin follows the initial material profile, with longitudinal ridges, fibre colours and fresh cut-core detail. Replay reads each blade path from <code class="docutils literal notranslate"><span class="pre">trace.npz</span></code> and generates a straight reference seam at the median actual blade position during that active cut; frame measurements and complete-task scoring use the same planes. Native side-history conflicts expose local cap triangles as cutting proceeds; compatible or unassigned seam vertices in the same native mechanical component are welded, preserving the uncut lower bridge. No clock or prescribed visual displacement opens a cut. Complete records are rejected if any cut is missing, planes coincide, or the paths are not parallel x-normal straight cuts; manifest-declared planes in incomplete probes serve failed-run diagnostics only.</p>
+<p>The current reference linked volume stores Hermite points/normals for the original boundary and recorded blade surfaces on uniform primal links. A link disconnects only when local native histories contain opposing side labels; uncut material remains connected. While material is connected, each within-cell link component receives a QEF dual vertex. Once saved native mechanical components separate, each is rebuilt as a closed local volume clipped by the recorded cut half-spaces, preventing triangles from spanning incompatible motion fields. Surface representatives inherit native component/cut codes and follow a compatible TLMPM field reconstructed from saved particle positions and deformation through fixed trilinear weights. Replay adds no opening and applies no geometric smoothing. Support remains limited to recorded x/y straight planes in an offline CPU rebuild; it is not scanned food or the authors’ online GPU arbitrary-path update. Coarse particle deformation can leave small outer-surface spikes, and particle views expose the underlying mechanical sampling. <a class="reference internal" href="cutting-surface.html"><span class="std std-doc">Detailed implementation and qualification boundary</span></a>.</p>
+<p>The measured GIF displays all three signed cut openings and per-piece probe displacement. Force and interior tetrahedral volume appear below; definitions and limitations are in the <a class="reference internal" href="cutting-fidelity.html"><span class="std std-doc">paper audit</span></a>. Raw-state, renderer and output hashes plus actual frame mappings accompany the media. Board, pore/fibre colours, lighting and handle are scenery.</p>
+</section>
+<section id="reproduce">
+<h2>Reproduce<a class="headerlink" href="#reproduce" title="Link to this heading">#</a></h2>
+<p>Install <code class="docutils literal notranslate"><span class="pre">.[cutting,cutting-render]</span></code> in the existing DexLab environment. Under the repository’s bounded runner and shared research lock, use new output directories:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>dexlab.tofu_cut<span class="w"> </span>--task<span class="w"> </span>banana<span class="w"> </span>--motion-protocol<span class="w"> </span>impulse<span class="w"> </span>--output<span class="w"> </span>RUN
+python<span class="w"> </span>-m<span class="w"> </span>dexlab.cutting_score<span class="w"> </span>RUN
+python<span class="w"> </span>-m<span class="w"> </span>dexlab.cutting_showcase<span class="w"> </span>RUN<span class="w"> </span>--output<span class="w"> </span>MEDIA
+</pre></div>
+</div>
+<p>These are the commands inside the resource guard; see the <a class="reference internal" href="cutting.html#reproduce"><span class="std std-ref">complete bounded-run example</span></a>. <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">uncut</span></code> retains the uncut control; <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">partial</span></code> makes only the third incision shallow. Timestep/grid sensitivity settings are listed above. A successful runner exit means the record completed; use the independent score for the task verdict. Render in a separate bounded postprocessing window.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/197">Implementation #197</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/tree/main/demos/banana-cut">Source and evidence</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/191">Cutting discussion</a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="cutting.html"><small>Previous</small>Cut a soft block in half</a>
+        
+        
+        <a class="next" href="tofu-scoring.html"><small>Next</small>Crossed shallow cuts with an intact base <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Three sequential banana cuts</a><ul>
+<li><a class="reference internal" href="#implementation-and-parameters">Implementation and parameters</a></li>
+<li><a class="reference internal" href="#qualification-records">Qualification records</a></li>
+<li><a class="reference internal" href="#how-the-surface-is-made">How the surface is made</a></li>
+<li><a class="reference internal" href="#reproduce">Reproduce</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

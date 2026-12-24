@@ -1,0 +1,27 @@
+# 电枢惯量
+
+<p class="concept-page-summary">Armature 是把齿轮或电机转子惯量折合到关节后的附加惯量。</p>
+<p class="concept-page-meta">动力学与守恒 · 进阶 · 别名：armature / 转子惯量</p>
+
+它对轻量手指和脚踝的稳定性尤其重要，可改善条件数并减少速度突变。
+
+## 看一个具体差别
+
+力饱和时缺 armature 的小惯量 link 一步可获得很大的速度变化。
+
+## 容易混淆
+
+- armature 不是阻尼，增加它主要改变质量矩阵。
+
+## 概念关系
+
+- **相关** · [惯量](inertia.md)
+- **相关** · [质量矩阵](mass-matrix.md)
+- **相关** · [执行器饱和](actuator-saturation.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 执行器力限幅](https://mujoco.readthedocs.io/en/stable/modeling.html#force-limits)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← 返回概念星图](index.md)

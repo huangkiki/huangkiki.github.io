@@ -1,0 +1,223 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>原生接触与力字段阅读片段 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/examples/contact-solvers/README';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../../_static/site-search.css">
+<script src="../../../../_static/language_data.js"></script>
+<script src="../../../../_static/searchtools.js"></script>
+<script src="../../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/examples/contact-solvers/README">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../../concepts/index.html">概念</a>
+  <a href="../../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../../en/latest/learn/mujoco/examples/contact-solvers/README.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>原生接触与力字段阅读片段<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="../../docs/curriculum.html"><span class="std std-doc">MuJoCo 目录</span></a></p>
+<p><strong>本轮未执行。</strong> 只做 Python AST 与 XML 结构解析；没有导入 MuJoCo、编译模型、调用 forward/step、测量力或跑 benchmark。若将来执行 <code class="docutils literal notranslate"><span class="pre">inspect_contacts.py</span></code>，它会编译模型并做一次原生 <code class="docutils literal notranslate"><span class="pre">mj_forward</span></code>；编译器也可能进行内部测试计算。它没有时间推进循环，也不提供静态平衡或碰撞实测证明。</p>
+<p>配合<a class="reference internal" href="../../docs/contact-models.html"><span class="std std-doc">接触模型</span></a>、<a class="reference internal" href="../../docs/solvers-and-integration.html"><span class="std std-doc">求解与积分</span></a>和<a class="reference internal" href="../../docs/force-observations.html"><span class="std std-doc">力观测</span></a>阅读。XML 与 Python 均为本仓原创，几何只有 plane/sphere，无第三方资产。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/examples/contact-solvers/plane_spheres.xml">plane_spheres.xml</a>定义地面与两个 free sphere。位掩码允许 plane–sphere、禁止 sphere–sphere；明确选用 Euler/Newton/elliptic，不依赖默认配置来推断历史批次。</p></li>
+<li><p>根据几何手算，两球表面距地面分别为 1 mm、4 mm；本版 margin 和为 2 mm、gap 和为 3 mm。普通无 adhesion 时，前者位于施力区，后者在检测 gap 内。<strong>这是字段与几何推导，未声称运行生成了特定数量/数值的 contact。</strong></p></li>
+<li><p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/examples/contact-solvers/inspect_contacts.py">inspect_contacts.py</a>演示 <code class="docutils literal notranslate"><span class="pre">contact.geom</span></code>、<code class="docutils literal notranslate"><span class="pre">exclude/efc_address</span></code>、<code class="docutils literal notranslate"><span class="pre">mj_contactForce</span></code>、frame 转置和 CoM 力矩平移。Flex 的 geom=-1 必须显式处理，本例跳过。</p></li>
+<li><p>同时展示 3.15 的 <code class="docutils literal notranslate"><span class="pre">mj_fullM(model,data,dst)</span></code> 与 <code class="docutils literal notranslate"><span class="pre">mj_mulJacTVec</span></code>。只打印本模型的广义力账本，不加入误差阈值或独立评分器；有 adhesion、IPC 或 passive flex 时必须重新判断分项语义。</p></li>
+<li><p>记录的是同一次 forward 的 solve time；不是 1 ms 运动内平均力，不应把力乘任意时长变成“实测冲量”。</p></li>
+</ul>
+<p>静态检查从仓库根运行：</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/check_examples.py
+</pre></div>
+</div>
+<p>检查脚本不会执行上述 Python。数值表现、MJCF schema、实际绑定调用和运行版本身份均未运行验收；后续实验复用 DexLab 的冻结工况。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/examples/contact-solvers/README.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="../batch-learning-data/README.html"><small>上一篇</small>E5 原创批量阅读片段</a>
+        
+        
+        <a class="next" href="../control-robotics/README.html"><small>下一篇</small>E2 原生控制与运动学片段 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">原生接触与力字段阅读片段</a></li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../../index.html#experiments">实验结论</a>
+        <a href="../../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

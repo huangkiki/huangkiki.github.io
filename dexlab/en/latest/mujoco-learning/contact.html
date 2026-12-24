@@ -1,0 +1,291 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn MuJoCo through stepping, contact and control, explore version 4, and connect concepts to simulation diagnosis.">
+  <title>Contact, friction and solving: three different layers · DexLab</title>
+  <link rel="stylesheet" href="../_static/simulation-learning.css">
+  <link rel="stylesheet" href="../_static/site-chrome.css">
+  <script src="../_static/simulation-learning.js" defer></script>
+  <script src="../_static/documentation_options.js"></script>
+  <script src="../_static/doctools.js"></script>
+  <script src="../_static/sphinx_highlight.js"></script>
+  <script src="../_static/translations.js"></script>
+  <link rel="stylesheet" href="../_static/site-search.css">
+<script src="../_static/language_data.js"></script>
+<script src="../_static/searchtools.js"></script>
+<script src="../_static/site-search.js"></script>
+</head>
+<body data-lesson="mujoco-learning/contact">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../dexterous-hand-simulation.html">Guide</a>
+  <a href="../concepts/index.html">Concepts</a>
+  <a href="../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../distillation.html">All distillations</a></li>
+          
+          <li><a href="../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="#" aria-current="page">Contact, friction and solving</a></li>
+            <li><a href="../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../about.html">Project and architecture</a></li>
+            <li><a href="../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../zh-cn/latest/mujoco-learning/contact.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout">
+    <aside class="lesson-rail">
+      <details class="chapter-menu" open>
+        <summary>MuJoCo learning route</summary>
+        <div class="progress-info" data-enhanced hidden><span id="read-count" aria-live="polite"></span><progress id="read-progress" max="7" value="0" aria-label="Reading progress"></progress></div>
+        <nav aria-label="Course contents"><ol>
+          
+          <li><a href="../learning.html" data-lesson-link="learning"><span class="lesson-number">1</span><span>Start with a question<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="step.html" data-lesson-link="mujoco-learning/step"><span class="lesson-number">2</span><span>One step, several clocks<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="#" data-lesson-link="mujoco-learning/contact" aria-current="page"><span class="lesson-number">3</span><span>Contact, friction and solving<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="mujoco4.html" data-lesson-link="mujoco-learning/mujoco4"><span class="lesson-number">4</span><span>Understand MuJoCo 4<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="sleeping.html" data-lesson-link="mujoco-learning/sleeping"><span class="lesson-number">5</span><span>Native island sleeping (bilingual)<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="performance.html" data-lesson-link="mujoco-learning/performance"><span class="lesson-number">6</span><span>Performance and execution<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="diagnosis.html" data-lesson-link="mujoco-learning/diagnosis"><span class="lesson-number">7</span><span>From failure to improvement<small class="read-state" hidden>Read</small></span></a></li>
+          
+        </ol></nav>
+        <a class="resume-link" id="resume-learning" hidden></a>
+        <div class="rail-links"><a href="../learn/mujoco/docs/curriculum.html">MuJoCo detailed courses</a><a href="../learning.html#all-courses">All engines and foundations</a></div>
+      </details>
+    </aside>
+    <main id="main-content" role="main" class="lesson-article">
+      <div class="reading-controls" data-enhanced hidden><button type="button" id="detail-mode" aria-pressed="false">Expand explanations</button><span>Lesson 3 / 7 </span></div>
+      <section class="tex2jax_ignore mathjax_ignore" id="contact-friction-and-solving-three-different-layers">
+<h1>Contact, friction and solving: three different layers<a class="headerlink" href="#contact-friction-and-solving-three-different-layers" title="Link to this heading">#</a></h1>
+<p><strong>The contact model specifies possible forces and torques; the solver computes them; the integrator advances state.</strong> A different solver cannot supply a torque direction excluded by the model.</p>
+<section id="why-can-two-fingers-fail-to-hold-a-sphere">
+<h2>Why can two fingers fail to hold a sphere?<a class="headerlink" href="#why-can-two-fingers-fail-to-hold-a-sphere" title="Link to this heading">#</a></h2>
+<p>Imagine two ideal point contacts. Each applies force but no intrinsic contact moment. Their forces cannot produce torque about the line joining the points. If gravity creates torque about that axis, increasing grip force may not stop rotation.</p>
+<p>Think of an ideal axle passing through the sphere: rotation about that direction remains unconstrained by the point forces. This explains an instantaneous geometric direction. It does not imply fixed fingers or that every two-point grasp must fail.</p>
+</section>
+<section id="identify-the-layer-you-are-changing">
+<h2>Identify the layer you are changing<a class="headerlink" href="#identify-the-layer-you-are-changing" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Model:</strong> normals, friction directions, contact dimension and soft-constraint parameters define the problem. <code class="docutils literal notranslate"><span class="pre">condim</span></code> changes available contact components; sliding, twisting and rolling are different mechanisms.</p></li>
+<li><p><strong>Numerical solve:</strong> MuJoCo’s PGS, nonlinear CG and Newton solve the constraint problem. Iteration budgets, tolerances and warmstart affect the approximation and its cost.</p></li>
+<li><p><strong>Time evolution:</strong> the step and integrator affect the trajectory. A smaller solver residual does not establish a smaller trajectory error or better material fidelity.</p></li>
+</ul>
+</section>
+<section id="which-setting-should-i-check-for-this-symptom">
+<span id="contact-tuning"></span><h2>Which setting should I check for this symptom?<a class="headerlink" href="#which-setting-should-i-check-for-this-symptom" title="Link to this heading">#</a></h2>
+<p>Find the two collision shapes involved at the first abnormal step. Check whether the pair is recorded, whether it produces force and what direction and magnitude that force has.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>What you see</p></th>
+<th class="head"><p>What to check first</p></th>
+<th class="head"><p>Which setting to change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Collision shapes overlap, but the intended pair never appears</p></td>
+<td><p>At an overlapping pose, verify the geom pair, contact flags and exclusions. If it only misses at speed, compare a smaller step.</p></td>
+<td><p><a class="reference internal" href="../concepts/collision-filtering.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">contype</span></code> / <code class="docutils literal notranslate"><span class="pre">conaffinity</span></code></span></a> or <code class="docutils literal notranslate"><span class="pre">timestep</span></code>, depending on where the contact went missing.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The object gets pushed away before touching</p></td>
+<td><p>At the first step with normal force, verify <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">dist</span> <span class="pre">&lt;</span> <span class="pre">includemargin</span></code>. If the collision shapes already overlap, compare them with the rendered surfaces.</p></td>
+<td><p>Since MuJoCo 3.9, reducing effective <a class="reference internal" href="../concepts/margin.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">margin</span></code></span></a> delays force activation. Check <code class="docutils literal notranslate"><span class="pre">o_margin</span></code> if global override is on.</p></td>
+</tr>
+<tr class="row-even"><td><p>There is a contact record but no measured force</p></td>
+<td><p>If <code class="docutils literal notranslate"><span class="pre">efc_address=-1</span></code>, compare <code class="docutils literal notranslate"><span class="pre">dist</span></code> with <code class="docutils literal notranslate"><span class="pre">includemargin</span></code> to see whether the pair is still in the detection buffer.</p></td>
+<td><p>Use <a class="reference internal" href="../concepts/gap.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">gap</span></code></span></a> for earlier detection. Check <a class="reference internal" href="../concepts/margin.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">margin</span></code></span></a> for force at that distance. MuJoCo 3.9 changed these two settings.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The object slides down the pads, spins about a pad normal or keeps rolling on a surface</p></td>
+<td><p>Read <code class="docutils literal notranslate"><span class="pre">contact.dim</span></code>, then check local tangential velocity, angular velocity and normal load.</p></td>
+<td><p>Use <a class="reference internal" href="../concepts/condim.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">condim</span></code></span></a> to check available components, then check <a class="reference internal" href="../concepts/friction.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">friction</span></code></span></a> for the observed direction.</p></td>
+</tr>
+<tr class="row-even"><td><p>An active, loaded contact drifts slowly near rest</p></td>
+<td><p>Check for spare capacity in the friction cone and record tangential velocity and pose.</p></td>
+<td><p>Compare <a class="reference internal" href="../concepts/friction.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">impratio</span></code> with elliptic cones or a separate <code class="docutils literal notranslate"><span class="pre">noslip_iterations</span></code> pass</span></a>, one change at a time.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Force starts at the right time, but the object then sinks too far or bounces</p></td>
+<td><p>Measure peak penetration, normal force and rebound height from contact onset.</p></td>
+<td><p>Check <a class="reference internal" href="../concepts/soft-constraint.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">solref</span></code> / <code class="docutils literal notranslate"><span class="pre">solimp</span></code></span></a> and the timestep.</p></td>
+</tr>
+<tr class="row-even"><td><p>XML changed, but the contact readback stayed the same</p></td>
+<td><p>Check both geoms, explicit pairs and global overrides.</p></td>
+<td><p>Check how <a class="reference internal" href="../concepts/contact-parameter-mixing.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">priority</span></code> / <code class="docutils literal notranslate"><span class="pre">solmix</span></code></span></a> combine the values.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="self-check-model-or-iterations">
+<h2>Self-check: model or iterations?<a class="headerlink" href="#self-check-model-or-iterations" title="Link to this heading">#</a></h2>
+<form class="quiz" data-answer="a" data-correct="Correct. Check whether the model can provide the required torque before judging the numerical solution." data-incorrect="Iterations and tolerance affect the solution of the specified problem; they cannot add a torque component excluded by the model.">
+  <fieldset><legend>A point-contact model has no twisting component and the object rotates about the contact line. What is the most informative next check?</legend>
+  <label><input type="radio" name="contact" value="a">Inspect torque demand, geometry and actual contact components</label>
+  <label><input type="radio" name="contact" value="b">Immediately multiply iterations by ten</label>
+  <label><input type="radio" name="contact" value="c">Switch renderers</label></fieldset>
+  <button type="submit" data-enhanced hidden>Check answer</button><p class="quiz-feedback" role="status" hidden></p>
+</form>
+<details><summary>Read the explanation</summary><p>Inspect the model and torque demand first. If the model supplies the required components but measurements show a large numerical residual, then design a solver comparison. Dropping alone does not diagnose a solver defect.</p></details></section>
+<section id="turn-a-symptom-into-evidence">
+<h2>Turn a symptom into evidence<a class="headerlink" href="#turn-a-symptom-into-evidence" title="Link to this heading">#</a></h2>
+<p>Record contact points, normal and tangential forces, intrinsic moments, object velocity, actuator saturation and other support. Follow contact formation, loading and failure in time. This chain determines whether the next useful change belongs to the model, control or solving.</p>
+<p>DexLab has an existing <a class="reference internal" href="../wuji-contact.html"><span class="std std-doc">Wuji point-versus-torsional-contact case</span></a>. The final lesson returns to its measurements and limits.</p>
+<p>Read more: <a class="reference internal" href="../concepts/soft-constraint.html"><span class="std std-doc">Soft constraints, <code class="docutils literal notranslate"><span class="pre">solref</span></code>, and <code class="docutils literal notranslate"><span class="pre">solimp</span></code></span></a> · <a class="reference internal" href="../learn/mujoco/docs/contact-models.html"><span class="std std-doc">Soft contact and friction cones</span></a> · <a class="reference internal" href="../learn/mujoco/docs/solvers-and-integration.html"><span class="std std-doc">Solvers and integration</span></a> · <a class="reference internal" href="../learn/mujoco/docs/force-observations.html"><span class="std std-doc">Force observations</span></a> · <a class="reference external" href="https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#condim">Official contact dimensions</a></p>
+</section>
+</section>
+
+      <div class="completion" data-enhanced hidden>
+        <button type="button" id="mark-read" aria-pressed="false">Mark as read</button>
+        <p id="save-status" role="status">Progress stays in this browser. You can unmark a lesson.</p>
+      </div>
+      <nav class="lesson-pagination" aria-label="Adjacent lessons">
+      <a href="step.html"><small>Previous</small>One step, several clocks</a>
+      <a class="next" href="mujoco4.html"><small>Next</small>Understand MuJoCo 4 <span aria-hidden="true">→</span></a>
+      </nav>
+      <footer class="lesson-footer"><a href="https://rl-robotics.github.io/#/learn/intro">Learning interaction reference: RL × Robotics</a><p>Detailed courses retain their original version and evidence limits. Version 4 updates have separate sources.</p></footer>
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Contact, friction and solving: three different layers</a><ul>
+<li><a class="reference internal" href="#why-can-two-fingers-fail-to-hold-a-sphere">Why can two fingers fail to hold a sphere?</a></li>
+<li><a class="reference internal" href="#identify-the-layer-you-are-changing">Identify the layer you are changing</a></li>
+<li><a class="reference internal" href="#which-setting-should-i-check-for-this-symptom">Which setting should I check for this symptom?</a></li>
+<li><a class="reference internal" href="#self-check-model-or-iterations">Self-check: model or iterations?</a></li>
+<li><a class="reference internal" href="#turn-a-symptom-into-evidence">Turn a symptom into evidence</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../index.html#experiments">Findings</a>
+        <a href="../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

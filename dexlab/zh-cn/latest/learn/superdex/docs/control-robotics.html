@@ -1,0 +1,471 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E2 · 驱动、机器人、运动学与任务接口 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/superdex/docs/control-robotics';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/superdex/docs/control-robotics">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/superdex/docs/control-robotics.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e2">
+<h1>E2 · 驱动、机器人、运动学与任务接口<a class="headerlink" href="#e2" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">SuperDex 目录</span></a></p>
+<p>本章覆盖 A3/A5/A7：把 joint/link/DoF 映射接到控制输入，沿原生实现分清状态设置、外力控制、隐式 pose tracking、transmission 和 IK，最后设计由应用负责的任务状态机。先读 <a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1</span></a> 的 frame、状态所有权与采样时刻；需要向量、叉积、Jacobian 和基础反馈控制知识。</p>
+<p>阅读基线为 <code class="docutils literal notranslate"><span class="pre">facebookresearch/project_superdex&#64;1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6</span></code>。候选包版本 <code class="docutils literal notranslate"><span class="pre">1.0.0</span></code> 不能代替 Physics/Robotics 实际构建身份。<strong>本章只做官方源码阅读与语法检查，示例未 import/运行，未做仿真、训练、性能基准或评分。</strong> 后续实验复用 DexLab。</p>
+<section id="id1">
+<h2>1. 控制功能分别在哪一层<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>本版本的原生对象/入口</p></th>
+<th class="head"><p>它负责什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Physics</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Scene</span></code>、articulated <code class="docutils literal notranslate"><span class="pre">Actor</span></code>、约束、<code class="docutils literal notranslate"><span class="pre">set_external_forces_on_dofs</span></code></p></td>
+<td><p>存储与推进物理状态、广义外力和约束</p></td>
+</tr>
+<tr class="row-odd"><td><p>Physics pose controller</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_articulated_pose_controller</span></code>、<code class="docutils literal notranslate"><span class="pre">set_articulated_target_pose</span></code></p></td>
+<td><p>将 link/joint tracking 约束加入步内求解</p></td>
+</tr>
+<tr class="row-even"><td><p>Physics experimental</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">create_ik_solver</span></code>、transmission/actuator API</p></td>
+<td><p>准静态 IK、传动及其致动力；不应称作稳定跨版本统一接口</p></td>
+</tr>
+<tr class="row-odd"><td><p>Robotics</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BotPrefab</span></code>、<code class="docutils literal notranslate"><span class="pre">Bot</span></code>、<code class="docutils literal notranslate"><span class="pre">RoboticsContext</span></code>、三种内建 controller</p></td>
+<td><p>资产和组件生命周期，状态→控制输出或物理目标的组合</p></td>
+</tr>
+<tr class="row-even"><td><p>Robotics 用户组件</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">register_python_controller/sensor/actuator</span></code></p></td>
+<td><p>注册/查找/销毁/reset 契约；用户自行驱动控制链</p></td>
+</tr>
+<tr class="row-odd"><td><p>Studio</p></td>
+<td><p>资产转换与场景编辑</p></td>
+<td><p>本章不把其导入流程等同 runtime，也不把编辑器行为写成 Physics API</p></td>
+</tr>
+<tr class="row-even"><td><p>用户应用</p></td>
+<td><p>轨迹、控制频率、任务阶段、接触判据、终止/reset</p></td>
+<td><p>原生对象的调度，多个控制源合成，业务成功条件</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>公开 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/src/core/context.cpp">RoboticsContext::RegisterBuiltinTypes</a> 注册 <code class="docutils literal notranslate"><span class="pre">MOCHI_ARTICULATED_POSE</span></code>、<code class="docutils literal notranslate"><span class="pre">BASIC_JSC_PD</span></code>、<code class="docutils literal notranslate"><span class="pre">BASIC_OSC_PD</span></code> 和相机 sensor；具体内建 Actuator 不在该公开注册清单中，内部构建另有 <code class="docutils literal notranslate"><span class="pre">MOCHI_INTERNAL</span></code> 分支。不能由 <code class="docutils literal notranslate"><span class="pre">ActuatorBase</span></code> 的存在推断已经提供电机电流环/PWM模型。不过 Physics experimental 确实有 transmission actuator，不能反过来说 SuperDex 完全没有执行器。</p>
+<p><a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/examples/advanced/example_custom_components.py">官方自定义组件例子</a>明确把传感、controller、servo actuator 的计算放在应用 loop；框架约定的 <code class="docutils literal notranslate"><span class="pre">reset()</span></code> 不会替你每帧调用自定义 <code class="docutils literal notranslate"><span class="pre">compute_effort()</span></code>。其 <code class="docutils literal notranslate"><span class="pre">MyVelocityServoActuator</span></code> 是示例中的 Python PI servo，不是可直接用名称创建的内建硬件驱动器。Python 的公开用户入口是 <code class="docutils literal notranslate"><span class="pre">superdex.robotics</span></code>，由<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/superdex/robotics/__init__.py">模块转发</a>导出；阅读时见到生成 stub 内的 <code class="docutils literal notranslate"><span class="pre">bots</span></code> 命名空间，不代表需要改写示例的 import。</p>
+</section>
+<section id="dof">
+<h2>2. 从资产到关节和 DoF 映射<a class="headerlink" href="#dof" title="链接到此标题。">#</a></h2>
+<p>先加载/校验 prefab，再实例化：<code class="docutils literal notranslate"><span class="pre">load_bot_prefab_from_file</span></code> 或 <code class="docutils literal notranslate"><span class="pre">load_bot_prefab_from_urdf_file</span></code> → 修改根关节等模型设置 → <code class="docutils literal notranslate"><span class="pre">create_bot(scene,prefab,context)</span></code> → <code class="docutils literal notranslate"><span class="pre">bot.get_articulated_actor()</span></code>。URDF 的 mesh/inertial 局限已在 E1 讲清，这里不重复将“导入成功”视作控制模型正确。</p>
+<p><code class="docutils literal notranslate"><span class="pre">BotPrefab.joints[i]</span></code> 对应 <code class="docutils literal notranslate"><span class="pre">links[i]</span></code> 的父连接，link 顺序需满足父先于子。<code class="docutils literal notranslate"><span class="pre">RebuildBotData</span></code>/排序会重建缓存和 default pose；不要把创建前手工保存的序号当成永远稳定的 joint ID。创建后读 <code class="docutils literal notranslate"><span class="pre">actor.get_articulated_shape_info()</span></code> 的 <code class="docutils literal notranslate"><span class="pre">joint_names</span></code>、<code class="docutils literal notranslate"><span class="pre">joint_types</span></code>、<code class="docutils literal notranslate"><span class="pre">dof_info</span></code> 和 <code class="docutils literal notranslate"><span class="pre">parents</span></code>，明确每个关节的 <code class="docutils literal notranslate"><span class="pre">offset</span></code>、<code class="docutils literal notranslate"><span class="pre">trans_size</span></code>、<code class="docutils literal notranslate"><span class="pre">rot_size</span></code>。绑定维度见 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/pybind/stubs/public/mochi_physics/__init__.pyi">ArticulatedDofInfo</a>；构建逻辑见 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/src/utils/bot_utils.cpp">bot_utils.cpp</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>关节</p></th>
+<th class="head"><p>对 actor DoF 的贡献</p></th>
+<th class="head"><p>映射提醒</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HARD</span></code></p></td>
+<td><p>0</p></td>
+<td><p>固定连接仍占 link/joint 索引，不占驱动坐标</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">REVOLUTE</span></code> / <code class="docutils literal notranslate"><span class="pre">PRISMATIC</span></code></p></td>
+<td><p>1</p></td>
+<td><p>分别 rad / m；不能把 prismatic gain 当 Nm/rad</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SPHERICAL</span></code></p></td>
+<td><p>3 个转动 DoF</p></td>
+<td><p>同一个 joint 名对应三个 slot，增量遵守旋转流形语义</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FREE</span></code> 根</p></td>
+<td><p>6（3 平移+3 旋转）</p></td>
+<td><p>actor space 包含，Robotics bot space 排除</p></td>
+</tr>
+<tr class="row-even"><td><p>cycle 连接</p></td>
+<td><p>不能当普通独立驱动槽位追加</p></td>
+<td><p>closed-loop 约束与 pose controller 支持范围需分开看</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>本 Robotics prefab 校验只接受 Hard/Free 根关节，Free 只能位于根；Physics 更广的 actor 能力不能直接外推为 Bot 接口支持。<code class="docutils literal notranslate"><span class="pre">BotPrefab.default_pose</span></code> 和 <code class="docutils literal notranslate"><span class="pre">GetEffortLimitsPerDof</span></code> 属于 <strong>bot space</strong>，不含 free root 的 6 个 DoF。原生 <code class="docutils literal notranslate"><span class="pre">build_articulated_pose_from_bot_pose(prefab,src_pose,num_actor_dofs)</span></code> 把 bot pose 转成 actor 长度，Free 根槽位补零；它不负责“保留当前 root pose”。有非零自由根目标时，应根据 root frame 和实际接口显式构造，不能以补零覆盖后再称为机器人保持原位。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/src/utils/bot_utils.cpp">构造实现</a> 1240–1277 行。</p>
+<p>因此官方 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/examples/control/example_jsc_control.py">JSC hand 示例</a>按 revolute 个数递增索引，只在它先焊住 root、其余运动关节都是单 DoF 的已知资产上成立。通用应用应查原生 <code class="docutils literal notranslate"><span class="pre">dof_info</span></code>，不复制这个简化索引法。</p>
+</section>
+<section id="id2">
+<h2>3. 状态改写、外力命令与隐式目标是三种操作<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>直接变化</p></th>
+<th class="head"><p>是否代表执行了一段动力学控制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_articulated_pose_from_joints/links</span></code></p></td>
+<td><p>改实际 pose，更新派生变换/Jacobian，清多步历史；速度不自动归零</p></td>
+<td><p>否；适用于初始化/reset 或运动学副本</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">set_external_forces_on_dofs</span></code></p></td>
+<td><p>设置下一步使用的广义外力</p></td>
+<td><p>是动力学输入，但不自动限制为某机器人可实现的 effort</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">set_articulated_target_pose/link_transforms</span></code></p></td>
+<td><p>改 pose tracking 的目标</p></td>
+<td><p>要有相应原生 controller/约束；实际状态由后续求解产生</p></td>
+</tr>
+<tr class="row-odd"><td><p>Robotics JSC/OSC <code class="docutils literal notranslate"><span class="pre">compute_output</span></code></p></td>
+<td><p>返回 effort buffer</p></td>
+<td><p>应用还须把输出写入 Physics</p></td>
+</tr>
+<tr class="row-even"><td><p>Robotics pose <code class="docutils literal notranslate"><span class="pre">compute_output</span></code></p></td>
+<td><p>在 actor 内设置 tracking 目标，返回空 span</p></td>
+<td><p>不是 torque 数组；不能再把返回值当外力施加</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">set_external_forces_on_dofs</span></code> 的 articulated 数值是 joint-DoF 基中的广义力，平移 N、转动 N·m。它<strong>替换整套外力</strong>，包括此次 indices 中未列出的旧值；两个控制器顺次调用不是叠加。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/pybind/stubs/public/mochi_physics/__init__.pyi">API 契约</a> 10578–10665 行，原生 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor.cpp">Actor 实现</a>均可核对。若 JSC、重力补偿、任务控制等确实需要合成，应先在同一 DoF/frame/单位下求和、执行最终限幅，再一次写入；实验性 transmission 或 pose tracking 的内力是另一条路径，不能用外力 getter 代表它们的总输出。</p>
+</section>
+<section id="joint-space-pd">
+<h2>4. Joint-space PD 的真实计算<a class="headerlink" href="#joint-space-pd" title="链接到此标题。">#</a></h2>
+<p>先 <code class="docutils literal notranslate"><span class="pre">bot.create_controller(&quot;BASIC_JSC_PD&quot;)</span></code>，再提供与 actor DoF 数完全一致的 <code class="docutils literal notranslate"><span class="pre">ControllerBasicJscPdParams.kp/kd/saturation/deadband</span></code>。<code class="docutils literal notranslate"><span class="pre">get_current_observations_from_mochi()</span></code> 读取 pose 和 velocity，<strong>不替应用填控制周期</strong>；应设置 <code class="docutils literal notranslate"><span class="pre">obsv.dt</span></code> 为距上次 <code class="docutils literal notranslate"><span class="pre">compute_output</span></code> 的物理时间，随后创建 <code class="docutils literal notranslate"><span class="pre">ControllerBasicJscPdTarget(target_pose=...)</span></code>。计算路径在 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/src/controllers/controller_basic_jsc_pd.cpp">controller_basic_jsc_pd.cpp</a>，字段单位在<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/include/superdex_robotics/controllers/controller_basic_jsc_pd.h">头文件</a>。</p>
+<p>对于它适用的标量坐标，第 i 个分量按以下顺序计算：</p>
+<div class="math notranslate nohighlight">
+\[e_i=q_i^*-q_i,\quad \bar e_i=\operatorname{sign}(e_i)\max(|e_i|-d_i,0),\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}\dot q_i^*=\begin{cases}(q_{i,k}^*-q_{i,k-1}^*)/H,&amp;H&gt;0,\\0,&amp;H\le0,\end{cases}\qquad
+u_i=K_{p,i}\bar e_i+K_{d,i}(\dot q_i^*-\dot q_i).\end{split}\]</div>
+<p>首次计算先把 previous target 设为当前 target，因此首次目标速度为零。若 <code class="docutils literal notranslate"><span class="pre">saturation[i]&gt;=0</span></code>，再把 u 限到 ±该值；负值表示不限制。deadband 只作用于位置项，阻尼仍执行。转动的 Kp/Kd 为 N·m/rad、N·m·s/rad；平移为 N/m、N·s/m。这里没有积分项，也没有自动重力补偿。不要因名字包含 PD 而额外宣称摩擦补偿、feed-forward inverse dynamics 或电机动态。</p>
+<p>该实现用逐分量减法，未对连续 revolute 自动 wrap，也未调用 E1 的旋转流形差分 API。对跨 ±π 的 setpoint 跳变、spherical/free 根必须特别处理表示和控制设计；本章最小片段只接受固定根、其余 Hard/单 DoF joints。不要以“数组长度正确”证明多 DoF 旋转误差语义正确。</p>
+<p>目标突然跳变会在第二次以后形成约 <code class="docutils literal notranslate"><span class="pre">(q*_new−q*_old)/H</span></code> 的速度目标，产生 derivative kick；把物理 substep h 错当控制周期 H 会放大它。episode reset 除 Scene 快照外应 <code class="docutils literal notranslate"><span class="pre">jsc.reset()</span></code> 清 previous target，再设置一致初始目标；单独 restore actor 不会复原 Robotics C++ 对象的所有私有历史。</p>
+<section id="effort-limit">
+<h3>effort limit 的三个容易混淆的位置<a class="headerlink" href="#effort-limit" title="链接到此标题。">#</a></h3>
+<p><a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/include/superdex_robotics/superdex_robotics.h">BotJointPrefab.effortLimit</a> 定义：负数无界、零表示不驱动、正数有限额，并明确是<strong>建议元数据，不复制到 Physics articulation 自动执行</strong>。<code class="docutils literal notranslate"><span class="pre">BASIC_JSC_PD</span></code> 只读取自己的 saturation，不会自动继承 prefab limit。应用如要遵守模型限额，应将 bot/actor 索引对齐后对最终 effort 处理：正数 clip，零强制零，负数按业务允许的策略处理。</p>
+<p><code class="docutils literal notranslate"><span class="pre">BASIC_OSC_PD</span></code> 的可选最大 effort 归一化只让正限额参与比例计算，跳过 ≤0；因此零限额不保证该控制器输出该槽位为零。多个 effort 合成后只检查其中一个分量的限幅也不够。模型 limit 是关节驱动限额，不代表接触力限额，更不能把它写成夹持实验已经满足力限额。</p>
+</section>
+</section>
+<section id="operational-space-pd-jacobian">
+<h2>5. Operational-space PD：Jacobian 转置，而非动态解耦控制<a class="headerlink" href="#operational-space-pd-jacobian" title="链接到此标题。">#</a></h2>
+<p>创建 <code class="docutils literal notranslate"><span class="pre">BASIC_OSC_PD</span></code> 后调用 <code class="docutils literal notranslate"><span class="pre">initialize(base_link_name,ee_link_name)</span></code>，名字需要匹配 live nested link actor 的完整名称，且 base 是 EE 的祖先。它沿 parent 链选出控制关节，从整个 articulation 的观测中提取相应列，最后将输出放回完整 DoF 向量，未控制槽位为零。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/src/controllers/controller_basic_osc_pd.cpp">Initialize/ComputeOutput</a>说明了这条路径。</p>
+<p>末端目标 <code class="docutils literal notranslate"><span class="pre">ControllerBasicOscPdTarget.root_from_target_ee</span></code> 在 articulation root frame；IK target 则在 world frame，二者不能交换。源码先构造 <code class="docutils literal notranslate"><span class="pre">T_root,EE</span> <span class="pre">=</span> <span class="pre">inverse(T_world,root)</span> <span class="pre">*</span> <span class="pre">T_world,EElink</span> <span class="pre">*</span> <span class="pre">T_EElink,EE</span></code>，位置误差为目标减当前，旋转误差来自 <code class="docutils literal notranslate"><span class="pre">q_target</span> <span class="pre">*</span> <span class="pre">conjugate(q_current)</span></code> 的 rotation vector。Jacobian 的 world 线速度/角速度行分别乘 root-from-world 旋转。</p>
+<p>其核心是 <code class="docutils literal notranslate"><span class="pre">u</span> <span class="pre">=</span> <span class="pre">Jᵀ[Kp</span> <span class="pre">e</span> <span class="pre">−</span> <span class="pre">Kd</span> <span class="pre">J</span> <span class="pre">v]</span></code>：平移行在前、旋转行在后；目标没有速度字段，阻尼使用当前末端速度。它没有构造 <code class="docutils literal notranslate"><span class="pre">Λ=(J</span> <span class="pre">M⁻¹</span> <span class="pre">Jᵀ)⁻¹</span></code>、没有逆动力学补偿，也不求 Jacobian 逆。所谓 operational-space 是控制量所在空间，不能把名称当成完整动态一致 OSC 的证据。源码还可统一缩小位置/姿态误差，并对正 effort limits 用共同缩放因子限幅，而非各分量独立 clip。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/include/superdex_robotics/controllers/controller_basic_osc_pd.h">参数</a>含各开关及单位。</p>
+<p>作用点也必须一致：在同一坐标系内，把速度 Jacobian 从参考点 O 移到 P，有 <code class="docutils literal notranslate"><span class="pre">J_v(P)=J_v(O)−[p_P−p_O]×</span> <span class="pre">J_ω</span></code>，不是仅旋转三行。此版本 OSC 对 Jacobian 做坐标旋转，但未根据 <code class="docutils literal notranslate"><span class="pre">EELinkFromEE.translation</span></code> 添加作用点偏移；getter 直接取内部 link 的刚体块，内部状态与 root 原点又有质心偏移。<strong>源码所支持的判断是：不能把非零工具偏置下的该控制器直接当作已核实的任意 TCP 控制器。</strong> 应核对参考点并显式构造匹配的 Jacobian/控制实现；本章未运行偏置误差实验。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/src/controllers/controller_basic_osc_pd.cpp">观测收集与计算</a>、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor.cpp">Actor getter</a>、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/src/articulated_body/articulated_body.cpp">关节 Jacobian 构造</a>是审查入口。</p>
+</section>
+<section id="pose-tracking-transmission">
+<h2>6. 隐式 pose tracking 与 transmission 驱动<a class="headerlink" href="#pose-tracking-transmission" title="链接到此标题。">#</a></h2>
+<section id="pose-controller">
+<h3>pose controller 路径<a class="headerlink" href="#pose-controller" title="链接到此标题。">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">MOCHI_ARTICULATED_POSE</span></code> 是 Robotics 对 Physics 原生 pose controller 的连接。先设置 params，再 <code class="docutils literal notranslate"><span class="pre">initialize(remove_existing)</span></code>；actor 上只能有一个此类原生 pose controller，替换是显式操作。<code class="docutils literal notranslate"><span class="pre">compute_output</span></code> 要求 <code class="docutils literal notranslate"><span class="pre">local_to_parent_transforms</span></code> 与 <code class="docutils literal notranslate"><span class="pre">pose_dofs</span></code> <strong>恰好提供一项</strong>。前者按 parents 组合，后者长度是非根 DoF 数，配合 <code class="docutils literal notranslate"><span class="pre">world_from_root</span></code> 组成目标；不能把完整 actor pose 在自由根情况下原样交给 <code class="docutils literal notranslate"><span class="pre">pose_dofs</span></code>。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/src/controllers/controller_mochi_articulated_pose.cpp">实现</a>包含尺寸及根类型检查。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PoseControllerParams.link_pos_tracking/link_rot_tracking/joint_tracking</span></code> 是 <strong>link-indexed</strong> 数组，空、单元素广播、或等于 link 数；不是随意长度的 joint-DoF gain 向量。cycle joints 不受此 pose controller 控制。每个 <code class="docutils literal notranslate"><span class="pre">PoseTrackingParams</span></code> 的 stiffness/damping 单位随平移/旋转区分，目标成为约束参与步内求解。</p>
+<p>它的 <code class="docutils literal notranslate"><span class="pre">saturation</span></code> 是 <strong>距离/角度</strong>，不是 N/N·m；仅平滑限制弹性项到约 <code class="docutils literal notranslate"><span class="pre">stiffness*saturation</span></code>，阻尼项不受此饱和限制。因此不能把该参数直接宣称总驱动力严格上限。原生<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/pybind/stubs/public/mochi_physics/__init__.pyi">PoseTrackingParams 文档</a> 7445–7557 行与外部 JSC 的 effort saturation 完全不同。</p>
+<p><code class="docutils literal notranslate"><span class="pre">pose_controller.reset()</span></code> 把下一次计算改用 <code class="docutils literal notranslate"><span class="pre">ResetArticulatedTarget*</span></code>，设置当前/旧目标一致以避免目标速度跳变；普通 <code class="docutils literal notranslate"><span class="pre">SetArticulatedTarget*</span></code> 则保留目标随步变化的语义。reset 后应在下一步前送入初始目标，不要混合旧目标和新 episode 状态。它不返回 effort，也不能用于无 live Physics actor 的真实机器人。</p>
+</section>
+<section id="transmission-actuator">
+<h3>transmission 和 actuator 是不同对象<a class="headerlink" href="#transmission-actuator" title="链接到此标题。">#</a></h3>
+<p>Physics experimental 的线性 transmission 把选定关节位移映射为一个标量 s：<code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">Σ</span> <span class="pre">a_i</span> <span class="pre">q_i</span></code>（相对 rest pose）。系数是 <code class="docutils literal notranslate"><span class="pre">ds/dq_i</span></code>；当 s 是绳长时，revolute 的系数单位 m/rad，prismatic 对应 m/m。能量共轭关系给 <code class="docutils literal notranslate"><span class="pre">Q_i</span> <span class="pre">=</span> <span class="pre">(ds/dq_i)</span> <span class="pre">F_s</span></code>，符号随传动方向，不是简单把同一个力复制到所有 joints。</p>
+<p>原生顺序是 <code class="docutils literal notranslate"><span class="pre">experimental.add_linear_transmission</span></code> 或 <code class="docutils literal notranslate"><span class="pre">add_spatial_tendon</span></code> 取得 transmission index，再 <code class="docutils literal notranslate"><span class="pre">attach_displacement_control_actuator</span></code> / <code class="docutils literal notranslate"><span class="pre">attach_force_control_actuator</span></code> / <code class="docutils literal notranslate"><span class="pre">attach_mc_kibben_actuator</span></code>（Python 精确拼写以<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/pybind/src/generated/mochi_physics_pybind_experimental.generated.cpp">生成绑定</a>为准），最后用 <code class="docutils literal notranslate"><span class="pre">set_transmission_actuator_state_variables</span></code> 更新相应 state。每种 actuator 的 state 数量需查 <code class="docutils literal notranslate"><span class="pre">get_num_transmission_actuator_state_variables</span></code>，不要套用同一个位置命令。</p>
+<p><a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/include/mochi_physics/mochi_physics_experimental.h">参数声明</a>区分 displacement 的目标/刚度/阻尼、force 的广义力、McKibben 的压力 Pa 与几何参数。rope-like 默认不允许压缩，<code class="docutils literal notranslate"><span class="pre">allow_compressive_force</span></code> 描述能否双向传力，不是“反转电机”按钮。Robotics prefab 的 linear transmission/spatial tendon 可在构建时接到这条 Physics 路径；它与 Robotics 自定义 <code class="docutils literal notranslate"><span class="pre">ActuatorBase</span></code> 注册体系不同。详细材料/能量装配归 E3/E6，本章先把输入和所属层对齐。</p>
+</section>
+</section>
+<section id="fkjacobian-ik-scene">
+<h2>7. FK、Jacobian 与独立 IK scene<a class="headerlink" href="#fkjacobian-ik-scene" title="链接到此标题。">#</a></h2>
+<section id="fk">
+<h3>FK 读取与离线构型<a class="headerlink" href="#fk" title="链接到此标题。">#</a></h3>
+<p>当前状态的 link world poses 可通过 <code class="docutils literal notranslate"><span class="pre">get_articulated_link_transforms(out)</span></code> 或 nested link 的 <code class="docutils literal notranslate"><span class="pre">get_root_transform()</span></code> 读取。<code class="docutils literal notranslate"><span class="pre">set_articulated_pose_from_joints</span></code> 沿 <code class="docutils literal notranslate"><span class="pre">UpdateDerivedStateFromPose</span></code> 重建 full pose、link transforms 和 Jacobian，因而可以在单独运动学副本上设姿态后读 FK，而无需正时间动力学推进。<strong>不应在受控的 live scene 上反复 set pose 来冒充已执行运动</strong>。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.cpp">实现</a> 143–237 行。</p>
+<p>对串联支链，教学关系是 <code class="docutils literal notranslate"><span class="pre">T_W,L(q)=T_W,root</span> <span class="pre">Π</span> <span class="pre">T_parent,child(q_j)</span></code>。joint axis 所在 frame、joint origin 与 child link offset 决定每一项；这解释了为什么同样 q 在不同导入原点下得到不同末端位置。general closed-loop 的有效构型还要满足闭环约束，不能把任意 joint 向量与单纯树乘积当成已解闭环。</p>
+<p><code class="docutils literal notranslate"><span class="pre">nested_link.get_articulated_jacobian()</span></code> 返回 world frame 的 <code class="docutils literal notranslate"><span class="pre">6×n</span></code> row-major span，translation 三行在前、rotation 三行在后；列是 owning actor 的完整 DoF。它是借用视图，记录时复制；不能按机器人名称隐式丢掉 free base 六列。内部 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_articulated_body.h">UpdateJacobianState</a>调用<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_core/src/articulated_body/articulated_body.cpp">核心 Jacobian</a>，再由 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_actor.cpp">Actor getter</a>截取 link 块。单纯 <code class="docutils literal notranslate"><span class="pre">reshape(n,6)</span></code> 会改变语义。</p>
+</section>
+<section id="ik-live-scene-getter">
+<h3>IK 确实存在，但不是 live scene 的普通 getter<a class="headerlink" href="#ik-live-scene-getter" title="链接到此标题。">#</a></h3>
+<p>原生 <code class="docutils literal notranslate"><span class="pre">physics.experimental.create_ik_solver(ik_scene)</span></code> <strong>取得 scene 所有权并修改它</strong>：重力归零、强制单 island、接触摩擦清零、关节摩擦/惯量系数清零。它只接受 articulated/rigid actor。销毁 solver 会销毁其 scene；不要另行 <code class="docutils literal notranslate"><span class="pre">destroy_scene(ik_scene)</span></code>。因此为机器人建独立副本，完成 link handle 查找后再交给 IK，主动力学 scene 保持自己的物理配置。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_ik.cpp">IK 实现</a> 33–106 行及<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_robotics/examples/control/example_ik_pose_control.py">官方 IK+pose 示例</a>。</p>
+<p>IK 用 <code class="docutils literal notranslate"><span class="pre">create_position_target(actor_handle,local_position,target_position,weight)</span></code> 和 rotation 对应入口构造软约束。位置目标在 world，局部作用点在 link local；rotation 以旋转向量表示，不能传 xyzw。每个 actor 在 position/rotation target map 中各只有一项，新建会清掉该类旧目标；不能以重复调用在一个 link 上增加任意多个同类独立目标。位置权重对应 N/m，旋转权重 N·m/rad，权重比决定不可同时满足时的取舍。</p>
+<p><code class="docutils literal notranslate"><span class="pre">solve_ik()</span></code> 内部不是固定步长轨迹优化：它调用特殊的 <code class="docutils literal notranslate"><span class="pre">Scene::Step(infinity)</span></code> 做准静态求解，再检查目标 deviation 每分量的最大绝对值是否超过位置/旋转阈值，返回 bool。此内部约定<strong>不改变 E1 对普通动态步长应有限的要求</strong>；IK scene 的时钟不能当作机器人运动时长。非线性 residual tolerance 与位置/旋转阈值是不同验收项。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_ik.cpp">SolveIK</a> 215–240 行。</p>
+<p>应用必须处理 False、异常、非有限输出及超限目标。True 仅说明这些目标误差通过当前判断，不证明关节限位严格无穿越、无碰撞路径、全局最优或可执行 effort。即使静态终点可达，两点间的运动路径仍需轨迹/规划。把 IK pose 送给 JSC 或隐式 pose target，然后由主 scene 的动力学执行，才区分了几何求解与控制跟踪。</p>
+</section>
+<section id="id3">
+<h3>限位不是一种统一裁剪<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">get_articulated_dof_limits(out)</span></code> 给 DoF 限位读数；原生还提供 single-DoF/3D rotation range constraints。先在模型中正确配置，再在目标生成层处理有效范围。连续关节、spherical 旋转区间与 closed-loop 不能全部按逐元素 <code class="docutils literal notranslate"><span class="pre">clip</span></code> 理解。力限额属于驱动输出，位置限位属于构型/约束；两者都可能被一个不正确的 state setter 绕过。约束刚度、阻尼、饱和的实际数值语义将在 E3 展开。</p>
+</section>
+</section>
+<section id="id4">
+<h2>8. 控制回调、任务状态机与外部控制集成<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>Physics <code class="docutils literal notranslate"><span class="pre">register_pre_step_callback(debug_name,callback,priority)</span></code> 和 post 对应入口按优先级小到大顺序在 step 调用线程执行，同优先级相对顺序未指定。要依次采样→计算→单次写入力，应使用不同 priority 或一个明确调度点；callback 不应增删 actor/constraint。<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/pybind/stubs/public/mochi_physics/__init__.pyi">回调契约</a> 13766–13844 行和 <a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_scene.cpp">Scene::Step</a>可对读。<code class="docutils literal notranslate"><span class="pre">step(0)</span></code> 也触发 callback，应显式区分查询刷新与控制推进。</p>
+<p>物理步长 h、控制周期 H、传感更新周期和墙钟延迟分别记录。若 H=m h，目标可保持，但 JSC <code class="docutils literal notranslate"><span class="pre">obsv.dt</span></code> 应等于相邻 compute 调用间隔；每个 substep 是否保持 effort、重新计算阻尼或更新隐式目标由所选控制路径决定。外部 ROS/网络控制器应传入带 frame、DoF 名/版本、仿真时间戳和有效期限的命令，在唯一写入点应用；异步线程先复制观测/命令，不并发读写正在步进的 actor。这里是应用集成设计，不声称内核原生提供了 ROS action server 或实时保证。</p>
+<p>下面是本仓库原创的任务设计表，<strong>不是 SuperDex 的内建 task/grasp API</strong>，也未执行新的抓取实验。每次状态迁移使用 post-step 的观测并带进入时间；阈值与最大保持时长由未来 DexLab 具体协议提供，不能凭一个演示常数定义成功。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>应用阶段</p></th>
+<th class="head"><p>原生控制输入</p></th>
+<th class="head"><p>迁移依据与失败出口</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>接近</p></td>
+<td><p>world 目标经 IK 得到 joint pose，或转 root 目标给 OSC</p></td>
+<td><p>位姿误差连续满足要求→闭合；IK失败/超时→失败与撤离策略</p></td>
+</tr>
+<tr class="row-odd"><td><p>闭合</p></td>
+<td><p>指关节 target 或有限 effort</p></td>
+<td><p>注册的接触观测、位置/速度与命令限幅共同判断；仅“关节到位”不等于夹住</p></td>
+</tr>
+<tr class="row-even"><td><p>保持</p></td>
+<td><p>保持目标或更新受限 effort</p></td>
+<td><p>监测物体相对位姿/速度、接触有效性及持续时间；失去接触/越界→失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>释放</p></td>
+<td><p>平滑回到张开目标</p></td>
+<td><p>释放条件与物体状态满足→结束；避免位置跳变引发 JSC 目标速度冲击</p></td>
+</tr>
+<tr class="row-even"><td><p>reset</p></td>
+<td><p>同拓扑快照恢复或模型重建；组件 <code class="docutils literal notranslate"><span class="pre">.reset()</span></code></p></td>
+<td><p>同步任务计时器、命令缓冲、controller 历史及查询视图后再开始</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>接触 force query 须预先注册并在有效采样阶段读取，具体种类/方向及“命令 effort≠接触力”由 E3/E4 接续。任务中还应保存原始命令、最终限幅命令、控制器类型/参数、root pose、完整 joint map、阶段切换原因及异常；这些是解释后续结果的元数据，不是新建评分器。</p>
+<p>最小<a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/767bd8e00374f810029baa94370b381f3fee1861/examples/command_fixed_base_jsc.py">原生 JSC 片段</a>展示固定基座标量关节的状态采集、控制周期、输出复制、最终 effort 限额和一次性写入；不创建资产，不步进，不运行。它不包含 task framework 或跨引擎接口。</p>
+</section>
+<section id="id5">
+<h2>9. 带答案的阅读练习<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>URDF 有 7 个 revolute，free root，共有多少 actor 与 bot DoF？</strong> actor 13，bot 7；根焊死后 actor 7。gain/目标采用哪种长度取决于接口，JSC 以 actor 长度为准，pose controller 的 <code class="docutils literal notranslate"><span class="pre">pose_dofs</span></code> 排除根。</p></li>
+<li><p><strong>两个控制器分别给关节 0 和 1 调两次 <code class="docutils literal notranslate"><span class="pre">set_external_forces_on_dofs</span></code>？</strong> 第二次替换完整外力集合，关节 0 的上一命令消失。先合成，再单次写入。</p></li>
+<li><p><strong>模型 effortLimit=0，JSC saturation=-1，会自动禁用关节驱动吗？</strong> 不会。模型只是 metadata，JSC负值无界；应用最终输出必须显式归零。</p></li>
+<li><p><strong>deadband 使位置误差归零，运动中的关节还受力吗？</strong> 是。JSC damping 独立保留，速度误差仍产生输出。</p></li>
+<li><p><strong>控制每 20 ms 算一次，物理每 2 ms 步进，obsv.dt 应是多少？</strong> 0.02 s。填 0.002 会把 target finite difference 放大十倍；若实际调用频率变化，应按仿真时间计算真实间隔。</p></li>
+<li><p><strong>pose stiffness=100 N/m、saturation=0.01 m，总力一定≤1 N吗？</strong> 不能。该饱和只限制弹性项，阻尼项另计；也未包括其他约束和接触。</p></li>
+<li><p><strong>为什么 OSC 不等于 inverse dynamics？</strong> 源码为 Jacobian 转置乘误差/阻尼，未形成操作空间惯量或重力补偿。名称不能补出不存在的项。</p></li>
+<li><p><strong>改 <code class="docutils literal notranslate"><span class="pre">EELinkFromEE.translation</span></code> 后可以忽略 Jacobian 吗？</strong> 不可以；作用点变了，需要对应平移行的叉积偏移。当前源码未自动实现这一补偿，须核对/构造一致参考点。</p></li>
+<li><p><strong>IK 返回 True 就把主机器人 state 直接设成结果？</strong> 那只是 teleport。控制执行应写 target/effort 后推进主 scene，并保留动力学状态、限额和失败逻辑；True也不证明整条无碰撞路径。</p></li>
+<li><p><strong>为什么不能把 IK solver 建在主 scene？</strong> 它接管并修改重力/摩擦/求解设置，销毁时还销毁 scene；应使用独立副本，IK时间也不是动态运动时间。</p></li>
+<li><p><strong>把自定义 servo 注册后框架会每步调用 <code class="docutils literal notranslate"><span class="pre">compute_effort</span></code> 吗？</strong> 不会；官方示例声明该方法是应用自己的 API，loop 负责调度，注册契约主要管理生命周期/reset。</p></li>
+<li><p><strong>只 restore Scene 后为何第二个 episode 的控制首步不同？</strong> Robotics JSC previous target、用户 PI 积分器、任务计时器不一定在 Physics snapshot 中，需同步 reset，并在下一步前设置初始目标。</p></li>
+</ol>
+<p><a class="reference internal" href="validation-e2.html"><span class="std std-doc">验证记录</span></a>区分源审、语法与未运行项。下一项优先 E3：沿本章的外力、pose tracking 和 transmission 入口解释接触、非线性求解及力观测，避免把驱动命令当成接触结果。E4 继续传感；E5 仍需等待 E4 后才能完成闭环数据专题。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/767bd8e00374f810029baa94370b381f3fee1861/docs/control-robotics.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/e6014f64107f006d0a61aade22d9886d/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="validation-e1.html"><small>上一篇</small>E1 验证与范围记录</a>
+        
+        
+        <a class="next" href="contact-solvers-forces.html"><small>下一篇</small>E3 · 接触、隐式积分、求解器与力观测 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E2 · 驱动、机器人、运动学与任务接口</a><ul>
+<li><a class="reference internal" href="#id1">1. 控制功能分别在哪一层</a></li>
+<li><a class="reference internal" href="#dof">2. 从资产到关节和 DoF 映射</a></li>
+<li><a class="reference internal" href="#id2">3. 状态改写、外力命令与隐式目标是三种操作</a></li>
+<li><a class="reference internal" href="#joint-space-pd">4. Joint-space PD 的真实计算</a><ul>
+<li><a class="reference internal" href="#effort-limit">effort limit 的三个容易混淆的位置</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#operational-space-pd-jacobian">5. Operational-space PD：Jacobian 转置，而非动态解耦控制</a></li>
+<li><a class="reference internal" href="#pose-tracking-transmission">6. 隐式 pose tracking 与 transmission 驱动</a><ul>
+<li><a class="reference internal" href="#pose-controller">pose controller 路径</a></li>
+<li><a class="reference internal" href="#transmission-actuator">transmission 和 actuator 是不同对象</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fkjacobian-ik-scene">7. FK、Jacobian 与独立 IK scene</a><ul>
+<li><a class="reference internal" href="#fk">FK 读取与离线构型</a></li>
+<li><a class="reference internal" href="#ik-live-scene-getter">IK 确实存在，但不是 live scene 的普通 getter</a></li>
+<li><a class="reference internal" href="#id3">限位不是一种统一裁剪</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">8. 控制回调、任务状态机与外部控制集成</a></li>
+<li><a class="reference internal" href="#id5">9. 带答案的阅读练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

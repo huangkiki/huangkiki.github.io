@@ -1,0 +1,28 @@
+# Contact time constant
+
+<p class="concept-page-summary">Contact time constant sets soft-constraint recovery speed and interacts with a timestep stability floor.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: timeconst</p>
+
+A stored positive time constant is not always the effective runtime value; refsafe may replace or raise it with timestep.
+
+## A concrete distinction
+
+In the six-device contact diagnostic, a larger contact time constant made intrusion much worse at the same timestep.
+
+## Common confusion
+
+- A shorter time constant does not prove greater material realism; it changes numerical response speed.
+
+## Relations
+
+- **Depends on** · [Timestep](timestep.md)
+- **Related** · [Soft constraint](soft-constraint.md)
+- **Related** · [Sensitivity](sensitivity.md)
+- **Related** · [Timestep](timestep.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

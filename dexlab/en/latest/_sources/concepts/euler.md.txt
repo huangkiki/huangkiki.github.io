@@ -1,0 +1,27 @@
+# Euler integration
+
+<p class="concept-page-summary">Euler integration advances state with current or new velocity and is sensitive to stiff or fast contact.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: semi-implicit Euler</p>
+
+MuJoCo's default Euler handles joint damping implicitly, but that does not make every damping term implicit.
+
+## A concrete distinction
+
+Euler and discrete can have completely different stability ranges at the same timestep.
+
+## Common confusion
+
+- Euler is not synonymous with no damping treatment.
+
+## Relations
+
+- **Part of** · [Integrator](integrator.md)
+- **Related** · [Timestep](timestep.md)
+- **Related** · [Integrator](integrator.md)
+- **Related** · [Semi-implicit](semi-implicit.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

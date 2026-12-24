@@ -1,0 +1,26 @@
+# 留出集
+
+<p class="concept-page-summary">留出集是不用于调参的评价条件。</p>
+<p class="concept-page-meta">验证与证据 · 进阶 · 别名：heldout</p>
+
+如果留出结果被回灌调参，它就变成开发集。
+
+## 看一个具体差别
+
+冻结目标后的十个苹果场景与布料留出配置分别评价。
+
+## 容易混淆
+
+- 留出集通过不是随机总体成功率。
+
+## 概念关系
+
+- **相关** · [正负对照](positive-negative-control.md)
+- **相关** · [任务成功](task-success.md)
+- **相关** · [证据边界](evidence-boundary.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

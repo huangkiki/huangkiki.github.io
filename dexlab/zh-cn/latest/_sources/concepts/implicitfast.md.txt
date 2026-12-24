@@ -1,0 +1,29 @@
+# implicitfast
+
+<p class="concept-page-summary">`implicitfast` 隐式处理部分速度相关力，并省略较昂贵的科氏与离心导数。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：MuJoCo implicitfast</p>
+
+它的计算成本接近 Euler，但稳定性和有效惯量语义不同；闭链约束仍需看求解器使用哪个系统。
+
+## 看一个具体差别
+
+脚踝位置执行器在 4 ms 下使用 implicitfast 可使闭链误差增长。
+
+## 容易混淆
+
+- 名字里有 implicit 不代表所有约束与位置刚度都隐式。
+
+## 概念关系
+
+- **属于** · [积分器](integrator.md)
+- **相关** · [有效惯量](effective-inertia.md)
+- **相关** · [积分器](integrator.md)
+- **相关** · [半隐式](semi-implicit.md)
+- **对照** · [discrete 积分](discrete.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← 返回概念星图](index.md)

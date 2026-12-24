@@ -1,0 +1,76 @@
+# Broadphase SAP (Sweep-and-Prune) vs. Drake SAP
+
+<p class="concept-page-summary">PhysX CPU SAP (Sweep-and-Prune) is a broad-phase collision culling algorithm, whereas Drake SAP (Semi-Analytic Primal) is a convex contact-and-friction dynamics solver; they share an acronym but live in completely different stages of the physics pipeline.</p>
+<p class="concept-page-meta">Contact and constraints · Advanced · Also: Sweep-and-Prune / PhysX eSAP / PxBroadPhaseType::eSAP / broad-phase collision / Semi-Analytic Primal</p>
+
+In a physics pipeline, broad-phase culling filters AABBs to propose candidate overlapping pairs without computing forces, whereas a contact solver runs after narrow-phase detection to solve next-step generalized velocities and contact impulses.
+
+## The 10-Second Plain-Language Summary
+
+Every physics step performs two completely different jobs: **first find who might be touching, then compute the resulting forces**. PhysX CPU `SAP` and Drake `SAP` simply happen to share the same three-letter acronym:
+
+- **PhysX CPU `SAP` (Sweep-and-Prune = the bouncer checking a guest list)**: Testing every pair among 1,000 objects takes 500,000 checks—far too slow. It wraps each object in a simple box (AABB), projects box edges onto axes in sorted order, and sweeps across: boxes whose intervals do not overlap are pruned immediately, and only overlapping pairs move to exact narrow-phase detection. **It computes zero forces and knows nothing about friction.**
+- **Drake `SAP` (Semi-Analytic Primal = the physics judge solving forces)**: Once narrow-phase already knows which finger touches the cup, it packs non-penetration, compliance, and Coulomb friction into **one strictly convex bowl with a unique minimum**, then uses Newton's method to roll straight to the bottom for the next-step velocities and contact impulses. **It performs zero broad-phase collision culling.**
+
+---
+
+## Same Acronym, Different Pipeline Stages
+
+A typical physics step runs three sequential stages: **Broad-phase (coarse culling) → Narrow-phase (exact contact geometry) → Contact Solver (contact & friction dynamics)**.
+
+| Dimension | PhysX CPU `SAP` | Drake `SAP` |
+| --- | --- | --- |
+| **Full name** | **Sweep-and-Prune** | **Semi-Analytic Primal** |
+| **Pipeline stage** | **Broad-phase collision culling** | **Contact & friction dynamics solver** |
+| **Inputs** | World-space AABBs of rigid bodies / shapes | Contact points/patches, normals, penetration depths, materials, and free-motion velocity $v^*$ |
+| **Outputs** | Candidate **overlapping geometry pairs** for narrow-phase | Next-step **generalized velocity $v$ and contact impulses $\gamma$** |
+| **Core algorithm** | Maintains sorted AABB interval endpoints along axes with incremental insertion sort exploiting temporal coherence (`PxBroadPhaseType::eSAP`) | Formulates compliant contact + Coulomb friction as a strictly convex unconstrained minimization $\min_v \ell(v)$, solved by Newton's method with exact line search |
+| **The other half in each engine** | Contact forces are solved by PhysX **PGS / TGS** | Broad/narrow-phase geometry is handled by Drake **`SceneGraph` / FCL** |
+| **Used in other engines?** | **Very common on CPU**: MuJoCo default broad-phase and Bullet (`btAxisSweep3`) share the same idea; GPU engines prefer BVH / spatial grids | **Name is Drake-specific**, but shares the "global convex optimization + Newton" family with **MuJoCo Newton** |
+
+## Mechanisms and Engineering Boundaries
+
+### 1. PhysX CPU `SAP` (Sweep-and-Prune)
+
+- **Mechanism**: Projects each body's AABB onto coordinate axes and keeps endpoint lists sorted. Under coherent frame-to-frame motion, incremental insertion sort performs few swaps (near-$O(n)$ amortized); pairs overlapping on all axes are forwarded to narrow-phase.
+- **Scope & limits**:
+  - Available in **CPU mode** (`PxBroadPhaseType::eSAP`, alongside `eMBP`, `eABP`, and `eGPU` for GPU simulation).
+  - Performs well for small-to-medium scenes with mostly static geometry and coherent motion, but degrades under fast-moving clusters; PhysX generally recommends `eABP` or `eMBP` on CPU for large dynamic scenes, and `eGPU` on GPU.
+  - Switching between `eSAP` / `eABP` / `eMBP` changes broad-phase CPU/memory cost, **not the contact dynamics formulation**.
+
+### 2. Drake `SAP` (Semi-Analytic Primal)
+
+- **Mechanism**: After `SceneGraph` produces point or hydroelastic contact geometry, Drake's `SapSolver` casts discrete-time compliant contact and regularized Coulomb friction as an **unconstrained, strictly convex optimization problem** in generalized velocity space $\min_v \ell(v)$, solved via Newton iterations with exact line search.
+- **Scope & limits**:
+  - Strict convexity guarantees existence, uniqueness, and global convergence, and unifies rigid contact, joint limits, and `DeformableModel` constraints.
+  - In Drake 1.57.0, SAP pairs with discrete contact approximations (`kSap`, `kLagged`, `kSimilar`), which directly affect incline friction and momentum checks and must be recorded alongside the solver name.
+  - It performs **no AABB broad-phase culling** and does not replace upstream geometric queries.
+
+## Further Reading
+
+- For the full comparison across **MuJoCo Newton / Drake SAP**, **PhysX PGS-TGS**, **Genesis/Newton XPBD-VBD**, and **libuipc/SuperDex IPC**, see [Four Contact Solver Families](contact-solver-families.md).
+- For Drake `SAP`'s registered context in DexLab, see [SAP solver entry](solver-sap.md).
+
+## A concrete distinction
+
+In PhysX CPU mode, `PxBroadPhaseType::eSAP` only maintains sorted AABB intervals to emit overlapping pairs to narrow-phase while PGS/TGS solves contact forces; in Drake, `SAP` (`SapSolver`) takes contacts from `SceneGraph` and solves impulses via unconstrained convex optimization with exact-line-search Newton.
+
+## Common confusion
+
+- Do not mistake PhysX CPU `eSAP` for a contact dynamics solver; PhysX solves contacts with PGS or TGS.
+- Do not mistake Drake `SAP` for broad-phase collision detection; Drake performs geometric broad/narrow-phase queries in `SceneGraph` / FCL.
+
+## Relations
+
+- **Contrasts with** · [SAP](solver-sap.md)
+- **Related** · [Four Contact Solver Families (Convex Newton / PGS-TGS / XPBD-VBD / IPC)](contact-solver-families.md)
+- **Related** · [Contact](contact.md)
+- **Related** · [Collision filtering](collision-filtering.md)
+- **Related** · [Friction](friction.md)
+
+## Sources and further reading
+
+- [NVIDIA PhysX 5 docs: Broad-Phase algorithms (eSAP / eABP / eMBP)](https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyCollision.html#broad-phase-algorithms)
+- [Drake SAP paper: Unconstrained Convex Optimization for Compliant Contact (Castro et al., IEEE TRO 2022)](https://arxiv.org/abs/2110.10107)
+
+[← Back to concept atlas](index.md)

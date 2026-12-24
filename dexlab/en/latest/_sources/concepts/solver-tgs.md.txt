@@ -1,0 +1,32 @@
+# TGS
+
+<p class="concept-page-summary">TGS advances position and velocity solving across substeps, often paired with PhysX stiffness and substep semantics.</p>
+<p class="concept-page-meta">Solver and numerical options · Advanced · Also: tgs</p>
+
+This concept treats `TGS` as an independent token. It is currently registered in PhysX (Constraint method); shared naming does not imply shared semantics, implementation, precision or computational budget.
+
+## Registered contexts
+
+- **PhysX** · Constraint method
+
+## A concrete distinction
+
+Read the full profile, actual runtime path and role before claiming that `TGS` executed or that two occurrences are equivalent.
+
+## Common confusion
+
+- Equal token names do not guarantee equal semantics, and an engine registration does not define the token by itself.
+
+## Relations
+
+- **Related** · [Equality constraint](equality-constraint.md)
+- **Related** · [Contact](contact.md)
+
+## Sources and further reading
+
+- [DexLab PhysX record](https://github.com/huangkiki/Dexlab/blob/main/docs/physx-incline-results.md)
+- [DexLab PhysX record](https://github.com/huangkiki/Dexlab/blob/main/docs/physx-solver-audit.md)
+- [DexLab PhysX record](https://github.com/huangkiki/Dexlab/blob/main/demos/physx-contact/cloth.md)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

@@ -1,0 +1,34 @@
+# XPBD
+
+<p class="concept-page-summary">XPBD extends PBD with compliance and timestep-dependent constraint multipliers.</p>
+<p class="concept-page-meta">Solver and numerical options · Advanced · Also: xpbd</p>
+
+This concept treats `XPBD` as an independent token. It is currently registered in Newton Physics (Implementation/system); shared naming does not imply shared semantics, implementation, precision or computational budget.
+
+## Registered contexts
+
+- **Newton Physics** · Implementation/system
+
+## A concrete distinction
+
+Read the full profile, actual runtime path and role before claiming that `XPBD` executed or that two occurrences are equivalent.
+
+## Common confusion
+
+- Equal token names do not guarantee equal semantics, and an engine registration does not define the token by itself.
+
+## Relations
+
+- **Related** · [Solver iteration](solver-iteration.md)
+- **Related** · [Contact](contact.md)
+- **Related** · [Projective Dynamics](projective-dynamics.md)
+
+## Sources and further reading
+
+- [DexLab Newton Physics record](https://github.com/huangkiki/Dexlab/blob/main/docs/newton-incline-results.md)
+- [DexLab Newton Physics record](https://github.com/huangkiki/Dexlab/blob/main/docs/newton-contact.md)
+- [DexLab Newton Physics record](https://github.com/huangkiki/Dexlab/blob/main/docs/site/en/coverage.md)
+- [Newton Physics official source](https://newton-physics.github.io/newton/1.6.0/api/_generated/newton.solvers.SolverKamino.html)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

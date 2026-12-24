@@ -1,0 +1,323 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>切割保真度与带数值回放 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cutting-fidelity';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="cutting-fidelity">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/cutting-fidelity.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>切割保真度与带数值回放<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p>数值 GIF 显示保存的原生状态中的测量值，让差距可以检查。画面改善本身不代表已经复现 BladeMaster，也不代表真实食材标定。</p>
+<section id="id2">
+<h2>细读论文后具体改了什么<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://arxiv.org/html/2609.27342v2">论文 v2</a> 把材料动力学、持久切割历史、接触和表面重建分开。此次按这些边界检查实现：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>论文细节</p></th>
+<th class="head"><p>DexLab 实现与剩余差距</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>式 1–4：固定参考插值与形变更新</p></td>
+<td><p>固定参考插值模板、固定共旋弹性与 MUSL 更新；属于 CPU 独立实现，并非作者 GPU 代码。</p></td>
+</tr>
+<tr class="row-odd"><td><p>式 5–6：方向性接触功与刀具扫掠侧标记</p></td>
+<td><p>阻力使用正向推进接触功；几何侧标记与功累积进度分开。</p></td>
+</tr>
+<tr class="row-even"><td><p>式 7–9：持久三进制历史与相容动量交换</p></td>
+<td><p>后续切割、撤刀都保留旧切口的侧标记；交换反对称且不交换质量；独立评分器检查实际传递图。</p></td>
+</tr>
+<tr class="row-odd"><td><p>式 10–16：代理接触与等大反向刀具反力</p></td>
+<td><p>球形材料代理、摩擦历史、反力及冲量记录；刀具受导向约束，不是论文中的自由旋转刀或机器人控制器。</p></td>
+</tr>
+<tr class="row-even"><td><p>附录式 17–18：PIC/FLIP 与 MUSL 动量平衡</p></td>
+<td><p>公共混合比例、子步内固定质量和编码；测试与保存状态评分核对总动量和外部冲量。残差小表示数值一致性，不表示食材准确度。</p></td>
+</tr>
+<tr class="row-odd"><td><p>III-F：参考体元连接、Hermite 数据与局部对偶轮廓</p></td>
+<td><p>豆腐与香蕉共用参考 linked volume：主边保存原始边界／记录刀面的 Hermite 点和法向；原生侧标记决定局部断边；每单元连接分量解 QEF 对偶顶点。保存状态已分离时，各原生机械分量分别重建闭合局部体，避免一个三角形混合不相容运动场；表面代表以固定权重跟随重建的相容 TLMPM 场。实现仅支持记录的 x／y 轴直切面，是 CPU 离线全量重建，不是作者在线 GPU 任意有限刀刃扫掠。详见<a class="reference internal" href="cutting-surface.html"><span class="std std-doc">表面实现与边界</span></a>。</p></td>
+</tr>
+<tr class="row-even"><td><p>III-B：可选 von Mises 投影与 Newtonian viscosity</p></td>
+<td><p>香蕉论文参数模式采用主对数应变理想 J2 径向回归；默认屈服应力为 0，历史纯弹性记录不变。连续刀推豆腐仍采用 <code class="docutils literal notranslate"><span class="pre">σᵥ=2ηD</span></code>、η=5 Pa·s 的合成参数；<a class="reference internal" href="cut-push.html"><span class="std std-doc">模型与结果</span></a>。论文没有公开塑性投影、硬化或香蕉黏度细节，因此 J2 算法是独立选择，尚非作者代码复现或真实食材标定。</p></td>
+</tr>
+<tr class="row-odd"><td><p>III-G：GPU 紧凑活动编码</p></td>
+<td><p>当前 CPU 使用稠密编码存储，不宣称 GPU 吞吐性能。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这条切割路径不调用 MuJoCo、libuipc／IPC 或 FEM；它是 DexLab 独立的 NumPy／Numba CPU TLMPM。表面后处理使用 SciPy／VTK，不改变保存的机械状态。</p>
+<p>旧香蕉画面使用了 40 次几何平滑，并跨切口边缘混合法线；记录的显示顶点额外位移最大达 <strong>2.358 mm</strong>，导致切面像鼓起的圆头。新版<strong>不再做几何平滑</strong>，标记完整切面边缘并在尖锐边缘分离法线。表皮仍跟随保存的粒子位置和形变梯度，不额外添加分离位移。豆腐对比当前统一为中性灰场景与米白原生粒子，保留固定参考地面标记；橙色框投影中块粒子区域，收缩值来自内部四面体。</p>
+</section>
+<section id="id3">
+<h2>刀面推动取代直接速度输入<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="tofu-comparison.html"><span class="std std-doc">历史豆腐两刀回放</span></a>在切完后重新进入左侧切缝，用刀面接触推动左块再撤刀。推动阶段不再改变切割历史，也不直接修改材料速度；画面显示保存的实际刀具位姿、接触力与位移。作者参考片仍使用原来的初速度输入，两种末尾输入明确区分。</p>
+<p><a class="reference internal" href="cut-push.html"><span class="std std-doc">最新豆腐与香蕉展示</span></a>在最后一刀的切缝内直接侧推，再撤刀。画面显示 |F|、Fx/Fz 和各块从初始状态起的位移；验收基准为最后一刀结束（3.30/5.30 s）。下方历史测量保留原有基准。</p>
+</section>
+<section id="id4">
+<h2>新增交叉浅切<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="tofu-scoring.html"><span class="std std-doc">交叉浅切任务</span></a>在刀具局部坐标中计算接触和切面侧别，撤出后旋转 90° 再次浅切。原生位姿、姿态和材料反力均记录；切割历史延续，底部传递图单独验收。深度相对于初始上表面，完整回放显示连通块数与底部状态。表面采用当前 linked-volume 重建；动作仍是两次受导向的正交下切，未复现作者连续刀尖横向交叉轨迹或自由旋转刀具。</p>
+</section>
+<section id="id5">
+<h2>同一份状态，修正前后<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>原显示</p></th>
+<th class="head"><p>修正后的显示</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><img alt="修正前的圆钝切面" src="_images/same-state-before.png" /></p></td>
+<td><p><img alt="修正后保留切面边缘" src="_images/same-state-after.png" /></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>两帧均来自<strong>原粗采样记录的 7.00 s 状态</strong>，原始状态哈希一致，用于单独检查显示修改。新增细采样实验是另一份记录。<a href="_static/cutting/refinement/provenance.json">画面来源</a>。</p>
+</section>
+<section id="id6">
+<h2>数字怎么看<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>显示值</p></th>
+<th class="head"><p>定义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>切口宽度，mm</p></td>
+<td><p>同一参考面在两侧局部仿射运动下的有符号法向距离均值；交叉浅切第一刀沿 x、第二刀沿 y；只统计该刀原生侧标记非零且相反的配对。<code class="docutils literal notranslate"><span class="pre">--</span></code> 表示没有可用配对，不是切口为零。</p></td>
+</tr>
+<tr class="row-odd"><td><p>中块收缩／体积，%</p></td>
+<td><p>中间三分之一内部固定参考四面体的有符号体积变化；每个完整原生格点单元分成六个四面体，排除跨计划切面的单元，单独统计翻转。对比 GIF 显示收缩量 -ΔV/V₀，JSON 保留有符号体积变化。</p></td>
+</tr>
+<tr class="row-even"><td><p>内部体积，%</p></td>
+<td><p>香蕉／对半豆腐采用相同估计器，对各块采样内部求和；不测装饰表皮的体积。</p></td>
+</tr>
+<tr class="row-odd"><td><p>动作后位移，mm</p></td>
+<td><p>各固定材料区域的等质量原生粒子质心，相对于动作开始前精确保存帧的 x 位移；刀推协议以 4.00 s 为基准，历史初速度协议用原冲量时刻，按从左到右排列。</p></td>
+</tr>
+<tr class="row-even"><td><p>刀对材料 Fx，N</p></td>
+<td><p>刀具收到的材料反力 x 分量取负；负值表示刀向左推材料。取实际完成子步，排除驱动、导向与砧板力。</p></td>
+</tr>
+<tr class="row-odd"><td><p>刀具反力，N</p></td>
+<td><p>保存的材料对刀具反力范数；导向、驱动和砧板力不包含在内。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>每个媒体目录都有 <code class="docutils literal notranslate"><span class="pre">measurements.json</span></code>，包含单位、定义、帧索引和配对数量。GIF 放慢播放便于阅读，时钟与数值仍对应实际记录时间；<code class="docutils literal notranslate"><span class="pre">provenance.json</span></code> 保存帧映射、原始记录及渲染源码哈希。MP4 与 GIF 使用相同测量帧。</p>
+<p>这是 DexLab 新增测量，<strong>不宣称与作者未公开的采样实现完全相同</strong>。论文报告 BladeMaster／CRESSim-MPM 首刀半深处平均切口为 0.654／4.059 mm，两刀后中块体积收缩为 0.506／8.746%。完整几何、驱动／接触设置、初速度和测量采样仍由 <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/200">#200</a> 跟踪，不能据并排视频进行三方法数值排名。</p>
+</section>
+<section id="id7">
+<h2>香蕉论文参数模式已实现到哪一步<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h2>
+<p>论文 IV-C 香蕉力实验使用 E=0.4 MPa、ν=0.45、密度 1,100 kg/m³、屈服应力 30 kPa、刀具质量 0.1 kg、摩擦 0.2、Gc=700 J/m²、锋利度 0.9。代码现已提供这组独立模式；公共香蕉动图与既有评分仍保持原 E=6 kPa、ν=0.35、纯弹性材料、刀具质量 0.2 kg、Gc=0.5 J/m²，不追溯改写。</p>
+<p>论文只写“von Mises-type plasticity projection”，没有给出投影公式、屈服应力约定、硬化规律或代码。DexLab 明确选择常规等效应力 <code class="docutils literal notranslate"><span class="pre">q=√(3/2)||s||</span></code>，在主对数应变中径向回归并保留体积应变。解析测试覆盖屈服前加载、屈服后投影、卸载、叠加刚体转动、正 Jacobian 与非负塑性耗散；每个塑性记录必须保存逐子步耗散通道。<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/banana-force/material-protocol.json">材料协议与源码身份</a>同时列出论文未说明的字段。</p>
+<p>独立<a class="reference internal" href="banana-force.html"><span class="std std-doc">香蕉单刀测力实验</span></a>现已执行 20 组不同粒子采样、一因子时间步／接触敏感性和四分之一网格的精确 64× 粒子细化。材料、砧板支撑和总阻力分列，驱动与导向通道不并入阻力。20 次切板前材料峰值为 <strong>0.8469 ± 0.1511 N</strong>；半时间步的归一化 RMSE 为 <strong>0.621</strong>。64× 运行的 RMSE 为 <strong>2.051</strong>，并因 0.5 s 内没有接触砧板而验收失败，说明当前力曲线尚未证明数值收敛。作者原始机器人力曲线不可用，因此没有真实力误差或作者实现等价结论。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/204">#204</a> 仍需完成论文 III-F 的 linked-volume／Hermite／局部 dual-contouring 表面重建。当前香蕉是人工建模而非扫描模型，刀具为导向平移刚体；真实食材标定、六自由度工具接口和机器人推块力值一致性仍未验证。</p>
+<p><a class="reference internal" href="banana-force.html"><span class="std std-doc">香蕉单刀测力</span></a> · <a class="reference internal" href="tofu-scoring.html"><span class="std std-doc">交叉浅切记录</span></a> · <a class="reference internal" href="tofu-comparison.html"><span class="std std-doc">豆腐两刀记录</span></a> · <a class="reference internal" href="banana-cutting.html"><span class="std std-doc">独立香蕉任务</span></a> · <a class="reference internal" href="cutting-comparison.html"><span class="std std-doc">三列对比</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="banana-force.html"><small>上一篇</small>香蕉单刀测力：采样、敏感性与 64× 粒子细化</a>
+        
+        
+        <a class="next" href="cutting-comparison.html"><small>下一篇</small>切后还能独立运动吗？ <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">切割保真度与带数值回放</a><ul>
+<li><a class="reference internal" href="#id2">细读论文后具体改了什么</a></li>
+<li><a class="reference internal" href="#id3">刀面推动取代直接速度输入</a></li>
+<li><a class="reference internal" href="#id4">新增交叉浅切</a></li>
+<li><a class="reference internal" href="#id5">同一份状态，修正前后</a></li>
+<li><a class="reference internal" href="#id6">数字怎么看</a></li>
+<li><a class="reference internal" href="#id7">香蕉论文参数模式已实现到哪一步</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

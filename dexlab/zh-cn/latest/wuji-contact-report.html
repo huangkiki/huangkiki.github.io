@@ -1,0 +1,362 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wuji 双指夹球：点接触与抗扭接触 · 实验报告 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'wuji-contact-report';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="wuji-contact-report">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/wuji-contact-report.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="wuji">
+<h1>Wuji 双指夹球：点接触与抗扭接触 · 实验报告<a class="headerlink" href="#wuji" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="wuji-contact.html"><span class="std std-doc">阅读实验发现</span></a></p>
+<p><strong>同一只手、同一控制器和动作，改变接触模型后，保持最大位移从 2.734 mm 降到 1.025 mm，通过原定 2 mm 门槛。</strong> 这里使用 MuJoCo 已有的抗扭接触能力，没有修改求解器。结果说明这一合成夹持配置对接触模型敏感；目前没有建立合格的 solver failure，也没有验证真实指垫材料。</p>
+<p><img alt="同时间、原速的完整 4.4 秒回放：左为点接触 v3，右为抗扭接触 v4" src="_images/comparison.gif" /></p>
+<p>左侧点接触配置保持失败，右侧抗扭配置保持及张开释放通过。两侧均包含准备、保持和释放。球上的十字是<strong>回放时添加的方向纹理</strong>，不参与碰撞或物理计算。GIF 为 15 fps；转动指标来自 2 kHz 原始记录，不能从动图估算。<a class="reference download internal" download="" href="_downloads/848d83b78cf678e56b42c2459d2bd9a7/comparison.gif"><span class="xref download myst">完整 GIF</span></a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/wuji-contact/comparison.json">原始轨迹与帧映射</a>。</p>
+<section id="id1">
+<h2>不装仿真引擎，先复算结果<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>需要 Git 和 <a class="reference external" href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>。下面从新目录下载代码和不可变证据包，用隔离的 Python 3.12.12、NumPy、Matplotlib 复算；不需要 GPU、真机、SuperDex、Torch 或 API key。证据包约 <strong>144 MiB</strong>，展开约 <strong>390 MiB</strong>，建议预留 2 GB 空间。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>--filter<span class="o">=</span>blob:none<span class="w"> </span>--sparse<span class="w"> </span>https://github.com/huangkiki/Dexlab.git<span class="w"> </span>Dexlab-wuji
+<span class="nb">cd</span><span class="w"> </span>Dexlab-wuji
+git<span class="w"> </span>sparse-checkout<span class="w"> </span>init<span class="w"> </span>--cone
+git<span class="w"> </span>sparse-checkout<span class="w"> </span><span class="nb">set</span><span class="w"> </span>scripts<span class="w"> </span>demos/wuji-contact
+uv<span class="w"> </span>run<span class="w"> </span>--no-project<span class="w"> </span>--isolated<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12.12<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--with-requirements<span class="w"> </span>demos/wuji-contact/offline-requirements.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>scripts/download_assets.py<span class="w"> </span>--manifest<span class="w"> </span>demos/wuji-contact/evidence-bundle.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--destination<span class="w"> </span>downloads/wuji-contact-v1
+uv<span class="w"> </span>run<span class="w"> </span>--offline<span class="w"> </span>--no-project<span class="w"> </span>--isolated<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.12.12<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--with-requirements<span class="w"> </span>demos/wuji-contact/offline-requirements.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>demos/wuji-contact/plot.py<span class="w"> </span>downloads/wuji-contact-v1/runs/03-v4-hold-release<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output<span class="w"> </span>results/wuji-contact-v4
+</pre></div>
+</div>
+<p>打开 <code class="docutils literal notranslate"><span class="pre">results/wuji-contact-v4/measurements.png</span></code> 看曲线。同目录 CSV 保留完整时间序列，<code class="docutils literal notranslate"><span class="pre">report.json</span></code> 应给出 <code class="docutils literal notranslate"><span class="pre">record_integrity_pass</span></code>、<code class="docutils literal notranslate"><span class="pre">numerical_balance_pass</span></code>、<code class="docutils literal notranslate"><span class="pre">hold_pass</span></code>、<code class="docutils literal notranslate"><span class="pre">release_pass</span></code> 均为 <code class="docutils literal notranslate"><span class="pre">true</span></code>，保持位移约 <strong>0.001025 m</strong>。把输入改为 <code class="docutils literal notranslate"><span class="pre">02-v3-hold-release</span></code>、输出换成新目录，可复算原点接触失败：位移约 <strong>0.002734 m</strong>，保持和释放资格均为 <code class="docutils literal notranslate"><span class="pre">false</span></code>。失败结果保留在包中，不表示下载或复算失败。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/releases/tag/wuji-contact-evidence-v1">原始数据、逐文件哈希与许可</a>包含四批开发记录、所有已执行与未执行项、历史评分及更正、模型和源码。不要在原始输入目录内写输出。</p>
+</section>
+<section id="id2">
+<h2>比较改变了什么<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>对象是半径 10 mm、质量 20 g、惯量 <code class="docutils literal notranslate"><span class="pre">2mr²/5</span></code> 的合成球。Wuji 手腕固定，0.2–0.8 s 闭合，1.0 s 移除全部准备力，1.2–3.2 s 评分，随后张开至 4.4 s。位移始终相对 <strong>1.0 s</strong> 的状态；没有移动参考点或放宽门槛。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>批次</p></th>
+<th class="head"><p>事前确定的设置</p></th>
+<th class="head text-right"><p>保持最大位移</p></th>
+<th class="head"><p>结论</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>v1</p></td>
+<td><p>凸包手掌，显式采样 PD</p></td>
+<td class="text-right"><p>24.422 m</p></td>
+<td><p>首帧已有 4.981 mm 自穿透，控制线性化也不稳定；输入不合格。</p></td>
+</tr>
+<tr class="row-odd"><td><p>v2</p></td>
+<td><p>同源手掌改原生 SDF；隐式采样 PD，2 ms 控制周期</p></td>
+<td class="text-right"><p>2.459 mm</p></td>
+<td><p>持续双指接触，未通过 2 mm 保持。两项输入修正不隔离单一因果效应。</p></td>
+</tr>
+<tr class="row-even"><td><p>v3</p></td>
+<td><p>仅将控制周期缩短为 0.5 ms；物理步长不变</p></td>
+<td class="text-right"><p>2.734 mm</p></td>
+<td><p>夹紧力增加，保持仍失败；频率假设未获支持。</p></td>
+</tr>
+<tr class="row-odd"><td><p>v4</p></td>
+<td><p>沿用 v3，只给球接触增加合成抗扭定律</p></td>
+<td class="text-right"><p>1.025 mm</p></td>
+<td><p>原保持、主动释放及新增角动量检查通过。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>v4 使用 <code class="docutils literal notranslate"><span class="pre">condim=4</span></code>，滑动摩擦系数仍为 1，抗扭摩擦长度为 <strong>0.002 m</strong>，没有激活滚动摩擦。用均匀压力圆斑作解析近似：合成半径 <code class="docutils literal notranslate"><span class="pre">a=3</span> <span class="pre">mm</span></code>、<code class="docutils literal notranslate"><span class="pre">mu=1</span></code> 时，纯扭转极限 <code class="docutils literal notranslate"><span class="pre">T/N=(2/3)*mu*a=0.002</span> <span class="pre">m</span></code>。抗扭长度和保持位移门槛碰巧都为 2 mm，但含义不同。</p>
+<p>这没有模拟弹性体积或真实接触斑变形，<code class="docutils literal notranslate"><span class="pre">a</span></code> 也不是实测值。MuJoCo 的联合滑动/扭转椭圆锥是进一步近似，上式只确定纯扭转截距。参数在本批启动前冻结，没有按结果扫参。<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/wuji-contact/PROTOCOL-v4.zh-CN.md">v4 协议</a> · <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html#condim">原生接触模型</a>。</p>
+<p><img alt="原始状态给出的完整保持段比较；灰色为不评分的沉降段" src="_images/hold-comparison.png" /></p>
+<p><strong>v4 仍存在缓慢漂移。</strong> 上图绿色位移曲线继续增加；通过两秒保持窗口，不等于无限时长静止抓持。这里没有延长已冻结的实验去补结论，长时间保持仍需另行验证。</p>
+</section>
+<section id="id3">
+<h2>为什么点接触一直夹着，球仍然转动<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>v2、v3 的两个保持段各有 4,000 个物理步，每一步均为两个有效指垫接触，原生接触力矩为零。两点任意施力都不能产生绕两点连线的力矩；按球半径归一化的纯力抓持映射 <code class="docutils literal notranslate"><span class="pre">G=[I,I;</span> <span class="pre">skew(p1-c)/r,skew(p2-c)/r]</span></code> 秩为 5。</p>
+<p>v3 中，球心距离接触连线 0.310–0.985 mm，重力绕该线的力矩非零；两指固定参考点中点最多只移动约 0.093 mm，球相对其中点却移动约 2.696 mm。提高法向力不会增加点接触本身缺少的力矩方向。这是事后结构诊断，不是“所有秩 5 抓持都失败”的证明：特殊重力对齐状态仍可能平衡，而且这里的手指与接触点会移动。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>保持段测量</p></th>
+<th class="head text-right"><p>点接触 v3</p></th>
+<th class="head text-right"><p>抗扭接触 v4</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>双指有效接触</p></td>
+<td class="text-right"><p>100%</p></td>
+<td class="text-right"><p>100%</p></td>
+</tr>
+<tr class="row-odd"><td><p>平均指垫法向力</p></td>
+<td class="text-right"><p>0.758 / 0.772 N</p></td>
+<td class="text-right"><p>0.815 / 0.829 N</p></td>
+</tr>
+<tr class="row-even"><td><p>最大线速度</p></td>
+<td class="text-right"><p>25.110 mm/s</p></td>
+<td class="text-right"><p>0.539 mm/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>最大角速度</p></td>
+<td class="text-right"><p>29.336 rad/s</p></td>
+<td class="text-right"><p>0.024992 rad/s</p></td>
+</tr>
+<tr class="row-even"><td><p>单接触最大内禀力矩</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0.022138 mN·m</p></td>
+</tr>
+<tr class="row-odd"><td><p>驱动饱和、其他部位支撑</p></td>
+<td class="text-right"><p>均为零</p></td>
+<td class="text-right"><p>均为零</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>v4 从准备阶段起就使用新接触定律，因此也影响准备结束时的状态。这个开发对照支持“新接触模型使该夹持配置通过验收”；不能把全部历史位移唯一归因于一个自由度，也不能把转动路径长度当成受控净旋转。<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/wuji-contact/diagnose.py">可执行诊断</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/wuji-contact/diagnosis.json">各次诊断</a>。</p>
+</section>
+<section id="id4">
+<h2>保持以外的对照<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>对照</p></th>
+<th class="head"><p>实测结果</p></th>
+<th class="head"><p>判定</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>保持与主动释放</p></td>
+<td><p>保持 1.025 mm；张开后无接触并掉落</p></td>
+<td><p>符合冻结要求</p></td>
+</tr>
+<tr class="row-odd"><td><p>卸载食指</p></td>
+<td><p>所选指垫末段最大法向力 0 N；保持位移 1.025 mm</p></td>
+<td><p>符合冻结要求</p></td>
+</tr>
+<tr class="row-even"><td><p>卸载拇指</p></td>
+<td><p>所选指垫末段最大法向力 0 N；保持位移 1.025 mm</p></td>
+<td><p>符合冻结要求</p></td>
+</tr>
+<tr class="row-odd"><td><p>保持张指</p></td>
+<td><p>保持评分 拒绝；最大位移 23.7456 m</p></td>
+<td><p>符合冻结要求</p></td>
+</tr>
+<tr class="row-even"><td><p>禁用球接触</p></td>
+<td><p>保持评分 拒绝；最大位移 23.7456 m</p></td>
+<td><p>符合冻结要求</p></td>
+</tr>
+<tr class="row-odd"><td><p>名义零摩擦</p></td>
+<td><p>保持评分 拒绝；最大位移 23.3643 m</p></td>
+<td><p>符合冻结要求</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>名义零摩擦是把所有 geom 的三项系数置零；原生接触读回仍有 <strong>1e-5</strong> 的数值下限，所以不能描述为严格数学零。单指卸载后掉落可以是合理结果，卸载按所选指垫的实测法向力单独验收。v1–v3 各因正例失败停止，其余 <strong>15 项仍为未运行</strong>，没有用 v4 替写历史批次。v1 原评分曾把掉落后无接触计作释放通过；原评分保留，更正评分要求先通过保持。最终自审又用解析反例发现：两侧力抵消会让合力为零，但不代表接触已解除。释放检查现按每个接触的力判断，阈值不变；原始轨迹没有重跑，九条记录的任务判定均未改变。<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/wuji-contact/release-rescore-audit.json">释放反例与离线复算</a>。<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/wuji-contact/results.json">完整尝试与成本</a>。</p>
+</section>
+<section id="id5">
+<h2>数值一致性、复现与边界<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p>独立评分重建原生接触力，检查 <code class="docutils literal notranslate"><span class="pre">mΔv=Δt(Fcontact+mg+Fprep)</span></code>；v4 保持/释放正例的最大残差约 <code class="docutils literal notranslate"><span class="pre">1.65e-17</span> <span class="pre">N·s</span></code>。同一正例的角动量检查包含接触点力臂、内禀力矩及外力矩，最大残差约 <code class="docutils literal notranslate"><span class="pre">4.74e-22</span> <span class="pre">N·m·s</span></code>。自由关节角速度按<a class="reference external" href="https://mujoco.readthedocs.io/en/stable/overview.html#floating-objects">官方约定</a>从物体系转到世界系。这些检查验证符号、时刻与记录一致性，不证明真实材料准确性，也不代替数值收敛研究。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/tree/main/demos/wuji-contact">原生运行与回放说明</a>提供固定依赖和资产校验。物理为未修改的 MuJoCo 3.17.0、CPU/float64；手的质量、惯量、关节和力矩上限来自固定源资产，控制与材料参数为合成设置。手掌采用原生 SDF，其余手部碰撞仍为源网格凸包。</p>
+<p>入口修复包括：全手初态穿透预检、主动释放判据、资产下载清单格式、状态/力的时间标注，以及核心/绑定版本和二进制身份记录。前三批原始数据不变。v3 外层观察进程退出后，受限服务仍完整结束，按实际终态恢复记账且没有重跑；后续会计驱动独立于前台会话运行。</p>
+<p>本轮累计 <strong>9 次原生启动 / 3433.724 s</strong>，原 12 次 / 7,200 s 预算剩余 3 次 / 3766.276 s，未重置额度。v4 六项开发对照均达到各自冻结要求。本页面不把历史未运行项算作完成。</p>
+<p>这只是首个原生路径的开发资格；<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/wuji-contact/applicability.json">适用性矩阵</a>保留其他引擎和历史配置的未执行状态。<a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/251">#251</a> 的交付状态以合并、部署和逐项验收为准；<a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/48">#48</a> 的接触切换、受控旋转和十个开发后验证条件尚未完成。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">Wuji 双指夹球：点接触与抗扭接触 · 实验报告</a><ul>
+<li><a class="reference internal" href="#id1">不装仿真引擎，先复算结果</a></li>
+<li><a class="reference internal" href="#id2">比较改变了什么</a></li>
+<li><a class="reference internal" href="#id3">为什么点接触一直夹着，球仍然转动</a></li>
+<li><a class="reference internal" href="#id4">保持以外的对照</a></li>
+<li><a class="reference internal" href="#id5">数值一致性、复现与边界</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

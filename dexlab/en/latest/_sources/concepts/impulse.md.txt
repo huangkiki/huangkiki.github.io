@@ -1,0 +1,29 @@
+# Impulse
+
+<p class="concept-page-summary">Impulse integrates force over an interval and directly corresponds to momentum change.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: contact impulse</p>
+
+Peak instantaneous force and integrated impulse over a finite step are not interchangeable.
+
+## A concrete distinction
+
+Cutting scores check net blade impulse rather than only contact force at one frame.
+
+## Common confusion
+
+- A higher peak does not imply a larger net momentum exchange.
+
+## Relations
+
+- **Depends on** · [Force](force.md)
+- **Related** · [Momentum](momentum.md)
+- **Related** · [How can we tell if a simulated cut fully separates tofu or banana?](../cut-push.md)
+- **Related** · [Force](force.md)
+- **Related** · [Contact force](contact-force.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

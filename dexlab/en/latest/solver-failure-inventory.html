@@ -1,0 +1,717 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complete solver-audit inventory · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'solver-failure-inventory';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="solver-failure-inventory">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/solver-failure-inventory.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="complete-solver-audit-inventory">
+<h1>Complete solver-audit inventory<a class="headerlink" href="#complete-solver-audit-inventory" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="solver-failure-audit.html"><span class="std std-doc">Back to conclusions</span></a></p>
+<section id="all-50-public-rss-entrypoints">
+<h2>All 50 public RSS entrypoints<a class="headerlink" href="#all-50-public-rss-entrypoints" title="Link to this heading">#</a></h2>
+<p>Forty entries have task-scoped assertions; ten are tutorials, rendering or hardware mocks. Goal wrappers and their scene may share a trajectory: these are not fifty independent manipulation types. A passing expected-failure control is not successful manipulation.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Entrypoint</p></th>
+<th class="head"><p>Current outcome</p></th>
+<th class="head"><p>Scope</p></th>
+<th class="head"><p>Upstream test</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/00_getting_started/00_hello_world.py">00_getting_started/ 00_hello_world.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original scene, controller and assertions; no hardware calibration</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rigid.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/00_getting_started/01_core_concepts.py">00_getting_started/ 01_core_concepts.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original scene, controller and assertions; no hardware calibration</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rigid.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/01_cloth/00_towel.py">01_cloth/ 00_towel.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>MuJoCo/VBD one_way; cloth reactions are not applied to the arm</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_cloth.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/01_cloth/01_fabrics.py">01_cloth/ 01_fabrics.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Construction and 20 steps; no manipulation acceptance</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_new_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/01_cloth/02_engines.py">01_cloth/ 02_engines.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Default Newton construction and 20 steps; not every external engine</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/01_cloth/03_scrub_a_stain.py">01_cloth/ 03_scrub_a_stain.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>one_way plus force readback only; stain removal is not calibrated wear</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_scrub_a_stain.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/01_cloth/04_your_own_cloth.py">01_cloth/ 04_your_own_cloth.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>MuJoCo/VBD one_way; cloth reactions are not applied to the arm</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_cloth.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/02_soft/00_sponge.py">02_soft/ 00_sponge.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>SuperDex soft body; lift/hold without latch, distinct from loaded wiping</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_soft.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/02_soft/01_tet_mesh.py">02_soft/ 01_tet_mesh.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Tetrahedral import; construction and 20 steps</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/02_soft/02_your_own_soft.py">02_soft/ 02_your_own_soft.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Custom soft-body type; construction and 20 steps</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_new_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/00_rope.py">03_materials/ 00_rope.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>VBD contact history and sticky contact; gripper friction 60</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rope.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/01_rope_memory.py">03_materials/ 01_rope_memory.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Friction grasp and plastic memory; elastic negative control retained separately</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_cable_robot.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/02_twist.py">03_materials/ 02_twist.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Friction-driven twist; stiff-rope slipping is an expected control outcome</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_cable_robot.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/03_knot.py">03_materials/ 03_knot.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>SuperDex with reaction feedback off; no-self-contact negative control retained</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_knot_pull.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/04_band.py">03_materials/ 04_band.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>SuperDex closed-loop rope, reaction feedback off; broken-band control retained</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_band_on_pegs.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/05_paper.py">03_materials/ 05_paper.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>VBD one_way plus slide_feedback; prismatic-joint feedback gives no net arm reaction</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_fold_paper_robot.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/06_bag.py">03_materials/ 06_bag.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>SuperDex self-contacting shell; grasp does not pin nodes</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_open_a_bag.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/07_brush.py">03_materials/ 07_brush.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original brushing task and local cleaning model</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_scrub_bench.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/08_tape.py">03_materials/ 08_tape.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>30 g rigid pull tab attached to cloth; not direct thin-film grasping</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_peel_a_label.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/09_adhesion.py">03_materials/ 09_adhesion.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original adhesion and pressing task; no calibration to real adhesive</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_stick_a_label.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/10_cutting.py">03_materials/ 10_cutting.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original cutting model; blunt-blade negative control retained</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_cut_tofu.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/11_granular.py">03_materials/ 11_granular.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>MPM grains; original rice-sweeping task</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_sweep_rice.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/12_liquid.py">03_materials/ 12_liquid.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>MPM viscous liquid; grasp and tilt a cup</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_pour_honey.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/13_dough.py">03_materials/ 13_dough.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>MPM plasticity; retained deformation after pressing</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_press_dough.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/14_water.py">03_materials/ 14_water.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Genesis SPH cup pouring; shallow-tilt and offset negative controls retained</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_pour_water.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/04_extending/00_add_a_robot.py">04_extending/ 00_add_a_robot.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original scene, controller and assertions; no hardware calibration</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rigid.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/04_extending/01_new_kind.py">04_extending/ 01_new_kind.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Custom chain type; construction and 20 steps</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/04_extending/02_suction.py">04_extending/ 02_suction.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Default suction weld; separate wrench load-threshold checks, not pure friction</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_suction_pick.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/05_studio/00_your_own_panel.py">05_studio/ 00_your_own_panel.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original scene, controller and assertions; no hardware calibration</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rigid.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/05_studio/01_render.py">05_studio/ 01_render.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Still/video file validity, not visual control</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_new_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/00_your_first_task.py">06_tasks/ 00_your_first_task.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original scene, controller and assertions; no hardware calibration</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rigid.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/01_goals_and_rewards.py">06_tasks/ 01_goals_and_rewards.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Goal evaluation tutorial, not a manipulation episode</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/02_episodes.py">06_tasks/ 02_episodes.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Initial-state sampling/reset tutorial</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/03_granular_scored.py">06_tasks/ 03_granular_scored.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original task-goal assertions</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_sweep_rice.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/04_brush_scored.py">06_tasks/ 04_brush_scored.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original task-goal assertions</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_scrub_bench.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/05_suction_scored.py">06_tasks/ 05_suction_scored.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original task-goal assertions with suction retention</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_suction_pick.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/06_bag_scored.py">06_tasks/ 06_bag_scored.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original task-goal assertions</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_open_a_bag_scored.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/07_band_scored.py">06_tasks/ 07_band_scored.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original task-goal assertions</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_band_on_pegs.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/08_tape_scored.py">06_tasks/ 08_tape_scored.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original task-goal assertions; rigid pull tab</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_peel_a_label_scored.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/09_cutting_scored.py">06_tasks/ 09_cutting_scored.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original task-goal assertions</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_cut_tofu_scored.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/10_water_scored.py">06_tasks/ 10_water_scored.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Original task-goal assertions</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_pour_water.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/07_policies/00_pick_and_place.py">07_policies/ 00_pick_and_place.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Fixed GaP action graph; no training</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/07_policies/01_check_and_retry.py">07_policies/ 01_check_and_retry.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Fixed GaP graph; at least 3 successes in 4 episodes</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/07_policies/02_without_privilege.py">07_policies/ 02_without_privilege.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Example camera perception graph; not a general visual policy</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/07_policies/03_many_worlds.py">07_policies/ 03_many_worlds.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Fixed graph; at least 14 successes in 16 worlds</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/08_demos/fold_the_towel/fold_the_towel.py">08_demos/ fold_the_towel/ fold_the_towel.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>one_way; documented model/geometry differences from the paper reference</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_demo_fold_the_towel.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/08_demos/route_the_cable/route_the_cable.py">08_demos/ route_the_cable/ route_the_cable.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Friction and contact history, gripper friction 60; port orientation differs from reference</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_demo_route_the_cable.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/08_demos/wipe_the_bar/wipe_the_bar.py">08_demos/ wipe_the_bar/ wipe_the_bar.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Latch-assisted retention after contact readiness; not pure-friction wiping</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_demo_wipe_the_bar.py">Original test</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/09_teleop/00_leader_arm.py">09_teleop/ 00_leader_arm.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Mocked hardware and simulated follower grasp checks; no hardware motion</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_teleop_examples.py">Original test</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/09_teleop/01_force_feedback.py">09_teleop/ 01_force_feedback.py</a></p></td>
+<td><p>Scoped assertions pass</p></td>
+<td><p>Mocked force-feedback interface; no hardware force-feedback acceptance</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_teleop_examples.py">Original test</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="paper-showcases-and-public-examples-have-different-denominators">
+<h2>Paper showcases and public examples have different denominators<a class="headerlink" href="#paper-showcases-and-public-examples-have-different-denominators" title="Link to this heading">#</a></h2>
+<p>The README splash description separately mentions 48 tasks, but no one-to-one executable manifest for that number was found in the inspected public checkout. The 50 entrypoints, 18 paper showcases and splash count are not interchangeable.</p>
+<p><a class="reference external" href="https://arxiv.org/pdf/2610.18835v2">Paper v2, Figure 5</a> shows 18 tasks. The frozen public repository has 50 executable example entrypoints and 12 helpers; these are not the same set. No shipped <code class="docutils literal notranslate"><span class="pre">.task</span></code>/<code class="docutils literal notranslate"><span class="pre">.suite</span></code> task content or additional configured task roots were found. The four related public demonstrations below explicitly differ from the paper/reference scenes and cannot establish exact reproduction.</p>
+<p>The project website’s old pipeline has drivers but depends on unavailable gallery recordings and side directories. Its README-linked <code class="docutils literal notranslate"><span class="pre">robosimstudio/demo</span></code> repository returns 404; this does not reveal whether it is private or removed. All 18 exact paper-scene identities remain unverified and blocked by unavailable scenes/original data, rather than classified as solver failures.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Paper showcase</p></th>
+<th class="head"><p>Related accessible code</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Tool sorting</p></td>
+<td><p>Website syringe driver; original scene/data unavailable</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sharps disposal</p></td>
+<td><p>Syringe driver describes tool_sort/syringe into a sharps box; paper identity unverified</p></td>
+</tr>
+<tr class="row-even"><td><p>Basket packing</p></td>
+<td><p>Complete scene/acceptance entry not located</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gear meshing</p></td>
+<td><p>Website gears driver; original scene/data unavailable</p></td>
+</tr>
+<tr class="row-even"><td><p>Tool hanging</p></td>
+<td><p>Website scissors driver; original scene/data unavailable</p></td>
+</tr>
+<tr class="row-odd"><td><p>Plate racking</p></td>
+<td><p>Website plates driver; original scene/data unavailable</p></td>
+</tr>
+<tr class="row-even"><td><p>USB-C insertion</p></td>
+<td><p>Website USB-C driver; original scene/data unavailable</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cable routing</p></td>
+<td><p>Website weave driver; related public route-the-cable example</p></td>
+</tr>
+<tr class="row-even"><td><p>Drawer unlocking</p></td>
+<td><p>Complete scene/acceptance entry not located</p></td>
+</tr>
+<tr class="row-odd"><td><p>Conduit threading</p></td>
+<td><p>Website conduit driver; original scene/data unavailable</p></td>
+</tr>
+<tr class="row-even"><td><p>Crate flipping</p></td>
+<td><p>Website crate driver; original scene/data unavailable</p></td>
+</tr>
+<tr class="row-odd"><td><p>Leaf pressing</p></td>
+<td><p>Complete scene/acceptance entry not located</p></td>
+</tr>
+<tr class="row-even"><td><p>Towel folding</p></td>
+<td><p>Website towel driver; related public fold-the-towel example</p></td>
+</tr>
+<tr class="row-odd"><td><p>Phone film peeling</p></td>
+<td><p>Website peel driver; public tape example uses a rigid tab</p></td>
+</tr>
+<tr class="row-even"><td><p>Carton tape cutting</p></td>
+<td><p>Complete scene/acceptance entry not located</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sponge wiping</p></td>
+<td><p>Website wipe driver; related public wipe-the-bar example</p></td>
+</tr>
+<tr class="row-even"><td><p>Strip polishing</p></td>
+<td><p>Complete scene/acceptance entry not located</p></td>
+</tr>
+<tr class="row-odd"><td><p>Heat transfer printing</p></td>
+<td><p>Complete scene/acceptance entry not located</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The website’s separate prerecorded interaction pipeline explicitly latches the film tab, maintains ParticleDragger pins for the towel, and pins the whip. Its README distinguishes that pipeline/site from the currently published www frontend. These source facts do <strong>not</strong> establish how every current published video was produced. Neither rendered appearance nor unavailable state provenance proves friction-only retention.</p>
+<p>Sources: <a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/08_demos/README.md">public demo differences</a>, <a class="reference external" href="https://github.com/robosimstudio/robosimstudio.github.io/blob/47b0796e9bc41103c05d089cb3aeb483ebd40b76/README.md">website README</a>, <a class="reference external" href="https://github.com/robosimstudio/robosimstudio.github.io/blob/47b0796e9bc41103c05d089cb3aeb483ebd40b76/pipeline/demos/_bench.py">reconstruction dependency</a>, <a class="reference external" href="https://github.com/robosimstudio/robosimstudio.github.io/blob/47b0796e9bc41103c05d089cb3aeb483ebd40b76/pipeline/demos/peel.py">film pipeline</a>.</p>
+<p>The pipeline also preserves author-reported historical regressions. The conduit driver says the rebuilt scene changed from 54 to 59 bodies; two 30 September attempts failed acquisition or advanced only 21 mm. The weave driver says the old weave5 scene was replaced; the nearest port_medium variant completed three of four pegs and missed the port, reward 0.5. These are reported scene/controller regressions, not local reproductions or uniquely attributed solver defects. Sources: <a class="reference external" href="https://github.com/robosimstudio/robosimstudio.github.io/blob/47b0796e9bc41103c05d089cb3aeb483ebd40b76/pipeline/demos/conduit.py">conduit</a>, <a class="reference external" href="https://github.com/robosimstudio/robosimstudio.github.io/blob/47b0796e9bc41103c05d089cb3aeb483ebd40b76/pipeline/demos/weave.py">weave</a>.</p>
+</section>
+<section id="all-existing-evidence-directories">
+<h2>All existing evidence directories<a class="headerlink" href="#all-existing-evidence-directories" title="Link to this heading">#</a></h2>
+<p>The following 30 directories were reviewed at DexLab <code class="docutils literal notranslate"><span class="pre">c0c0aa6</span></code>. They include successful controls, rejected records and incomplete qualification. This is a review of existing evidence, not a new execution of every historical trajectory.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Evidence directory</p></th>
+<th class="head"><p>Assessment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cloth-studio</p></td>
+<td><p>Old online grasp criteria passed despite table intrusion found by a separate geometry check; later settling development is a separate cohort.</p></td>
+</tr>
+<tr class="row-odd"><td><p>cutting</p></td>
+<td><p>Index and presentation of synthetic TLMPM references; not an additional six-engine comparison.</p></td>
+</tr>
+<tr class="row-even"><td><p>drake-contact-paths</p></td>
+<td><p>Six contact paths. Lagged friction is explained by its previous elastic normal force; five small impulse discrepancies remain unresolved.</p></td>
+</tr>
+<tr class="row-odd"><td><p>drake-incline</p></td>
+<td><p>Historical kLagged/hydroelastic configuration passes 6/9; later path diagnostics explain part of its difference from ideal Coulomb friction.</p></td>
+</tr>
+<tr class="row-even"><td><p>elastic-impact</p></td>
+<td><p>MuJoCo 3.15 passes 18/18 terminal checks; these do not check every intermediate penetration.</p></td>
+</tr>
+<tr class="row-odd"><td><p>engine-qualification</p></td>
+<td><p>Version/API admission; MuJoCo 3.16 cloth settling still exposes local table intrusion.</p></td>
+</tr>
+<tr class="row-even"><td><p>force-limit</p></td>
+<td><p>Low actuator force fails retention; larger force holds and releases. Expected load failure, not a solver defect.</p></td>
+</tr>
+<tr class="row-odd"><td><p>framework-mjwarp</p></td>
+<td><p>Native and wrapper paths remain different after core/parameter alignment; unique cause unresolved.</p></td>
+</tr>
+<tr class="row-even"><td><p>genesis-cloth</p></td>
+<td><p>Missing legacy PBD–rigid tangential friction, delayed reaction and failed cloth retention.</p></td>
+</tr>
+<tr class="row-odd"><td><p>genesis-incline</p></td>
+<td><p>Effective friction floor and numerical stopping effects are partly explained; failed configurations remain retained.</p></td>
+</tr>
+<tr class="row-even"><td><p>impact-discrete</p></td>
+<td><p>54/54 stored trajectories match the reconstructed discrete equations; this does not establish continuous-time physical accuracy.</p></td>
+</tr>
+<tr class="row-odd"><td><p>impact-phase</p></td>
+<td><p>30/36 terminal passes but 14/36 joint passes; arrival phase matters. Nine records are reused history.</p></td>
+</tr>
+<tr class="row-even"><td><p>impact-stiffness</p></td>
+<td><p>24/27 terminal passes but 2/27 joint passes; stiffness, step size and penetration interact. Nine records are reused.</p></td>
+</tr>
+<tr class="row-odd"><td><p>incline-comparison</p></td>
+<td><p>Matched geometry, different contact models; no calibrated-material accuracy ranking.</p></td>
+</tr>
+<tr class="row-even"><td><p>incline-diagnosis</p></td>
+<td><p>Twelve MuJoCo impratio diagnostics do not satisfy every frozen requirement.</p></td>
+</tr>
+<tr class="row-odd"><td><p>incline-friction</p></td>
+<td><p>Nine of eighteen MuJoCo configurations pass; soft-contact drift and sliding error retained.</p></td>
+</tr>
+<tr class="row-even"><td><p>libero</p></td>
+<td><p>Task replay success and contact consistency differ. A stale post-settling observation is a wrapper defect, not a core solver defect. The 130-task parent scope remains incomplete.</p></td>
+</tr>
+<tr class="row-odd"><td><p>mujoco-incline</p></td>
+<td><p>Six fixed native configurations and numerical rejections; no universal inability claim.</p></td>
+</tr>
+<tr class="row-even"><td><p>newton-incline</p></td>
+<td><p>Seven CPU FP32 profiles; 49 positive numerical/representation rejections. The engineering guard is not a derived floating-point error bound.</p></td>
+</tr>
+<tr class="row-odd"><td><p>newton-xpbd</p></td>
+<td><p>Sphere/plane positive, repeat and disabled-contact controls pass.</p></td>
+</tr>
+<tr class="row-even"><td><p>physx-incline</p></td>
+<td><p>PGS/TGS fixed profiles, with thirteen positive numerical rejections; small TGS residuals are not fully explained.</p></td>
+</tr>
+<tr class="row-odd"><td><p>pinch-impulse</p></td>
+<td><p>Tighter stopping reduces force/momentum residual while creep persists.</p></td>
+</tr>
+<tr class="row-even"><td><p>pinch-load</p></td>
+<td><p>Eighteen MuJoCo records: three passes, nine physical failures and six numerical rejections.</p></td>
+</tr>
+<tr class="row-odd"><td><p>rss-wiping</p></td>
+<td><p>Three matched original/no-latch pairs demonstrate retention assistance dependence.</p></td>
+</tr>
+<tr class="row-even"><td><p>studio</p></td>
+<td><p>Replays existing records; creates no independent physical result.</p></td>
+</tr>
+<tr class="row-odd"><td><p>superdex-incline</p></td>
+<td><p>Twelve configurations retain static creep; some CG steps stop without closure. BFGS/SR1 with assembly=1 do not constitute distinct effective methods here.</p></td>
+</tr>
+<tr class="row-even"><td><p>synthetic-tactile</p></td>
+<td><p>Gravity compensation masks support in batch 1; endpoint failure in batch 2; bounded success after settling in batch 3. Control/observation semantics, not validated tactile sensing.</p></td>
+</tr>
+<tr class="row-odd"><td><p>unisim-contact-migration</p></td>
+<td><p>Twenty-one native/adapter rescoring pairs agree, including low-force failures.</p></td>
+</tr>
+<tr class="row-even"><td><p>unisim-reuse</p></td>
+<td><p>Native grasp, open-hand controls and force bookkeeping support adapter reuse, not a new solver.</p></td>
+</tr>
+<tr class="row-odd"><td><p>visual</p></td>
+<td><p>Media/state provenance, not additional task-success trials.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All directories: <a class="reference external" href="https://github.com/huangkiki/Dexlab/tree/c0c0aa6e2a99c22d07ea4caddab7a427b35e10a3/docs/evidence">frozen evidence tree</a>.</p>
+</section>
+<section id="all-15-demo-directories">
+<h2>All 15 demo directories<a class="headerlink" href="#all-15-demo-directories" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Demo directory</p></th>
+<th class="head"><p>Assessment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>apple-stem-grasp</p></td>
+<td><p>Historical complete 14 s MuJoCo/SuperDex scripted checks; not Wuji in-hand or real-apple qualification.</p></td>
+</tr>
+<tr class="row-odd"><td><p>banana-cut</p></td>
+<td><p>Synthetic three-cut/four-piece TLMPM reference, with original failures retained.</p></td>
+</tr>
+<tr class="row-even"><td><p>banana-force</p></td>
+<td><p>Sampling and sensitivity records exist; 64× particle run does not reach support within 0.5 s and fails acceptance. Normalized force RMSE 2.05054 is not convergence.</p></td>
+</tr>
+<tr class="row-odd"><td><p>cloth-benchmark</p></td>
+<td><p>Seven configurations, 105 historical trials; nominal materials are not calibrated equivalents.</p></td>
+</tr>
+<tr class="row-even"><td><p>cloth-folding</p></td>
+<td><p>Old table intrusion and bimanual failures retained; a later 9 s single-grasp development passes. Bimanual folding remains unqualified.</p></td>
+</tr>
+<tr class="row-odd"><td><p>contact-benchmark</p></td>
+<td><p>Thirty-eight development experiments, twenty-five passes and thirteen failures; includes edge discretization, normal response, transient cost and transfer diagnostics.</p></td>
+</tr>
+<tr class="row-even"><td><p>cut-push</p></td>
+<td><p>Blade-driven pushing with no-push and material controls; synthetic reference, not real-food accuracy.</p></td>
+</tr>
+<tr class="row-odd"><td><p>cutting-refinement</p></td>
+<td><p>Mechanical checks for refined tofu/banana scenes; no general material convergence claim.</p></td>
+</tr>
+<tr class="row-even"><td><p>libero-contact</p></td>
+<td><p>Native demonstration-action replay and contact diagnostics; no trained-policy or real-robot result.</p></td>
+</tr>
+<tr class="row-odd"><td><p>physx-contact</p></td>
+<td><p>Native primitive contact checks pass; missing UniSim contact reporting was repaired in the adapter. Separate cloth records include surface crossing and unavailable force APIs.</p></td>
+</tr>
+<tr class="row-even"><td><p>rss-wiping</p></td>
+<td><p>Matched latch ablation; compliant node assistance is neither friction-only grasping nor a rigid weld.</p></td>
+</tr>
+<tr class="row-odd"><td><p>tofu-comparison</p></td>
+<td><p>Historical two-cut and one-sided velocity diagnostic; a different protocol from blade pushing.</p></td>
+</tr>
+<tr class="row-even"><td><p>tofu-cut</p></td>
+<td><p>Single cut with uncut/partial-cut controls and dynamic reaction.</p></td>
+</tr>
+<tr class="row-odd"><td><p>tofu-knife-push</p></td>
+<td><p>Four pushing/control conditions with matched pre-push states.</p></td>
+</tr>
+<tr class="row-even"><td><p>tofu-scoring</p></td>
+<td><p>Shallow crossing cuts preserve connectivity, with uncut and continuous-cut controls; not arbitrary free-form cutting.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/tree/c0c0aa6e2a99c22d07ea4caddab7a427b35e10a3/demos">Demo source and reports</a>. The eight registered research experiences map into these same records. In particular, the 30 fixed-parameter mass/size-transfer conditions produce one engineering pass and no joint transient pass; that is a parameter-transfer result, not proof that the engine cannot perform the tasks.</p>
+<p>A separate output-lifecycle defect is tracked by <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/243">#243</a>: reusing the apple default output directory can mix a new manifest with an old success summary. This is an evidence-integrity risk, not a solver failure. No contamination of the published records reviewed here has been established; the issue remains open.</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="solver-failure-audit.html"><small>Previous</small>Which solver failed? Audit dated 21 October 2026</a>
+        
+        
+        <a class="next" href="contact-response.html"><small>Next</small>Predicting contact loss from a qualified grasp <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Complete solver-audit inventory</a><ul>
+<li><a class="reference internal" href="#all-50-public-rss-entrypoints">All 50 public RSS entrypoints</a></li>
+<li><a class="reference internal" href="#paper-showcases-and-public-examples-have-different-denominators">Paper showcases and public examples have different denominators</a></li>
+<li><a class="reference internal" href="#all-existing-evidence-directories">All existing evidence directories</a></li>
+<li><a class="reference internal" href="#all-15-demo-directories">All 15 demo directories</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

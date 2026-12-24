@@ -1,0 +1,28 @@
+# Artificial damping
+
+<p class="concept-page-summary">Artificial damping is extra dissipation introduced by integration, projection, truncation or stabilization rather than a declared material.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: numerical damping / algorithmic damping</p>
+
+It can stabilize results while suppressing intended motion, changing contact impulses and hiding energy problems.
+
+## A concrete distinction
+
+If truncation also restricts tangential motion, it introduces damping with no material origin.
+
+## Common confusion
+
+- Smoother video is not greater physical accuracy; check drive work and dissipation ledgers.
+
+## Relations
+
+- **Depends on** · [Damping](damping.md)
+- **Related** · [Energy exchange](energy-exchange.md)
+- **Related** · [Non-penetration](non-penetration.md)
+- **Related** · [Damping](damping.md)
+
+## Sources and further reading
+
+- [DAT paper](https://arxiv.org/abs/2604.15513v1)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

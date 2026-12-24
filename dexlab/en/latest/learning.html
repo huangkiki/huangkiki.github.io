@@ -1,0 +1,263 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn MuJoCo through stepping, contact and control, explore version 4, and connect concepts to simulation diagnosis.">
+  <title>Understand simulation, starting with MuJoCo · DexLab</title>
+  <link rel="stylesheet" href="_static/simulation-learning.css">
+  <link rel="stylesheet" href="_static/site-chrome.css">
+  <script src="_static/simulation-learning.js" defer></script>
+  <script src="_static/documentation_options.js"></script>
+  <script src="_static/doctools.js"></script>
+  <script src="_static/sphinx_highlight.js"></script>
+  <script src="_static/translations.js"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-lesson="learning">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="#" aria-current="page">MuJoCo learning path</a></li>
+            <li><a href="#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/learning.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout">
+    <aside class="lesson-rail">
+      <details class="chapter-menu" open>
+        <summary>MuJoCo learning route</summary>
+        <div class="progress-info" data-enhanced hidden><span id="read-count" aria-live="polite"></span><progress id="read-progress" max="7" value="0" aria-label="Reading progress"></progress></div>
+        <nav aria-label="Course contents"><ol>
+          
+          <li><a href="#" data-lesson-link="learning" aria-current="page"><span class="lesson-number">1</span><span>Start with a question<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="mujoco-learning/step.html" data-lesson-link="mujoco-learning/step"><span class="lesson-number">2</span><span>One step, several clocks<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="mujoco-learning/contact.html" data-lesson-link="mujoco-learning/contact"><span class="lesson-number">3</span><span>Contact, friction and solving<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="mujoco-learning/mujoco4.html" data-lesson-link="mujoco-learning/mujoco4"><span class="lesson-number">4</span><span>Understand MuJoCo 4<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="mujoco-learning/sleeping.html" data-lesson-link="mujoco-learning/sleeping"><span class="lesson-number">5</span><span>Native island sleeping (bilingual)<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="mujoco-learning/performance.html" data-lesson-link="mujoco-learning/performance"><span class="lesson-number">6</span><span>Performance and execution<small class="read-state" hidden>Read</small></span></a></li>
+          
+          <li><a href="mujoco-learning/diagnosis.html" data-lesson-link="mujoco-learning/diagnosis"><span class="lesson-number">7</span><span>From failure to improvement<small class="read-state" hidden>Read</small></span></a></li>
+          
+        </ol></nav>
+        <a class="resume-link" id="resume-learning" hidden></a>
+        <div class="rail-links"><a href="learn/mujoco/docs/curriculum.html">MuJoCo detailed courses</a><a href="#all-courses">All engines and foundations</a></div>
+      </details>
+    </aside>
+    <main id="main-content" role="main" class="lesson-article">
+      <div class="reading-controls" data-enhanced hidden><button type="button" id="detail-mode" aria-pressed="false">Expand explanations</button><span>Lesson 1 / 7 </span></div>
+      <section class="tex2jax_ignore mathjax_ignore" id="understand-simulation-starting-with-mujoco">
+<h1>Understand simulation, starting with MuJoCo<a class="headerlink" href="#understand-simulation-starting-with-mujoco" title="Link to this heading">#</a></h1>
+<p>Why does an object slip even as the fingers tighten? Does a smaller step always help? When simulation runs faster, has the controller changed too?</p>
+<p>Follow one question: <strong>how does an action pass through stepping, contact and numerical solving to become the next state?</strong> Then use that chain to understand MuJoCo 4 and choose changes worth investigating in a real system.</p>
+<p><strong><a class="reference internal" href="mujoco-learning/step.html"><span class="std std-doc">Start with time: one step, several clocks →</span></a></strong></p>
+<section id="build-the-complete-chain">
+<h2>Build the complete chain<a class="headerlink" href="#build-the-complete-chain" title="Link to this heading">#</a></h2>
+<p>Control input → actuator forces → contact and constraint solving → state integration → observations → next control update.</p>
+<p>A change anywhere can affect what follows. A dropped object in the last frame does not identify a solver defect; smooth rendering does not establish real-time physics.</p>
+<p>This route covers time, contact, version 4, performance and an existing failure case. Each lesson starts with a question, then offers expandable explanations, a self-check and links to detailed courses.</p>
+</section>
+<section id="solver-and-simulation-fundamentals">
+<span id="solver-fundamentals"></span><h2>Solver and simulation fundamentals<a class="headerlink" href="#solver-and-simulation-fundamentals" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="mujoco-learning/step.html"><span class="std std-doc">One step, several clocks</span></a>: use a physics step to distinguish the simulation step, control period and display rate.</p></li>
+<li><p><a class="reference internal" href="mujoco-learning/contact.html"><span class="std std-doc">Contact, friction and solving</span></a>: follow an object onto a table to see when contact activates and how friction limits sliding.</p></li>
+<li><p><a class="reference internal" href="complementarity-contact-models.html"><span class="std std-doc">Why does a sliding block lift off after the contact solve converges?</span></a>: use a sliding block to see what the solver is solving and how the contact model changes the answer.</p></li>
+<li><p><a class="reference internal" href="solver-coupling.html"><span class="std std-doc">How do multiple solvers stay in sync, and what does preCICE do?</span></a>: see how solvers exchange state and forces within one scene.</p></li>
+<li><p><a class="reference internal" href="failure-root-cause-atlas.html"><span class="std std-doc">Sim-to-real failure atlas</span></a>: follow the evidence in time to find where a simulation first goes wrong.</p></li>
+</ul>
+</section>
+<section id="connect-learning-to-system-optimization">
+<h2>Connect learning to system optimization<a class="headerlink" href="#connect-learning-to-system-optimization" title="Link to this heading">#</a></h2>
+<p>For a robot system built on MuJoCo, start with three questions: how often does control update; which instant do the recorded forces and states describe; and where is time spent across physics, control, rendering and communication? The same questions help investigate MATRiX integration.</p>
+<p>This course does not assume MATRiX’s current version, defaults or performance. Browser timing diagrams are teaching calculations. Optimization claims need the actual version, model and measurements.</p>
+<details class="explanation"><summary>A running example</summary>
+<p>A gripper receives a new target every 20 ms while physics advances every 2 ms. Ten physics steps occur between targets. Contact can form, carry a load or disappear during those steps.</p>
+<p>Change the physics step to 1 ms but keep updating control every ten steps, and the control period becomes 10 ms. A changed result can no longer be attributed only to physical resolution. The next lesson makes this visible with an adjustable timeline.</p>
+</details>
+</section>
+<section id="where-mujoco-4-fits">
+<h2>Where MuJoCo 4 fits<a class="headerlink" href="#where-mujoco-4-fits" title="Link to this heading">#</a></h2>
+<p>The <a class="reference internal" href="mujoco-learning/mujoco4.html"><span class="std std-doc">version 4 lesson</span></a> connects changes to problems: speculative contacts to fast thin-object encounters, plasticity to history dependence, Studio to inspection, and batching to throughput. Understand the question before selecting a capability. For <a class="reference internal" href="mujoco-learning/sleeping.html"><span class="std std-doc">native island sleeping</span></a> (introduced in 3.4.0 and tracked to 4.0.1), a dedicated bilingual reader collects the official links and paragraph-by-paragraph English–Chinese excerpts.</p>
+<p>As checked on <strong>2026-11-13</strong>, the official stable release is <a class="reference external" href="https://github.com/google-deepmind/mujoco/releases/tag/4.0.1">4.0.1</a>. The existing <a class="reference internal" href="learn/mujoco/docs/curriculum.html"><span class="std std-doc">detailed courses</span></a> retain a <strong>3.15.0</strong> source-reading baseline. They are not relabeled as validated 4.0 runtime experiments.</p>
+</section>
+<section id="all-courses">
+<span id="id1"></span><h2>All courses<a class="headerlink" href="#all-courses" title="Link to this heading">#</a></h2>
+<p>Continue from the guided MuJoCo route into native APIs and source code, or choose an engine and start with its exercises.</p>
+<ul class="simple">
+<li><p><strong>Shared foundations:</strong> <a class="reference internal" href="learn/sim/docs/physics-based-simulation.html"><span class="std std-doc">Physics-Based Simulation</span></a> · <a class="reference internal" href="learn/sim/docs/solver-guide/README.html"><span class="std std-doc">Nine-part solver guide</span></a> · <a class="reference internal" href="learn/sim/docs/solver-guide/term-index.html"><span class="std std-doc">Term index</span></a> · <a class="reference internal" href="learn/sim/docs/learning-paths.html"><span class="std std-doc">Application and theory tracks</span></a></p></li>
+<li><p><strong>MuJoCo:</strong> <a class="reference internal" href="learn/mujoco/docs/curriculum.html"><span class="std std-doc">Full contents</span></a> · <a class="reference internal" href="learn/mujoco/docs/state-and-time.html"><span class="std std-doc">State and time</span></a> · <a class="reference internal" href="learn/mujoco/docs/contact-models.html"><span class="std std-doc">Contact models</span></a> · <a class="reference internal" href="learn/mujoco/docs/versions.html"><span class="std std-doc">Versions and evidence</span></a></p></li>
+<li><p><strong>Other engines:</strong> <a class="reference internal" href="learn/superdex/docs/curriculum.html"><span class="std std-doc">SuperDex</span></a> · <a class="reference internal" href="learn/genesis/docs/curriculum.html"><span class="std std-doc">Genesis</span></a> · <a class="reference internal" href="learn/newton/docs/curriculum.html"><span class="std std-doc">Newton Physics</span></a> · <a class="reference internal" href="learn/physx/docs/curriculum.html"><span class="std std-doc">PhysX</span></a> · <a class="reference internal" href="learn/drake/docs/curriculum.html"><span class="std std-doc">Drake</span></a> · <a class="reference internal" href="chaos-learning/index.html"><span class="std std-doc">Chaos Physics</span></a> · <a class="reference internal" href="bullet-learning/index.html"><span class="std std-doc">Bullet Physics</span></a></p></li>
+</ul>
+<p>Sim Learning and the independent courses retain their original text, primarily in Chinese, and their licenses. DexLab’s Chaos and Bullet modules offer bilingual exercises that use the same box drop to explore both native workflows.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+      <div class="completion" data-enhanced hidden>
+        <button type="button" id="mark-read" aria-pressed="false">Mark as read</button>
+        <p id="save-status" role="status">Progress stays in this browser. You can unmark a lesson.</p>
+      </div>
+      <nav class="lesson-pagination" aria-label="Adjacent lessons">
+      
+      <a class="next" href="mujoco-learning/step.html"><small>Next</small>One step, several clocks <span aria-hidden="true">→</span></a>
+      </nav>
+      <footer class="lesson-footer"><a href="https://rl-robotics.github.io/#/learn/intro">Learning interaction reference: RL × Robotics</a><p>Detailed courses retain their original version and evidence limits. Version 4 updates have separate sources.</p></footer>
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Understand simulation, starting with MuJoCo</a><ul>
+<li><a class="reference internal" href="#build-the-complete-chain">Build the complete chain</a></li>
+<li><a class="reference internal" href="#solver-and-simulation-fundamentals">Solver and simulation fundamentals</a></li>
+<li><a class="reference internal" href="#connect-learning-to-system-optimization">Connect learning to system optimization</a></li>
+<li><a class="reference internal" href="#where-mujoco-4-fits">Where MuJoCo 4 fits</a></li>
+<li><a class="reference internal" href="#all-courses">All courses</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

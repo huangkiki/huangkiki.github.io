@@ -1,0 +1,56 @@
+{
+  "engine": "raisim",
+  "version": "2.19.0",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "required_counts": {
+      "nbody": 17,
+      "ngeom": 20,
+      "nv": 27,
+      "nu": 21,
+      "nq": 28,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 2,
+      "neq": 0
+    },
+    "control": "noise",
+    "initial_keyframe": null,
+    "reader": "RaiSim World XML",
+    "exit_code": 0,
+    "native_output": "native_objects=2,nv=27,actuators=0,sensors=0",
+    "readback": {
+      "world_objects": 2,
+      "nv": 27,
+      "actuators": 0,
+      "sensor_set_entries": 0
+    },
+    "next_check": "Rebuild humanoid in this SDK and compare 27 velocities and 21 actuation channels against the frozen inputs.",
+    "resource": {
+      "receipt_sha256": "4644026294b3b5737bcd4ed2869ab12d4eff8cf58e4f17a4d9963764c726aa3f",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 55967744,
+      "service_wall_s": 0.7886923590267543,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    }
+  },
+  "reason_en": "The native reader constructed 2 objects (27/27 velocity DOFs, 0/21 actuator entries). The native state or actuator dimension differs before the first step.",
+  "reason_zh": "原生读取器创建 2 个对象。速度自由度 27/27，执行器条目 0/21（导入值/源值）。仍需核准控制回放。"
+}

@@ -1,0 +1,28 @@
+# Velocity
+
+<p class="concept-page-summary">Velocity describes the instantaneous rate at which state position changes in time.</p>
+<p class="concept-page-meta">Motion and time · Core · Also: qvel / linear velocity / angular velocity</p>
+
+Positions can look stationary while velocity is nonzero; sample epoch and pre/post-integration semantics change the reading.
+
+## A concrete distinction
+
+A PhysX pinch record showed almost unchanged position with nonzero reported velocity, requiring a state/integration-epoch audit first.
+
+## Common confusion
+
+- Differenced position, integrator velocity and sensor velocity can carry different epochs.
+
+## Relations
+
+- **Related** · [Acceleration](acceleration.md)
+- **Depends on** · [State](model-state.md)
+- **Related** · [State](model-state.md)
+- **Related** · [Slip](slip.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

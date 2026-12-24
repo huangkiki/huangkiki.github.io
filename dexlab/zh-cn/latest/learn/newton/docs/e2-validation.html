@@ -1,0 +1,284 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E2 验证记录 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/newton/docs/e2-validation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/newton/docs/e2-validation">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/newton/docs/e2-validation.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e2">
+<h1>E2 验证记录<a class="headerlink" href="#e2" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Newton Physics 目录</span></a></p>
+<p>对应 <a class="reference external" href="https://github.com/huangkiki/newton-atlas/issues/3">Issue #3</a> 与<a class="reference internal" href="control-robotics-tasks.html"><span class="std std-doc">控制、机器人与任务</span></a>。实现基于已发布 E1 的 main <code class="docutils literal notranslate"><span class="pre">9423d6ef3d0572f8adf746c6dedd30175bd21543</span></code>；本记录覆盖本地源码/静态验收，外部发布、CI 和合入状态由 Issue 与对应提交追踪。</p>
+<section id="id1">
+<h2>要求与证据<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>要求</p></th>
+<th class="head"><p>实际交付</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A3 控制到实际驱动</p></td>
+<td><p>正文第 1–5、9–10 节；Control、内置 drive 与显式 Actuator 的消费者、单位、限幅、状态/延迟、调度和 reset</p></td>
+</tr>
+<tr class="row-odd"><td><p>A5 机器人原生接口</p></td>
+<td><p>第 2、6–9 节；q/qd/target/compact 映射，FK/状态重建/目标 IK 区分，TCP/Jacobian 换点，限位与闭环边界</p></td>
+</tr>
+<tr class="row-even"><td><p>A7 任务接口</p></td>
+<td><p>第 10–11 节；外部命令的时间/frame/映射要求，接近/闭合/保持/释放、连续 dwell、超时与终态；具体观测协议留给 DexLab</p></td>
+</tr>
+<tr class="row-odd"><td><p>公式与实际源码</p></td>
+<td><p>PD/PID 与单位、implicit-effort 简化推导、LM 与 DLS 的不同 lambda、原生 IK residual 方向；沿 kernel 而非只凭参数名解释</p></td>
+</tr>
+<tr class="row-even"><td><p>易错点与阅读练习</p></td>
+<td><p>第 12 节对照表及 8 道带答案练习</p></td>
+</tr>
+<tr class="row-odd"><td><p>最小原创例子</p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/examples/e2_scalar_drive.py">标量原生驱动</a>、<a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/examples/e2_target_ik.py">二连杆目标 IK</a>、<a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/examples/e2_task_phases.py">任务阶段函数</a>；正文有完整 controller 端口连接 Python 片段</p></td>
+</tr>
+<tr class="row-even"><td><p>导航和真实状态</p></td>
+<td><p>中英文 README、curriculum、roadmap、versions、source-map 与 manifest；E3–E7 保持未实现状态</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id2">
+<h2>实际执行的静态检查<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>Python <strong>3.12.12</strong>，不 import Newton/Warp，不调用任何教学例子：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--check
+python<span class="w"> </span>scripts/check_docs.py
+python<span class="w"> </span>scripts/check_examples.py
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>全仓相对 Markdown 链接通过。</p></li>
+<li><p>AST 解析通过：<strong>4 个教学 Python 文件</strong>（E1 的 1 个 + E2 的 3 个）与 <strong>1 个 Markdown Python 片段</strong>。任务阶段函数同样没有执行；本文不把静态检查说成运行测试。</p></li>
+<li><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/sources.json">sources.json</a> 共 <strong>52 个固定源码文件</strong>（E1 的 22 个 + E2 新增 30 个）；各自按 <code class="docutils literal notranslate"><span class="pre">SHA1(&quot;blob</span> <span class="pre">&quot;</span> <span class="pre">+</span> <span class="pre">byte_length</span> <span class="pre">+</span> <span class="pre">NUL</span> <span class="pre">+</span> <span class="pre">bytes)</span></code> 与同一官方提交的 Git tree、manifest 三方对照。</p></li>
+<li><p>全仓 <strong>175 个 Newton blob 链接</strong>均使用固定提交、已在 manifest 登记且行号有效。首次链接检查发现 <code class="docutils literal notranslate"><span class="pre">Actuator.step</span></code> 引用结束行超出文件，已改为实际文件末尾 L539 并通过复查。</p></li>
+<li><p>人工语义自审与源码检查区分：有效行号不证明解释正确。重点沿 builder 注册/分配、Actuator 输出、solver 消费、controller 端口、IK residual/Jacobian 与任务状态转移逐项核对。</p></li>
+<li><p>内容 SHA-256 与检查边界见 <a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e2-validation.json">e2-validation.json</a>。E1 验收是其发布时快照；本阶段扩展公共来源清单，所以旧记录中的 manifest 摘要不应被解释为以后每个版本的同一内容。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>审查中纠正和保留的边界<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p>确认公开 <code class="docutils literal notranslate"><span class="pre">newton.controllers</span></code> 未导出内部 <code class="docutils literal notranslate"><span class="pre">select_joints</span></code>；课程使用公开构造器的 joints/articulations，内部 helper 仅作源码入口。</p></li>
+<li><p>区分 actuator Drive 名称与机器人 Controller 名称；这两个 API 都标注实验性。组合 actuator 的 SISO/no-transmission 边界单列。</p></li>
+<li><p>沿 MuJoCo kernel 确认标量 joint_f 进入 qfrc_applied、FREE/DISTANCE 经独立路径进入 xfrc_applied；没有把 actuator forcerange 扩大为对任意外力的饱和承诺。</p></li>
+<li><p>记录 solver 对 target_mode、effort/velocity limit、BALL/FREE drive 与闭环的差异；明确内部 target 与外部 joint_f 可能叠加。</p></li>
+<li><p>明确目标 IK 与 differential IK 的 residual 方向、LM 的 lambda 与 DLS 的 lambda²区别；DLS 的等价公式不代表实现显式求逆，实际用单边 Jacobi SVD。</p></li>
+<li><p>官方 differential IK 示例直接绑定 State 并 FK，是运动学展示；新增 PD 例子显式连接 Control/actuator/XPBD，但本章仍未执行它。</p></li>
+<li><p>任务阶段函数不虚构接触、滑移或成功数据；输入事件须由未来实际观测与协议提供。超时与过期观测优先转 FAILED，终态持续至显式 reset。</p></li>
+</ol>
+</section>
+<section id="id4">
+<h2>未验证与下一项<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>没有运行二进制、资产导入、IK 求解、物理控制、抓持实验、训练、性能基准或精确恢复。不存在由本章产生的控制稳定性、IK 收敛率或抓取成功率。具体 gains、阈值、延迟和设备能力不得从例子升级成实测结论。</p>
+<p>A3/A5/A7 的源码与教学交付满足本阶段契约。下一项优先 E3，展开接触/约束求解、完整数值语义以及观测力/冲量；E4 可独立推进，E5 仍等待 E4。每一项仍需单独实现、审查、验证与交付，不因本章完成而提前关闭。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e2-validation.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/26aae62858685706eaa427163e75e551/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="e1-validation.html"><small>上一篇</small>E1 验证记录</a>
+        
+        
+        <a class="next" href="e3-validation.html"><small>下一篇</small>E3 验证记录 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E2 验证记录</a><ul>
+<li><a class="reference internal" href="#id1">要求与证据</a></li>
+<li><a class="reference internal" href="#id2">实际执行的静态检查</a></li>
+<li><a class="reference internal" href="#id3">审查中纠正和保留的边界</a></li>
+<li><a class="reference internal" href="#id4">未验证与下一项</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

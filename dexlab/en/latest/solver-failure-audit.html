@@ -1,0 +1,576 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which solver failed? Audit dated 21 October 2026 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'solver-failure-audit';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="solver-failure-audit">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/solver-failure-audit.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="which-solver-failed-audit-dated-21-october-2026">
+<h1>Which solver failed? Audit dated 21 October 2026<a class="headerlink" href="#which-solver-failed-audit-dated-21-october-2026" title="Link to this heading">#</a></h1>
+<p>A failed manipulation is evidence about a complete configuration: geometry, material model, controller, contact law, coupling and numerical solve. This audit distinguishes a missing interaction, a failed fixed configuration, a numerical diagnostic, an expected physical failure and an execution error.</p>
+<p>The new audit reproduces a Kamino–VBD default two-attachment construction failure in Newton 1.7, and identifies an official configuration that bypasses it. The strongest existing physical mechanism evidence is <strong>Genesis 1.4.3’s legacy PBD–rigid path</strong>: the inspected contact implementation omits tangential friction, and a free-body test measures reaction momentum arriving one 2 ms step late. RSS wiping establishes a different result: removing auxiliary sponge retention defeats the tested configuration, but does not isolate a SuperDex algorithm defect. No qualified Wuji in-hand manipulation failure has been established by these records.</p>
+<section id="new-direct-comparisons-in-this-audit">
+<h2>New direct comparisons in this audit<a class="headerlink" href="#new-direct-comparisons-in-this-audit" title="Link to this heading">#</a></h2>
+<section id="newton-1-7-default-two-attachment-construction-fails-disabling-proxies-bypasses-it">
+<h3>Newton 1.7: default two-attachment construction fails; disabling proxies bypasses it<a class="headerlink" href="#newton-1-7-default-two-attachment-construction-fails-disabling-proxies-bypasses-it" title="Link to this heading">#</a></h3>
+<p>The original minimal model from <a class="reference external" href="https://github.com/newton-physics/newton/discussions/4055">Discussion 4055</a> was checked on Linux / RTX 4090 / Newton 1.7 / Warp 1.18: Kamino rigid bodies and a VBD cable with cross-solver FIXED attachments. Model and ADMM settings are retained; only the second attachment is conditional.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Condition</p></th>
+<th class="head"><p>Local result</p></th>
+<th class="head"><p>Scope</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>One FIXED attachment</p></td>
+<td><p>Builds; six bodies advance 10 × 1 ms with finite recorded states</p></td>
+<td><p>Construction and short-stepping positive control, not constraint-accuracy validation</p></td>
+</tr>
+<tr class="row-odd"><td><p>Two FIXED attachments</p></td>
+<td><p>Two attempts fail Kamino construction validation with <code class="docutils literal notranslate"><span class="pre">ROD</span> <span class="pre">(3</span> <span class="pre">instances)</span></code></p></td>
+<td><p>Partition compatibility failure under the default proximal-joint visibility configuration</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two subsequently frozen diagnostics change only the documented <code class="docutils literal notranslate"><span class="pre">joint_proximal_bodies</span></code> option from its default True to False. Both the one-attachment and two-attachment models build and advance 10 × 1 ms with finite recorded states. A configuration that bypasses the rejection therefore exists. This does not qualify attachment error, force transfer or complete-task accuracy, and is not a claim that all coupling problems are repaired. Both original default-configuration failures remain preserved.</p>
+<p>The rejection occurs before ADMM iterations. Source first expands proximal visibility across attachments, then constructs each solver view; Kamino rejects the ROD joints it sees. This does not establish ADMM nonconvergence, inability under every configuration, or reproduction of the author’s larger CUDA 700 case.</p>
+<p>An incorrect import adaptation and a subsequent omitted collision-buffer argument were audit-script errors; both were corrected and retained, not counted as solver failures. The final positive control uses the official <code class="docutils literal notranslate"><span class="pre">CollisionPipeline.contacts()</span></code> / <code class="docutils literal notranslate"><span class="pre">collide(state,</span> <span class="pre">contacts)</span></code> API. Engine source is unchanged.</p>
+<p>Implementation references: <a class="reference external" href="https://github.com/newton-physics/newton/blob/7e75abe28b8d69522bc0b34837aaed2c303dff5a/newton/_src/solvers/coupled/solver_coupled_admm.py#L717">ADMM neighbor visibility</a>, <a class="reference external" href="https://github.com/newton-physics/newton/blob/7e75abe28b8d69522bc0b34837aaed2c303dff5a/newton/_src/solvers/kamino/solver_kamino.py#L1465">Kamino joint validation</a>.</p>
+</section>
+<section id="mujocovbd-towel-grasp-coupling-configuration-changes-task-outcome">
+<h3>MuJoCo–VBD towel grasp: coupling configuration changes task outcome<a class="headerlink" href="#mujocovbd-towel-grasp-coupling-configuration-changes-task-outcome" title="Link to this heading">#</a></h3>
+<p>The native RSS YAM towel uses 60 Hz control, 16 substeps, five VBD iterations and full-surface contact. The authored scene and controller remain fixed while the coupler configuration changes. Repeats use fresh processes, not unseen tasks. Upstream thresholds require over 60 mm rise, under 10 mm final hand error, at least half the grasp strip remaining near the hand, and under 20 mm hold displacement.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attempt</p></th>
+<th class="head"><p>Coupler / transfer / outer iterations</p></th>
+<th class="head text-right"><p>Cloth rise mm</p></th>
+<th class="head text-right"><p>Hold displacement mm</p></th>
+<th class="head text-right"><p>Near hand</p></th>
+<th class="head text-right"><p>Hand error mm</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">towel-one-way-01</span></code></p></td>
+<td><p>one_way</p></td>
+<td class="text-right"><p>96.5145</p></td>
+<td class="text-right"><p>3.838</p></td>
+<td class="text-right"><p>85.7%</p></td>
+<td class="text-right"><p>3.983</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">towel-proxy-01</span></code></p></td>
+<td><p>Proxy/staggered/1</p></td>
+<td class="text-right"><p>0.0000</p></td>
+<td class="text-right"><p>106.121</p></td>
+<td class="text-right"><p>0.0%</p></td>
+<td class="text-right"><p>3.875</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">towel-one-way-02</span></code></p></td>
+<td><p>one_way</p></td>
+<td class="text-right"><p>96.3007</p></td>
+<td class="text-right"><p>3.856</p></td>
+<td class="text-right"><p>85.7%</p></td>
+<td class="text-right"><p>3.983</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">towel-proxy-02</span></code></p></td>
+<td><p>Proxy/staggered/1</p></td>
+<td class="text-right"><p>0.0000</p></td>
+<td class="text-right"><p>106.134</p></td>
+<td class="text-right"><p>0.0%</p></td>
+<td class="text-right"><p>3.878</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">towel-one-way-03</span></code></p></td>
+<td><p>one_way</p></td>
+<td class="text-right"><p>96.3647</p></td>
+<td class="text-right"><p>4.041</p></td>
+<td class="text-right"><p>85.7%</p></td>
+<td class="text-right"><p>3.983</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">towel-proxy-03</span></code></p></td>
+<td><p>Proxy/staggered/1</p></td>
+<td class="text-right"><p>0.0000</p></td>
+<td class="text-right"><p>106.121</p></td>
+<td class="text-right"><p>0.0%</p></td>
+<td class="text-right"><p>3.876</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">towel-proxy-4iter-01</span></code></p></td>
+<td><p>Proxy/staggered/4</p></td>
+<td class="text-right"><p>0.0000</p></td>
+<td class="text-right"><p>106.121</p></td>
+<td class="text-right"><p>0.0%</p></td>
+<td class="text-right"><p>3.876</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">towel-proxy-16iter-01</span></code></p></td>
+<td><p>Proxy/staggered/16</p></td>
+<td class="text-right"><p>-0.0000</p></td>
+<td class="text-right"><p>106.123</p></td>
+<td class="text-right"><p>0.0%</p></td>
+<td class="text-right"><p>3.877</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">towel-proxy-4iter-02</span></code></p></td>
+<td><p>Proxy/staggered/4</p></td>
+<td class="text-right"><p>0.0000</p></td>
+<td class="text-right"><p>106.116</p></td>
+<td class="text-right"><p>0.0%</p></td>
+<td class="text-right"><p>3.873</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">towel-proxy-16iter-02</span></code></p></td>
+<td><p>Proxy/staggered/16</p></td>
+<td class="text-right"><p>-0.0000</p></td>
+<td class="text-right"><p>106.121</p></td>
+<td class="text-right"><p>0.0%</p></td>
+<td class="text-right"><p>3.876</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">towel-proxy-lagged-01</span></code></p></td>
+<td><p>Proxy/lagged/1</p></td>
+<td class="text-right"><p>-0.0000</p></td>
+<td class="text-right"><p>106.123</p></td>
+<td class="text-right"><p>0.0%</p></td>
+<td class="text-right"><p>3.873</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">towel-proxy-lagged-02</span></code></p></td>
+<td><p>Proxy/lagged/1</p></td>
+<td class="text-right"><p>0.0000</p></td>
+<td class="text-right"><p>106.126</p></td>
+<td class="text-right"><p>0.0%</p></td>
+<td class="text-right"><p>3.874</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Failure to lift does not automatically mean a successfully acquired grasp later slipped. The controller algorithm is unchanged but reacts to actual state, so trajectory length and applied command history differ. In the third pair, all 17 captured compiled-model arrays match exactly. After native warmup/reset, particle positions differ by up to 5.424 micrometres and velocities by 6.437 mm/s; the starting states are not bitwise identical. Hand telemetry shows the Proxy approach exhausts its 600-step arrival budget. At the end of closing, target error is 7.58 mm and jaw width 9.56 mm: a valid grasp was not acquired. One-way reaches the target while carrying no cloth reaction. This is task compatibility between coupling and controller, not failure to retain a qualified grasp or proof of Proxy nonconvergence. Every-substep contact geometry and real-material accuracy remain unvalidated.</p>
+<p>The four/sixteen outer-iteration and lagged-transfer configurations were frozen as diagnostics after observing the initial failure. They are not independent holdouts or an exhaustive tuning search. Engine source and physical thresholds remain unchanged; all failures are retained.</p>
+</section>
+<section id="current-sponge-wiping-paired-retention-assistance-ablation">
+<h3>Current sponge wiping: paired retention-assistance ablation<a class="headerlink" href="#current-sponge-wiping-paired-retention-assistance-ablation" title="Link to this heading">#</a></h3>
+<p>Newton 1.7 / MuJoCo 3.15 / SuperDex 1.0 FP32. The ablation removes extra node constraints and their hand-following updates while retaining the original control and twelve-tick contact-readiness gate. It uses unchanged task thresholds and the existing independent DexLab material-point scorer. Displacement follows a fixed material patch in the measured hand frame; it is not interchangeable with another cohort’s slip definition.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Attempt</p></th>
+<th class="head"><p>Record integrity</p></th>
+<th class="head"><p>Task pass</p></th>
+<th class="head text-right"><p>Cleaned</p></th>
+<th class="head text-right"><p>Material-patch displacement mm</p></th>
+<th class="head text-right"><p>Actual latch groups</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wipe-current-original-01</span></code></p></td>
+<td><p>True</p></td>
+<td><p>True</p></td>
+<td class="text-right"><p>95.47%</p></td>
+<td class="text-right"><p>0.061</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wipe-current-no-latch-01</span></code></p></td>
+<td><p>True</p></td>
+<td><p>False</p></td>
+<td class="text-right"><p>47.33%</p></td>
+<td class="text-right"><p>446.256</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wipe-current-original-02</span></code></p></td>
+<td><p>True</p></td>
+<td><p>True</p></td>
+<td class="text-right"><p>95.88%</p></td>
+<td class="text-right"><p>0.060</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wipe-current-no-latch-02</span></code></p></td>
+<td><p>True</p></td>
+<td><p>False</p></td>
+<td class="text-right"><p>46.09%</p></td>
+<td class="text-right"><p>440.653</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both pairs have identical compiled models, initial/settled particle arrays and tracked material indices; all four independent record-integrity checks pass. Both ablations contain zero active latch groups.</p>
+<p>Latch adds compliant node constraints; it is neither glue nor a rigid weld. Passing establishes the assisted configuration. The ablation failure is attributed to the complete configuration; SuperDex contact law, reaction transfer and control have not been individually isolated. Sources: <a class="reference external" href="https://github.com/robosimstudio/robosimstudio/tree/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/08_demos/wipe_the_bar">original wiping task</a>, <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/c0c0aa6e2a99c22d07ea4caddab7a427b35e10a3/demos/rss-wiping/score.py">unchanged independent scorer</a>.</p>
+</section>
+</section>
+<section id="what-the-existing-dexlab-evidence-actually-establishes">
+<h2>What the existing DexLab evidence actually establishes<a class="headerlink" href="#what-the-existing-dexlab-evidence-actually-establishes" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration</p></th>
+<th class="head"><p>Observation</p></th>
+<th class="head"><p>Supported interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Genesis 1.4.3, legacy PBD–rigid</p></td>
+<td><p>Friction inputs 0.01 and 0.5 produce identical complete trajectories: 60 mm horizontal travel in 0.3 s, retaining 0.2 m/s. Support and disabled-coupling controls behave as declared.</p></td>
+<td><p>Missing tangential interaction on this particular path. This does not describe Genesis IPC coupling.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Same path, free cloth and free 1 g plate, zero gravity</p></td>
+<td><p>Cloth momentum changes by 3.2e-5 kg m/s at step 56; the opposite plate change arrives at step 57. Same-step residual exceeds the frozen 3.3e-7 threshold although final momentum cancels.</p></td>
+<td><p>A measured one-step exchange delay, consistent with source execution order. Corrected actuator gravity compensation still did not produce cloth retention.</p></td>
+</tr>
+<tr class="row-even"><td><p>Historical RSS wiping, Newton 1.6 / MuJoCo 3.12 / SuperDex 1.0 FP32</p></td>
+<td><p>Matched original runs pass 3/3; no-latch runs pass 0/3. No-latch held material-patch displacement is 440.47–449.98 mm, with 39.92–41.15% cleaned.</p></td>
+<td><p>The configuration depends on auxiliary retention. This is distinct from the author’s 69/226/218 mm cohort; contact, control and coupling have not been uniquely separated.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SuperDex 1.0 FP64, finite-pad edge contact</p></td>
+<td><p>Splitting the same prism surface from 256 to 1,024 to 4,096 triangles reduces overload penetration from 2.267 to 0.858 to 0.481 mm, and momentum-rate residual/weight from 7.036 to 0.216 to 0.000993. Smaller timesteps or 100→400 iterations did not remove the original failure.</p></td>
+<td><p>Sensitivity to surface discretization in this experiment; the finest mesh passes its frozen controls. No general engine repair is established.</p></td>
+</tr>
+<tr class="row-even"><td><p>MuJoCo 3.15, marginal pinch</p></td>
+<td><p>Tolerance 1e-6→1e-10→1e-14 reduces impulse residual from 1.234e-6→1.240e-8→1.245e-10 N s, while approximately 2 mm/s creep persists.</p></td>
+<td><p>Numerical closure and soft-contact retention are separate requirements.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Genesis 1.4.3 rigid contact</p></td>
+<td><p>A nominal zero friction input is clamped to an effective 0.01; native contact readback and the incline acceleration discrepancy agree.</p></td>
+<td><p>A contact-model expression limit in this version.</p></td>
+</tr>
+<tr class="row-even"><td><p>Newton 1.6.1 VBD compliant</p></td>
+<td><p>At fixed step 16, 99/101/1001 and 100/1000 terminal iterations form two position/returned-force groups; residuals remain approximately 4.31e-6 and 4.04e-6 N s.</p></td>
+<td><p>A local terminal-update observation; neither an exact full-state cycle nor a unique global cause has been proved.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Sources: <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/c0c0aa6e2a99c22d07ea4caddab7a427b35e10a3/docs/genesis-cloth.md">Genesis cloth</a>, <a class="reference internal" href="rss-wiping.html"><span class="std std-doc">matched wiping</span></a>, <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/c0c0aa6e2a99c22d07ea4caddab7a427b35e10a3/demos/contact-benchmark/README.md">contact development</a>, <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/c0c0aa6e2a99c22d07ea4caddab7a427b35e10a3/docs/pinch-impulse-results.md">pinch residuals</a>, <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/c0c0aa6e2a99c22d07ea4caddab7a427b35e10a3/docs/genesis-incline-results.md">Genesis incline</a>, <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/c0c0aa6e2a99c22d07ea4caddab7a427b35e10a3/docs/newton-incline-results.md">Newton incline diagnosis</a>.</p>
+<p>These are historical experiments, not new full reruns. This audit verified all <strong>147 registry-bound files</strong> without a hash mismatch and independently rescored the frozen Genesis plane and free-body coupling records; both scores exactly matched their published results. Registry coverage contains 74 engine/configuration rows, 54 cohorts and 13 task families. Eight research experiences, 15 demo directories and 30 evidence directories overlap these records and must not be added as independent trials.</p>
+</section>
+<section id="why-an-rss-success-needs-its-configuration-attached">
+<h2>Why an RSS success needs its configuration attached<a class="headerlink" href="#why-an-rss-success-needs-its-configuration-attached" title="Link to this heading">#</a></h2>
+<p>RSS is an orchestration toolkit, not one unified IPC solver. Its examples combine MuJoCo/MuJoCo-Warp, Newton VBD, SuperDex and Genesis, with task-specific feedback paths.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mechanism</p></th>
+<th class="head"><p>What the successful example establishes</p></th>
+<th class="head"><p>Remaining limit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Towel <code class="docutils literal notranslate"><span class="pre">one_way</span></code></p></td>
+<td><p>Cloth follows the moving hand through contact and friction.</p></td>
+<td><p>Cloth reaction does not load the arm.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Paper <code class="docutils literal notranslate"><span class="pre">one_way</span></code> with <code class="docutils literal notranslate"><span class="pre">slide_feedback</span></code></p></td>
+<td><p>Soft-contact load can stall the gripper slides at their force cap.</p></td>
+<td><p>A delayed equal/opposite force pair acts across each slide; it does not apply the complete net reaction to the robot.</p></td>
+</tr>
+<tr class="row-even"><td><p>Sponge latch</p></td>
+<td><p>Compliant node constraints carry the grasped region after contact readiness, then release on opening.</p></td>
+<td><p>Assisted retention is additional to friction.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Label’s rigid pull tab</p></td>
+<td><p>Frictional grasp can peel the attached label.</p></td>
+<td><p>It does not test direct grasp of a freely deforming thin film.</p></td>
+</tr>
+<tr class="row-even"><td><p>Cable contact history</p></td>
+<td><p>A fixed authored friction/contact configuration retains and routes a cable.</p></td>
+<td><p>The example uses gripper friction 60; this is not an identified real contact material.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Suction weld/wrench</p></td>
+<td><p>The declared suction model holds and releases the plate.</p></td>
+<td><p>Adhesive/suction retention is not a friction-only grasp.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/robosimstudio/specs/arrangement.py">Upstream arrangements</a>, <a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/robosimstudio/scene/physics/couplers.py">one-way and slide-feedback implementation</a>, <a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/08_demos/route_the_cable/README.md">cable conditions</a>.</p>
+<section id="supplemental-rope-check-a-passing-test-can-confirm-a-limitation">
+<h3>Supplemental rope check: a passing test can confirm a limitation<a class="headerlink" href="#supplemental-rope-check-a-passing-test-can-confirm-a-limitation" title="Link to this heading">#</a></h3>
+<p>All eight assertions in upstream <code class="docutils literal notranslate"><span class="pre">tests.test_superdex_cable_robot</span></code> pass in this audit. One deliberately checks a limitation: with <code class="docutils literal notranslate"><span class="pre">feedback=&quot;off&quot;</span></code>, a full-close command takes the jaws below 3 mm despite the cable’s 22 mm diameter. That pass confirms the missing reaction barrier; it is not successful physical grasping. With the example’s grip amount 0.80, the measured width is 19.20 mm, rise 112.82 mm and hold drift 0.412 mm. Whether the object rises alone does not identify the contact mechanism. <a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_superdex_cable_robot.py">Original test and limitations</a></p>
+<p>The earlier soft-tab reconstruction is <strong>not qualified solver-failure evidence</strong>: its grasp acquisition failed, and later prepositioned rigid controls had initialization/geometry problems or failed themselves. The unchanged rigid-tab control did peel all 144 bonds. Those failed attempts remain in the cumulative record.</p>
+<p>Current inventory: 50/50 entries pass their scoped assertions; 0 skipped, 0 failure/error outcomes need review, and 0 remain incomplete. This is not a zero-failure full-suite run: original failures and subsequent retries are described below. Scope limits remain attached to each row.</p>
+<p><a class="reference internal" href="solver-failure-inventory.html"><span class="std std-doc">Full inventory: 50 public entrypoints, 18 paper showcases, 30 evidence directories and 15 demos</span></a></p>
+</section>
+</section>
+<section id="libuipc-and-newton-current-status-of-known-failures">
+<h2>libuipc and Newton: current status of known failures<a class="headerlink" href="#libuipc-and-newton-current-status-of-known-failures" title="Link to this heading">#</a></h2>
+<p>This is a source/status audit, with the Newton 4055 case checked locally as described above. It is not an execution of all examples from either project.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Reference</p></th>
+<th class="head"><p>Verified status on 21 October</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/discussions/4055">Newton 4055</a></p></td>
+<td><p>Reported on Newton 1.5/Warp 1.16 Windows; locally reproduced two-attachment construction rejection on Newton 1.7 Linux, with one attachment stepping, as detailed above.</p></td>
+<td><p>Default partition compatibility failure; disabling proximal bodies allows construction and short stepping. This is not proof of ADMM nonconvergence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/issues/3660">Newton 3660</a>, <a class="reference external" href="https://github.com/newton-physics/newton/pull/3664">fix 3664</a></p></td>
+<td><p>Buffer overallocation fix merged on 30 July, commit <code class="docutils literal notranslate"><span class="pre">36b2ddfe</span></code>; the inspected Newton 1.7 allocator counts compatible pairs.</p></td>
+<td><p>Historical capacity/integration defect, not a currently unfixed physics result.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/issues/1599">Newton 1599</a></p></td>
+<td><p>Closed; comments discuss inertia, collision margins, stale normals and MuJoCo/MJWarp paths with differing attributions.</p></td>
+<td><p>Retain version and configuration. Adding armature changes the inertia model; it does not validate fidelity. No independent local reproduction here.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/spiriMirror/libuipc/issues/423">libuipc 423</a></p></td>
+<td><p>Open. Contact thickness and material thickness remain coupled in the inspected main revision <code class="docutils literal notranslate"><span class="pre">c283e98</span></code>.</p></td>
+<td><p>Model representation limit, not an independently established manipulation failure.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/spiriMirror/libuipc/issues/467">libuipc 467</a></p></td>
+<td><p>Closed on 20 October. Sample 95 at <code class="docutils literal notranslate"><span class="pre">b70f322</span></code> uses new directional stretch moduli; the sample requires a newer source build, while the older 0.0.29 wheel lacks the API.</p></td>
+<td><p>Do not repeat the old anisotropic-material omission as a current source defect. The sample disables gravity/contact for biaxial tension, so it is not contact validation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/spiriMirror/libuipc/discussions/193">libuipc discussion 193</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExternalArticulationConstraint</span></code> is implemented.</p></td>
+<td><p>“Only SoftTransform; no articulation” is outdated. Interface availability is not qualified closed-loop manipulation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/spiriMirror/libuipc/issues/413">libuipc 413</a></p></td>
+<td><p>CMake build workaround, open.</p></td>
+<td><p>Build issue, not physical solver failure.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The existing local pyuipc 0.0.28 FEM/ABD 100-step, reset and FP64 readback checks establish lifecycle and precision only. They do not establish success or failure of dexterous manipulation. The newer sample repository also contains a four-finger apple transfer example; this audit does not claim that libuipc lacks robot grasping.</p>
+<p>Version discrepancy: the RSS arrangement comment attributes Proxy cloth difficulty to unsupported full-surface feedback. Installed Newton 1.7 VBD declares <code class="docutils literal notranslate"><span class="pre">coupling_supports_full_surface_soft_contacts()</span></code> true, and the current Proxy scene constructs and executes. The old comment cannot uniquely explain the newly observed failure.</p>
+</section>
+<section id="execution-errors-are-separate-from-physical-conclusions">
+<h2>Execution errors are separate from physical conclusions<a class="headerlink" href="#execution-errors-are-separate-from-physical-conclusions" title="Link to this heading">#</a></h2>
+<p>The inventory uses scoped assertions and finalized records; it does not declare the whole RSS test suite green. One <code class="docutils literal notranslate"><span class="pre">tests.test_examples</span></code> module invocation retained 28 parent tests with one failure, 21 error/subtest-error events and one missing-Genesis skip:</p>
+<ul class="simple">
+<li><p>The standalone rope child receives an empty <code class="docutils literal notranslate"><span class="pre">CUDA_VISIBLE_DEVICES</span></code> when the parent has no setting, selecting CPU SuperDex while its assertion assumes GPU VBD. The unchanged test passes with an explicit GPU. This diagnoses an environment/test-entry assumption.</p></li>
+<li><p>The long page-construction loop first reports a CUDA out-of-memory error during dough Nanogrid allocation, followed by CUDA 700 and tiny-allocation failures. Fresh-process dough, new-kind and towel page retries pass. Not all 21 errors were individually rerun or declared repaired; a poisoned context does not establish a physical defect in every later scene.</p></li>
+<li><p>The local Newton audit script initially used an incorrect import path and then omitted the required collision buffer argument. Both were corrected at their entrypoint, with original failures and costs preserved. The install script’s initial PATH error is also retained separately. None is an upstream solver result.</p></li>
+</ul>
+<p>After the base-environment batch, all 2,248 checked engine files match their installed wheel RECORD hashes. Each invocation checks source cleanliness. This is not a claim of a nonexistent full pre-batch file scan, and physical thresholds were not changed to recover from dependency or execution failures.</p>
+</section>
+<section id="what-was-executed-and-how-to-repeat-it">
+<h2>What was executed and how to repeat it<a class="headerlink" href="#what-was-executed-and-how-to-repeat-it" title="Link to this heading">#</a></h2>
+<p>The scope is RSS public examples plus existing DexLab-related experiments; libuipc/Newton receive known-failure checks. RSS is frozen at <code class="docutils literal notranslate"><span class="pre">b001cc7e10a83577261aac4471fa45e0ced6d415</span></code>, DexLab historical evidence at <code class="docutils literal notranslate"><span class="pre">c0c0aa6e2a99c22d07ea4caddab7a427b35e10a3</span></code>. The base RSS environment follows its lockfile: Python 3.12.12, Newton 1.7.0, MuJoCo/MuJoCo-Warp 3.15.0, Warp 1.18.0 and SuperDex 1.0 FP32. Optional Genesis/GaP checks use a separately frozen environment; no package upgrade is mixed into a batch.</p>
+<p>The optional environment uses Genesis 1.3.3, Quadrants 1.3.0, pyuipc 0.0.28 and Torch 2.10.0, with the same Newton/MuJoCo/Warp versions as the base environment. All 211 applicable registry version pins were checked before execution. Dependency retrieval required a separate recipe: mirrored registry downloads retain the original lock hashes; three large wheels were assembled from ranges and verified by whole-file SHA-256; GaP and its core were built from the exact pinned <code class="docutils literal notranslate"><span class="pre">09e45f8</span></code> source without unrelated recursive benchmark assets. RSS itself excludes those benchmark dependencies. The final offline <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> refused the local-wheel origin, so it did not pass; installed pin verification and the recorded source/hash checks are reported separately. No physical assertion was changed.</p>
+<p>Each native invocation selects upstream unittest tests without changing their physical assertions. Scene construction, twenty-step smoke checks, manipulation tasks, task-goal scoring, expected negative controls and mocked hardware have different meanings. A module pass is not a count of successful manipulation trials. The source remains clean; the harness records versions, assertions, commands, resource receipts and selected measured observations. Official geometry-preprocessing outputs are reused only with matching input/output hashes. Native assertions do not supply independent every-substep collision or material validation.</p>
+<p>To run a particular native selection from the inventory, use a disposable checkout and its official locked environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/robosimstudio/robosimstudio.git
+<span class="nb">cd</span><span class="w"> </span>robosimstudio
+git<span class="w"> </span>checkout<span class="w"> </span>b001cc7e10a83577261aac4471fa45e0ced6d415
+uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--extra<span class="w"> </span>superdex<span class="w"> </span>--no-group<span class="w"> </span>rtx
+<span class="nv">ROBOSIMSTUDIO_RENDERER</span><span class="o">=</span>tiled<span class="w"> </span><span class="nv">JAX_PLATFORMS</span><span class="o">=</span>cpu<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>tests.test_example_grasps_cloth<span class="w"> </span>-v
+</pre></div>
+</div>
+<p>Water and policy selections need the declared <code class="docutils literal notranslate"><span class="pre">genesis</span></code> and <code class="docutils literal notranslate"><span class="pre">gap</span></code> extras in a separate environment. These commands identify the upstream test entry, not a guarantee of hardware-independent success. The local audit additionally uses bounded execution and hash-checked geometry caching.</p>
+<p>Experiments are serialized on one RTX 4090 shared with the desktop, with a 16 GiB memory ceiling, 4 CPU cores, 128 tasks, zero experiment swap and 8 GiB desktop reserve. The frozen new-experiment ceiling is 100 invocations, 10,800 cumulative wall seconds and 600 seconds per invocation, ending no later than 23:00 Beijing. Dependency installation and repository validation are recorded separately. These are execution limits, not a shared performance benchmark.</p>
+<p>The final ledger retains 81 new invocations and 5,373.764 s: 64 processes exited normally and 17 exited nonzero. Nonzero exits include tested failures and audit-harness errors, not 17 independent solver failures. The earlier soft-tab cohort retains its separate eight attempts and 339.306 s. Ten optional dependency installation/download-stage invocations consumed 4,849.298 s including failures and cancellation; this is setup time, not physics execution.</p>
+<p>Final optional-environment checks covered the four policy entrypoints, first-grasp-miss recovery, water pouring, its scored goal, and shallow-tilt/aside-target negative controls. All 18 original assertions across ten fresh-process invocations passed without skips. This completes public-entrypoint coverage, not reproduction of all paper showcases.</p>
+<p>The complete local bundle retains the ledger, all failures, source snapshots, package manifests, observations and control-step trajectories for the ablations. <strong>This PR publishes the interpretation and inventory; the new raw bundle is not a public release asset.</strong> Historical public evidence remains linked above. Missing paper scene/data access, unqualified initial controls and unknown physical fidelity are not converted into successful qualification.</p>
+<p>Relation to earlier discussion: <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/220">Discussion 220</a> identified wiping assistance and reaction timing; this audit adds current-version paired evidence for assistance dependence, without attributing slip uniquely to delay. <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/222">Discussion 222</a> distinguishes motion tracking from contact effect; the towel diagnosis likewise checks whether acquisition actually occurred. Its light-touch/press/release proposal remains separate and was not launched by this audit.</p>
+<p>Remaining evidence gaps and recovery criteria are tracked in <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/247">#247</a>; it does not launch another development plan.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="failure-root-cause-atlas.html"><small>Previous</small>What do we mean when we discuss the Sim-to-Real Gap?</a>
+        
+        
+        <a class="next" href="solver-failure-inventory.html"><small>Next</small>Complete solver-audit inventory <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Which solver failed? Audit dated 21 October 2026</a><ul>
+<li><a class="reference internal" href="#new-direct-comparisons-in-this-audit">New direct comparisons in this audit</a><ul>
+<li><a class="reference internal" href="#newton-1-7-default-two-attachment-construction-fails-disabling-proxies-bypasses-it">Newton 1.7: default two-attachment construction fails; disabling proxies bypasses it</a></li>
+<li><a class="reference internal" href="#mujocovbd-towel-grasp-coupling-configuration-changes-task-outcome">MuJoCo–VBD towel grasp: coupling configuration changes task outcome</a></li>
+<li><a class="reference internal" href="#current-sponge-wiping-paired-retention-assistance-ablation">Current sponge wiping: paired retention-assistance ablation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-the-existing-dexlab-evidence-actually-establishes">What the existing DexLab evidence actually establishes</a></li>
+<li><a class="reference internal" href="#why-an-rss-success-needs-its-configuration-attached">Why an RSS success needs its configuration attached</a><ul>
+<li><a class="reference internal" href="#supplemental-rope-check-a-passing-test-can-confirm-a-limitation">Supplemental rope check: a passing test can confirm a limitation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#libuipc-and-newton-current-status-of-known-failures">libuipc and Newton: current status of known failures</a></li>
+<li><a class="reference internal" href="#execution-errors-are-separate-from-physical-conclusions">Execution errors are separate from physical conclusions</a></li>
+<li><a class="reference internal" href="#what-was-executed-and-how-to-repeat-it">What was executed and how to repeat it</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

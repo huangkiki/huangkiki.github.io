@@ -1,0 +1,40 @@
+# 证据边界
+
+<p class="concept-page-summary">证据边界说明结论覆盖的模型、配置、条件、指标与分母。</p>
+<p class="concept-page-meta">验证与证据 · 核心 · 别名：结论范围</p>
+
+没有边界的数字会被误读成通用性能或真实世界精度。
+
+## 看一个具体差别
+
+MuJoCo 1/10 和 SuperDex 10/10 只说明两个冻结配置的该任务结果。
+
+## 容易混淆
+
+- 补一句“非排名”不能替代保留失败和条件。
+
+## 概念关系
+
+- **相关** · [数值一致性](numerical-consistency.md)
+- **相关** · [留出集](held-out.md)
+- **相关** · [SAPO 锐评：硬裁剪之外，那半截梯度该怎样保留？](../sapo-soft-adaptive-policy.md)
+- **相关** · [机器人世界模型：从动作预测到可信训练环境](../robot-world-models.md)
+- **相关** · [当我们在讨论仿真 Sim-to-Real Gap 问题时，我们在讨论什么？](../failure-root-cause-atlas.md)
+- **相关** · [Code as Policy：从“模型写代码”到可验证的机器人技能](../code-as-policy.md)
+- **相关** · [物理 caption 怎样进入 DexLab：先评参考覆盖，再查视频事实](../physcapbench.md)
+- **相关** · [DexRetargetBench：机器人手跟上时，物体真的跟着走了吗？](../dexretargetbench.md)
+- **相关** · [mjbench 测到 MuJoCo 快了 9.34 倍，快在哪？](../mjbench-step-timing.md)
+- **相关** · [CFC：角色与流体怎么互相影响，训练为何快 3 倍和 8 倍？](../cfc-character-fluid-coupling.md)
+- **相关** · [RoboSimStudio：让场景改动和接触结果对得上](../robosimstudio-real2sim.md)
+- **相关** · [Real2Worlds2Real：先验收碰撞几何，再扩大训练世界](../real2worlds2real-collision-geometry.md)
+- **相关** · [RoboAgentLab：怎样让机器人 Agent 的动作和结果对得上？](../roboagentlab-episode-evidence.md)
+- **相关** · [PhysicsNeMo：位置预测准了，接触事件也准吗？](../physicsnemo-contact-surrogates.md)
+- **相关** · [正负对照](positive-negative-control.md)
+- **相关** · [B-IPC 锐评：把批量 IPC 提速一个数量级，但它解决了哪一层瓶颈？](../bipc-batched-ipc.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+
+[← 返回概念星图](index.md)

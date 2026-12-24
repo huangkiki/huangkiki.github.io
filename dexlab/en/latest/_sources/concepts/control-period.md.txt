@@ -1,0 +1,27 @@
+# Control period
+
+<p class="concept-page-summary">The control period is the simulated-time interval between new controller commands.</p>
+<p class="concept-page-meta">Motion and time · Core · Also: control interval</p>
+
+Physics may step more finely while a command is held or interpolated over the control period.
+
+## A concrete distinction
+
+Contact may form, carry or disappear within a 20 ms control period before the policy sees a new observation.
+
+## Common confusion
+
+- Control period is not solver timestep, and render cadence does not determine command timing.
+
+## Relations
+
+- **Related** · [Simulation time](simulation-time.md)
+- **Related** · [Substep](substep.md)
+- **Related** · [How do solvers synchronize, and what does preCICE do?](../solver-coupling.md)
+- **Contrasts with** · [Simulation time](simulation-time.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

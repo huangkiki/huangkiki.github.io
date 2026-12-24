@@ -1,0 +1,28 @@
+# Inertia
+
+<p class="concept-page-summary">Inertia describes resistance to acceleration for a body or multibody system.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: rotational inertia</p>
+
+Closed chains, gears and actuator damping can change the effective inertia seen at the control interface.
+
+## A concrete distinction
+
+The ankle output joint has little inertia of its own; most resistance comes from motors across the closed chain.
+
+## Common confusion
+
+- Inertia is more than body mass; COM, orientation and armature also matter.
+
+## Relations
+
+- **Related** · [Effective inertia](effective-inertia.md)
+- **Related** · [Armature](armature.md)
+- **Related** · [Mass](mass.md)
+- **Related** · [Mass matrix](mass-matrix.md)
+
+## Sources and further reading
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

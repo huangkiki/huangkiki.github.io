@@ -1,0 +1,303 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E5 静态验收记录 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/evidence/e5-validation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../../_static/site-search.css">
+<script src="../../../../_static/language_data.js"></script>
+<script src="../../../../_static/searchtools.js"></script>
+<script src="../../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/evidence/e5-validation">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../../concepts/index.html">概念</a>
+  <a href="../../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../../en/latest/learn/drake/docs/evidence/e5-validation.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e5">
+<h1>E5 静态验收记录<a class="headerlink" href="#e5" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="../curriculum.html"><span class="std std-doc">Drake 目录</span></a></p>
+<p>任务：<a class="reference external" href="https://github.com/huangkiki/drake-atlas/issues/6">Issue #6</a>。基线为 <code class="docutils literal notranslate"><span class="pre">674dac0e2723b418711ad0ca570601d336a9b909</span></code>，对应 E2/E4 已实际合入后的 main；本阶段处理 A8/A9 与 B6 系统层合同。教程的源码交付状态与原生运行资格分开。</p>
+<section id="id1">
+<h2>交付内容<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../batch-lifecycle.html"><span class="std std-doc">环境隔离与执行生命周期</span></a>：119 行，System/Context/Simulator、reset/clone、事件边界、CPU/GPU、并行与原生系统回调。</p></li>
+<li><p><a class="reference internal" href="../randomness-learning.html"><span class="std std-doc">随机化与学习接口</span></a>：120 行，RNG/RandomSource、MonteCarlo、官方 DrakeGymEnv 的端口与实际 step/reset 行为。</p></li>
+<li><p><a class="reference internal" href="../data-replay.html"><span class="std std-doc">日志与回放</span></a>：138 行，trigger、日志 cache、NumPy 所有权、元数据、trajectory 和动力学重放的区别。</p></li>
+<li><p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/isolated_records.py">isolated_records.py</a>：原创原生 Diagram、两个独立 Context/Simulator、显式 RNG、periodic-only logger、新 Context reset 和 host 数组副本；没有自动调用入口。</p></li>
+<li><p>每篇 7 道有答案练习，共 21 道；中文/英文 README、导读、课程、roadmap、版本、源码地图与清单同步。</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>固定来源与关键审阅<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>官方阅读版本 Drake 1.57.0，commit <code class="docutils literal notranslate"><span class="pre">1e1466ba466e7ce8fa9fcca4e086ce1383e5427d</span></code>，实际 Git tree <code class="docutils literal notranslate"><span class="pre">6353dc7fc1a0aec84904838e7a39a38932594597</span></code>。本轮新增 20 个引用文件，<a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/sources.json">sources.json</a> 现有 142 个文件；全部下载字节按 <code class="docutils literal notranslate"><span class="pre">SHA1(&quot;blob</span> <span class="pre">&quot;</span> <span class="pre">+</span> <span class="pre">decimal_size</span> <span class="pre">+</span> <span class="pre">NUL</span> <span class="pre">+</span> <span class="pre">bytes)</span></code> 计算，结果与清单和固定官方 tree 的 Git blob 一致。</p>
+<p>人工对照正文、原生声明、实现与 Python 绑定，重点保留这些版本边界：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>对象</p></th>
+<th class="head"><p>已核对的实现结论</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Context reset / clone</p></td>
+<td><p>默认/随机 Context 只重设状态和参数，不清时间、fixed inputs 或独立 logger cache；Clone 复制 Context 缓存，不复制 Simulator/外部资源</p></td>
+</tr>
+<tr class="row-odd"><td><p>MonteCarlo</p></td>
+<td><p>C++ 主线程串行 factory/随机 Context 设置，worker 执行 AdvanceTo/output，结果按 sample_num 落位；Python 绑定强制串行；RNG snapshot 是 factory 前状态，不是物理 checkpoint</p></td>
+</tr>
+<tr class="row-even"><td><p>RandomSource</p></td>
+<td><p>离散输出、abstract RNG 与周期 unrestricted event；fixed seed 仍先消费外部 fresh seed；Python 只绑定构造器，未暴露 fixed-seed setter/getter</p></td>
+</tr>
+<tr class="row-odd"><td><p>DrakeGymEnv</p></td>
+<td><p>info_handler 使用对象与 callable 返回 bool 的身份比较；reset_handler 实际三参数；先 Initialize 再设状态且没有二次 Initialize；metadata 的 ascii 与 render 的 ansi 分支不同</p></td>
+</tr>
+<tr class="row-even"><td><p>Eval</p></td>
+<td><p>vector 路径显式复制 Eigen 值；abstract 可引用 Context 内对象；因此 Gym 的 vector prev_observation 是 FixValue 后、AdvanceTo 前副本，不是全物理回滚</p></td>
+</tr>
+<tr class="row-odd"><td><p>日志</p></td>
+<td><p>default period 仍含 forced trigger；每 Context cache 记录 publish 时间；double 日志允许借用，Clear/扩容前需复制长期数据</p></td>
+</tr>
+<tr class="row-even"><td><p>回放</p></td>
+<td><p>ZOH 用 N 个 break 构造 N−1 段，忽略末样本值；PiecewisePolynomial 的 value 路径把域外时间 clamp 到端点，不能把这个返回值解释为有效记录域的延长</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>主任务预审也指出需收紧 ZOH 末样本措辞；已补充固定 <code class="docutils literal notranslate"><span class="pre">.cc</span></code> 构造循环、value 路径和两/三 break 的端点例子。没有修补上游引擎，没有把上述源码差异描述为本机已复现的运行故障。</p>
+</section>
+<section id="id3">
+<h2>检查结果<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>检查</p></th>
+<th class="head"><p>结果及范围</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--check</span></code></p></td>
+<td><p>通过</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--cached</span> <span class="pre">--check</span></code></p></td>
+<td><p>通过，包含新建正文、例子和验收记录</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">scripts/check_docs.py</span></code></p></td>
+<td><p>通过，全部仓内 Markdown 相对路径存在</p></td>
+</tr>
+<tr class="row-odd"><td><p>固定源码身份与引用</p></td>
+<td><p>142 个引用源文件 Git blob 匹配；539 处官方 blob 链接均为固定 SHA；每个行范围在对应文件内，清单与实际引用文件集合一致</p></td>
+</tr>
+<tr class="row-even"><td><p>Python AST</p></td>
+<td><p>7 个 examples 文件及全部 5 个完整 Python Markdown 围栏均通过；新例子只有 import、函数定义和模块说明，无自动调用入口；未 import 示例模块</p></td>
+</tr>
+<tr class="row-odd"><td><p>源码静态合同</p></td>
+<td><p>通过，重新检查 Gym handler/reset/render、vector Eval copy、Python MonteCarlo 串行、Context reset 的时间/输入范围及 RandomSource Python 绑定</p></td>
+</tr>
+<tr class="row-even"><td><p>文本与独立算式</p></td>
+<td><p>三篇各 7 道有答案练习；块公式统一为 <code class="docutils literal notranslate"><span class="pre">$$</span></code>；绝对推进时间、图像 age、日志数据量、线性插值算式用标准库核对</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>源码身份/行范围与 AST 检查不等于远程网页渲染、Python ABI 或运行验证。初轮来源登记因缺少 simulator.cc 的阅读目的条目中止，补齐后通过；静态审计脚本最初把 render 分支字段拼成 <code class="docutils literal notranslate"><span class="pre">mode</span></code>，按实际 <code class="docutils literal notranslate"><span class="pre">self.render_mode</span></code> 修正，并按绑定真实换行结构定位 MonteCarlo 后全量通过，没有放宽来源或接口要求。</p>
+</section>
+<section id="id4">
+<h2>未执行与下一项<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>本阶段未安装或 import pydrake/gymnasium，未构建原生模型、Diagram、Context、Simulator，未调用 Initialize/AdvanceTo、随机抽样、MonteCarlo、Gym reset/step、logger 事件、trajectory 回放、图形渲染、训练或 benchmark。没有生成轨迹、图像、奖励、性能数字或学习结果。即使将来例子运行成功，也不能据此宣称所有系统线程安全、GPU 物理、训练吞吐、sim-to-real 或跨平台 bitwise 重放能力已验收。</p>
+<p>本次不改变 DexLab <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/117">#117</a> 的 Drake 运行验收状态；后续实验仍复用 DexLab。建议下一项 E6，讲引擎特色和具体扩展边界；本阶段未启动，执行前仍需重新核实 main、Issue/PR 和依赖。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/evidence/e5-validation.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="e4-validation.html"><small>上一篇</small>E4 验证记录</a>
+        
+        
+        <a class="next" href="e6-validation.html"><small>下一篇</small>E6 静态验收记录 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E5 静态验收记录</a><ul>
+<li><a class="reference internal" href="#id1">交付内容</a></li>
+<li><a class="reference internal" href="#id2">固定来源与关键审阅</a></li>
+<li><a class="reference internal" href="#id3">检查结果</a></li>
+<li><a class="reference internal" href="#id4">未执行与下一项</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../../index.html#experiments">实验结论</a>
+        <a href="../../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

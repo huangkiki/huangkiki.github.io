@@ -1,0 +1,343 @@
+:root {
+  --paper-note-highlight: #f6e6aa;
+}
+
+@font-face {
+  font-family: "DexLab Paper Handwriting";
+  src: url("dexlab-paper-handwriting.woff2") format("woff2");
+  font-display: swap;
+}
+
+::highlight(dexlab-paper-note) {
+  background-color: var(--paper-note-highlight);
+  color: var(--ink);
+}
+
+[data-paper-selection-saved] ::selection {
+  background-color: var(--paper-note-highlight);
+  color: var(--ink);
+}
+
+.paper-reading-content {
+  min-width: 0;
+}
+
+.paper-highlight-guide {
+  margin: 0 0 .85rem;
+  border-block-end: 1px solid var(--rule);
+  padding-block: .42rem;
+  color: var(--secondary);
+  font: .875rem/1.55 system-ui, sans-serif;
+}
+
+.paper-highlight-guide:not([hidden]) + article {
+  margin-top: 0;
+}
+
+[data-paper-highlight-right-click] {
+  display: none;
+}
+
+@media (any-pointer: fine) {
+  [data-right-click] [data-paper-highlight-right-click] {
+    display: inline;
+  }
+
+  [data-right-click] [data-paper-highlight-notebook] {
+    display: none;
+  }
+}
+
+.paper-highlight-menu {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: min(16rem, calc(100% - 1rem));
+  margin: 0;
+  border: 1px solid var(--rule);
+  padding: .4rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 4px 16px rgb(0 0 0 / .12);
+  font: .875rem/1.5 system-ui, sans-serif;
+}
+
+.paper-highlight-menu .paper-highlight-quote {
+  overflow: hidden;
+  margin: 0;
+  padding: .25rem .55rem;
+  color: var(--secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paper-highlight-menu button {
+  width: 100%;
+  text-align: start;
+}
+
+.paper-notes-tools:not([hidden]) {
+  position: relative;
+  display: flex;
+  gap: .35rem;
+}
+
+.paper-notes-tools button,
+.paper-highlight-menu button,
+.paper-notes button {
+  min-height: 2.75rem;
+  border: 1px solid var(--rule);
+  padding: .35rem .65rem;
+  background: var(--paper);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.paper-notes-tools button:hover,
+.paper-highlight-menu button:hover,
+.paper-notes button:hover {
+  background: var(--panel);
+}
+
+.paper-notes-tools button:focus-visible,
+.paper-highlight-menu button:focus-visible,
+.paper-notes :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.paper-notes-feedback {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  inline-size: max-content;
+  max-inline-size: min(18rem, calc(100vw - 2rem));
+  margin: 0;
+}
+
+.paper-notes-feedback:not(:empty) {
+  border: 1px solid var(--rule);
+  padding: .45rem .65rem;
+  background: var(--paper);
+}
+
+.paper-notes-feedback[data-quiet] {
+  clip-path: inset(50%);
+}
+
+.paper-notes {
+  width: min(100% - 1.25rem, 56rem);
+  max-height: calc(100dvh - 1.25rem);
+  aspect-ratio: 210 / 297;
+  border: 1px solid var(--rule);
+  padding: 0 clamp(1rem, 4vw, 2rem) 1.5rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block-start: 3.5rem;
+  scrollbar-color: var(--secondary) var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  font: .9375rem/1.65 system-ui, sans-serif;
+}
+
+.paper-notes::backdrop {
+  background: color-mix(in srgb, var(--ink) 36%, transparent);
+}
+
+.paper-notes > header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: .85rem .35rem;
+  background: var(--paper);
+}
+
+.paper-notes :is(h2, h3, .paper-note-excerpt) {
+  font-family: "DexLab Paper Handwriting", KaiTi, STKaiti, "AR PL UKai CN", serif;
+}
+
+.paper-notes h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.paper-notes-hint,
+.paper-notes-message {
+  margin: 0 0 1rem;
+  color: var(--secondary);
+  font-size: .875rem;
+}
+
+.paper-notes-message:empty {
+  margin: 0;
+}
+
+.paper-notes-list {
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: .85rem;
+}
+
+.paper-notes h3 {
+  margin: 0 0 .65rem;
+  font-size: 1.18rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.paper-note-chapter + .paper-note-chapter {
+  margin-block-start: 1rem;
+}
+
+.paper-note-chapter h4 {
+  margin: 0;
+  padding-block: 0 .3rem;
+  color: var(--secondary);
+  font-size: .8125rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.paper-notes-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper-notes-list li {
+  display: inline-grid;
+  grid-template-columns: minmax(0, auto) auto;
+  align-items: start;
+  max-width: 100%;
+  margin: 0;
+}
+
+.paper-note-excerpt {
+  padding-block: .2rem;
+  color: var(--ink);
+  font-size: 1.125rem;
+  line-height: 1.42;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+.paper-note-excerpt:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.paper-note-excerpt math,
+.paper-highlight-quote math {
+  font-family: math;
+}
+
+.paper-note-unresolved {
+  margin-inline-start: .45rem;
+  color: var(--secondary);
+  font: .75rem system-ui, sans-serif;
+}
+
+.paper-notes .paper-note-remove {
+  position: relative;
+  width: 1.75rem;
+  min-height: 1.75rem;
+  border: 0;
+  padding: 0;
+  color: var(--secondary);
+}
+
+.paper-note-remove::before,
+.paper-note-remove::after {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.paper-note-remove::before {
+  top: calc(50% - 3px);
+  width: 7px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-top: 0;
+}
+
+.paper-note-remove::after {
+  top: calc(50% - 4px);
+  width: 11px;
+  border-top: 1px solid currentColor;
+}
+
+.paper-notes-other {
+  margin-block-start: 1rem;
+}
+
+.paper-notes-other summary {
+  padding-block: .5rem;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.paper-notes-other > section {
+  margin-block-start: .75rem;
+}
+
+@media (pointer: coarse) {
+  .paper-notes {
+    min-height: min(100dvh - 1.25rem, 36rem);
+  }
+
+  .paper-note-excerpt,
+  .paper-notes-other summary {
+    min-height: 2.75rem;
+    padding-block: .6rem;
+  }
+
+  .paper-notes .paper-note-remove {
+    width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+@media (width < 1000px) {
+  .paper-index:has(.paper-notes-tools:not([hidden])) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .35rem;
+    align-items: start;
+  }
+
+  .paper-notes-tools button {
+    padding-inline: .5rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .paper-notes-tools:not([hidden]) {
+    margin-bottom: .5rem;
+  }
+
+  .paper-index:has(.paper-notes-tools:not([hidden])) nav {
+    max-height: calc(100dvh - 9rem);
+  }
+}
+
+@media print {
+  .paper-highlight-guide,
+  .paper-highlight-menu,
+  .paper-notes {
+    display: none;
+  }
+}

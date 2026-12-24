@@ -1,0 +1,28 @@
+# 关节限位
+
+<p class="concept-page-summary">关节限位是一个限制关节坐标进入不允许区域的双边或单边约束。</p>
+<p class="concept-page-meta">接触与约束 · 核心 · 别名：机械限位</p>
+
+限位力是求解出的约束力，可能因 active set 切换呈现折点；它不是平滑驱动器输出。
+
+## 看一个具体差别
+
+G1 两个关节各自在范围内，组合姿态仍可能超出机械止挡。
+
+## 容易混淆
+
+- 软件关节范围不一定表示真实机构的完整可达域。
+
+## 概念关系
+
+- **相关** · [活动集](active-set.md)
+- **相关** · [力](force.md)
+- **相关** · [接触](contact.md)
+- **相关** · [等式约束](equality-constraint.md)
+
+## 依据与继续阅读
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [MuJoCo 执行器力限幅](https://mujoco.readthedocs.io/en/stable/modeling.html#force-limits)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,470 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeDO 锐评：它加速了迭代步，但离“解决物理仿真”还有多远？ · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'nedo-learned-cloth-solver';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="nedo-learned-cloth-solver">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/nedo-learned-cloth-solver.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-12-09">2026-12-09</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="nedo">
+<h1>NeDO 锐评：它加速了迭代步，但离“解决物理仿真”还有多远？<a class="headerlink" href="#nedo" title="链接到此标题。">#</a></h1>
+<blockquote>
+<div><p><strong>锐评一句话</strong>：“Simulation is solved” 是典型的夸张营销。NeDO 确实是一篇构思巧妙、工程完成度很高的好工作——它把学习模块精准安插在隐式欧拉的迭代更新步里，方向是对的；但从严谨的计算物理与物理引擎视角看，它远没有解决仿真，甚至连可变形体仿真里最硬的几块骨头（碰撞检测、防穿透、高刚度病态条件数、可证明稳定性、可微性）都还没啃下来。<strong>2026-12-08 开源的训练代码 <a class="reference external" href="https://github.com/zhojyu/nedo/commit/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4"><code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code></a> 不仅没有推翻这些判断，反而用源码进一步坐实了单点小时间步写死、DAT 硬禁训、尺度头靠上下人工双钳位防漂移与失控，以及训练期熔断兜底等边界。</strong></p>
+</div></blockquote>
+<blockquote>
+<div><p><strong>一页速览</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>维度</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>工作全称</strong></p></td>
+<td><p>Neural Deformable Optimizer (NeDO)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>机构与版本</strong></p></td>
+<td><p>大连理工大学、NVIDIA · <a class="reference external" href="https://zhoujingyu.com/nedo.pdf">论文 PDF（2026-12-04）</a> · <a class="reference external" href="https://zhoujingyu.com/nedo/">项目页</a> · <a class="reference external" href="https://github.com/zhojyu/nedo/tree/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4">固定源码 <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code></a> · <a class="reference external" href="https://zhoujingyu.com/nedo/#simulation-heading">WebGPU 演示</a> · <a class="reference external" href="https://github.com/newton-physics/newton-neural/pull/8">Newton PR #8</a></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>解决的核心问题</strong></p></td>
+<td><p>单步神经布料模拟器无法靠增加迭代降低残差且易穿模；传统局部求解器在高分辨率下收敛慢，全局 Newton 类求解器每步开销高</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>核心做法</strong></p></td>
+<td><p>保留隐式欧拉增量势能循环，用 113,574 参数图网络根据当前梯度与短历史预测一步顶点更新，每步后接 DAT 几何截断</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>开源现状</strong></p></td>
+<td><p>代码：完整推理 + 自监督训练已开源（Apache-2.0，单卡 4090 约 48m47s；仍固定 <span class="math notranslate nohighlight">\(k_{\rm his}=1\)</span>，不含可配置历史与 Fig. 24/29 复现脚本） · 权重：公开 <code class="docutils literal notranslate"><span class="pre">2026-12-05.pt</span></code> / <code class="docutils literal notranslate"><span class="pre">2026-12-08.pt</span></code>（作者在 <a class="reference external" href="https://github.com/zhojyu/nedo/issues/3">Issue #3</a> 确认受 AMASS/SMPL 限制为非商/仅研究用途）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DexLab 判决</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">watch</span></code></strong> — 范式与工程优化出色、评测拆账直接借鉴；但训练代码进一步坐实了小步长单点依赖、测训脱节与经验稳态边界，当前训练任务用不到则不硬加，仅在后续布料/柔性操作任务里小范围试用公开 checkpoint</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></blockquote>
+<p><img alt="图 1 NeDO 从单层服装训练集泛化到多层服装、软体与机器人场景" src="_images/nedo-teaser.jpg" /></p>
+<p><em>作者 Figure 1。左侧是 15 个单层服装模板的训练范围，右侧展示未见过的多层服装、体积软体、塑性与 Franka 折衣画面。Franka 例子是运动学演示，不是闭环操作成功率。</em> <a class="reference external" href="https://zhoujingyu.com/nedo.pdf">原版论文</a></p>
+<hr class="docutils" />
+<section id="id1">
+<h2>一、这篇工作具体做了什么？<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<section id="id2">
+<h3>1. 问题设定与输入 / 输出<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<p>大多数学习型布料模拟器把当前帧状态直接映射到下一帧：一次前向即结束，推理期没有残差概念，给更多算力也不能继续变准，遇到剧烈接触还容易累积大量穿透。</p>
+<p>NeDO 换了一种接法：<strong>保留隐式欧拉的增量势能优化循环，只替换“每步怎么走”的更新规则</strong>。每个物理时间步仍从惯性预测 <span class="math notranslate nohighlight">\(Y = X^t + h V^t + h^2 \mathbf a_g\)</span> 出发，最小化增量势能：</p>
+<div class="math notranslate nohighlight">
+\[
+X^{t+1}
+= \operatorname*{arg\,min}_X G(X)
+= \operatorname*{arg\,min}_X
+\left[
+\frac{1}{2h^2}\lVert X - Y\rVert_{\mathbf M}^2 + E(X)
+\right],
+\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(h\)</span> 是时间步长，<span class="math notranslate nohighlight">\(\mathbf M\)</span> 是质量矩阵，<span class="math notranslate nohighlight">\(E(X)\)</span> 包含稳定 Neo-Hookean 膜/体积弹性、铰链弯曲、接触与平滑 Coulomb 摩擦能量。</p>
+<p>在第 <span class="math notranslate nohighlight">\(k\)</span> 次优化迭代中，网络输入被刻意收窄为两组量：</p>
+<ul class="simple">
+<li><p>当前增量势能梯度 <span class="math notranslate nohighlight">\(\mathbf g_i^{t,(k)}\)</span>；</p></li>
+<li><p>过去 <span class="math notranslate nohighlight">\(k_{\rm his}\)</span> 次梯度与过去 <span class="math notranslate nohighlight">\(k_{\rm his}\)</span> 次<strong>实际应用位移</strong>（论文主实验写 <span class="math notranslate nohighlight">\(k_{\rm his}=3\)</span>，但核查开源源码 <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/nn/network.py"><code class="docutils literal notranslate"><span class="pre">nedo/nn/network.py</span></code></a> 的 <code class="docutils literal notranslate"><span class="pre">Linear(9,</span> <span class="pre">96)</span></code> 与两版公开权重 <code class="docutils literal notranslate"><span class="pre">2026-12-05.pt</span></code> / <code class="docutils literal notranslate"><span class="pre">2026-12-08.pt</span></code>，实测精确 <strong>113,574 参数</strong>对应的是固定 <span class="math notranslate nohighlight">\(k_{\rm his}=1\)</span> 的 9 维输入，仍不支持可配置历史）。</p></li>
+</ul>
+<p>顶点绝对位置、速度、质量、材料参数、碰撞力和 Hessian 都不进入网络。输入与具体网格/材料解耦后，同一套 113,574 参数权重可以直接套用到不同分辨率的三角形布料、四面体软体，以及训练时未见过的缝合、塑性等新能量项（只要能算出梯度即可）。</p>
+</section>
+<section id="id3">
+<h3>2. 核心模块、接触截断与无监督训练<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h3>
+<p>网络由共享节点 MLP 编码、1 层邻居均值聚合、方向头 <span class="math notranslate nohighlight">\(\mathbf d\)</span> 与全局尺度头 <span class="math notranslate nohighlight">\(s\)</span> 组成：</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta X^{t,(k)} = s^{t,(k)} \mathbf d^{t,(k)},
+\qquad
+s^{t,(k)} = s^{t,(k-1)} \exp\!\left(\operatorname{MLP}_{v\to l}\!\left(\frac{1}{|\mathcal V|}\sum_{i\in\mathcal V}\mathbf v_i^{t,(k)}\right)\right).
+\]</div>
+<p>论文消融显示，“全局尺度”是稳定性的关键：给每个顶点独立预测尺度会发散，共享全网格尺度才稳。</p>
+<p><img alt="图 2 NeDO 的一次迭代结构" src="_images/nedo-architecture.jpg" /></p>
+<p><em>作者 Figure 4。左上角输入当前梯度与短历史，经共享编码与 1-hop 邻域聚合后分出方向头和全局尺度头，算出候选位移后先经过 DAT 截断，再提交本轮状态并写入实际位移历史。</em> <a class="reference external" href="https://zhoujingyu.com/nedo.pdf#page=4">原版论文</a></p>
+<p>接触部分采用立方惩罚能量 <span class="math notranslate nohighlight">\(E_p = k_c \max(r_c - d_p, 0)^3\)</span>，但软接触本身无法保证零穿透。每次网络提出候选位移后，循环都会调用 <a class="reference internal" href="dat-geometric-safety.html"><span class="std std-doc">Divide and Truncate</span></a> 的 Planar-DAT 几何截断算子 <span class="math notranslate nohighlight">\(\mathcal T\)</span>：</p>
+<div class="math notranslate nohighlight">
+\[
+X^{t,(k+1)} = X^{t,(k)} + \mathcal T\!\left(\Delta X^{t,(k)}\right).
+\]</div>
+<p>被截断后的<strong>实际位移</strong>会写回历史特征，下一轮继续从新梯度出发下降，从而避免了“单步网络后接一次 DAT 就锁死”的问题。训练本身完全无监督、不需要教师求解器轨迹，直接最小化更新后的增量势能：</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal L_{\rm train} = \frac{1}{|\mathcal B|}\sum_{b\in\mathcal B} G_b\!\left(X_b + \Delta X_b(\theta)\right),
+\]</div>
+<p>但<strong>训练期并不调用 DAT</strong>（<a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/train/runner.py"><code class="docutils literal notranslate"><span class="pre">nedo/train/runner.py</span></code></a> 直接对 <code class="docutils literal notranslate"><span class="pre">dat=True</span></code> 抛出 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>），测试期才把 DAT 插入求解循环。核查 <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code> 训练实现还可以看到四项论文未充分展开的工程关键：</p>
+<ul class="simple">
+<li><p><strong>纯单步短视反传（1-step myopic）</strong>：从 <code class="docutils literal notranslate"><span class="pre">pool_size=12</span></code> 活跃 episode 池抽 <code class="docutils literal notranslate"><span class="pre">batch_size=8</span></code>，只对当前一次迭代求 <span class="math notranslate nohighlight">\(G(X^{(k+1)})\)</span> 后立刻 <code class="docutils literal notranslate"><span class="pre">detach()</span></code> 写回状态，并非跨步或跨迭代 BPTT。</p></li>
+<li><p><strong>手工解析梯度复用</strong>：<a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/train/batch.py"><code class="docutils literal notranslate"><span class="pre">nedo/train/batch.py</span></code></a> 关闭 Warp 自动微分，通过自定义 <code class="docutils literal notranslate"><span class="pre">_TotalEnergy</span></code> 把 Warp 解析物理梯度直接喂给反向传播，并缓存为下轮迭代的输入梯度。</p></li>
+<li><p><strong>反向梯度强制单位化</strong>：<a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/nn/network.py"><code class="docutils literal notranslate"><span class="pre">nedo/nn/network.py</span></code></a> 给方向头与尺度头套了 <code class="docutils literal notranslate"><span class="pre">NormalizeBackward</span></code> / <code class="docutils literal notranslate"><span class="pre">NormalizePackedBackward</span></code>，反传时把每条轨迹梯度按 L2 范数单位化，抵消不同网格/材料带来的梯度量级差。</p></li>
+<li><p><strong>全图化提速</strong>：用 4096 顶点分桶静态 CUDA Graph（<code class="docutils literal notranslate"><span class="pre">_StaticGraphBucket</span></code>）与图化 <code class="docutils literal notranslate"><span class="pre">Muon</span> <span class="pre">+</span> <span class="pre">AdamW</span></code> 混合优化器（<code class="docutils literal notranslate"><span class="pre">GraphedOptimizers</span></code>），把单卡 RTX 4090 训 50 万步的时间从论文 98 分钟压到 <strong>48 分 47 秒</strong>（9–10 GB 显存）。</p></li>
+</ul>
+</section>
+<section id="section-5">
+<h3>3. 主实验结果与 Section 5 剖析<a class="headerlink" href="#section-5" title="链接到此标题。">#</a></h3>
+<p>论文最精彩也最诚实的部分在 Section 5：作者没有把网络当黑箱，而是直接测量它到底学出了什么。结果显示，在完全不输入 Hessian 的前提下，NeDO 靠短历史梯度和位移隐式学出了三个经典优化组件：</p>
+<ol class="arabic simple">
+<li><p><strong>近似 Jacobi 预条件</strong>：拟合 <span class="math notranslate nohighlight">\(\lVert\Delta\mathbf x_i\rVert = a \lVert\mathbf g_i\rVert / c_i^q\)</span>，4 次迭代后指数 <span class="math notranslate nohighlight">\(q \approx 1\)</span>；</p></li>
+<li><p><strong>类似共轭梯度（CG）的动量</strong>；</p></li>
+<li><p><strong>近似线搜索的全局步长</strong>：在悬挂布片上，步长与精确线搜索最优步长比值的中位数为 0.97（带人体接触的服装上为 0.71）。</p></li>
+</ol>
+<p>在条件数 709 的悬挂布片上，30 次迭代后 NeDO 剩余能量占比为 <span class="math notranslate nohighlight">\(9.7\times10^{-6}\)</span>（PCG 为 <span class="math notranslate nohighlight">\(8.0\times10^{-6}\)</span>），20 步后与 PCG 的总位移余弦达到 0.9996。同墙钟下（Figure 24），作者报告 NeDO 单次迭代约 0.37 ms（VBD 约 2.43 ms），残差比 VBD 低约两个数量级、比 Newton-CG 低约四个数量级。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>证据来源</p></th>
+<th class="head"><p>工况与配置</p></th>
+<th class="head text-right"><p>作者报告数值</p></th>
+<th class="head"><p>实际证明了什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Table 1（两层服装，45.4K 三角形）</p></td>
+<td><p><span class="math notranslate nohighlight">\(h=1/300\text{ s}\)</span>，5 / 20 次迭代</p></td>
+<td class="text-right"><p>64.98 / 28.40 有效 FPS，三类交点均为 0</p></td>
+<td><p>固定步长与 DAT 兜底下，可用迭代数连续权衡速度与质量</p></td>
+</tr>
+<tr class="row-odd"><td><p>Table 1（Breakdancing，27.4K 三角形）</p></td>
+<td><p><span class="math notranslate nohighlight">\(h=1/300\text{ s}\)</span>，5 / 20 次迭代</p></td>
+<td class="text-right"><p>5 次迭代约 11.63 s 爆 <strong>NaN</strong>；20 次迭代 21.55 FPS、0 交点</p></td>
+<td><p>剧烈运动下预算不足会直接失稳发散</p></td>
+</tr>
+<tr class="row-even"><td><p>Table 2（主消融）</p></td>
+<td><p>去掉当前梯度 / 改为单步预测</p></td>
+<td class="text-right"><p>去梯度<strong>发散</strong>；单步预测最终/初始梯度比从 <strong>0.046</strong> 恶化到 <strong>0.634</strong></p></td>
+<td><p>真正起作用的是迭代残差反馈，而非单次前向拟合</p></td>
+</tr>
+<tr class="row-odd"><td><p>Figure 32（两层服装耗时分解）</p></td>
+<td><p>10 次迭代，单卡 RTX 4090</p></td>
+<td class="text-right"><p>碰撞检测 <strong>53.5%</strong>、DAT <strong>11.4%</strong>、网络前向 <strong>15.8%</strong>、梯度 <strong>8.5%</strong></p></td>
+<td><p>端到端瓶颈在几何与碰撞管线，不在神经网络</p></td>
+</tr>
+<tr class="row-even"><td><p>Section 4.2（400 MPa 玻璃杯破碎）</p></td>
+<td><p>39.1K 四面体，30 次迭代/步</p></td>
+<td class="text-right"><p>时间步缩到 <strong><span class="math notranslate nohighlight">\(25\,\mu\text{s}\)</span>（40,000 Hz）</strong></p></td>
+<td><p>高刚度工程材料下需要每秒 120 万次网络推理硬扛</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>二、锐评与批判性拆解：为什么它远没有“解决仿真”？<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>把宣传口径剥掉，对照论文自身数据、固定源码 <a class="reference external" href="https://github.com/zhojyu/nedo/tree/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4"><code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code></a>（含最新公开训练代码）与社区复现 Issue，NeDO 的真实边界集中在六个硬问题上：</p>
+<section id="id5">
+<h3>1. 它只加速了“无矩阵迭代步”，真正脏、难、贵的活全靠传统管线兜底<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h3>
+<p>Section 5 已经说明，NeDO 本质上是无 Hessian 条件下学出的 <strong>Matrix-free Jacobi-PCG + 自适应步长 + 1-ring 局部平滑</strong>。这意味着物理仿真里最难啃的骨头它一个都没用神经网络解决：</p>
+<ul class="simple">
+<li><p><strong>近三分之二算力不在网络里</strong>：Figure 32 显示碰撞检测占 <strong>53.5%</strong>、DAT 截断占 <strong>11.4%</strong>（合计 <strong>64.9%</strong>），网络前向只占 <strong>15.8%</strong>。宽/窄相碰撞检测、防穿透截断、活跃集（active set）切换、初始穿模解缠，全靠传统的 Warp 几何管线与 DAT 兜底。抽掉 DAT，NeDO 自己根本保不住零穿透。</p></li>
+<li><p><strong>全局优化耗时并非只有神经网络一种解法</strong>：单就“加速大网格求解”而言，经典数值计算里早有大量成熟路径——例如几何/代数多网格（Multigrid）、子空间降维、GPU 友好的块对角/Chebyshev 预条件 PCG、区域分解以及 Projective Dynamics / ADMM / 改进 VBD。NeDO 提供了另一种免写显式 Hessian 的思路，但不是绕不开的唯一解，且引入了训练分布依赖。</p></li>
+</ul>
+</section>
+<section id="id6">
+<h3>2. 高度依赖“小时间步舒适区”与极窄单点训练分布<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h3>
+<p>Table 4 里全部 18 组常规实验的默认时间步都是 <strong><span class="math notranslate nohighlight">\(h = 1/300\text{ s}\)</span></strong>。把 <span class="math notranslate nohighlight">\(h = 1/300\text{ s}\)</span> 代入隐式欧拉惯性项 <span class="math notranslate nohighlight">\(\frac{1}{2h^2}\mathbf M\)</span>，惯性权重系数高达 <strong><span class="math notranslate nohighlight">\(45{,}000\,\mathbf M\)</span></strong>。在这个步长下，系统 Hessian 本身已经高度对角占优、近乎局部线性——这本来就是所有局部迭代法与一阶方法最舒服的区间。</p>
+<p>核查开源训练配置 <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/train.yaml"><code class="docutils literal notranslate"><span class="pre">train.yaml</span></code></a> 直接坐实了这一边界：<strong><code class="docutils literal notranslate"><span class="pre">dt_subdivisions:</span> <span class="pre">[10]</span></code> 把全部 50 万步训练写死在 <span class="math notranslate nohighlight">\(h=1/300\text{ s}\)</span> 单一时间步</strong>；材料范围极窄且偏软（<code class="docutils literal notranslate"><span class="pre">tri_ke:</span> <span class="pre">[5,</span> <span class="pre">25]</span></code>、<code class="docutils literal notranslate"><span class="pre">tri_ka:</span> <span class="pre">[10,</span> <span class="pre">50]</span></code>、<code class="docutils literal notranslate"><span class="pre">edge_ke:</span> <span class="pre">[1e-6,</span> <span class="pre">5e-3]</span></code>、接触刚度基值 <code class="docutils literal notranslate"><span class="pre">1000</span></code> 且前 10 万步从 <code class="docutils literal notranslate"><span class="pre">1/300</span></code> 缓慢爬坡），15 件资产全为单层服装（零四面体、零多层、零刚体）。</p>
+<p>一旦材料刚度拉到真实工程量级，这个弱点立刻露馅：Section 4.2 的 <strong>400 MPa 玻璃杯破碎</strong>（Figure 12），作者悄悄把时间步压到了 <strong><span class="math notranslate nohighlight">\(25\,\mu\text{s}\)</span>（40,000 Hz）</strong>，再配每步 <strong>30 次迭代</strong>——模拟 1 秒钟物理时间要跑 <strong>120 万次网络推理</strong>。作者团队正在推进的 <a class="reference external" href="https://github.com/newton-physics/newton-neural/pull/8">newton-physics/newton-neural#8</a>（<code class="docutils literal notranslate"><span class="pre">SolverNeDO</span></code>）也从侧面印证了这一点：扩到刚体/关节时无法复用布料权重，而是另训了 1.8 MB 的独立实验权重 <code class="docutils literal notranslate"><span class="pre">NeDORigid</span></code>（1–20 ms 步长），连尺度头映射都要改成 <code class="docutils literal notranslate"><span class="pre">log_reciprocal</span></code>，且依赖 Newton 正在弃用的 <code class="docutils literal notranslate"><span class="pre">rigid_compliant_alm=False</span></code> 纯 penalty 目标。</p>
+</section>
+<section id="id7">
+<h3>3. 稳定性完全是经验性的：推理靠人工双钳位，训练靠熔断重置<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h3>
+<p>NeDO 在训练分布及相近能量景观下经验表现很强，但在数学上<strong>不存在全局收敛保证或 Lyapunov 稳定性上界</strong>。论文数据、社区复现与 <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code> 源码共同暴露了四层稳态脆弱性：</p>
+<ul class="simple">
+<li><p><strong>剧烈工况与非单调抬头</strong>：Table 1 的 Breakdancing 序列在 5 次迭代下于 <span class="math notranslate nohighlight">\(t\approx 11.63\text{ s}\)</span> 爆 NaN；Figure 30 显示不加线搜索时迭代初期存在<strong>非单调残差抬升</strong>（强加单调线搜索则在约 25 次迭代后停滞）。</p></li>
+<li><p><strong>尺度控制器实质依赖上下人工双钳位</strong>：<a class="reference external" href="https://github.com/zhojyu/nedo/issues/1">Issue #1</a> 复现了默认配置下静置平布放于静止盒面 10 s 后无外力自发滑走 <strong>773 mm</strong>，根因是 <code class="docutils literal notranslate"><span class="pre">log_scale</span></code> 长期静置跌破 FP32 下溢叠加原子加舍入误差，作者在 <code class="docutils literal notranslate"><span class="pre">d858433</span></code> 硬加 <code class="docutils literal notranslate"><span class="pre">MIN_LOG_SCALE</span> <span class="pre">=</span> <span class="pre">-20.0</span></code> 下限才压住；而在 <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code> 的 <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/solver/solver.py"><code class="docutils literal notranslate"><span class="pre">nedo/solver/solver.py</span></code></a> 中，作者又为 DAT 推理悄悄新增上限 <code class="docutils literal notranslate"><span class="pre">max_log_scale</span> <span class="pre">=</span> <span class="pre">log(0.5</span> <span class="pre">*</span> <span class="pre">gamma</span> <span class="pre">*</span> <span class="pre">query_radius)</span></code>（注释直指 <em>prevent runaway scale feedback</em>），防止 DAT 截断后尺度头持续放大形成正反馈。</p></li>
+<li><p><strong>训练端靠单步短视 + 熔断护栏维持不崩</strong>：训练每步 <code class="docutils literal notranslate"><span class="pre">detach</span></code>，并靠 <code class="docutils literal notranslate"><span class="pre">NormalizeBackward</span></code> 掩盖极端大梯度、NaN 踢出重跑、以及 <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/train/pool.py"><code class="docutils literal notranslate"><span class="pre">nedo/train/pool.py</span></code></a> 在帧末检查超 5% 的边拉伸比 <span class="math notranslate nohighlight">\(&gt; 4.0\)</span> 即整条 episode 重置，再配 <code class="docutils literal notranslate"><span class="pre">horizon_caps:</span> <span class="pre">{32:</span> <span class="pre">2,</span> <span class="pre">64:</span> <span class="pre">2,</span> <span class="pre">128:</span> <span class="pre">2}</span></code> 限制长轨迹占比。</p></li>
+<li><p><strong>长序列本质非确定性</strong>：物理梯度装配大量使用 <code class="docutils literal notranslate"><span class="pre">wp.atomic_add</span></code>，合作者在 <a class="reference external" href="https://github.com/zhojyu/nedo/issues/4">Issue #4</a> 中已明确确认长序列非确定性会累积放大，对严肃回归与复现审计构成隐性风险。</p></li>
+</ul>
+<p>如果要放进严肃物理引擎落地，不能指望从原始 NeDO 推导出理论稳定性上界，最现实的工程做法是 <strong>Safeguarded Hybrid Solver（非单调能量守卫 + 经典求解器回退）</strong>：在外部监控增量势能与残差包络，一旦越界立即回退到 PCG/Newton/VBD 等经典迭代步，从外部给它套上严格的 Lyapunov 稳定性上界。</p>
+</section>
+<section id="dat-ad">
+<h3>4. DAT 截断梯度且训练绕过 AD，与可微分仿真天然不适配<a class="headerlink" href="#dat-ad" title="链接到此标题。">#</a></h3>
+<p>对于系统辨识、轨迹优化或可微策略训练这类<strong>可微分仿真</strong>需求，NeDO + DAT 这条技术路线存在结构性冲突：</p>
+<ul class="simple">
+<li><p>Planar-DAT 每次迭代都把候选位移硬裁剪到几何分离平面内，这是分段非光滑的硬投影——被截断方向的导数会被直接置零或产生突变，多步迭代叠加后梯度很容易被截断、失真。</p></li>
+<li><p>核查固定源码 <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code> 可以确认：<a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/collision/dat.py"><code class="docutils literal notranslate"><span class="pre">nedo/collision/dat.py</span></code></a>、<a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/train/batch.py"><code class="docutils literal notranslate"><span class="pre">nedo/train/batch.py</span></code></a>、<a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/energy/kernels.py"><code class="docutils literal notranslate"><span class="pre">nedo/energy/kernels.py</span></code></a> 与 <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/energy/contact.py"><code class="docutils literal notranslate"><span class="pre">nedo/energy/contact.py</span></code></a> 全部显式关闭了 <code class="docutils literal notranslate"><span class="pre">enable_backward=False</span></code>。训练虽“对物理目标求导”，但只是用 <code class="docutils literal notranslate"><span class="pre">_TotalEnergy</span></code> 把手工解析梯度单步喂给 <span class="math notranslate nohighlight">\(\Delta X\)</span>，既无跨迭代/跨时间步 BPTT，也无对材料参数或动作的端到端可微链路；且 <code class="docutils literal notranslate"><span class="pre">contact.py</span></code> 求摩擦梯度时把法向载荷与法向滞后冻结，属于半隐式伪梯度而非总能量的严格变分梯度。</p></li>
+</ul>
+</section>
+<section id="id8">
+<h3>5. 范式有创新，但适不适用得看仿什么——断裂未必优于近场动力学<a class="headerlink" href="#id8" title="链接到此标题。">#</a></h3>
+<p>“保留变分能量循环、只学习迭代更新步”的范式本身很有启发，但<strong>选求解器必须看具体物理现象</strong>：</p>
+<ul class="simple">
+<li><p>论文展示的布料撕裂与玻璃破碎（Figures 11–12）本质上是按拉伸或拉应力阈值切开网格边/四面体面（mesh splitting）。裂纹只能沿既有网格面走，既受剖分依赖约束，在脆性高刚度材料上又被迫缩步长。</p></li>
+<li><p>如果核心目标是高质量的<strong>断裂、裂纹分叉与碎裂动力学</strong>，基于积分方程、不依赖位移空间导数连续性的**近场动力学（Peridynamics）**或专用无网格/MPM 断裂方法在物理离散层面往往更自然、更占优。</p></li>
+</ul>
+</section>
+<section id="gpu-tensor-core-fp32-core">
+<h3>6. 真实速度账要看 GPU 上 Tensor Core 与 FP32 Core 怎么分配<a class="headerlink" href="#gpu-tensor-core-fp32-core" title="链接到此标题。">#</a></h3>
+<p>看论文数字很容易把“0.37 ms/次网络迭代”当成免费加速，但落到 GPU 架构上，账必须拆开算：</p>
+<ul class="simple">
+<li><p>在固定源码 <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/nn/fused.py"><code class="docutils literal notranslate"><span class="pre">nedo/nn/fused.py</span></code></a> 中，网络权重打包为 FP16，通过 Triton 的 <code class="docutils literal notranslate"><span class="pre">tl.dot(...,</span> <span class="pre">out_dtype=tl.float32)</span></code> 吃 <strong>Tensor Core</strong>；而碰撞检测、弹性/接触梯度装配与 DAT 截断全部运行在 <strong>FP32 CUDA Core</strong>（Warp 核函数）上。</p></li>
+<li><p>当前 <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/solver/solver.py"><code class="docutils literal notranslate"><span class="pre">nedo/solver/solver.py</span></code></a> 的单环境迭代循环是严格串行的：<code class="docutils literal notranslate"><span class="pre">梯度</span> <span class="pre">(FP32)</span> <span class="pre">→</span> <span class="pre">融合网络</span> <span class="pre">(FP16</span> <span class="pre">Tensor</span> <span class="pre">Core)</span> <span class="pre">→</span> <span class="pre">DAT</span> <span class="pre">(FP32)</span></code>。训练代码之所以能把 50 万步从 98 分钟压到 <strong>48 分 47 秒</strong>，恰恰因为训练关了 DAT、每帧只建一次碰撞、靠 <code class="docutils literal notranslate"><span class="pre">batch=8</span></code> 分桶 CUDA Graph 与梯度复用填满 GPU；单环境带 DAT 推理依然面临占 65% 时间的碰撞/DAT 阶段 Tensor Core 空转、跑网络时 FP32 单元等同步的问题。最终端到端速度能不能真赢过高度调优的传统求解器，取决于 Tensor Core 与 FP32 Core 的真实重叠调度，而不是只看单算子微基准。</p></li>
+</ul>
+</section>
+<section id="id9">
+<h3>7. 其他不能忽略的工程边界<a class="headerlink" href="#id9" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>测训路径全面脱节</strong>：不仅是训练硬禁止 DAT（<code class="docutils literal notranslate"><span class="pre">runner.py:119</span></code>）导致推理需外挂 <code class="docutils literal notranslate"><span class="pre">max_log_scale</span></code> 限幅，训练（<code class="docutils literal notranslate"><span class="pre">train.yaml</span></code>）用的是 <code class="docutils literal notranslate"><span class="pre">initialization:</span> <span class="pre">inertial</span></code>、<code class="docutils literal notranslate"><span class="pre">reuse_contacts:</span> <span class="pre">false</span></code>，而推理（<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>）用的是 <code class="docutils literal notranslate"><span class="pre">initialization:</span> <span class="pre">adaptive</span></code>、<code class="docutils literal notranslate"><span class="pre">reuse_contacts:</span> <span class="pre">true</span></code>。</p></li>
+<li><p><strong>规定身体会偏离动画</strong>：论文把运动学身体当高刚度可变形表面一起截断，碰撞挡住时身体会在该步偏离目标轨迹。</p></li>
+<li><p><strong>机器人画面不等于操作能力</strong>：Franka 折衣仅是开环运动学脚本，没有闭环策略、接触力读数、任务成功率或真机验证。</p></li>
+<li><p><strong>科研原型期的复现、许可与跨设备边界</strong>：公开权重与示例数据据 <a class="reference external" href="https://github.com/zhojyu/nedo/issues/3">Issue #3</a> 属非商/仅研究用途；仓库仍缺 Fig. 24/29 复现脚本与可配置历史；另见 <a class="reference external" href="https://github.com/zhojyu/nedo/issues/6">Issue #6</a> 暴露 <code class="docutils literal notranslate"><span class="pre">nedo/energy/physical.py:91</span></code> 在 CPU（<code class="docutils literal notranslate"><span class="pre">sm_count</span> <span class="pre">==</span> <span class="pre">0</span></code>）上将自接触梯度线程数算成 0 导致静默穿模。</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="dexlab">
+<h2>三、按任务需求做取舍：DexLab 什么该试，什么不该硬加？<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<p>工程上的第一原则是<strong>看当前训练和操作任务到底需不需要</strong>。现阶段训练任务里用不到的仿真模块，DexLab 基本不去硬加——避免为了追新范式引入额外的 OOD 风险、不可微限制和工程维护成本。</p>
+<ul class="simple">
+<li><p><strong>直接借鉴（立即能用）</strong>：NeDO 论文里的<strong>证据拆账方式</strong>值得直接搬进 DexLab——对比不同求解器时同时固定物理时间、接触半径、能量定义和总墙钟预算；同一张图上同时记录残差、交点、截断比例和各阶段耗时（碰撞 / 梯度 / 更新 / 投影），不再用单一 FPS 掩盖步长与迭代预算差异。</p></li>
+<li><p><strong>针对操作任务的小范围试用（按需验证）</strong>：如果后续展开<strong>布料或柔性物体操作任务</strong>，NeDO 的“学习迭代更新 + 几何安全过滤”范式恰好切中柔性操作的速度与防穿模痛点，值得拿公开推理 checkpoint 亲自试跑一轮，看它在实际操作接触工况下到底稳不稳、快不快。</p></li>
+<li><p><strong>暂不加入（明确止步边界）</strong>：</p>
+<ul>
+<li><p>不接入当前不依赖布料/柔性体的 RL 训练主线；</p></li>
+<li><p>不作为可微分仿真底座（DAT 截断梯度）；</p></li>
+<li><p>不拿来替代高刚度刚体接触或断裂/切割专用方法（如 Peridynamics / 专用接触求解器）。</p></li>
+</ul>
+</li>
+</ul>
+<section id="id10">
+<h3>第一步最小可证伪试用切片<a class="headerlink" href="#id10" title="链接到此标题。">#</a></h3>
+<p>仅当柔性/布料操作任务需要时启动，选一个现有 DexLab 布料操作场景与一个原生基线，固定初始网格、时间步、材料参数、接触半径与总墙钟预算，优先跑最新公开权重 <code class="docutils literal notranslate"><span class="pre">checkpoints/2026-12-08.pt</span></code>（当前不急着重训）：</p>
+<ul class="simple">
+<li><p><strong>重点测量</strong>：① 同墙钟下残差、穿透交点与关键抓持位移误差；② 真实 GPU 上碰撞检测、DAT（FP32）与网络（FP16 Tensor Core）的时间占比及硬件利用率；③ 剧烈抓取/折叠时的非单调能量抬升、外挂经典求解器回退触发率与 <code class="docutils literal notranslate"><span class="pre">max_log_scale</span></code> 触顶比例；④ 静置长时防滑移（验证 Issue #1 类工况）及同配置多次运行的非确定性离散度。</p></li>
+<li><p><strong>通过条件</strong>：相同墙钟预算下残差、交点、位移误差至少两项改善，静置无漂移、重复运行离散度受控且全程无失稳，硬件拆账显示端到端收益真实成立。</p></li>
+<li><p><strong>停止条件</strong>：资产非商许可限制、能量定义或 CUDA/Warp/Triton 运行时无法对齐，或端到端耗时仍被碰撞/DAT 锁死且无净收益。重训 NeDO、接入可微分训练和真机验证均不在本切片范围内。</p></li>
+</ul>
+<p><strong>判决维持 <code class="docutils literal notranslate"><span class="pre">watch</span></code>。</strong> 范式创新、48 分钟训练管线工程质量与证据拆账方法值得吸收；当前主线训练任务用不到则不硬塞，留待具体布料/柔性操作任务按上述切片实测验证。 <a class="reference internal" href="cloth-comparison.html"><span class="std std-doc">DexLab 布料研究入口</span></a> · <a class="reference internal" href="contributing.html"><span class="std std-doc">DexLab 研究流程</span></a></p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id11">
+<h2>四、证据来源与核查范围<a class="headerlink" href="#id11" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p><strong>核查日期</strong>：2026-12-09（在 2026-12-07 初次入库与 12-09 批判性重写基础上，增补 <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code> 开源训练代码与社区 Issue 审计）。</p></li>
+<li><p><strong>一手来源</strong>：完整阅读 22 页论文 PDF（2026-12-04 版，复核 Section 4.2 断裂参数、Section 5 优化器剖析、Section 6 局限、Figure 30/32、Table 1/2/4）；静态核查固定提交 <a class="reference external" href="https://github.com/zhojyu/nedo/tree/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4"><code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code></a> 的 <code class="docutils literal notranslate"><span class="pre">train.yaml</span></code>、<code class="docutils literal notranslate"><span class="pre">nedo/train/{batch,pool,runner,dataset,config}.py</span></code>、<code class="docutils literal notranslate"><span class="pre">nedo/nn/{network,fused}.py</span></code>、<code class="docutils literal notranslate"><span class="pre">nedo/energy/{physical,kernels,contact}.py</span></code>、<code class="docutils literal notranslate"><span class="pre">nedo/solver/solver.py</span></code>、<code class="docutils literal notranslate"><span class="pre">nedo/collision/dat.py</span></code> 与两个公开权重文件（<code class="docutils literal notranslate"><span class="pre">2026-12-05.pt</span></code>、<code class="docutils literal notranslate"><span class="pre">2026-12-08.pt</span></code>），并核查 <code class="docutils literal notranslate"><span class="pre">zhojyu/nedo</span></code> Issues #1/#3/#4/#6 与 <code class="docutils literal notranslate"><span class="pre">newton-physics/newton-neural#8</span></code>。</p></li>
+<li><p><strong>本轮未做项</strong>：未在本地实际运行官方训练/推理 checkpoint 或 GPU profiler；上述关于 Tensor Core / FP32 利用率、静置防漂移与回退守卫的判断基于源码核查、权重二进制检验与社区复现证据，需在后续试用切片中实测确认。</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="dat-geometric-safety.html"><small>上一篇</small>DAT：没有穿透，为什么布料还会被卡住？</a>
+        
+        
+        <a class="next" href="sapo-soft-adaptive-policy.html"><small>下一篇</small>SAPO 锐评：硬裁剪之外，那半截梯度该怎样保留？ <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">NeDO 锐评：它加速了迭代步，但离“解决物理仿真”还有多远？</a><ul>
+<li><a class="reference internal" href="#id1">一、这篇工作具体做了什么？</a><ul>
+<li><a class="reference internal" href="#id2">1. 问题设定与输入 / 输出</a></li>
+<li><a class="reference internal" href="#id3">2. 核心模块、接触截断与无监督训练</a></li>
+<li><a class="reference internal" href="#section-5">3. 主实验结果与 Section 5 剖析</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">二、锐评与批判性拆解：为什么它远没有“解决仿真”？</a><ul>
+<li><a class="reference internal" href="#id5">1. 它只加速了“无矩阵迭代步”，真正脏、难、贵的活全靠传统管线兜底</a></li>
+<li><a class="reference internal" href="#id6">2. 高度依赖“小时间步舒适区”与极窄单点训练分布</a></li>
+<li><a class="reference internal" href="#id7">3. 稳定性完全是经验性的：推理靠人工双钳位，训练靠熔断重置</a></li>
+<li><a class="reference internal" href="#dat-ad">4. DAT 截断梯度且训练绕过 AD，与可微分仿真天然不适配</a></li>
+<li><a class="reference internal" href="#id8">5. 范式有创新，但适不适用得看仿什么——断裂未必优于近场动力学</a></li>
+<li><a class="reference internal" href="#gpu-tensor-core-fp32-core">6. 真实速度账要看 GPU 上 Tensor Core 与 FP32 Core 怎么分配</a></li>
+<li><a class="reference internal" href="#id9">7. 其他不能忽略的工程边界</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#dexlab">三、按任务需求做取舍：DexLab 什么该试，什么不该硬加？</a><ul>
+<li><a class="reference internal" href="#id10">第一步最小可证伪试用切片</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id11">四、证据来源与核查范围</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

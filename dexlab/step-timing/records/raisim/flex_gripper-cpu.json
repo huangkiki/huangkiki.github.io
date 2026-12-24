@@ -1,0 +1,56 @@
+{
+  "engine": "raisim",
+  "version": "2.19.0",
+  "backend": "cpu",
+  "scene": "flex_gripper",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "14dbe3ab9b392e6ac6140bf0ebe430ead29077225ce6e7bb6a0f61634afc2d97",
+    "required_counts": {
+      "nbody": 351,
+      "ngeom": 5,
+      "nv": 1047,
+      "nu": 2,
+      "nq": 1048,
+      "nsensor": 0,
+      "nflex": 2,
+      "nflexvert": 436,
+      "ntendon": 1,
+      "neq": 3
+    },
+    "control": "targets",
+    "initial_keyframe": null,
+    "reader": "RaiSim World XML",
+    "exit_code": 0,
+    "native_output": "[2026:12:02:15:08:56 World.cpp:945] MJCF <option integrator=\"discrete\"> is not supported; RaiSim's own integrator is used instead.\nnative_objects=3,nv=9,actuators=0,sensors=0",
+    "readback": {
+      "world_objects": 3,
+      "nv": 9,
+      "actuators": 0,
+      "sensor_set_entries": 0
+    },
+    "next_check": "Rebuild flex_gripper in this SDK and compare 2 flexible objects, 436 vertices and 3 coupled constraints against the frozen inputs.",
+    "resource": {
+      "receipt_sha256": "4644026294b3b5737bcd4ed2869ab12d4eff8cf58e4f17a4d9963764c726aa3f",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 55967744,
+      "service_wall_s": 0.7886923590267543,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    }
+  },
+  "reason_en": "The native reader constructed 3 objects (9/1047 velocity DOFs, 0/2 actuator entries). The native state or actuator dimension differs before the first step.",
+  "reason_zh": "原生读取器创建 3 个对象。速度自由度 9/1047，执行器条目 0/2（导入值/源值）。仍需核准控制回放。"
+}

@@ -1,0 +1,29 @@
+# 状态
+
+<p class="concept-page-summary">状态是仿真在某一时刻保存的位置、速度及必要内部量。</p>
+<p class="concept-page-meta">运动与时间 · 核心 · 别名：qpos</p>
+
+同样的关节角不一定意味着同样的动力学未来；速度、执行器状态、接触历史和 reset 方式也可能改变下一步。
+
+## 看一个具体差别
+
+闭链脚踝只写脚踝角、不同时恢复电机角，会让杆长不一致并产生校正力。
+
+## 容易混淆
+
+- 状态不等于观测；观测可能只暴露状态的一部分。
+
+## 概念关系
+
+- **相关** · [坐标系](coordinate-frame.md)
+- **相关** · [原生读回](readback.md)
+- **相关** · [速度](velocity.md)
+- **相关** · [自由度](degrees-of-freedom.md)
+- **相关** · [重置](reset.md)
+
+## 依据与继续阅读
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,358 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoboDojo toast: bread loss and slot-contact escape · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'robodojo-bread-slip';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="robodojo-bread-slip">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/robodojo-bread-slip.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="robodojo-toast-bread-loss-and-slot-contact-escape">
+<h1>RoboDojo toast: bread loss and slot-contact escape<a class="headerlink" href="#robodojo-toast-bread-loss-and-slot-contact-escape" title="Link to this heading">#</a></h1>
+<p><strong>Bottom line: neither case is a missing close command, and neither is explained by “the bread is too slippery” alone.</strong> The gripper command remains <code class="docutils literal notranslate"><span class="pre">0</span></code> (closed). Both grasps act near the upper edge, roughly 4.4–4.6 cm above the slice center of mass. The slice falls only after bilateral normal contact collapses and the now-empty gripper closes farther. Layout 002 adds neighbor/shelf interaction. In layout 011, the slice first rotates in the gripper plane during lifting, the contact proxies roll toward the top edge and geometric margin is exhausted; only then does normal impulse collapse. “Load vanishes” is an outcome, not the first cause.</p>
+<p>This is a <strong>DexLab diagnosis of external RoboDojo <code class="docutils literal notranslate"><span class="pre">make_toast</span></code> offline Code-as-Policy records</strong>, not a native DexLab backend reproduction or a cross-engine comparison. The page keeps two denominators separate. The 2026-11-12 batch succeeds in 19/100 cases; the two local drop clips below explain only its two policy-mechanics failures. The separate 2026-11-13 v67 batch succeeds in 65/100 cases; the three newly documented slot-contact escapes come from its 35 failures. The batches differ in policy, evidence channels and failure classification and must not be merged into one success rate or one physics attribution.</p>
+<section id="case-1-edge-roll-out-after-neighbor-interaction">
+<h2>Case 1: edge roll-out after neighbor interaction<a class="headerlink" href="#case-1-edge-roll-out-after-neighbor-interaction" title="Link to this heading">#</a></h2>
+<img src="_static/robodojo-bread-slip/layout-002-preview.gif" alt="DexLab recorded replay" width="100%" loading="lazy"><p><a href="_static/robodojo-bread-slip/layout-002-preview.gif">Download layout 002 GIF</a></p><p>Seed 0 / layout 002 loses contact at step 982. The peak bilateral normal impulse falls from about <strong>0.252 N·s</strong> to <strong>0</strong>. A neighboring slice contributes about <strong>0.062 N·s</strong> near release, followed by the first shelf impact at about <strong>0.048 N·s</strong>. The contact lies about <strong>4.60 cm</strong> above the center of mass, with a <strong>4.85 cm</strong> lever arm. This is analogous to pinching the upper rim of a thin card and then pushing it sideways: the contact normals rotate and the slice rolls out around its upper edge.</p>
+<p>After release, recorded peaks reach about <strong>0.70 m/s</strong> translation and <strong>11.4 rad/s</strong> rotation. A <strong>62.4 mJ</strong> potential-energy drop feeds translation, rotation and later impacts. The rotation and impact order support roll-out, but 25 Hz pose differencing is not a strict per-substep energy balance.</p>
+</section>
+<section id="case-2-shallow-top-edge-grip-loss">
+<h2>Case 2: shallow top-edge grip loss<a class="headerlink" href="#case-2-shallow-top-edge-grip-loss" title="Link to this heading">#</a></h2>
+<img src="_static/robodojo-bread-slip/layout-011-preview.gif" alt="DexLab recorded replay" width="100%" loading="lazy"><p><a href="_static/robodojo-bread-slip/layout-011-preview.gif">Download layout 011 GIF</a></p><p>Seed 0 / layout 011 loses contact at step 188. Normal impulse falls from about <strong>0.253 N·s</strong> to <strong>0.0019 N·s</strong>. No neighbor or shelf impulse is measured near release; the slice first hits the table at step 192 with about <strong>0.111 N·s</strong>. Contact is <strong>4.42 cm</strong> above the center of mass—only about 1.4 cm below the top edge of the roughly 11.8 cm-tall slice.</p>
+<p>Frame-by-frame reanalysis moves the first failing layer earlier. From step 186 to 188, in-plane bread rotation relative to the wrist grows from about <strong>6.93° to 12.45°</strong>, while mean distance from the two contact proxies to the OBB top edge shrinks from <strong>14.41 mm to 2.87 mm</strong>. Normal impulse remains about <strong>0.253 / 0.250 N·s</strong> in the first two frames and collapses only at step 188. Upward wrist acceleration peaks near <strong>4.58 m/s²</strong> at steps 181–183, amplifying effective load on a shallow grasp, although the present trace cannot uniquely separate its contribution from friction, rigid-edge contact and missing compliance.</p>
+<p>The supported chain is therefore: <strong>shallow top-edge pinch → lifting amplifies in-plane rotation about the pinch line → contacts roll toward the edge and exhaust geometric margin → bilateral impulse collapses → empty fingers close farther → free fall.</strong> Intuitively, it is like lifting a stiff card while pinching only a small strip at its top. The fingers look closed and the card follows briefly, but its lower center of mass acts through a long lever arm and rotates the card about the pinch; once the pinch rolls to the edge, the fingers remain closed while the card is already gone. This analogy explains only the shallow-grasp geometry and rotation chain; it does not establish that real bread has the simulated friction, stiffness or compliance. Peak falling translation is about <strong>1.09 m/s</strong>, with about <strong>5.56 rad/s</strong> rotation. This is more specific than “normal load disappears for no reason,” without over-attributing the parameter-level cause to PhysX.</p>
+</section>
+<section id="v67-three-slot-contact-escapes">
+<h2>v67: three slot-contact escapes<a class="headerlink" href="#v67-three-slot-contact-escapes" title="Link to this heading">#</a></h2>
+<p><strong>Corrected conclusion: these three cases do contain abnormal simulated robot-state motion, but the evidence supports an unstable coupling between active position control and rigid contact after a slot-rim jam—not attribution of all excess energy to the passive PhysX solver alone.</strong> Transport remains stable in all three, and the first anomaly is at deep insertion. <code class="docutils literal notranslate"><span class="pre">s1/l026</span></code> and <code class="docutils literal notranslate"><span class="pre">s1/l049</span></code> first stop 19 mm and 28 mm above the target; instead of leaving contact, the policy immediately issues another downward <code class="docutils literal notranslate"><span class="pre">rs-down</span></code>. <code class="docutils literal notranslate"><span class="pre">s0/l025</span></code> escapes within its first deep <code class="docutils literal notranslate"><span class="pre">seat</span></code> action.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Initial condition / action</p></th>
+<th class="head"><p>Evolution and first failure</p></th>
+<th class="head"><p>Task consequence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">s0/l025</span></code></p></td>
+<td><p>The second slice reaches the slot stably; TCP starts at <code class="docutils literal notranslate"><span class="pre">z=0.951</span> <span class="pre">m</span></code> and requests a line descent to <code class="docutils literal notranslate"><span class="pre">0.924</span> <span class="pre">m</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">seat</span></code> is blocked and, over ten action steps, TCP instead rises to <code class="docutils literal notranslate"><span class="pre">1.212</span> <span class="pre">m</span></code>: <strong>26.1 cm</strong> above its pre-action pose and <strong>34.2 cm</strong> from the 3-D target</p></td>
+<td><p>The next lift is also blocked; lateral motion and another descent become IK-infeasible; placement cannot be confirmed and only one slice is counted</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">s1/l026</span></code></p></td>
+<td><p>The first slice reaches the slot; <code class="docutils literal notranslate"><span class="pre">seat</span></code> stops at <code class="docutils literal notranslate"><span class="pre">0.943</span> <span class="pre">m</span></code>, <strong>1.9 cm</strong> high</p></td>
+<td><p>The following <code class="docutils literal notranslate"><span class="pre">rs-down</span></code> still targets <code class="docutils literal notranslate"><span class="pre">0.924</span> <span class="pre">m</span></code>, but TCP rises to <code class="docutils literal notranslate"><span class="pre">1.049</span> <span class="pre">m</span></code> over ten steps: <strong>10.6 cm</strong> above its pre-action pose</p></td>
+<td><p>The grasp releases during escape and withdrawal remains blocked; occupancy is unresolved and zero placed slices are confirmed</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">s1/l049</span></code></p></td>
+<td><p>One slice is already placed; the second <code class="docutils literal notranslate"><span class="pre">seat</span></code> stops at <code class="docutils literal notranslate"><span class="pre">0.952</span> <span class="pre">m</span></code>, <strong>2.8 cm</strong> high</p></td>
+<td><p>A 10 mm lift and lateral nudge remain blocked; the next <code class="docutils literal notranslate"><span class="pre">rs-down</span></code> takes TCP from <code class="docutils literal notranslate"><span class="pre">0.975</span> <span class="pre">m</span></code> to <code class="docutils literal notranslate"><span class="pre">1.258</span> <span class="pre">m</span></code> over eleven steps, a <strong>28.3 cm</strong> rise and <strong>47.8 cm</strong> 3-D target error</p></td>
+<td><p>The grasp releases and withdrawal fails; the second slice cannot be confirmed and the task stops at one slice</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<details><summary>Show the three right-wrist GIFs</summary>
+<p><code>s0/l025</code></p>
+<img src="_static/robodojo-bread-slip/v67-s0-l025-right.gif" alt="DexLab recorded replay" width="100%" loading="lazy">
+<p><code>s1/l026</code></p>
+<img src="_static/robodojo-bread-slip/v67-s1-l026-right.gif" alt="DexLab recorded replay" width="100%" loading="lazy">
+<p><code>s1/l049</code></p>
+<img src="_static/robodojo-bread-slip/v67-s1-l049-right.gif" alt="DexLab recorded replay" width="100%" loading="lazy">
+</details><section id="why-this-is-not-a-planner-artifact">
+<h3>Why this is not a planner artifact<a class="headerlink" href="#why-this-is-not-a-planner-artifact" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">final_xyz</span></code> returned by <code class="docutils literal notranslate"><span class="pre">move_to</span></code> is not a candidate IK or fallback pose. The <a class="reference external" href="https://github.com/DAGroup-PKU/PyRUA-Lean/blob/a8ed9fab9084c971d684136faf6d21e1afabd5b0/src/pyrualean/hosts/robodojo_tools.py#L484-L508">pinned PyRUA source</a> reads observed joint angles after each environment action and computes TCP through forward kinematics; <code class="docutils literal notranslate"><span class="pre">blocked</span></code> is also derived from the achieved-versus-planned TCP discrepancy. The trace therefore proves that the simulated joint state really moves in the wrong direction, rather than merely printing an unreachable substitute target.</p>
+<p>The three escape actions last 40–44 ms. Endpoint differences give mean observed vertical TCP rates of about <strong>6.53, 2.65 and 6.43 m/s</strong>. These are not peak velocities or rigid-body center-of-mass velocities. If the 0.07 kg bread followed TCP for the whole rise, its gravitational-potential increase alone would be about <strong>0.179, 0.073 and 0.194 J</strong>. The latter two grasps release during escape, however, and robot-link kinetic and potential energy are absent, so the values show anomaly scale rather than closing an energy ledger.</p>
+</section>
+<section id="first-failure-primary-cause-and-amplifiers">
+<h3>First failure, primary cause and amplifiers<a class="headerlink" href="#first-failure-primary-cause-and-amplifiers" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>First observed failure: geometric jamming at the slot.</strong> <code class="docutils literal notranslate"><span class="pre">s1/l026</span></code> and <code class="docutils literal notranslate"><span class="pre">s1/l049</span></code> are already stopped by the rim or an end wall before escape; in <code class="docutils literal notranslate"><span class="pre">s0/l025</span></code>, jamming and escape occur inside the same downward action. Without per-pair contact records, the evidence cannot distinguish bread–rim, finger–rim or simultaneous multi-body contact.</p></li>
+<li><p><strong>Task-level primary cause: deep position control continues after the jam.</strong> A stop above the target is handed to 3–9 mm translational retries without first leaving the slot, unloading contact and reobserving. This converts a recoverable insertion miss into a highly constrained multi-contact state.</p></li>
+<li><p><strong>Simulation-level primary cause: unstable coupling between stiff active drives and rigid multi-contact.</strong> The frozen X5 source uses arm <code class="docutils literal notranslate"><span class="pre">stiffness=4400</span></code>, <code class="docutils literal notranslate"><span class="pre">damping=40</span></code> and <code class="docutils literal notranslate"><span class="pre">effort_limit_sim=100</span></code>; PyRUA may advance a joint target by as much as about <code class="docutils literal notranslate"><span class="pre">0.2</span> <span class="pre">rad</span></code> per environment action. The robot is not passive. Its drives can continue doing work while jammed, and a changing contact normal or depenetration response can redirect that work laterally and upward.</p></li>
+<li><p><strong>Static risk amplifiers, not proven single causes:</strong> the batch source selects a 4 ms step with one physics step per action, 8 robot position iterations and 0 velocity iterations, CCD and stabilization off, and <code class="docutils literal notranslate"><span class="pre">max_depenetration_velocity=5</span> <span class="pre">m/s</span></code>. Bread metadata carries <code class="docutils literal notranslate"><span class="pre">mass=0.07</span> <span class="pre">kg</span></code> and <code class="docutils literal notranslate"><span class="pre">friction=0.45</span></code>, but the rigid loader does not consume <code class="docutils literal notranslate"><span class="pre">friction</span></code>; it falls back to <code class="docutils literal notranslate"><span class="pre">static=0.6</span></code>, <code class="docutils literal notranslate"><span class="pre">dynamic=1.5</span></code>, <code class="docutils literal notranslate"><span class="pre">restitution=0</span></code>. A dynamic coefficient greater than the static coefficient may amplify sticking and jamming, but this batch lacks resolved runtime pair/combine-mode readback.</p></li>
+<li><p><strong>Mechanism still not uniquely identified:</strong> 40 ms action outcomes do not separate actuator work, contact impulse, depenetration correction and time-discretization error. Rigid objects are created with <code class="docutils literal notranslate"><span class="pre">track_contact_forces=False</span></code>, and the batch contains no 4 ms joint velocity, drive effort, penetration or tangential-impulse trace. “The solver injected all anomalous kinetic energy from nowhere” therefore remains a hypothesis, not a measured conclusion.</p></li>
+</ul>
+<p>Intuitively, this is like using a stiff spring-loaded arm to push a hard card into an undersized slot. Once the card jams, the motor keeps loading the spring; when the contact normal changes, stored actuator work can pop the arm upward and sideways. The analogy explains why active drive plus jammed contact is not ordinary low-friction slip. It does not distinguish physically released actuator energy from numerically added depenetration energy.</p>
+</section>
+<section id="repair-order-and-the-next-attribution-gate">
+<h3>Repair order and the next attribution gate<a class="headerlink" href="#repair-order-and-the-next-attribution-gate" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Break the hazardous action chain first.</strong> If the first deep insertion is blocked more than 5 mm above target, stop downward motion; retreat 20–30 mm, unload contact and reobserve the bread-to-TCP transform before retrying. Ramp contact motion in 1–2 mm increments and add a gate on reverse TCP displacement/velocity.</p></li>
+<li><p><strong>Run single-factor A/Bs on the frozen cases.</strong> Hold initial state, policy target and material fixed while testing velocity iterations <code class="docutils literal notranslate"><span class="pre">0→1→4</span></code>, position iterations <code class="docutils literal notranslate"><span class="pre">8→16</span></code>, stabilization, maximum depenetration velocity <code class="docutils literal notranslate"><span class="pre">5→1→0.5</span> <span class="pre">m/s</span></code>, and timestep <code class="docutils literal notranslate"><span class="pre">4→2</span> <span class="pre">ms</span></code>. CCD addresses fast thin-object tunneling and is not a generic static-jam fix.</p></li>
+<li><p><strong>Fix material mapping instead of blindly raising friction.</strong> Map metadata <code class="docutils literal notranslate"><span class="pre">friction</span></code> explicitly to a pair satisfying <code class="docutils literal notranslate"><span class="pre">μ_static</span> <span class="pre">≥</span> <span class="pre">μ_dynamic</span></code> and read back the effective pair. Excess friction can worsen rim jamming. Only then compare calibrated compliant fingertip, bread or rim contacts.</p></li>
+<li><p><strong>Complete the 4 ms force/energy ledger.</strong> Record <code class="docutils literal notranslate"><span class="pre">q</span></code>, <code class="docutils literal notranslate"><span class="pre">dq</span></code>, target <code class="docutils literal notranslate"><span class="pre">q*</span></code>, drive effort, per-pair normal/tangential impulse, penetration and bread pose each step. Compare <code class="docutils literal notranslate"><span class="pre">W_drive=Στ_drive·Δq</span></code> against system <code class="docutils literal notranslate"><span class="pre">Δ(K+U)</span></code>. Attribute a residual to solver energy injection only if a repeatable positive residual remains after actuator, gravity and constraint work are accounted for and shrinks with timestep/iteration refinement.</p></li>
+</ol>
+<p>The machine-readable timeline, static parameters and evidence boundary are in <a href="_static/robodojo-bread-slip/contact-escape-v67.json">contact-escape-v67.json</a>. These cases are <strong>3/35</strong> v67 failures and <strong>3/100</strong> total trials. They establish simulated state escape, not a common explanation for the other 32 failures.</p>
+</section>
+</section>
+<section id="separate-policy-errors-from-simulator-gaps">
+<h2>Separate policy errors from simulator gaps<a class="headerlink" href="#separate-policy-errors-from-simulator-gaps" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Supported by this evidence</p></th>
+<th class="head"><p>Not supported</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Policy / grasp geometry</p></td>
+<td><p>Both contact lines are too high; layout 002 also lacks neighbor and shelf clearance</p></td>
+<td><p>A missing close command; the command remains closed</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contact dynamics</p></td>
+<td><p>Bilateral normal load collapses at release; layout 002 has a neighbor impulse; in layout 011 rotation and edge-margin loss precede collapse</p></td>
+<td><p>Reducing the pre-release load to “static friction is slightly too low,” or treating zero impulse itself as the first cause</p></td>
+</tr>
+<tr class="row-even"><td><p>Task execution</p></td>
+<td><p>The 2026-11-12 batch succeeds 19/100 and mostly fails through incomplete execution, early finish or unreached targets; the separate v67 batch succeeds 65/100</p></td>
+<td><p>Two drop clips do not explain the other 79 old-batch policy failures; three contact escapes do not explain the other 32 v67 failures</p></td>
+</tr>
+<tr class="row-odd"><td><p>Simulation validity</p></td>
+<td><p>A rigid thin-slice model amplifies abrupt edge-contact changes; effective material pairing and tangential impulses need better readback</p></td>
+<td><p>A proven PhysX solver defect, real-bread calibration or engine ranking</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="concrete-simulation-gaps">
+<h3>Concrete simulation gaps<a class="headerlink" href="#concrete-simulation-gaps" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Rigid slice and rigid fingertip contact.</strong> The slice is a 0.07 kg rigid body with an approximately 116.9 × 116.1 × 11.8 mm bounding box. Bread compression, surface roughness and fingertip compliance are absent, making an upper-edge contact more discontinuous than a finite real contact patch.</p></li>
+<li><p><strong>Material configuration needs runtime readback.</strong> Static metadata carries <code class="docutils literal notranslate"><span class="pre">friction=0.45</span></code>, while the object loader consumes <code class="docutils literal notranslate"><span class="pre">static_friction</span></code> / <code class="docutils literal notranslate"><span class="pre">dynamic_friction</span></code> and falls back to different defaults when those fields are absent. The effective finger–bread pair and combine mode were not fully read back in this evidence. This should be fixed, but it does not replace grasp-geometry correction.</p></li>
+<li><p><strong>The trace is incomplete for material identification.</strong> Plots use the peak normal impulse across ten 4 ms physics substeps per 40 ms trace frame; full tangential friction impulse is not recorded. Energy uses 25 Hz pose finite differences. These signals locate contact loss and distinguish the two mechanisms, but do not establish exact energy closure or calibrated material parameters.</p></li>
+<li><p><strong>The third panel is a diagnostic proxy.</strong> Cyan <code class="docutils literal notranslate"><span class="pre">B0</span></code> and orange <code class="docutils literal notranslate"><span class="pre">B1–B3</span></code> are postprocessed from recorded rigid poses and bounding boxes, with left/right aligned to the wrist view at release. It is not an export of the native PhysX collision mesh.</p></li>
+</ol>
+</section>
+</section>
+<section id="what-to-change-next">
+<h2>What to change next<a class="headerlink" href="#what-to-change-next" title="Link to this heading">#</a></h2>
+<p>Fix grasp geometry before increasing friction:</p>
+<ul class="simple">
+<li><p>A/B the grasp depth in this policy snapshot from about <code class="docutils literal notranslate"><span class="pre">0.016</span> <span class="pre">m</span></code> below the top edge to <code class="docutils literal notranslate"><span class="pre">0.028</span> <span class="pre">m</span></code>, then up to about <code class="docutils literal notranslate"><span class="pre">0.034</span> <span class="pre">m</span></code> only if shelf clearance permits.</p></li>
+<li><p>Keep <code class="docutils literal notranslate"><span class="pre">GOOD_W</span> <span class="pre">=</span> <span class="pre">0.0145</span> <span class="pre">m</span></code> as the full-thickness acceptance threshold, but change the below-threshold behavior from carrying a narrow pinch to open, deepen and regrasp.</p></li>
+<li><p>For layout-002-like cases, add about 1.5 mm of inner clearance and perform a slow 1–2 cm vertical test lift before lateral motion. Reducing weak-carry segments from about 15 mm to 8 mm is secondary mitigation.</p></li>
+<li><p>During the test lift, reject asymmetric finger contact, a sudden gripper-width drop or growing object-relative motion.</p></li>
+</ul>
+<p>For simulation A/B tests, save the resolved finger–bread material pair, friction combine mode, contact offsets, CCD and stabilization settings at runtime; add tangential impulse and contact-patch telemetry; then compare rigid contact against a compliant fingertip or bread proxy under the same initial state, policy and commands.</p>
+</section>
+<section id="evidence-boundary">
+<h2>Evidence boundary<a class="headerlink" href="#evidence-boundary" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Old drop batch: 2026-11-12; 100 distinct seed/layout cases, 19 successes and 81 failures. RGB and rigid poses are 25 Hz; diagnostics aggregate 250 Hz PhysX callbacks. Each GIF spans about four seconds before and after release at 2× slow motion, with release centered at eight seconds.</p></li>
+<li><p>v67 contact-escape batch: 2026-11-13; 100 distinct seed/layout cases, 65 successes and 35 failures. All three escape cases retain right-wrist GIFs and action-level endpoints, but no per-physics-step contact or drive trace.</p></li>
+<li><p>Machine-readable data: old-batch <a href="_static/robodojo-bread-slip/metrics.json">metrics.json</a> and <a href="_static/robodojo-bread-slip/layout-011-root-cause.json">layout-011-root-cause.json</a>; v67 <a href="_static/robodojo-bread-slip/contact-escape-v67.json">contact-escape-v67.json</a>.</p></li>
+<li><p>No second engine, hardware bread experiment or material calibration was run, and no controlled solver/control/material A/B has yet rerun the three v67 cases. Conclusions remain scoped to each batch and recorded event.</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="rss-wiping.html"><small>Previous</small>Sponge wiping: reproduction and grasp-assistance comparison</a>
+        
+        
+        <a class="next" href="cloth-comparison.html"><small>Next</small>Cloth: one scene, different engines <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">RoboDojo toast: bread loss and slot-contact escape</a><ul>
+<li><a class="reference internal" href="#case-1-edge-roll-out-after-neighbor-interaction">Case 1: edge roll-out after neighbor interaction</a></li>
+<li><a class="reference internal" href="#case-2-shallow-top-edge-grip-loss">Case 2: shallow top-edge grip loss</a></li>
+<li><a class="reference internal" href="#v67-three-slot-contact-escapes">v67: three slot-contact escapes</a><ul>
+<li><a class="reference internal" href="#why-this-is-not-a-planner-artifact">Why this is not a planner artifact</a></li>
+<li><a class="reference internal" href="#first-failure-primary-cause-and-amplifiers">First failure, primary cause and amplifiers</a></li>
+<li><a class="reference internal" href="#repair-order-and-the-next-attribution-gate">Repair order and the next attribution gate</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#separate-policy-errors-from-simulator-gaps">Separate policy errors from simulator gaps</a><ul>
+<li><a class="reference internal" href="#concrete-simulation-gaps">Concrete simulation gaps</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-to-change-next">What to change next</a></li>
+<li><a class="reference internal" href="#evidence-boundary">Evidence boundary</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

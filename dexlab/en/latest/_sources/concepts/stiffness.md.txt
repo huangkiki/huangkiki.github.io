@@ -1,0 +1,31 @@
+# Stiffness
+
+<p class="concept-page-summary">Stiffness describes how quickly restoring force grows with displacement.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: elastic stiffness / kp</p>
+
+Higher stiffness can improve tracking and penetration suppression while amplifying time discretization, saturation and contact instability.
+
+## A concrete distinction
+
+The same serial gain mapped to closed-chain motors can produce different effective ankle stiffness.
+
+## Common confusion
+
+- Contact stiffness, actuator stiffness and Young's modulus are not the same parameter.
+
+## Relations
+
+- **Related** · [Damping](damping.md)
+- **Related** · [Soft constraint](soft-constraint.md)
+- **Related** · [Projective Dynamics for soft materials: survey and controlled experiments](../pd-soft-materials.md)
+- **Related** · [Compliance](compliance.md)
+- **Related** · [Projective Dynamics](projective-dynamics.md)
+- **Related** · [Hyperelasticity](hyperelasticity.md)
+- **Related** · [Near-incompressibility](near-incompressibility.md)
+
+## Sources and further reading
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [DexLab contact response](../contact-response.md)
+
+[← Back to concept atlas](index.md)

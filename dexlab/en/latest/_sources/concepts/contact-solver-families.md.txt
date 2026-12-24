@@ -1,0 +1,50 @@
+# Four Contact Solver Families (Convex Newton / PGS-TGS / XPBD-VBD / IPC)
+
+<p class="concept-page-summary">Groups common contact-resolution approaches by how they compute forces and prevent penetration: global convex Newton, per-contact iterative LCP/MLCP (PGS/TGS), position/vertex iteration (XPBD/VBD), and barrier + CCD non-penetration (IPC).</p>
+<p class="concept-page-meta">Solver and numerical options · Core · Also: contact solver families / PGS / TGS / XPBD / VBD / IPC barrier / convex Newton contact solver</p>
+
+A single engine often ships multiple solver paths (for example, MuJoCo offers Newton/CG/PGS, and Genesis uses different paths for rigid bodies vs. cloth), so comparisons belong at the solver-route and configuration level rather than engine-wide labels.
+
+## The 10-Second Plain-Language Overview
+
+Once collision detection reports which shapes are touching, the physics engine must answer one question: **how much normal force and friction should act at each contact so bodies do not interpenetrate while obeying friction laws?**
+
+Across robotics and graphics engines, contact solvers broadly fall into **four families** (classifying *solver formulations*, not stereotyping an entire engine—many engines ship more than one):
+
+| Family | Plain-language intuition | Typical representatives | Strengths | Trade-offs / limits |
+| --- | --- | --- | --- | --- |
+| **1. Global Convex Optimization + Newton** | Packs non-penetration, compliance, and friction into **one strictly convex bowl with a single unique bottom**, then uses Newton's method to roll straight to the minimum in velocity space | **MuJoCo (Newton)**, **Drake (SAP)** | Global convergence, unique solution, high accuracy on tightly coupled multi-contact and static friction; Drake SAP unifies rigid, hydroelastic, and FEM constraints | Builds and solves coupled linear systems each step; compliant regularization introduces tunable softness |
+| **2. Per-Contact Iterative (PGS / TGS)** | Like leveling a wobbly table—adjusts impulses **one contact at a time** in repeated sweeps until residual errors shrink (Projected / Temporal Gauss-Seidel) | **PhysX (PGS / TGS)**, **Bullet**, **RaiSim** (LCP/MLCP paths) | Fast, low memory, battle-tested for real-time scenes and massive parallel rollouts | Slow convergence under high mass ratios, stiff chains, or tight multi-finger grasps; low iteration counts cause jitter or micro-slip |
+| **3. Position / Vertex Iteration (XPBD / VBD)** | Works **directly on positions/vertices** via local constraint projection or vertex-block relaxation across substeps instead of assembling a global velocity-impulse matrix | **Genesis (PBD cloth)**, **Newton (XPBD / VBD)** | Maps naturally to **massive GPU parallelism**; strong for real-time cloth, soft bodies, and large particle/deformable scenes | Effective stiffness and friction depend on substep/iteration counts and sweep order; stiff rigid-body coupling is typically less accurate than global Newton |
+| **4. Barrier + CCD Non-Penetration (IPC)** | Places a smooth **barrier wall** that diverges as distance approaches zero, and caps every Newton line step with **Continuous Collision Detection (CCD)** so trajectories mathematically cannot tunnel | **libuipc**, **SuperDex** (high-precision global Newton / IPC-style routes) | **Hard intersection-free guarantee**; excels on thin cloth, sharp/tiny geometry (e.g., apple stems), and tangled self-contact | Highest per-step compute cost (linear solves + CCD line search), demanding for real-time throughput |
+
+## Three Takeaways When Reading DexLab Results
+
+1. **One engine can span multiple families**: MuJoCo ships `Newton`, `CG`, and `PGS`; Genesis uses different paths for rigid bodies vs. PBD cloth; Newton Physics exposes `XPBD`, `VBD`, `Featherstone`, `SemiImplicit`, and `Kamino`. Always read the active solver configuration, not just the engine brand.
+2. **No single family wins every regime**: stiff precision grasping and static-friction verification favor Families 1 and 4; massive rigid-body throughput favors Family 2; GPU real-time cloth/deformables favor Family 3 (with Family 4 as the non-penetration gold standard).
+3. **Keep broad-phase culling separate from contact solvers**: PhysX CPU `eSAP` (Sweep-and-Prune) is a **broad-phase** algorithm, not a contact solver; Drake `SAP` (Semi-Analytic Primal) belongs to **Family 1** above. See [Broadphase SAP vs. Drake SAP](broadphase-sap.md).
+
+## A concrete distinction
+
+For stiff, tightly coupled contacts (such as apple-stem grasping or static incline friction), global Newton or barrier routes resolve coupling more accurately; for thousands of bodies or real-time cloth, PGS/TGS or XPBD/VBD offer higher parallel throughput.
+
+## Common confusion
+
+- The four families classify contact-solver formulations, not engine rankings, and one engine may implement more than one family.
+- PhysX CPU `eSAP` is a broad-phase collision algorithm and does not belong to these contact-solver families.
+
+## Relations
+
+- **Related** · [SAP](solver-sap.md)
+- **Related** · [Broadphase SAP (Sweep-and-Prune) vs. Drake SAP](broadphase-sap.md)
+- **Related** · [Contact](contact.md)
+- **Related** · [Friction](friction.md)
+- **Related** · [Non-penetration](non-penetration.md)
+
+## Sources and further reading
+
+- [Drake SAP paper: Unconstrained Convex Optimization for Compliant Contact (Castro et al., IEEE TRO 2022)](https://arxiv.org/abs/2110.10107)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [NVIDIA PhysX 5 docs: Broad-Phase algorithms (eSAP / eABP / eMBP)](https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyCollision.html#broad-phase-algorithms)
+
+[← Back to concept atlas](index.md)

@@ -1,0 +1,408 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What do we mean when we discuss the Sim-to-Real Gap? · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'failure-root-cause-atlas';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="failure-root-cause-atlas">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/failure-root-cause-atlas.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">Last updated <time datetime="2026-11-19">2026-11-19</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="what-do-we-mean-when-we-discuss-the-sim-to-real-gap">
+<h1>What do we mean when we discuss the Sim-to-Real Gap?<a class="headerlink" href="#what-do-we-mean-when-we-discuss-the-sim-to-real-gap" title="Link to this heading">#</a></h1>
+<p>This article answers one question: <strong>what makes a simulation claim trustworthy?</strong></p>
+<section id="the-short-answer">
+<h2>The short answer<a class="headerlink" href="#the-short-answer" title="Link to this heading">#</a></h2>
+<p>The Sim-to-Real Gap is not the difference between a final frame and a video, and it is not an error detached from the evidence used to define it. More precisely:</p>
+<blockquote>
+<div><p><strong>The gap is the earliest broken link in an evidence chain.</strong></p>
+</div></blockquote>
+<p>The task may be wrong; configuration may never reach runtime; the actuator may not supply enough force; collision geometry or the contact model may not express the required mechanism; timestep and stopping conditions may invalidate the numerical solution; observation, scoring or logging may make failure look like success. Beyond all of these, only hardware data can test real-world error.</p>
+<p>Five questions must be answered separately:</p>
+<ol class="arabic simple">
+<li><p><strong>Did the task succeed?</strong> This only says whether the frozen scorer’s task predicates passed.</p></li>
+<li><p><strong>Is the model physically consistent?</strong> Check support, force and torque, non-penetration, coupling, conservation and budgets.</p></li>
+<li><p><strong>Is the numerical result valid?</strong> Check solver status, residual, sensitivity to timestep and stopping conditions.</p></li>
+<li><p><strong>Is the record trustworthy?</strong> Check for stale observations, field mappings, missed failures and recorder perturbation.</p></li>
+<li><p><strong>Has reality been tested?</strong> Only real sensors, actuators, materials and task measurements can answer this.</p></li>
+</ol>
+<blockquote>
+<div><p><strong>Without hardware experiments, DexLab can establish parameter delivery, state identity, closed budgets, valid controls and reproducibility. It cannot establish real material parameters, hardware timing, real-world task error or completed sim-to-real transfer.</strong></p>
+</div></blockquote>
+</section>
+<section id="find-the-earliest-broken-layer">
+<h2>Find the earliest broken layer<a class="headerlink" href="#find-the-earliest-broken-layer" title="Link to this heading">#</a></h2>
+<div class="gap-chain" role="group" aria-labelledby="gap-chain-title">
+  <div class="gap-chain-copy">
+    <p id="gap-chain-title">The final failure is one event; a trusted assumption can break much earlier.</p>
+    <strong>Freeze the same task and initial state, then walk backward along the causal chain.</strong>
+  </div>
+  <ol class="gap-chain-track">
+    <li><span>0</span><strong>Preflight<br>identity</strong><small>Runtime readback, units, frames and initial state agree</small></li>
+    <li><span>P</span><strong>Task<br>action</strong><small>Grasp placement, action order, clearance and goal are viable</small></li>
+    <li><span>A</span><strong>Actuator<br>assistance</strong><small>A named mechanism supplies the required force, torque or retention</small></li>
+    <li><span>G</span><strong>Collision<br>geometry</strong><small>The engine accurately represents the shapes and discretisation used</small></li>
+    <li><span>C</span><strong>Contact<br>material</strong><small>Normal response, friction, contact moment and coupling are sufficient</small></li>
+    <li><span>N</span><strong>Numerical<br>solution</strong><small>Timestep, stopping, residual and precision leave a valid result</small></li>
+    <li><span>O</span><strong>Observation<br>evidence</strong><small>Inputs, scoring, fields and recording are trustworthy</small></li>
+  </ol>
+  <div class="gap-chain-boundary">
+    <span><b>P/A/G/C/N/O</b> are the model-internal first-failure domains. If preflight fails, repair evidence identity before attributing a mechanism</span>
+    <span><b>Hardware validity</b> is not supplied by model-internal checks</span>
+  </div>
+</div>
+<p>Several boundaries matter:</p>
+<ul class="simple">
+<li><p><strong>P and G do not overlap.</strong> P asks whether the requested grasp and action make the task viable. G asks whether the engine accurately represents that already planned geometry. One is task design; the other is collision representation.</p></li>
+<li><p><strong>A is not automatically the solver.</strong> If a finger-force limit, hidden assistance or controller budget decides the result, record A first. A later contact event does not justify relabelling it as a contact or solver defect.</p></li>
+<li><p><strong>N does not mean “smaller timestep is more real.”</strong> A smaller step can shift phase, expose instability or increase cost. Only a sensitivity record with fixed model and inputs establishes the numerical behavior.</p></li>
+<li><p><strong>O comes before dynamics attribution.</strong> If an observation is stale, a field is mis-mapped or a score misses the real failure, later physical measurements cannot rescue the claim.</p></li>
+<li><p><strong>Insufficient evidence stays at U.</strong> <code class="docutils literal notranslate"><span class="pre">U</span></code> means the present records cannot uniquely separate mechanisms; it is not a new physical root cause.</p></li>
+</ul>
+<p>The “first failing layer” is not necessarily the earliest timestamp anomaly. It is <strong>the earliest assumption required by the claim that the present evidence disproves or cannot support.</strong> A primary cause may have amplifiers, but an amplifier does not replace the proven first layer.</p>
+</section>
+<section id="four-cases-one-causal-chain-each">
+<h2>Four cases, one causal chain each<a class="headerlink" href="#four-cases-one-causal-chain-each" title="Link to this heading">#</a></h2>
+<div class="gap-evidence-gallery">
+  <figure class="gap-evidence-item">
+    <a class="gap-evidence-media" href="robodojo-bread-slip.html" aria-label="Open the complete RoboDojo layout 011 record">
+      <img src="_static/robodojo-bread-slip/layout-011-preview.gif" alt="RoboDojo layout 011 recording of shallow top-edge pinch, bread rotation and loss of contact geometry" loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      <span class="gap-evidence-kicker">P · Task action</span>
+      <strong>The bread does not simply “drop”</strong>
+      <p><b>Causal chain:</b> shallow top-edge pinch → about 4.58 m/s² upward acceleration during lift amplifies effective load → the bread rotates in the gripper plane and mean top-edge margin falls from 14.41 to 2.87 mm → bilateral normal impulse drops from about 0.25 to 0.0019 N·s → the bread falls and hits the table.</p>
+      <small><b>Evidence boundary:</b> the close command remains zero and no neighbor or shelf impulse occurs before release. Full tangential impulse, resolved runtime material pairing and the native collision mesh are absent, so the evidence proves P plus the lift amplifier, not the remaining split among friction, compliance or the PhysX solver.</small>
+      <a href="robodojo-bread-slip.html">Open the complete timeline and controls →</a>
+    </figcaption>
+  </figure>
+  <figure class="gap-evidence-item">
+    <a class="gap-evidence-media" href="_static/force-limit/comparison.gif" aria-label="Open the Genesis low-force pinch comparison GIF">
+      <img src="_static/force-limit/comparison.gif" alt="Genesis pinch and lift comparison at 0.4 N and 0.8 N per-finger force limits" loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      <span class="gap-evidence-kicker">A · Actuator budget</span>
+      <strong>“Cannot grasp” may only mean “cannot afford the force”</strong>
+      <p><b>Causal chain:</b> per-finger limits of 0.2/0.4 N → the table still carries about 0.428/0.228 N and the object does not leave the table with the gripper; at 0.8/10 N, finger support reaches about 0.628 N, close to object weight, and table support reaches zero.</p>
+      <small><b>Evidence boundary:</b> this is a physically explained task failure, not a numerical-solver defect. ±2 mm positional controls retain the result; the GIF is a measured-pose replay, while the force ledger supports the judgment.</small>
+      <a href="visual-comparisons.html#pinch">Open the pinch and release comparison →</a>
+    </figcaption>
+  </figure>
+  <figure class="gap-evidence-item">
+    <a class="gap-evidence-media" href="wuji-contact.html" aria-label="Open the complete Wuji point- and torsional-contact report">
+      <img src="_static/wuji-contact/comparison.gif" alt="Synchronized Wuji point-contact failure and torsional-contact pass in the same task" loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      <span class="gap-evidence-kicker">C · Contact material</span>
+      <strong>Contact can persist while the sphere rotates</strong>
+      <p><b>Causal chain:</b> the sphere center is offset about 0.310–0.985 mm from the pinch line → torsion about that line is required → the force-only point-contact grasp map has rank five and cannot supply it → both contacts remain present while the sphere rotates and drifts.</p>
+      <small><b>Evidence boundary:</b> adding only synthetic torsional contact lowers two-second maximum displacement from 2.734 to 1.025 mm and peak angular speed from 29.336 to 0.024992 rad/s. This identifies a missing contact-moment direction in the fixture, not calibrated fingertip material or a solver defect.</small>
+      <a href="wuji-contact.html">Open the contact model and hold curves →</a>
+    </figcaption>
+  </figure>
+  <figure class="gap-evidence-item">
+    <a class="gap-evidence-media" href="libero-workflow.html" aria-label="Open the LIBERO workflow report">
+      <img src="_static/visual/libero-demo0-baseline.gif" alt="LIBERO native task and recording view" loading="lazy" decoding="async">
+    </a>
+    <figcaption>
+      <span class="gap-evidence-kicker">O · Observation evidence</span>
+      <strong>A task can succeed while its record remains untrustworthy</strong>
+      <p><b>Causal chain:</b> reset produces an observation → five additional zero-action settling steps change state → evaluation continues from the pre-settling observation → end-effector position has moved 4.481 mm and the gripper joint value 12.143 mm → actions and diagnostics begin from a stale state.</p>
+      <small><b>Evidence boundary:</b> fetching a fresh observation repairs state identity; it does not establish policy improvement. Changing the physics step from 2 to 1 ms lowers diagnostic passes from 5/10 to 3/10 and nearly doubles cost, so a smaller step cannot replace attribution.</small>
+      <a href="libero-workflow.html">Open the observation lifecycle and full record →</a>
+    </figcaption>
+  </figure>
+</div>
+<p>These cases cover P, A, C and O. The full G and N boundaries, unresolved items and positive/negative controls remain in the configuration records; this guide does not manufacture two extra “representative stories” to make the taxonomy look even.</p>
+</section>
+<section id="why-task-success-is-not-physical-correctness">
+<h2>Why task success is not physical correctness<a class="headerlink" href="#why-task-success-is-not-physical-correctness" title="Link to this heading">#</a></h2>
+<p>A task pass only says that the scorer’s predicates passed. It does not automatically establish that:</p>
+<ul class="simple">
+<li><p>collision geometry covers the real contact;</p></li>
+<li><p>the contact model supplies the required force or moment;</p></li>
+<li><p>external force, actuation, support and energy budgets close;</p></li>
+<li><p>the numerical solution meets its frozen gate;</p></li>
+<li><p>observations, field mappings, scoring and recording leave the claim intact.</p></li>
+</ul>
+<p>A pass count cannot be added across different material targets, contact models, initial states, precision, stopping conditions and scorers. Equal task names do not establish equal physical problems. Such a sum mixes model differences, invalid records and task failures into a falsely precise ranking.</p>
+</section>
+<section id="what-can-be-claimed-without-hardware">
+<h2>What can be claimed without hardware<a class="headerlink" href="#what-can-be-claimed-without-hardware" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Can be established</p></th>
+<th class="head"><p>Cannot be established</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Configuration reached runtime and recorded state matches execution</p></td>
+<td><p>Configuration values equal real material, sensor or actuator parameters</p></td>
+</tr>
+<tr class="row-odd"><td><p>Positive and negative controls are valid under one task, initial state, input and scorer</p></td>
+<td><p>Simulated timing, latency and actuator response equal hardware</p></td>
+</tr>
+<tr class="row-even"><td><p>Force, torque, momentum, angular momentum and energy budgets close inside the model</p></td>
+<td><p>Real contact and material behavior outside the model are also closed</p></td>
+</tr>
+<tr class="row-odd"><td><p>Changing timestep, tolerance, precision or a parameter produces a recorded response</p></td>
+<td><p>“Finer,” “more stable” or “more like video” means more real</p></td>
+</tr>
+<tr class="row-even"><td><p>Task pass or failure is reproducible in the frozen model</p></td>
+<td><p>Sim-to-real transfer has been completed</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>DexLab currently has <strong>zero hardware experiments</strong>. This page therefore discusses simulation-internal physical and evidentiary validity, plus the real-world error that remains unmeasured. It does not merge those two conclusions.</p>
+</section>
+<section id="five-step-failure-audit">
+<h2>Five-step failure audit<a class="headerlink" href="#five-step-failure-audit" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Freeze five verdicts.</strong> State task success, physical consistency, numerical validity, record validity and real-world validity separately.</p></li>
+<li><p><strong>Order the evidence in time.</strong> Place command, actuator state, relative pose, geometric margin, contact force or impulse, external collision, residual and task outcome on one timeline.</p></li>
+<li><p><strong>Close budgets and conservation first.</strong> Who carries the weight? Does the required moment direction exist? Do external force, impulse and energy balance?</p></li>
+<li><p><strong>Change one variable and retain controls.</strong> Vary grasp depth, force limit, latch, collision mesh, contact model, timestep and tolerance separately.</p></li>
+<li><p><strong>Read runtime state, not intent.</strong> Verify resolved material pairs, contact parameters, solver, precision and collision shape. If evidence is insufficient, record <code class="docutils literal notranslate"><span class="pre">U</span></code> and name the next discriminating gate.</p></li>
+</ol>
+</section>
+<section id="where-the-full-evidence-lives">
+<h2>Where the full evidence lives<a class="headerlink" href="#where-the-full-evidence-lives" title="Link to this heading">#</a></h2>
+<p>This page is a reading path, not a duplicate ledger:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="experiments.html"><span class="std std-doc">Complete experiment directory</span></a>: historical demos, research experiences and later additions.</p></li>
+<li><p><a class="reference internal" href="results.html"><span class="std std-doc">All results and failures</span></a>: continue through outcomes, failures and evidence boundaries.</p></li>
+<li><p><a class="reference internal" href="solver-failure-audit.html"><span class="std std-doc">Per-configuration solver audit</span></a>: inspect backend, configuration and numerical-gate differences.</p></li>
+<li><p><a class="reference internal" href="solver-failure-inventory.html"><span class="std std-doc">Historical evidence inventory</span></a>: inspect public entrypoints, evidence directories and successful negative controls.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Elie Aljalbout et al. <a class="reference external" href="https://arxiv.org/abs/2510.20808">The Reality Gap in Robotics: Challenges, Solutions, and Best Practices</a>. arXiv:2510.20808, 2025.</p></li>
+<li><p>Google DeepMind. <a class="reference external" href="https://mujoco.readthedocs.io/">MuJoCo documentation</a>. Contact, solver and runtime documentation.</p></li>
+<li><p>Bo Liu et al. <a class="reference external" href="https://arxiv.org/abs/2306.03310">LIBERO: Benchmarking Knowledge Transfer for Lifelong Robot Learning</a>. arXiv:2306.03310, 2023.</p></li>
+<li><p>Chen et al. <a class="reference external" href="https://arxiv.org/abs/2607.04434">RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies</a>. arXiv:2607.04434, 2026.</p></li>
+<li><p>Meta Research. <a class="reference external" href="https://github.com/facebookresearch/project_superdex">SuperDex</a>. Official repository and versioned implementation.</p></li>
+</ol>
+<section id="project-citation">
+<h3>Project citation<a class="headerlink" href="#project-citation" title="Link to this heading">#</a></h3>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@software</span><span class="p">{</span><span class="nl">dexlab2026</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Kiki Huang}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{DexLab: A Physics-Centric Research Platform for Contact-Rich Robot Manipulation}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">url</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{https://github.com/huangkiki/Dexlab}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="diagnosis.html"><small>Previous</small>From anomalies to improvement directions</a>
+        
+        
+        <a class="next" href="solver-failure-audit.html"><small>Next</small>Which solver failed? Audit dated 21 October 2026 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">What do we mean when we discuss the Sim-to-Real Gap?</a><ul>
+<li><a class="reference internal" href="#the-short-answer">The short answer</a></li>
+<li><a class="reference internal" href="#find-the-earliest-broken-layer">Find the earliest broken layer</a></li>
+<li><a class="reference internal" href="#four-cases-one-causal-chain-each">Four cases, one causal chain each</a></li>
+<li><a class="reference internal" href="#why-task-success-is-not-physical-correctness">Why task success is not physical correctness</a></li>
+<li><a class="reference internal" href="#what-can-be-claimed-without-hardware">What can be claimed without hardware</a></li>
+<li><a class="reference internal" href="#five-step-failure-audit">Five-step failure audit</a></li>
+<li><a class="reference internal" href="#where-the-full-evidence-lives">Where the full evidence lives</a></li>
+<li><a class="reference internal" href="#references">References</a><ul>
+<li><a class="reference internal" href="#project-citation">Project citation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

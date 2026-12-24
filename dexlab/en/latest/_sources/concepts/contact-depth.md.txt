@@ -1,0 +1,28 @@
+# Contact depth
+
+<p class="concept-page-summary">Contact depth is the intrusion measured along the direction defined by the active contact model.</p>
+<p class="concept-page-meta">Contact and constraints · Advanced · Also: penetration depth</p>
+
+It depends on geometry representation, contact normal, soft-constraint parameters and sampling epoch.
+
+## A concrete distinction
+
+The same cloth triangle can have millimetre independent intrusion and micron native contact depth.
+
+## Common confusion
+
+- Contact depth is not necessarily the minimum translation needed to separate objects.
+
+## Relations
+
+- **Part of** · [Penetration](penetration.md)
+- **Related** · [Contact normal](contact-normal.md)
+- **Related** · [Penetration](penetration.md)
+- **Related** · [Compliance](compliance.md)
+
+## Sources and further reading
+
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

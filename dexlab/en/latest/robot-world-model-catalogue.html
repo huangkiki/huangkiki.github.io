@@ -1,0 +1,1095 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot world model evidence catalogue · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'robot-world-model-catalogue';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="robot-world-model-catalogue">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/robot-world-model-catalogue.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="robot-world-model-evidence-catalogue">
+<h1>Robot world model evidence catalogue<a class="headerlink" href="#robot-world-model-evidence-catalogue" title="Link to this heading">#</a></h1>
+<p>A pinned-source catalogue organized by research question. Read alongside the <a class="reference internal" href="robot-world-models.html"><span class="std std-doc">research synthesis</span></a>. Categories describe the role compared here; a work may support other uses.</p>
+<p><strong>Checked 2026-11-30 · 51 works</strong>. <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/_static/research/robot-world-models-catalogue.json">Download the bilingual source manifest</a>.</p>
+<p>These are literature and source findings, not DexLab inference, training or physical results. Code, weights, data and training recipes have separate release status. Commit links are provided only after an actual repository audit. Unknown dates are not inferred from identifier months.</p>
+<section id="action-conditioned-video-and-environments">
+<h2>Action-conditioned video and environments<a class="headerlink" href="#action-conditioned-video-and-environments" title="Link to this heading">#</a></h2>
+<section id="cosmos-predict2-5-robot-action-conditioning">
+<span id="cosmos25"></span><h3>Cosmos-Predict2.5 · robot action conditioning<a class="headerlink" href="#cosmos-predict2-5-robot-action-conditioning" title="Link to this heading">#</a></h3>
+<p>A shared foundation that belongs in the survey; robot claims must refer to its action-conditioned variant, rather than generic video scores.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2511.00062v2">2511.00062v2</a>.
+<strong>First preprint / latest revision</strong>: 2025-10-28 / 2026-02-24.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Initial video/image, text; robot post-training adds time-aligned action sequences</p></li>
+<li><p><strong>Output</strong>: Future RGB video</p></li>
+<li><p><strong>Mechanism</strong>: Flow-matching video foundation model; robot-domain action-conditioning post-training</p></li>
+<li><p><strong>Author-reported evidence</strong>: Base model trained on 200M curated video clips. Robot action capability is a downstream recipe/checkpoint, distinct from generic text/image video generation.</p></li>
+<li><p><strong>Boundary</strong>: Generic base-model video scores do not establish closed-loop robot policy evaluation or physically correct force/contact.</p></li>
+<li><p><strong>Release status</strong>: Official code, pretrained weights, action-conditioned inference/training examples available; individual checkpoints have separate licenses.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/nvidia-cosmos/cosmos-predict2.5/tree/a2c298b0a3df3778b973fe65e9e58877b292d8a7"><code class="docutils literal notranslate"><span class="pre">a2c298b0a3df</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="cosmos-3">
+<span id="cosmos3"></span><h3>Cosmos 3<a class="headerlink" href="#cosmos-3" title="Link to this heading">#</a></h3>
+<p>Separate the omnimodal architecture from the particular robot interface and the later Sim-Bimanual specialization.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2606.02800v4">2606.02800v4</a>.
+<strong>First preprint / latest revision</strong>: 2026-06-01 / 2026-06-23.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Flexible language/image/video/audio/action mixtures</p></li>
+<li><p><strong>Output</strong>: Language, video, audio or actions depending on task and checkpoint</p></li>
+<li><p><strong>Mechanism</strong>: Unified mixture-of-transformers; modality experts and shared attention; omnimodal pretraining and domain post-training</p></li>
+<li><p><strong>Author-reported evidence</strong>: Extensive generation, embodied reasoning, forward/inverse dynamics and policy evaluations; see all 33 extracted numeric tables.</p></li>
+<li><p><strong>Boundary</strong>: Family architecture does not mean every checkpoint exposes every action interface. Cosmos3 Sim is a later specialized streaming report/checkpoint and must be separate.</p></li>
+<li><p><strong>Release status</strong>: Official model family and code index; release/access is checkpoint-specific.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/NVIDIA/cosmos/tree/0eab578a8935e26aa41c2b7dc9f5ab00f790a037"><code class="docutils literal notranslate"><span class="pre">0eab578a8935</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="cosmos3-nano-sim-bimanual">
+<span id="cosmos-sim"></span><h3>Cosmos3-Nano-Sim-Bimanual<a class="headerlink" href="#cosmos3-nano-sim-bimanual" title="Link to this heading">#</a></h3>
+<p>A more direct Uranus peer than generic Cosmos video generation: action inputs and streaming visual feedback, with state, reward and task validity requiring separate evidence.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://research.nvidia.com/labs/cosmos-lab/cosmos-simulation/technical-report.pdf">official technical report 2026-11-04</a>.
+<strong>First preprint / latest revision</strong>: 2026-11-04 / 2026-11-04.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Initial RGB, initial-state language,59D masked unified action:9Dego+(24Dhand+1gripper)×2. Poses are3Dtranslation+6Drotation; hand has wrist9D+5fingertips×3D. Four per-RGB actions per latent,8RGB/chunk.</p></li>
+<li><p><strong>Output</strong>: Streaming RGB chunks (8 decoded frames per chunk in timing experiment)</p></li>
+<li><p><strong>Mechanism</strong>: Bidirectional adaptation → causal teacher forcing → causal consistency distillation → self-forcing DMD; stateful KV cache and streaming decoder</p></li>
+<li><p><strong>Author-reported evidence</strong>: Official Nov4 report Table3: single GB300, 720 chunks across 3 runs, median166ms and P95 169ms per 8-frame chunk, throughput48.1fps with TAEHVSuper; playback30fps. Robot rollout fidelity is separately measured.</p></li>
+<li><p><strong>Boundary</strong>: Bimanual learned visual dynamics and Sim-Transfer driven by an external simulator are distinct. Throughput does not prove force/contact accuracy or end-to-end RL transfer.</p></li>
+<li><p><strong>Release status</strong>: Official technical report and Hugging Face nvidia/Cosmos3-Nano-Sim-Bimanual weights/model card; full family code index is public; training reproducibility must be assessed per branch.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/NVIDIA/cosmos/tree/0eab578a8935e26aa41c2b7dc9f5ab00f790a037"><code class="docutils literal notranslate"><span class="pre">0eab578a8935</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="unisim-2023">
+<span id="unisim"></span><h3>UniSim (2023)<a class="headerlink" href="#unisim-2023" title="Link to this heading">#</a></h3>
+<p>A foundational action-conditioned visual simulator; distinguish it from unrelated projects named UniSim.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2310.06114v3">2310.06114v3</a>.
+<strong>First preprint / latest revision</strong>: 2023-10-09 / 2024-09-26.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Visual history with high-level language or low-level robot actions.</p></li>
+<li><p><strong>Output</strong>: Interactive predicted RGB observations.</p></li>
+<li><p><strong>Mechanism</strong>: A large conditional video diffusion simulator unifies heterogeneous interaction data and supports high-level planning and low-level policy RL in generated observations.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Google UniSim, fixed arXiv 2310.06114v3, was first submitted on 9 October 2023 and revised on 26 September 2024. The paper includes low-level RL in a generated simulator and reported zero-shot real transfer.</p></li>
+<li><p><strong>Boundary</strong>: This Google work is distinct from unrelated simulator projects also named UniSim. It provides no explicit contact/conservation guarantee. Evaluation denominators should be checked per task before citing headline success rates.</p></li>
+<li><p><strong>Release status</strong>: The official project and paper are public; complete training source and model release were not confirmed.</p></li>
+</ul>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+<section id="irasim">
+<span id="id1"></span><h3>IRASim<a class="headerlink" href="#irasim" title="Link to this heading">#</a></h3>
+<p>A predecessor showing that fine-grained temporal action alignment predates the latest large world models.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2406.14540v2">2406.14540v2; 2025-07-29</a>.
+<strong>First preprint / latest revision</strong>: 2024-06-20 / 2025-07-29.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Initial RGB + fine-grained time-aligned robot action sequence</p></li>
+<li><p><strong>Output</strong>: Future RGB video</p></li>
+<li><p><strong>Mechanism</strong>: Action-conditioned video diffusion; precise per-frame action-video alignment</p></li>
+<li><p><strong>Author-reported evidence</strong>: Push-T planning IoU .637→.961 with candidate selection. RT-1/Bridge7D delta pose+next gripper, LanguageTable2D, RoboNet5D; sample1+15frames or2+10frames.</p></li>
+<li><p><strong>Boundary</strong>: Earlier cached HTML carried wrong canonical metadata. Verified arXiv abs identifies2406.14540v2 dated2025-07-29. Dataset-specific action spaces differ; released old README predates expanded ICCV experiments.</p></li>
+<li><p><strong>Release status</strong>: Official Apache-2.0 training/evaluation/inference code, RT-1/Bridge/LanguageTable data and checkpoints released. New paper real-robot planning data/model not public in old README.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/bytedance/IRASim/tree/c72b6dade6fcd65971e0aa8ab49ea39b15108c90"><code class="docutils literal notranslate"><span class="pre">c72b6dade6fc</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="enerverse-ac">
+<span id="id2"></span><h3>EnerVerse-AC<a class="headerlink" href="#enerverse-ac" title="Link to this heading">#</a></h3>
+<p>An essential predecessor for spatial action projection and multi-view robotic world simulation.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2505.09723v1">2505.09723v1</a>.
+<strong>First preprint / latest revision</strong>: 2025-05-14 / 2025-05-14.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Initial multiview RGB, camera rays, projected future end-effector pose action maps</p></li>
+<li><p><strong>Output</strong>: Future multiview RGB</p></li>
+<li><p><strong>Mechanism</strong>: Spatial action projection; camera-ray conditions; sparse memory video diffusion for streaming closed-loop observation prediction</p></li>
+<li><p><strong>Author-reported evidence</strong>: Official paper includes closed-loop robotic inference and action/multiview comparisons; all2tables and18figure entries preserved.</p></li>
+<li><p><strong>Boundary</strong>: Action maps encode commanded kinematics, not physics solver states; visual and ranking evidence should be kept separate. Released weights are not the paper’s multi-view/failure-inclusive training setting.</p></li>
+<li><p><strong>Release status</strong>: Official released checkpoint is SINGLE-VIEW, trained only on public AgiBotWorld and explicitly excludes all failure trajectories because of commercial restrictions. Inference code and a separate minimal challenge training baseline are public. Repo data/code CC BY-NC-SA4.0.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/AgibotTech/EnerVerse-AC/tree/fffbdc364009ba30080c837b79f125e8c7d2d2d1"><code class="docutils literal notranslate"><span class="pre">fffbdc364009</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="vid2world">
+<span id="id3"></span><h3>Vid2World<a class="headerlink" href="#vid2world" title="Link to this heading">#</a></h3>
+<p>Include it as the route from video generators to interactive models, with action and planning protocols stated per domain.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2505.14357v3">2505.14357v3</a>.
+<strong>First preprint / latest revision</strong>: 2025-05-20 / 2026-03-08.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Past observations and candidate action sequence</p></li>
+<li><p><strong>Output</strong>: Future RGB observations and predicted outcomes for planning</p></li>
+<li><p><strong>Mechanism</strong>: Convert pretrained video diffusion to interactive world model; action conditioning and diffusion adaptation; rollout-based planning</p></li>
+<li><p><strong>Author-reported evidence</strong>: Paper spans robotic manipulation, navigation and game-like environments;6numeric tables and66equation entries preserved.</p></li>
+<li><p><strong>Boundary</strong>: Cross-domain demonstrations differ in action space and objective; do not pool their task success or runtime figures into a robot simulator score.</p></li>
+<li><p><strong>Release status</strong>: Training,inference,evaluation code and allRT1/CSGO/RECON+ablation checkpoints released. Official recipes use100ksteps for main domain models,4GPU launch examples;codeMIT.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/thuml/Vid2World/tree/ae24077adbd0783bc6e1b79f705d9b8fad5888ce"><code class="docutils literal notranslate"><span class="pre">ae24077adbd0</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="uranus">
+<span id="id4"></span><h3>Uranus<a class="headerlink" href="#uranus" title="Link to this heading">#</a></h3>
+<p>Compare interfaces, long rollouts, failure coverage and policy rankings; the paper itself shows substantial generalization gaps.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2609.24815v3">2609.24815v3</a>.
+<strong>First preprint / latest revision</strong>: 2026-09-21 / 2026-09-23.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Future joint positions, MJCF/URDF kinematics, calibrated cameras, reference RGB and recent RGB history</p></li>
+<li><p><strong>Output</strong>: Multi-view future RGB; one latent step corresponds to four RGB timestamps</p></li>
+<li><p><strong>Mechanism</strong>: 1.3B autoregressive flow model; projected skeleton + Plücker rays; causal self-forcing/DMD/PCM distillation; sliding KV cache</p></li>
+<li><p><strong>Author-reported evidence</strong>: RoboTwin5 tasks ×9 policies ×15 episodes/task: rank correlation Pearson.98, MMRV.01 after task adaptation and failure data; human real-consistency train86% vs heldout58%, n50 each.</p></li>
+<li><p><strong>Boundary</strong>: Joint-position-conditioned visuals do not integrate torques or provide contact forces. Task-adapted simulator policy ranking is not universal real-world physical correctness; single-session timing must not be equated to headline24fps.</p></li>
+<li><p><strong>Release status</strong>: Inference SDK/code and weights released; complete training pipeline not established as released.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/D-Robotics-AI-Lab/Uranus-OSS/tree/7f9626cfe7a3f8c3b914703d533d7d674ee798ea"><code class="docutils literal notranslate"><span class="pre">7f9626cfe7a3</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="ge-sim-2-0">
+<span id="gesim2"></span><h3>GE-Sim 2.0<a class="headerlink" href="#ge-sim-2-0" title="Link to this heading">#</a></h3>
+<p>Its state expert and task judge address missing simulator interfaces, but public evidence does not establish a fully reproducible RL stack.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2605.27491v1">2605.27491v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-05-26 / 2026-05-26.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Three-view initial RGB, sparse memory, dual-arm14D end-effector pose/gripper commands</p></li>
+<li><p><strong>Output</strong>: Three-view RGB +16D joint/gripper state; separate learned task judge</p></li>
+<li><p><strong>Mechanism</strong>: Cosmos-Predict2-2B; raymaps+rendered pose maps; state flow-matching expert; event-supervised judge; few-step DMD2</p></li>
+<li><p><strong>Author-reported evidence</strong>: 6-task mean closed-loop outcome accuracy .63 CtrlWorld →.81 GE-Sim2 with state; recall .25→.82. Three real tasks reward-filtered BC average41.7%→56.7%.</p></li>
+<li><p><strong>Boundary</strong>: Published post-training proof is filtered BC, not a demonstrated PPO result. Public reward client has no bundled judge. Paper says25frames/2.3s abstract vs100frames/2.3s section; avoid unqualified fps.</p></li>
+<li><p><strong>Release status</strong>: Public inference code and visual/state weights; README exposes pluggable reward client with none bundled; judge/training openness incomplete.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/AgibotTech/GE-Sim-V2/tree/508c60f1a737a54ad2aaa974e63489c7f0c1b1a2"><code class="docutils literal notranslate"><span class="pre">508c60f1a737</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="dreamdojo">
+<span id="id5"></span><h3>DreamDojo<a class="headerlink" href="#dreamdojo" title="Link to this heading">#</a></h3>
+<p>The key is transferring interaction knowledge from action-free human videos, followed by costly robot-specific action alignment.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2602.06949v1">2602.06949v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-02-06 / 2026-02-06.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Initial egocentric RGB + target-robot relative action sequence after embodiment adaptation</p></li>
+<li><p><strong>Output</strong>: Future single-view RGB</p></li>
+<li><p><strong>Mechanism</strong>: 44,711h human video pretraining; continuous latent action proxy; target-robot fine-tuning; temporal-consistency flow loss; self-forcing distillation</p></li>
+<li><p><strong>Author-reported evidence</strong>: 2B/14B pretrained140k steps on256H100; robot post-train50k steps128H100; distilled2B10.81fps on1H100. Fruitpacking20scenes, 5fruits per scene; policy-rank r=.995, MMRV=.003.</p></li>
+<li><p><strong>Boundary</strong>: Success scores often overestimate real outcomes; uncommon actions and nuanced failures remain weak; single-view model; ranking experiment is narrow.</p></li>
+<li><p><strong>Release status</strong>: Official code covers latent-action training,pretraining,post-training,distillation and evaluation; all2B/14B pretrained/post-trained weights,GR1post-training and evaluation sets released.44k-hour human mixture not fully downloadable. CodeApache2.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/NVIDIA/DreamDojo/tree/02f119b759d5c7f84a399fdeea3c6e82e7ed6cff"><code class="docutils literal notranslate"><span class="pre">02f119b759d5</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="gigaworld-1">
+<span id="giga"></span><h3>GigaWorld-1<a class="headerlink" href="#gigaworld-1" title="Link to this heading">#</a></h3>
+<p>Use it to anchor evaluation methodology: video quality and policy evaluator reliability are different quantities.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2607.02642v1">2607.02642v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-07-02 / 2026-07-02.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Initial robot observations and aligned control sequence; evaluator protocol includes policy rollouts</p></li>
+<li><p><strong>Output</strong>: Action-conditioned video and outcome-based evaluator metrics</p></li>
+<li><p><strong>Mechanism</strong>: 12k+ hours pretraining and action adaptation; benchmark-driven study of7 models,4 action representations and long/OOD rollouts</p></li>
+<li><p><strong>Author-reported evidence</strong>: 324,000 manually annotated simulated trajectories paired with real policy execution in benchmark analysis; author reports14.9% gain on core evaluator-alignment metric.</p></li>
+<li><p><strong>Boundary</strong>: Benchmark aggregate does not mean324k independent real hardware trials. Visual fidelity is not a sufficient proxy for reliable policy rankings.</p></li>
+<li><p><strong>Release status</strong>: Stage1 Nano/Pro weights,stage1+stage2 DMD2 training,inference and toy data public. WMBench partially public. Stage2 distilled weights,RLposttraining,other-domain recipes and optimized acceleration framework coming soon; codeApache2.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/open-gigaai/giga-world-1/tree/0ad5e2b10424f6680f9836fd7055fb43d8e5855d"><code class="docutils literal notranslate"><span class="pre">0ad5e2b10424</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="bwm">
+<span id="id6"></span><h3>BWM<a class="headerlink" href="#bwm" title="Link to this heading">#</a></h3>
+<p>A promising lower-cost data engine, with cost relative to a pretrained 5B backbone and an incomplete public training pipeline.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2607.29302v1">2607.29302v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-07-31 / 2026-07-31.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Initial frame, rolling history,14D absolute dual-arm end-effector/gripper sequence</p></li>
+<li><p><strong>Output</strong>: Future RGB chunks</p></li>
+<li><p><strong>Mechanism</strong>: Wan2.2-TI2V-5B; per-frame cross-attention + temporal AdaLN actions; anchor/history prefix overwrite; future-only flow loss; replay/clip data engine</p></li>
+<li><p><strong>Author-reported evidence</strong>: 32A800,12ksteps,929GPUh. WorldArena50tasks evaluator r=.978 across5policy levels; two-task synthetic data policy success94.5% vs realdata71.5%,100executions/task. Physical6tasks report71%mean vs realonly50.67%; evaluator failure-inclusive r=.908 andMAE14.67, success-only r=.158/MAE36.67.</p></li>
+<li><p><strong>Boundary</strong>: Full PDF independently read after HTML truncation. Table7 says25trials/task but BWM wipe58% is incompatible with a single25-trial denominator;71% average is author-reported and needs clarification. Physical evaluator r=.908 is across6tasks for fixed policy, not across policy variants. Current README training code unchecked. The 58% versus 25-trial question assumes a single batch of binary trials; repeated-run averaging or another aggregation is not specified.</p></li>
+<li><p><strong>Release status</strong>: Inference/model/weights public; complete training code TODO in audited README.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/boundless-large-model/boundless-world-model/tree/cc0bc74ec24867975f1dd26939f3864343368367"><code class="docutils literal notranslate"><span class="pre">cc0bc74ec248</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="abot-physworld">
+<span id="abot"></span><h3>ABot-PhysWorld<a class="headerlink" href="#abot-physworld" title="Link to this heading">#</a></h3>
+<p>Physics alignment is a distinct training route, while preference scores do not substitute for measured contact and force accuracy.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2603.23376v2">2603.23376v2</a>.
+<strong>First preprint / latest revision</strong>: 2026-03-24 / 2026-03-27.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Initial RGB + robot action/embodiment conditions</p></li>
+<li><p><strong>Output</strong>: Action-conditioned manipulation video</p></li>
+<li><p><strong>Mechanism</strong>: 14B DiT; action-aligned post-training and physics-oriented preference/reward alignment</p></li>
+<li><p><strong>Author-reported evidence</strong>: Authors evaluate controllability, video metrics and physics adherence including physical plausibility benchmarks; numeric tables preserved in assets.</p></li>
+<li><p><strong>Boundary</strong>: Physics preference alignment is not explicit contact integration; benchmark physics scores do not certify conservation, collision constraints or force outputs.</p></li>
+<li><p><strong>Release status</strong>: SFT,DPO,A2V training and inference code,model weights,v1SFT dataset,and EZS-Bench evaluation/data all publicly linked in audited official README.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/amap-cvlab/ABot-PhysWorld/tree/7d47080ea122346e6b7c1cb37c2a8d43730f624c"><code class="docutils literal notranslate"><span class="pre">7d47080ea122</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="ropedia-w0">
+<span id="ropedia"></span><h3>Ropedia W0<a class="headerlink" href="#ropedia-w0" title="Link to this heading">#</a></h3>
+<p>It broadens coverage to loco-manipulation and should be grouped separately from stationary dual-arm simulators.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2610.26855v1">2610.26855v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-10-19 / 2026-10-19.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Egocentric observations and unified human/robot loco-manipulation controls</p></li>
+<li><p><strong>Output</strong>: Egocentric future video; task/embodiment-dependent action interface</p></li>
+<li><p><strong>Mechanism</strong>: Xp-Data10kh human+3kh robot; unified multimodal annotations and embodiment/action adaptation</p></li>
+<li><p><strong>Author-reported evidence</strong>: Cross-embodiment locomotion/manipulation evaluations;14numeric tables and29figure entries preserved.</p></li>
+<li><p><strong>Boundary</strong>: Data-hour coverage is not equivalent to successful deployment across arbitrary embodiments; single-view ego output and task-conditioned adaptation limits apply. The paper’s4-step/21fps model must not be treated as a released streaming checkpoint; README released inference uses50steps.</p></li>
+<li><p><strong>Release status</strong>: Released5B pre/midtrained weights,5B inference and Xp-Teleop data. A14B,benchmark-tuned checkpoints,evaluation code/data and post-training code remain TODO. Code Apache2,weights CC BY-NC4,data CC BY4.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/Ropedia/ropedia-w0/tree/759b192fcb0aed48695ace42a4eb2fd7e48c12b9"><code class="docutils literal notranslate"><span class="pre">759b192fcb0a</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="paiworld">
+<span id="id7"></span><h3>PAIWorld<a class="headerlink" href="#paiworld" title="Link to this heading">#</a></h3>
+<p>Its useful distinction is between the cross-view communication path and geometric supervision; 3D consistency is not physical correctness.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2606.18375v3">2606.18375v3</a>.
+<strong>First preprint / latest revision</strong>: 2026-06-16 / 2026-06-23.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Multi-view RGB, camera geometry, text or rendered spatial robot-action maps</p></li>
+<li><p><strong>Output</strong>: Geometrically coordinated multi-view future RGB</p></li>
+<li><p><strong>Mechanism</strong>: Geometry-aware cross-view attention + camera/ray Geo-RoPE + frozen DepthAnything3 relation distillation (3D-REPA)</p></li>
+<li><p><strong>Author-reported evidence</strong>: 30k iterations,~30kH200GPUh; MEt3R14.20 vs15.75 Genie; WorldArena snapshotEWM72.31.</p></li>
+<li><p><strong>Boundary</strong>: 3D visual consistency is not contact physics; physical interaction and closed policy/data loop are future work. Official project says Code soon.</p></li>
+<li><p><strong>Release status</strong>: Official project page explicitly says Code soon as checked2026-11-30; code/weights not verified released.</p></li>
+</ul>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="ctrl-world">
+<span id="id8"></span><h3>Ctrl-World<a class="headerlink" href="#ctrl-world" title="Link to this heading">#</a></h3>
+<p>A controllable multi-view video environment and synthetic-data source; its improvement experiment is filtered supervised learning, not online policy-gradient RL.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2510.10125v3">2510.10125v3</a>.
+<strong>First preprint / latest revision</strong>: 2025-10-11 / 2026-03-01.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Multi-view RGB history and robot pose/action chunks</p></li>
+<li><p><strong>Output</strong>: Temporally consistent multi-view future RGB</p></li>
+<li><p><strong>Mechanism</strong>: Memory-conditioned, frame-level action-controlled diffusion; manually filtered imagined successes provide supervised policy data.</p></li>
+<li><p><strong>Author-reported evidence</strong>: 256 ten-second validation clips; spatial instruction following 28.75→87.5% and shape instruction following 43.74→91.25% in appendix tables.</p></li>
+<li><p><strong>Boundary</strong>: Synthetic-data gains concern instruction understanding; no blanket claim about contact-force accuracy or low-level policy improvement is supported.</p></li>
+<li><p><strong>Release status</strong>: DROID pretraining, inference, VLAW world-model post-training code, and Ctrl-World weights are linked; not executed.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/Robert-gyj/Ctrl-World/tree/99fb20683fd79dfa6d0c6feb9d49c6c55eecd50d"><code class="docutils literal notranslate"><span class="pre">99fb20683fd7</span></code></a>.</p>
+<p><a class="reference external" href="https://ctrl-world.github.io/">Official project</a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="interactive-world-simulator">
+<span id="id9"></span><h3>Interactive World Simulator<a class="headerlink" href="#interactive-world-simulator" title="Link to this heading">#</a></h3>
+<p>Default128×128, constrained action spaces, graded task scores and in-distribution correlation. Model-only pi0.5 score73.1 vs88.8 real-data score; not universal data parity.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2603.08546v1">2603.08546v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-03-09 / 2026-03-09.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: RGB history and constrained robot actions</p></li>
+<li><p><strong>Output</strong>: Future RGB observations, teleoperated synthetic demonstrations, and policy task scores</p></li>
+<li><p><strong>Mechanism</strong>: Consistency-decoder autoencoding followed by frozen-autoencoder latent consistency dynamics; human teleoperation collects imagined demonstrations for imitation learning.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Six physical interaction domains, about600 play episodes/task;15FPS on one4090;100 demonstrations per source comparison;10physical trials per data point,20matched configurations for policy correlation.</p></li>
+<li><p><strong>Boundary</strong>: Default128×128, constrained action spaces, graded task scores and in-distribution correlation. Model-only pi0.5 score73.1 vs88.8 real-data score; not universal data parity.</p></li>
+<li><p><strong>Release status</strong>: Code/weights and commit not independently inspected in this targeted supplemental audit; retain existing full note as a lead.</p></li>
+</ul>
+<p><em>Reading scope: Targeted supplemental audit, reusing an existing full note; not a new exhaustive reading.</em></p>
+</section>
+<section id="genie-envisioner">
+<span id="id10"></span><h3>Genie Envisioner<a class="headerlink" href="#genie-envisioner" title="Link to this heading">#</a></h3>
+<p>Closed-loop simulator and action decoding do not establish autonomous policy-gradient RL. Parallel-jaw tabletop scope; proxy/human-partial evaluation and single-source pretraining.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2508.05635v3">2508.05635v3</a>.
+<strong>First preprint / latest revision</strong>: 2025-08-07 / 2025-11-04.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Language/visual history and14D dual-arm end-effector/gripper trajectories</p></li>
+<li><p><strong>Output</strong>: GE-Act actions, GE-Sim future videos, and EWMBench proxies</p></li>
+<li><p><strong>Mechanism</strong>: GE-Base video pretraining; GE-Act flow action decoder; GE-Sim hierarchical Pose2Image and motion-vector conditioning with LTX or Cosmos2 backbone.</p></li>
+<li><p><strong>Author-reported evidence</strong>: 2025 predecessor; AgiBot-World-Beta-only pretraining; action-conditioned GE-Sim Cosmos2/LTX PSNR20.7/19.9 and dynamic-consistency.85/.78 in Table2.</p></li>
+<li><p><strong>Boundary</strong>: Closed-loop simulator and action decoding do not establish autonomous policy-gradient RL. Parallel-jaw tabletop scope; proxy/human-partial evaluation and single-source pretraining.</p></li>
+<li><p><strong>Release status</strong>: Current code/weights and commit not re-audited; fixed paper release promises must be distinguished from current public repository contents.</p></li>
+</ul>
+<p><em>Reading scope: Targeted supplemental audit, reusing an existing full note; not a new exhaustive reading.</em></p>
+</section>
+<section id="tensororbit">
+<span id="id11"></span><h3>TensorOrbit<a class="headerlink" href="#tensororbit" title="Link to this heading">#</a></h3>
+<p>Code-policy revision in a learned sandbox is the demonstrated learning mechanism; physical comparisons are promising but release and evaluation details remain incomplete.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://www.tensorworld.com/blog/orbit/v1.0/">official-report-v1.0-2026-11-30</a>.
+<strong>First preprint / latest revision</strong>: 2026-11-30 / 2026-11-30.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Past image/video observations, end-effector pose trajectories, and gripper commands</p></li>
+<li><p><strong>Output</strong>: Future visible robot/object observations; Astra separately revises reusable robot code</p></li>
+<li><p><strong>Mechanism</strong>: Astra repeatedly executes code policies inside an action-conditioned learned visual simulator, revises programs from predicted failure traces, then deploys fixed programs on a physical robot.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Official comparison covers10 tasks with10 layouts/task; author-reported physical success97% direct,47% reconstructed simulation,88% physical iteration,85% TensorOrbit; selected30-task physical video gallery.</p></li>
+<li><p><strong>Boundary</strong>: Code revision is distinct from neural policy-gradient RL. Trial repeats and per-task rates are not disclosed. Timing changes parallelism; model baselines have different action interfaces. No independent external reproduction established.</p></li>
+<li><p><strong>Release status</strong>: No architecture paper, code, weights, or executable API link found in inspected report; only official report and demonstrations.</p></li>
+</ul>
+<p><em>Reading scope: Full official release-report audit, not an academic paper or independent reproduction.</em></p>
+</section>
+</section>
+<section id="policy-improvement-with-world-models">
+<h2>Policy improvement with world models<a class="headerlink" href="#policy-improvement-with-world-models" title="Link to this heading">#</a></h2>
+<section id="world-gymnast">
+<span id="id12"></span><h3>World-Gymnast<a class="headerlink" href="#world-gymnast" title="Link to this heading">#</a></h3>
+<p>Direct model-based GRPO improves four physical tasks, with task-dependent gains and a clear held-out-model versus physical evaluation distinction.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2602.02454v1">2602.02454v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-02-02 / 2026-02-02.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Initial RGB image, language goal, and OpenVLA action chunks</p></li>
+<li><p><strong>Output</strong>: Imagined RGB trajectories, VLM rewards, updated policy weights</p></li>
+<li><p><strong>Mechanism</strong>: GRPO in WorldGym; separate variants add single-image test-time training or real-data Dyna model updates.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Four physical tasks, 50 trials each (five groups of ten): SFT [40,62,4,8]% to [58,62,72,78]%; 58→74 refers to model evaluation, not physical trials.</p></li>
+<li><p><strong>Boundary</strong>: Task gains vary; drawer closing is below SIMPLER (62 vs 74). Test-time training can overfit; fixed-model and Dyna variants must be distinguished.</p></li>
+<li><p><strong>Release status</strong>: GRPO training implementation and example launcher are public; a complete policy checkpoint release is not established by the README.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/world-gymnast/world-gymnast/tree/59c83a6e121fc1e099b39a4d6e01421cf1aa55c7"><code class="docutils literal notranslate"><span class="pre">59c83a6e121f</span></code></a>.</p>
+<p><a class="reference external" href="https://world-gymnast.github.io/">Official project</a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="world4rl">
+<span id="id13"></span><h3>World4RL<a class="headerlink" href="#world4rl" title="Link to this heading">#</a></h3>
+<p>A 2025 predecessor for policy refinement in learned visual dynamics, with 120 physical evaluation trials across six tasks.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2509.19080v2">2509.19080v2</a>.
+<strong>First preprint / latest revision</strong>: 2025-09-23 / 2026-03-19.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: RGB histories, robot actions, and a pretrained behavior policy</p></li>
+<li><p><strong>Output</strong>: Future RGB, learned reward, and PPO-refined policy</p></li>
+<li><p><strong>Mechanism</strong>: Two-hot action encoding and memory-conditioned diffusion dynamics form a frozen visual environment for PPO.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Six Meta-World tasks over three seeds, mean 51.5→67.5%; six physical tasks with 20 trials each, BC68.3%, DP88.3%, World4RL93.3%.</p></li>
+<li><p><strong>Boundary</strong>: First arXiv release is September 2025; August 2026 is the journal date. No independent physical-validity replication was found.</p></li>
+<li><p><strong>Release status</strong>: Project page Code button has no usable repository target; a guessed world4rl/world4rl repository failed verification.</p></li>
+</ul>
+<p><a class="reference external" href="https://world4rl.github.io/">Official project</a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="wmpo">
+<span id="id14"></span><h3>WMPO<a class="headerlink" href="#wmpo" title="Link to this heading">#</a></h3>
+<p>A 2025 model-based policy-optimization baseline; its simulation rollout budget must not be described as a physical-robot budget.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2511.09515v1">2511.09515v1</a>.
+<strong>First preprint / latest revision</strong>: 2025-11-12 / 2025-11-12.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Limited policy rollouts from physical or native simulation environments</p></li>
+<li><p><strong>Output</strong>: Imagined pixel trajectories, VideoMAE reward, GRPO-refined VLA</p></li>
+<li><p><strong>Mechanism</strong>: OXE-pretrain an OpenSora/STDiT3 video world model, adapt to policy failures, then perform on-policy GRPO in imagination.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Four MimicGen tasks: mean 33.6→47.1% with 128 trajectories and 57.6% with 1280; one physical insertion task, 30 trials, 53→70%.</p></li>
+<li><p><strong>Boundary</strong>: MimicGen “real trajectories” mean native-simulator data, not physical-robot rollouts. Physical setup uses 200 demos plus 128 policy rollouts.</p></li>
+<li><p><strong>Release status</strong>: World/policy training code, data, and checkpoints are public; complete weights/data total 364GiB + 530GiB; not downloaded or run.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/WM-PO/WMPO/tree/c836d74ec6f4525c93fe980d54d0ca870118615a"><code class="docutils literal notranslate"><span class="pre">c836d74ec6f4</span></code></a>.</p>
+<p><a class="reference external" href="https://wm-po.github.io/">Official project</a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="wovr">
+<span id="id15"></span><h3>WoVR<a class="headerlink" href="#wovr" title="Link to this heading">#</a></h3>
+<p>A key omission for VLA RL: it explicitly manages imperfect imagined dynamics.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2602.13977v3">2602.13977v3</a>.
+<strong>First preprint / latest revision</strong>: 2026-02-15 / 2026-11-05.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Current observations, numeric low-level actions, task context, intermediate keyframes, and occasional trajectories collected by the evolving policy.</p></li>
+<li><p><strong>Output</strong>: Action-conditioned imagined videos and post-trained VLA policies.</p></li>
+<li><p><strong>Mechanism</strong>: A Wan2.2-TI2V-5B simulator combines dual-channel action injection, first-frame anchoring, and noisy contexts. Keyframe-Initialized Rollouts reduce error depth; valid-prefix GRPO and low-frequency PACE policy/model co-evolution regulate learning under model errors.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Version 3 Table 2: LIBERO one-trajectory SFT 40.5→69.5%, full SFT 88.1→96.0% (the prose says 95.9%). Each suite has a 2,500-environment-trajectory budget split 1,500+1,000 for PACE. Real tasks have 30 trials each: Franka average 51.1→80.0%, Piper 15.5→28.9%; π0.5 on Piper 34.4→56.7%.</p></li>
+<li><p><strong>Boundary</strong>: PACE requires additional original-environment data after policy evolution. Keyframes and masks manage rather than eliminate dynamics errors. Older RLinf documentation reports different figures and must not be mixed with version 3. Not every appendix configuration was cross-checked.</p></li>
+<li><p><strong>Release status</strong>: Public RLinf documentation and implementation entry points are available; this audit is static.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/RLinf/RLinf/tree/c663d6f32ecc251ce5c16ca7b09a86a5544bdbdf"><code class="docutils literal notranslate"><span class="pre">c663d6f32ecc</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="vlaw">
+<span id="id16"></span><h3>VLAW<a class="headerlink" href="#vlaw" title="Link to this heading">#</a></h3>
+<p>An alternating real-data loop calibrates a world model and filters imagined successes; the main missing control is broad evidence beyond five tasks.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2602.12063v2">2602.12063v2</a>.
+<strong>First preprint / latest revision</strong>: 2026-02-12 / 2026-02-15.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: DROID plus online physical success/failure trajectories</p></li>
+<li><p><strong>Output</strong>: Adapted Ctrl-World, success classifier, and pi0.5 policy</p></li>
+<li><p><strong>Mechanism</strong>: Alternate physical collection, DROID-regularized world-model adaptation, synthetic rollout generation, and success-weighted flow matching.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Five tasks, 25 warm-up demonstrations each, 50 real trajectories per task per iteration, two iterations; Table 2 mean .460→.868, versus matched filtered BC .752.</p></li>
+<li><p><strong>Boundary</strong>: Online physical interaction remains essential. Abstract +39.2pp versus table-derived +40.8pp is an unresolved aggregation discrepancy.</p></li>
+<li><p><strong>Release status</strong>: Official Ctrl-World repository exposes the world-model post-training component; complete VLAW policy/reward training and checkpoints are not verified.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/Robert-gyj/Ctrl-World/tree/99fb20683fd79dfa6d0c6feb9d49c6c55eecd50d"><code class="docutils literal notranslate"><span class="pre">99fb20683fd7</span></code></a>.</p>
+<p><a class="reference external" href="https://sites.google.com/view/vlaw-arxiv">Official project</a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="vla-mbpo">
+<span id="id17"></span><h3>VLA-MBPO<a class="headerlink" href="#vla-mbpo" title="Link to this heading">#</a></h3>
+<p>Short replay-rooted model rollouts offer controlled gains, while its horizon ablation exposes compounding model error.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2603.20607v1">2603.20607v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-03-21 / 2026-03-21.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Offline head/wrist images, states, and pi0.5 rollout chunks</p></li>
+<li><p><strong>Output</strong>: UMM-generated future observations/reward and a FlowNoise-PPO policy</p></li>
+<li><p><strong>Mechanism</strong>: BAGEL-based joint dynamics/reward modeling feeds short replay-rooted branched rollouts and chunked policy updates.</p></li>
+<li><p><strong>Author-reported evidence</strong>: 40 LIBERO tasks, 50 trials each: 76.8→85.9%; LIBERO Long two-chunk rollouts66.8% versus full-horizon52.8%; five physical tasks, 50 trials each.</p></li>
+<li><p><strong>Boundary</strong>: Requires demonstrations and about 50 on-policy collection trajectories per task. Short rollouts limit but do not eliminate model bias.</p></li>
+<li><p><strong>Release status</strong>: Training/serving code and toy one-shot-policy/early Bagel checkpoints are public; stronger paper checkpoints remain unverified.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/LAMDA-RL/VLA-MBPO/tree/5e2b21044f2ef2189c22777643cf10e80a83bc13"><code class="docutils literal notranslate"><span class="pre">5e2b21044f2e</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="ls-mbpo">
+<span id="id18"></span><h3>LS-MBPO<a class="headerlink" href="#ls-mbpo" title="Link to this heading">#</a></h3>
+<p>Frozen-VLA residual learning uses latent subchunk feedback and additional online branch roots; two physical ALOHA tasks are present, and hardware-normalized speedup remains unproven.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2611.27645v1">2611.27645v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-11-20 / 2026-11-20.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Offline visual/action data, frozen pi0.5 chunks, and additional online branch roots</p></li>
+<li><p><strong>Output</strong>: Latent subchunk states, residual corrections, reward and value</p></li>
+<li><p><strong>Mechanism</strong>: Hierarchical Forcing trains recursive latent dynamics; TD3 optimizes a lightweight residual policy around a frozen VLA, with five-step feedback.</p></li>
+<li><p><strong>Author-reported evidence</strong>: LIBERO: 40 tasks × 50 trials; Long 52→71.2. RoboTwin: three tasks × 80 trials, 97.5/95/83.8%. ALOHA: two physical tasks ×20 trials, Fig.3a; 400 offline and 100 expert trajectories/task. Section4.1 gives a generic online schedule of10 trajectories/epoch for10epochs, without separately itemizing the additional physical budget.</p></li>
+<li><p><strong>Boundary</strong>: Also collects ten environment trajectories per epoch for ten epochs. It trains a residual, not full VLA weights; cross-GPU time comparisons are not normalized speedups.</p></li>
+<li><p><strong>Release status</strong>: Repository, checkpoints, and executable release were not verified.</p></li>
+</ul>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="worldsample">
+<span id="id19"></span><h3>WorldSample<a class="headerlink" href="#worldsample" title="Link to this heading">#</a></h3>
+<p>A real-robot grounded sampling loop reduces physical interaction, rather than removing it; the public release is incomplete.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2607.02431v1">2607.02431v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-07-02 / 2026-07-02.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Online Galaxea A1X physical rollouts, demonstrations, and human interventions</p></li>
+<li><p><strong>Output</strong>: Counterfactual model transitions and a real/synthetic RL policy</p></li>
+<li><p><strong>Mechanism</strong>: Continuously ground dynamics in real rollouts; expand local action alternatives and gate synthetic samples with Policy-Paced Learning.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Five physical tasks: final mean82% versus HiL-SERL56%; mean real training23K versus56K steps (59% reduction).</p></li>
+<li><p><strong>Boundary</strong>: Reduces rather than removes physical interaction. Human intervention and online grounding remain in the pipeline.</p></li>
+<li><p><strong>Release status</strong>: Official project labels both RL framework and world-model release Coming Soon; no executable release verified.</p></li>
+</ul>
+<p><a class="reference external" href="https://xxreinsno.github.io/worldsample/">Official project</a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="rollback">
+<span id="id20"></span><h3>Rollback<a class="headerlink" href="#rollback" title="Link to this heading">#</a></h3>
+<p>Backtracking improves credit assignment in three physical tasks, but adaptation and fidelity data overlap and compute cost constrain the evidence.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2610.36068v1">2610.36068v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-10-26 / 2026-10-26.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Real multiview histories, action chunks, and restorable GE-Sim2 contexts</p></li>
+<li><p><strong>Output</strong>: Search branches, backed-up values, and advantage-conditioned pi0.5</p></li>
+<li><p><strong>Mechanism</strong>: PUCT/progressive-widening backtracking supports tree-value supervision; real rollout LoRA adaptation and advantage-conditioned policy updates.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Three physical tasks69.33/40/64.44% versus58.67/28.89/52.59%; denominators150/90/135; 48H200 system.</p></li>
+<li><p><strong>Boundary</strong>: Curling64-episode fidelity data also informs adaptation and is not held out. State restoration is not exclusive to neural simulators.</p></li>
+<li><p><strong>Release status</strong>: Repository, checkpoints, and executable release were not verified.</p></li>
+</ul>
+<p><a class="reference external" href="https://rollback-wm.github.io/">Official project</a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="hawmpo">
+<span id="id21"></span><h3>HaWMPO<a class="headerlink" href="#hawmpo" title="Link to this heading">#</a></h3>
+<p>Complements WoVR by using reliability estimates to modulate policy updates.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2609.09941v1">2609.09941v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-09-09 / 2026-09-09.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Imagined video chunks, robot actions, current/initial frames, and reference-based reliability signals for supervision.</p></li>
+<li><p><strong>Output</strong>: A hallucination estimate and reliability-weighted VLA policy updates.</p></li>
+<li><p><strong>Mechanism</strong>: A hallucination-aware model learns composite quality/feature/trajectory/depth targets. Reward-Soft scales rewards by 1−αH before GRPO. The learned detector does not require observed future frames at inference.</p></li>
+<li><p><strong>Author-reported evidence</strong>: LIBERO Spatial/Goal/Object average rises from 48.7% to 63.7%; the reproduced WoVR* baseline is 60.9% and explicitly omits PACE. G1 real tasks have 20 trials per method/task: 15/20→17/20 and 12/20→15/20. A 50-chunk human-label set gives HAM AUROC 0.9375 with 95% CI [0.8648,0.9911].</p></li>
+<li><p><strong>Boundary</strong>: WoVR* is not the full WoVR pipeline. HAM and Reward-Soft are ablated together. Proxy-target regression is not independent physical validation, and detector differences were not established as statistically significant.</p></li>
+<li><p><strong>Release status</strong>: The paper is available; complete public code was not confirmed.</p></li>
+</ul>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+</section>
+<section id="joint-action-world-modeling-and-data-generation">
+<h2>Joint action/world modeling and data generation<a class="headerlink" href="#joint-action-world-modeling-and-data-generation" title="Link to this heading">#</a></h2>
+<section id="motus">
+<span id="id22"></span><h3>Motus<a class="headerlink" href="#motus" title="Link to this heading">#</a></h3>
+<p>A unified latent-action model; its real-robot partial-credit scores and imitation experiments should stay separate from Motus2 policy optimization.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2512.13030v2">2512.13030v2</a>.
+<strong>First preprint / latest revision</strong>: 2025-12-15 / 2025-12-25.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Language, visual history, states, and optional action/future conditions</p></li>
+<li><p><strong>Output</strong>: Robot actions, future video, and latent actions</p></li>
+<li><p><strong>Mechanism</strong>: Three-expert Mixture-of-Transformers with mode-dependent diffusion supports joint action/world modeling and supervised adaptation.</p></li>
+<li><p><strong>Author-reported evidence</strong>: 50+ RoboTwin tasks; real AC-One average63.22 and ALOHA59.30 are partial-credit scores across different task sets.</p></li>
+<li><p><strong>Boundary</strong>: Partial success cannot be labeled full-task completion. This paper does not establish the same model-based RL loop as Motus2.</p></li>
+<li><p><strong>Release status</strong>: Three-stage training/inference code and Stage1/Stage2/RoboTwin checkpoints are public; project page currently404, GitHub valid; not executed.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/thu-ml/Motus/tree/88f6fe30c62af033874b0a2e48ad1cbdaf12cfdf"><code class="docutils literal notranslate"><span class="pre">88f6fe30c62a</span></code></a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="motus2">
+<span id="id23"></span><h3>Motus2<a class="headerlink" href="#motus2" title="Link to this heading">#</a></h3>
+<p>A useful two-by-two study separates planning from weight updates, with frozen world/video and evaluator components during MBRL.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2608.30237v2">2608.30237v2</a>.
+<strong>First preprint / latest revision</strong>: 2026-08-31 / 2026-09-10.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Multiview history, task text, candidate action chunks, optional tactile history</p></li>
+<li><p><strong>Output</strong>: Actions, predicted video, value, and NFT-updated action parameters</p></li>
+<li><p><strong>Mechanism</strong>: Action-first shared-model factorization supports independent planning and NFT policy-learning switches; video backbone and evaluator stay frozen during MBRL.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Two tasks, 20 trials each: baseline65%, planning67.5%, MBRL72.5%, both75%; 130K hours denotes raw recorded human data, not filtered training hours.</p></li>
+<li><p><strong>Boundary</strong>: Small real-task denominator and no broad multi-seed proof. Frozen-model policy optimization differs from bilateral continual world/policy adaptation.</p></li>
+<li><p><strong>Release status</strong>: Stage1 weights and Stage1/2/SFT/memory code are public; Stage2 checkpoint unchecked and no MBRL/NFT release verified in README.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/shengshu-ai/Motus2/tree/4de816b6600e706a2bfe476911605d473ed1cf44"><code class="docutils literal notranslate"><span class="pre">4de816b6600e</span></code></a>.</p>
+<p><a class="reference external" href="https://motus-robotics.github.io/motus2/">Official project</a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="cosmos-policy">
+<span id="id24"></span><h3>Cosmos Policy<a class="headerlink" href="#cosmos-policy" title="Link to this heading">#</a></h3>
+<p>Cosmos belongs in the core landscape, but the control/planning paper must be distinguished from video generation and data-augmentation products.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2601.16163v1">2601.16163v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-01-22 / 2026-01-22.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Robot observations/text/state with non-image quantities encoded as latent frames</p></li>
+<li><p><strong>Output</strong>: Action chunks, future observations, and success values</p></li>
+<li><p><strong>Mechanism</strong>: Post-train Cosmos Predict2 jointly for action, world, and value prediction; rollout-based world/value refinement enables best-of-N planning.</p></li>
+<li><p><strong>Author-reported evidence</strong>: LIBERO98.5% over6000 trials; RoboCasa24 tasks67.1% over3600 trials; ALOHA four-task overall93.6 is a graded task score.</p></li>
+<li><p><strong>Boundary</strong>: Cosmos Policy is distinct from Cosmos Predict, Transfer, and DreamGen. Graded ALOHA scores are not all binary completion; planning is not GRPO.</p></li>
+<li><p><strong>Release status</strong>: Training/evaluation/planning code and official HuggingFace model/data collection are available; not executed.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/nvlabs/cosmos-policy/tree/18a2accadf4e7a3531e56754102af5a24d2316da"><code class="docutils literal notranslate"><span class="pre">18a2accadf4e</span></code></a>.</p>
+<p><a class="reference external" href="https://research.nvidia.com/labs/cosmos-lab/cosmos-policy/">Official project</a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="dexwac">
+<span id="id25"></span><h3>DexWAC<a class="headerlink" href="#dexwac" title="Link to this heading">#</a></h3>
+<p>Physical trials evaluate the pretrained actor without imagined policy improvement; the multi-seed improvement evidence is confined to simulation and includes skill regressions.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2611.32654v1">2611.32654v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-11-24 / 2026-11-24.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Visual/language/proprioceptive context and action candidates</p></li>
+<li><p><strong>Output</strong>: Action chunk, endpoint visual/state prediction, reward, continuation, and value</p></li>
+<li><p><strong>Mechanism</strong>: Unified actor–world–critic pretraining, rollout adaptation, then frozen-backbone imagined PPO or critic-guided best-of-N.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Eight DexJoCo tasks, 50 episodes×3 seeds each: PPO65.50→67.75%; physical tasks50/100% versus20/70%, 30 trials each, without policy improvement.</p></li>
+<li><p><strong>Boundary</strong>: Physical gains validate the pretrained actor only. Endpoint prediction hides within-chunk contact events; optimization regressions and model exploitation are documented.</p></li>
+<li><p><strong>Release status</strong>: Official training-code and checkpoint release not verified; paper explicitly has no large-scale robot pretraining evaluation.</p></li>
+</ul>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="diwali">
+<span id="id26"></span><h3>DiWALI<a class="headerlink" href="#diwali" title="Link to this heading">#</a></h3>
+<p>Human play reduces action-label requirements, while robot play and a grounded decoder remain essential to execution.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2611.24836v1">2611.24836v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-11-18 / 2026-11-18.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Matched-workspace human/robot play video and limited robot action labels</p></li>
+<li><p><strong>Output</strong>: Shared latent actions, RSSM states, decoded robot chunks, and PPO policy</p></li>
+<li><p><strong>Mechanism</strong>: Learn dynamics/latent actions from human and robot play; separately train a state-conditioned robot decoder; improve latent-action diffusion policy in a frozen model.</p></li>
+<li><p><strong>Author-reported evidence</strong>: 11 CALVIN tasks over3 seeds; three physical tasks,20 rollouts/task×3 seeds: mean53→70%; two hours each robot and human play.</p></li>
+<li><p><strong>Boundary</strong>: Human play uses the same workstation, not arbitrary internet video. Robot play is still needed to ground execution; limited initial configurations.</p></li>
+<li><p><strong>Release status</strong>: Repository, checkpoints, and executable release were not verified.</p></li>
+</ul>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="dreamgen">
+<span id="id27"></span><h3>DreamGen<a class="headerlink" href="#dreamgen" title="Link to this heading">#</a></h3>
+<p>Place under synthetic policy data rather than an interchangeable interactive simulator.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2505.12705v2">2505.12705v2</a>.
+<strong>First preprint / latest revision</strong>: 2025-05-19 / 2025-06-17.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: An initial robot image and a language task specification.</p></li>
+<li><p><strong>Output</strong>: Synthetic demonstration videos and pseudo-action labels for policy learning.</p></li>
+<li><p><strong>Mechanism</strong>: Adapt an image-to-video model to robot data, generate novel behavior videos, infer actions with an inverse/latent action model, and train imitation policies.</p></li>
+<li><p><strong>Author-reported evidence</strong>: The paper evaluates 22 novel behaviors across 10 environments; this entry is fixed to arXiv 2505.12705v2.</p></li>
+<li><p><strong>Boundary</strong>: Its main interface is a synthetic-data engine, not an arbitrary low-level-action interactive environment. Generation, inverse-action labeling, and policy learning each contribute to outcomes.</p></li>
+<li><p><strong>Release status</strong>: Official project and component releases exist; the complete pipeline release was not independently audited.</p></li>
+</ul>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+<section id="dreamzero">
+<span id="id28"></span><h3>DreamZero<a class="headerlink" href="#dreamzero" title="Link to this heading">#</a></h3>
+<p>A representative joint world-action policy, not automatically an independent environment.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2602.15922v1">2602.15922v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-02-17 / 2026-02-17.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Robot observations, language, and interaction history.</p></li>
+<li><p><strong>Output</strong>: Joint future videos and robot action chunks.</p></li>
+<li><p><strong>Mechanism</strong>: A 14B autoregressive world-action model couples video and action generation with closed-loop observation feedback.</p></li>
+<li><p><strong>Author-reported evidence</strong>: The paper reports 7 Hz closed-loop operation and adaptation to a new embodiment with 30 minutes / 55 YAM trajectories.</p></li>
+<li><p><strong>Boundary</strong>: Task progress and task success must remain distinct. A joint world-action policy is not automatically an independent environment for training other policies.</p></li>
+<li><p><strong>Release status</strong>: Official source is publicly available; no model execution was performed in this audit.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/dreamzero0/dreamzero/tree/ab790c198fbce33503358efbbd4187ce9a89adf3"><code class="docutils literal notranslate"><span class="pre">ab790c198fbc</span></code></a>.</p>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+<section id="lingbot-va">
+<span id="lingbotva"></span><h3>LingBot-VA<a class="headerlink" href="#lingbot-va" title="Link to this heading">#</a></h3>
+<p>Explain real-observation feedback to avoid overstating open-loop simulation stability.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2601.21998v2">2601.21998v2</a>.
+<strong>First preprint / latest revision</strong>: 2026-01-29 / 2026-03-22.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Vision, language, action history, and fresh observation keyframes.</p></li>
+<li><p><strong>Output</strong>: Causal future video and robot actions.</p></li>
+<li><p><strong>Mechanism</strong>: A video-action Mixture-of-Transformers combines causal prediction, observation feedback, and asynchronous action execution.</p></li>
+<li><p><strong>Author-reported evidence</strong>: The fixed paper is arXiv 2601.21998v2; official GitHub and Hugging Face model entries are available.</p></li>
+<li><p><strong>Boundary</strong>: Closed-loop correction uses real observations. Results do not establish unlimited accurate open-loop imagined simulation.</p></li>
+<li><p><strong>Release status</strong>: Official source and model weights are publicly available.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/robbyant/lingbot-va/tree/7c6ffa9bfc4b83582cafc860fab4c82cc7deeeeb"><code class="docutils literal notranslate"><span class="pre">7c6ffa9bfc4b</span></code></a>.</p>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+</section>
+<section id="structured-state-geometry-and-hybrid-physics">
+<h2>Structured state, geometry and hybrid physics<a class="headerlink" href="#structured-state-geometry-and-hybrid-physics" title="Link to this heading">#</a></h2>
+<section id="orbisim">
+<span id="id29"></span><h3>OrbiSim<a class="headerlink" href="#orbisim" title="Link to this heading">#</a></h3>
+<p>A close structured-simulator candidate, with explicit assets and states rather than unconstrained video-to-physics.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2605.16395v2">2605.16395v2</a>.
+<strong>First preprint / latest revision</strong>: 2026-05-12 / 2026-10-16.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Explicit robot and object states, structured scene assets, physical parameters such as mass/inertia/friction, numeric actions, and visual history.</p></li>
+<li><p><strong>Output</strong>: Predicted explicit physical states and RGB observations, with gradients through the learned execution graph.</p></li>
+<li><p><strong>Mechanism</strong>: An object-centric recurrent dynamics model is separated from state-guided latent-diffusion rendering. Differentiable rollouts support policy or action-sequence optimization and state- or image-based system identification.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Version 2 adds oracle-renderer diagnostics and object-count/shape/extreme-parameter OOD tests. On real AgileX Cable Lift, final keypoint distance is 17.5±6.1 pixels versus 62.2±36.3 for π0.5; trial count is not clearly stated. Newton ball optimization needs about 60 gradient steps versus about 800 for OrbiSim. Push success means the second cube moves over 5 cm.</p></li>
+<li><p><strong>Boundary</strong>: Differentiability does not establish mechanical gradient fidelity. Pixel keypoint distance is not task success or metric physical error. Throughput compares RTX 3080 with RTX 4090D. OOD evidence is restricted to the tested settings.</p></li>
+<li><p><strong>Release status</strong>: The official project page states “Code coming soon”; executable source was not confirmed.</p></li>
+</ul>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="pointworld">
+<span id="id30"></span><h3>PointWorld<a class="headerlink" href="#pointworld" title="Link to this heading">#</a></h3>
+<p>A distinct geometry-first route beyond video-only prediction.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2601.03782v1">2601.03782v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-01-07 / 2026-01-07.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: RGB-D or point-cloud observations and numeric robot actions.</p></li>
+<li><p><strong>Output</strong>: Dense 3D point flow and predicted future point clouds.</p></li>
+<li><p><strong>Mechanism</strong>: A shared action-conditioned point-flow model represents motion across objects and embodiments and supports point-cloud model-predictive control.</p></li>
+<li><p><strong>Author-reported evidence</strong>: The paper reports approximately two million trajectories and 500 hours of mixed real and simulated data, with real robot planning experiments.</p></li>
+<li><p><strong>Boundary</strong>: Geometric point motion is not an explicit solver for force, contact impulse, or physical parameters. Dataset and control conditions remain task-specific.</p></li>
+<li><p><strong>Release status</strong>: An official project page is available; the current implementation release was not fully audited.</p></li>
+</ul>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+<section id="rynnworld4d">
+<span id="id31"></span><h3>RynnWorld4D<a class="headerlink" href="#rynnworld4d" title="Link to this heading">#</a></h3>
+<p>A geometry-rich WAM route, with a different interface from a forward simulator.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2607.06559v2">2607.06559v2</a>.
+<strong>First preprint / latest revision</strong>: 2026-07-07 / 2026-09-29.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: A single RGB-D observation and a language goal.</p></li>
+<li><p><strong>Output</strong>: Future RGB, depth, and flow, plus policy actions decoded from internal representations.</p></li>
+<li><p><strong>Mechanism</strong>: Joint 4D prediction with geometric constraints is coupled to an inverse-dynamics action head.</p></li>
+<li><p><strong>Author-reported evidence</strong>: The fixed source is arXiv 2607.06559v2, with official source and checkpoint links.</p></li>
+<li><p><strong>Boundary</strong>: Goal-conditioned future generation and action inference have a different interface from a numeric-action-conditioned forward simulator. The 4D label does not make them interchangeable.</p></li>
+<li><p><strong>Release status</strong>: Official source and model weights are publicly available.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/alibaba-damo-academy/RynnWorld-4D/tree/2c748539849ada70d9148327e2195543ba3a921a"><code class="docutils literal notranslate"><span class="pre">2c748539849a</span></code></a>.</p>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+<section id="embodiedreamer">
+<span id="id32"></span><h3>EmbodieDreamer<a class="headerlink" href="#embodiedreamer" title="Link to this heading">#</a></h3>
+<p>A useful hybrid alternative: align physics parameters and rendering instead of replacing the engine.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2507.05198v1">2507.05198v1</a>.
+<strong>First preprint / latest revision</strong>: 2025-07-07 / 2025-07-07.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Classical simulator states, segmentation, actions, and real calibration observations.</p></li>
+<li><p><strong>Output</strong>: Visually aligned observations and calibrated classical-physics simulation.</p></li>
+<li><p><strong>Mechanism</strong>: PhysAligner uses surrogate-assisted optimization of physics/control parameters; VisAligner reduces appearance gaps. Robot actions are still executed by the classical physics simulator.</p></li>
+<li><p><strong>Author-reported evidence</strong>: The fixed source is arXiv 2507.05198v1. The inspected official repository root contains README.md and assets only at the pinned commit.</p></li>
+<li><p><strong>Boundary</strong>: This hybrid pipeline does not replace the physical dynamics solver. Physics parameter alignment and visual alignment support different claims. A repository URL alone does not establish a runnable release.</p></li>
+<li><p><strong>Release status</strong>: The project says “Code coming soon”; the public repository is a README/assets placeholder.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/GigaAI-research/EmbodieDreamer/tree/baaeb78a204a6074f9476a44ab8f725c22a9643f"><code class="docutils literal notranslate"><span class="pre">baaeb78a204a</span></code></a>.</p>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+<section id="flowdreamer">
+<span id="id33"></span><h3>FlowDreamer<a class="headerlink" href="#flowdreamer" title="Link to this heading">#</a></h3>
+<p>A direct action-conditioned geometry-plus-video omission worth including.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2505.10075v1">2505.10075v1</a>.
+<strong>First preprint / latest revision</strong>: 2025-05-15 / 2025-05-15.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Past RGB-D observations and candidate numeric actions.</p></li>
+<li><p><strong>Output</strong>: Predicted 3D scene flow and future RGB-D observations.</p></li>
+<li><p><strong>Mechanism</strong>: A U-Net predicts action-conditioned 3D scene flow, which guides diffusion prediction; flow MSE and video denoising are trained jointly and used for visual MPC.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Main video experiments use SimplerEnv RT-1 and simulated Language Table because depth is unavailable in the original real datasets. VP2 planning has seven RoboDesk tasks with four seeds and four Robosuite tasks with three seeds. The paper is published in RA-L 2026.</p></li>
+<li><p><strong>Boundary</strong>: Scene flow is geometric motion, not a contact-force solver. Several planning baselines are quoted from earlier papers. Average performance is comparable to other VP2 predictors and varies by task; the suggested visual-reward cause of Open Slide failure is a hypothesis.</p></li>
+<li><p><strong>Release status</strong>: The official implementation is publicly available under MIT.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/sharinka0715/FlowDreamer/tree/c7f24760c774fecfd1ed577719d64add2c028bdb"><code class="docutils literal notranslate"><span class="pre">c7f24760c774</span></code></a>.</p>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+<section id="contactflow">
+<span id="id34"></span><h3>ContactFlow<a class="headerlink" href="#contactflow" title="Link to this heading">#</a></h3>
+<p>Contact is a conditioning interface here, not evidence of a contact-force solver.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2607.26579v1">2607.26579v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-07-29 / 2026-07-29.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Object-side 3D contact positions, motion, weights, and an initial visual observation.</p></li>
+<li><p><strong>Output</strong>: Contact-conditioned future video used to verify a proposed robot trajectory.</p></li>
+<li><p><strong>Mechanism</strong>: A shared seven-dimensional contact-flow representation conditions video flow matching. A symbolic twin proposes trajectories, the video model imagines outcomes, a VLM verifies them, and the accepted trajectory is executed open-loop.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Prediction metrics use 25 held-out clips per dataset, 49 frames at 8 fps and 832×480. Agent-masked regions are used for alignment metrics. In 10 unseen real tabletop scenarios, forecast correctness is 8/10.</p></li>
+<li><p><strong>Boundary</strong>: 8/10 is outcome-prediction accuracy, not task success. Provided contact trajectories are not autonomous contact-force or impulse solving. The complete twin/VLA/video/VLM pipeline contributes to deployment outcomes.</p></li>
+<li><p><strong>Release status</strong>: The full HTML is available; a complete public code release was not confirmed.</p></li>
+</ul>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+<section id="phantom">
+<span id="id35"></span><h3>PHANTOM<a class="headerlink" href="#phantom" title="Link to this heading">#</a></h3>
+<p>An adjacent physics-prior generator, not yet a robot action environment.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2604.08503v3">2604.08503v3</a>.
+<strong>First preprint / latest revision</strong>: 2026-04-09 / 2026-05-18.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Visual conditions and learned physical-representation latents.</p></li>
+<li><p><strong>Output</strong>: Videos with improved learned physical consistency.</p></li>
+<li><p><strong>Mechanism</strong>: Visual VAE and V-JEPA2 representation branches exchange information through bidirectional cross-attention and are trained with joint flow matching.</p></li>
+<li><p><strong>Author-reported evidence</strong>: The latest screened source is arXiv 2604.08503v3, associated with CVPR 2026, with five figures and six tables.</p></li>
+<li><p><strong>Boundary</strong>: A learned physical latent is not an exposed mass/friction/force state. This screening found no sufficient robot low-level-action environment or policy-training evidence; full experimental replication was not audited.</p></li>
+<li><p><strong>Release status</strong>: An official project is available; executable source release status was not confirmed.</p></li>
+</ul>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+<section id="rla-wm">
+<span id="id36"></span><h3>RLA-WM<a class="headerlink" href="#rla-wm" title="Link to this heading">#</a></h3>
+<p>An important feature-space alternative to expensive pixel-level simulation.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2605.07079v2">2605.07079v2</a>.
+<strong>First preprint / latest revision</strong>: 2026-05-08 / 2026-10-05.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Visual DINO features, numeric action chunks, and offline reference videos.</p></li>
+<li><p><strong>Output</strong>: Future feature states decoded from residual latent actions and policy-learning signals.</p></li>
+<li><p><strong>Mechanism</strong>: An autoencoder compresses future-minus-current DINO features into Residual Latent Actions. Lightweight flow matching predicts those latents. A minimal auxiliary WAM and offline PPO use the model, with video-aligned rewards.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Version 2 Table 5 evaluates five tasks over 750 episodes and 15 RL seeds. The mean of each seed’s selected best checkpoint is 59.7% versus BC 59.1%; the best checkpoint across all seeds is 63.7%. SO-101 cup stacking uses 120 demonstrations and 20 real trials: BC 3/20 versus auxiliary-RLA BC 8/20.</p></li>
+<li><p><strong>Boundary</strong>: Even the reported average selects a checkpoint per seed; +4.6 points describes the further selected best result, not the average gain. Rewards depend on aligned reference videos, and OOD actions can induce hallucinated success. The real task tests auxiliary imitation learning, not deployment of world-model RL.</p></li>
+<li><p><strong>Release status</strong>: The official project is available; complete source release status was not independently confirmed.</p></li>
+</ul>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+</section>
+<section id="evaluation-action-response-and-reliability">
+<h2>Evaluation, action response and reliability<a class="headerlink" href="#evaluation-action-response-and-reliability" title="Link to this heading">#</a></h2>
+<section id="worldgym">
+<span id="id37"></span><h3>WorldGym<a class="headerlink" href="#worldgym" title="Link to this heading">#</a></h3>
+<p>A learned evaluation environment; policy ranking is the central evidence, rather than policy improvement.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2506.00613v3">2506.00613v3</a>.
+<strong>First preprint / latest revision</strong>: 2025-05-31 / 2025-09-30.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Observation history and 7D robot action chunks</p></li>
+<li><p><strong>Output</strong>: Future RGB observations and VLM success judgments</p></li>
+<li><p><strong>Mechanism</strong>: An OXE-trained action-conditioned diffusion model runs existing policies in closed loop; GPT-4o scores complete trajectories.</p></li>
+<li><p><strong>Author-reported evidence</strong>: 609M model, 256x256 images; per-task physical-reference comparisons in Tables 4–5; reward FP .03±.05 and FN .19±.14 on the RT-1 check.</p></li>
+<li><p><strong>Boundary</strong>: Primarily evaluation and policy ranking. Physical-reference rates partly come from earlier work; image quality does not establish force/contact accuracy.</p></li>
+<li><p><strong>Release status</strong>: Training and evaluation code plus an approximately 9GB world-model checkpoint link are available; not executed.</p></li>
+</ul>
+<p>Audited source commit: <a class="reference external" href="https://github.com/world-model-eval/world-model-eval/tree/738510dd7d3b6f09846732acd757f0329f4851b3"><code class="docutils literal notranslate"><span class="pre">738510dd7d3b</span></code></a>.</p>
+<p><a class="reference external" href="https://world-model-eval.github.io/">Official project</a>.</p>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="worldarena">
+<span id="id38"></span><h3>WorldArena<a class="headerlink" href="#worldarena" title="Link to this heading">#</a></h3>
+<p>Keep the benchmark lineage, while preserving version-specific conditions.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2602.08971v2">2602.08971v2</a>.
+<strong>First preprint / latest revision</strong>: 2026-02-09 / 2026-02-11.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Generated manipulation videos, robot actions, and downstream evaluation tasks.</p></li>
+<li><p><strong>Output</strong>: Quality, action-consistency, and task-utility assessments.</p></li>
+<li><p><strong>Mechanism</strong>: A multidimensional automatic and human benchmark evaluates action control and downstream uses of embodied world models.</p></li>
+<li><p><strong>Author-reported evidence</strong>: This entry is fixed to arXiv 2602.08971v2; benchmark findings are preserved separately from WorldArena 2.0.</p></li>
+<li><p><strong>Boundary</strong>: Do not mix version 1 and version 2 evaluation settings or interpret benchmark quality as real deployment validation.</p></li>
+<li><p><strong>Release status</strong>: The official benchmark project is publicly accessible.</p></li>
+</ul>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+<section id="worldarena-2-0">
+<span id="worldarena2"></span><h3>WorldArena 2.0<a class="headerlink" href="#worldarena-2-0" title="Link to this heading">#</a></h3>
+<p>Essential use-case diagnostics, not a certificate of physical fidelity.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2605.17912v2">2605.17912v2</a>.
+<strong>First preprint / latest revision</strong>: 2026-05-18 / 2026-10-26.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Action-conditioned robot world models embedded in tactile prediction, policy optimization, planning, and synthetic-data pipelines.</p></li>
+<li><p><strong>Output</strong>: Multimodal prediction metrics and downstream policy results across simulation and real platforms.</p></li>
+<li><p><strong>Mechanism</strong>: A use-case benchmark standardizes visuotactile generation, learned-reward RL, action decoders, planning, and data generation while retaining each world model’s native action chunks.</p></li>
+<li><p><strong>Author-reported evidence</strong>: The RL study has 7 models × 2 tasks × 3 rewards = 42 runs, using two A800 80 GB GPUs, roughly 57 GB per GPU, and 7.8–28.8 minutes per iteration. Real planning/data-engine cells use 10 trials per task; tactile FastWAM cells use 20.</p></li>
+<li><p><strong>Boundary</strong>: Table 2 uses a fixed initialization seed and peak checkpoint selection on fixed validation episodes. Appendix C.10 values 10/25/30 are multistage task progress, not full success. Six-model simulation-to-real rank correlations are uncertain and not statistically significant. Decoder and reward models contribute to pipeline outcomes.</p></li>
+<li><p><strong>Release status</strong>: Official benchmark project is public; evaluated models and adapters have separate release states.</p></li>
+</ul>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="worldeval">
+<span id="id39"></span><h3>WorldEval<a class="headerlink" href="#worldeval" title="Link to this heading">#</a></h3>
+<p>A policy-screening branch rather than direct evidence of policy training or force simulation.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2505.19017v1">2505.19017v1</a>.
+<strong>First preprint / latest revision</strong>: 2025-05-25 / 2025-05-25.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: A policy to evaluate, initial observations, and tasks.</p></li>
+<li><p><strong>Output</strong>: Generated policy behavior and estimated policy/checkpoint rankings.</p></li>
+<li><p><strong>Mechanism</strong>: Policy2Vec encodes policies as latent action conditions so a video generator can serve as a lower-cost policy evaluator.</p></li>
+<li><p><strong>Author-reported evidence</strong>: The fixed source is arXiv 2505.19017v1; the paper compares real robot policy/checkpoint rankings.</p></li>
+<li><p><strong>Boundary</strong>: Ranking correlation is not a policy-learning improvement or contact-force accuracy claim. Use it for screening with calibrated task-specific validation.</p></li>
+<li><p><strong>Release status</strong>: An official project exists; the complete implementation release was not confirmed.</p></li>
+</ul>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+<section id="worldecho-worldsync">
+<span id="worldsync"></span><h3>WorldEcho / WorldSync<a class="headerlink" href="#worldecho-worldsync" title="Link to this heading">#</a></h3>
+<p>A strong diagnostic addition: visual quality and action following require separate evidence.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2608.24885v2">2608.24885v2</a>.
+<strong>First preprint / latest revision</strong>: 2026-08-25 / 2026-10-23.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Initial multiview RGB observations, language instruction, and a numeric robot action sequence.</p></li>
+<li><p><strong>Output</strong>: Future multiview RGB video; diagnostic end-effector trajectories and a visual-gated action-following score.</p></li>
+<li><p><strong>Mechanism</strong>: WorldEcho tests five action distributions from matched initial states. WorldSync combines expanded action coverage, flow matching, Action Feature Enhancement (AFE), and paired Interaction Equivariance (IE). AFE reads video features without direct action input and is removed at inference.</p></li>
+<li><p><strong>Author-reported evidence</strong>: WorldEcho covers 50 RoboTwin tasks and 1,750 queries. WorldSync without embodied pretraining obtains gated score 0.0234, raw NDTW 0.0176, and 97.94% visual pass rate. Four real tasks use 25 trials per condition: Cup Stacking 48→68%, Box Packing 40→60%, Bread Placement 76→96%, and Pen Collection 72→88%.</p></li>
+<li><p><strong>Boundary</strong>: The best gated score is not the lowest raw trajectory error: expanded Cosmos-Predict2.5 has raw NDTW 0.0127. Video references are reconstructed and are evaluated in separate prediction batches. Downstream CtrlWorld is expert-trained, so coverage and alignment losses are not causally isolated.</p></li>
+<li><p><strong>Release status</strong>: Full paper is available; a complete public implementation was not confirmed in this audit.</p></li>
+</ul>
+<p><em>Reading scope: Full-source search and topic audit; explicitly screened entries are not exhaustive derivations or reproductions.</em></p>
+</section>
+<section id="moreworld">
+<span id="id40"></span><h3>MoReWorld<a class="headerlink" href="#moreworld" title="Link to this heading">#</a></h3>
+<p>Useful for motion-locality diagnostics, with policy-learning benefits still bounded by evidence.</p>
+<p><strong>Pinned source</strong>: <a class="reference external" href="https://arxiv.org/html/2611.27344v1">2611.27344v1</a>.
+<strong>First preprint / latest revision</strong>: 2026-11-20 / 2026-11-20.</p>
+<ul class="simple">
+<li><p><strong>Input</strong>: Visual history, 14-dimensional dual-arm joint actions, and robot-rendering conditions.</p></li>
+<li><p><strong>Output</strong>: Future RGB with motion-region, geometry, and flow predictions.</p></li>
+<li><p><strong>Mechanism</strong>: Action-conditioned predictive V-JEPA features produce motion-region gates. Region-normalized supervision and gated conditioning focus Wan2.2 generation on plausible environmental responses, with VGGT and optical-flow supervision.</p></li>
+<li><p><strong>Author-reported evidence</strong>: Training uses 13,310 RoboTwin episodes, about 48.85 hours, 16 history and 32 future frames, eight RTX 4090 GPUs, and 30,000 updates. WorldSimProbe overall is 61.21 versus MVA 55.32; Dynamics is 63.38, Grounding 66.00. Component analysis uses the same 200 videos.</p></li>
+<li><p><strong>Boundary</strong>: There is no separately established policy-training or real-task success gain. Grounding is below MVA 70.00 and Source below LingBot-VA 62.00. The Dynamics judge uses GPT-6.1-sol with the official prompt/gates. Proxy geometry is not a force-state solver.</p></li>
+<li><p><strong>Release status</strong>: The full paper is readable; a public implementation was not confirmed.</p></li>
+</ul>
+<p><em>Reading scope: Full-source screening and topic audit; not an exhaustive derivation of every mechanism.</em></p>
+</section>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="robot-world-models.html"><small>Previous</small>Robot world models: from action prediction to trustworthy training environments</a>
+        
+        
+        <a class="next" href="neural-actuator.html"><small>Next</small>NeuralActuator: model actuator error separately; keep contact in physics <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Robot world model evidence catalogue</a><ul>
+<li><a class="reference internal" href="#action-conditioned-video-and-environments">Action-conditioned video and environments</a><ul>
+<li><a class="reference internal" href="#cosmos-predict2-5-robot-action-conditioning">Cosmos-Predict2.5 · robot action conditioning</a></li>
+<li><a class="reference internal" href="#cosmos-3">Cosmos 3</a></li>
+<li><a class="reference internal" href="#cosmos3-nano-sim-bimanual">Cosmos3-Nano-Sim-Bimanual</a></li>
+<li><a class="reference internal" href="#unisim-2023">UniSim (2023)</a></li>
+<li><a class="reference internal" href="#irasim">IRASim</a></li>
+<li><a class="reference internal" href="#enerverse-ac">EnerVerse-AC</a></li>
+<li><a class="reference internal" href="#vid2world">Vid2World</a></li>
+<li><a class="reference internal" href="#uranus">Uranus</a></li>
+<li><a class="reference internal" href="#ge-sim-2-0">GE-Sim 2.0</a></li>
+<li><a class="reference internal" href="#dreamdojo">DreamDojo</a></li>
+<li><a class="reference internal" href="#gigaworld-1">GigaWorld-1</a></li>
+<li><a class="reference internal" href="#bwm">BWM</a></li>
+<li><a class="reference internal" href="#abot-physworld">ABot-PhysWorld</a></li>
+<li><a class="reference internal" href="#ropedia-w0">Ropedia W0</a></li>
+<li><a class="reference internal" href="#paiworld">PAIWorld</a></li>
+<li><a class="reference internal" href="#ctrl-world">Ctrl-World</a></li>
+<li><a class="reference internal" href="#interactive-world-simulator">Interactive World Simulator</a></li>
+<li><a class="reference internal" href="#genie-envisioner">Genie Envisioner</a></li>
+<li><a class="reference internal" href="#tensororbit">TensorOrbit</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#policy-improvement-with-world-models">Policy improvement with world models</a><ul>
+<li><a class="reference internal" href="#world-gymnast">World-Gymnast</a></li>
+<li><a class="reference internal" href="#world4rl">World4RL</a></li>
+<li><a class="reference internal" href="#wmpo">WMPO</a></li>
+<li><a class="reference internal" href="#wovr">WoVR</a></li>
+<li><a class="reference internal" href="#vlaw">VLAW</a></li>
+<li><a class="reference internal" href="#vla-mbpo">VLA-MBPO</a></li>
+<li><a class="reference internal" href="#ls-mbpo">LS-MBPO</a></li>
+<li><a class="reference internal" href="#worldsample">WorldSample</a></li>
+<li><a class="reference internal" href="#rollback">Rollback</a></li>
+<li><a class="reference internal" href="#hawmpo">HaWMPO</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#joint-action-world-modeling-and-data-generation">Joint action/world modeling and data generation</a><ul>
+<li><a class="reference internal" href="#motus">Motus</a></li>
+<li><a class="reference internal" href="#motus2">Motus2</a></li>
+<li><a class="reference internal" href="#cosmos-policy">Cosmos Policy</a></li>
+<li><a class="reference internal" href="#dexwac">DexWAC</a></li>
+<li><a class="reference internal" href="#diwali">DiWALI</a></li>
+<li><a class="reference internal" href="#dreamgen">DreamGen</a></li>
+<li><a class="reference internal" href="#dreamzero">DreamZero</a></li>
+<li><a class="reference internal" href="#lingbot-va">LingBot-VA</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#structured-state-geometry-and-hybrid-physics">Structured state, geometry and hybrid physics</a><ul>
+<li><a class="reference internal" href="#orbisim">OrbiSim</a></li>
+<li><a class="reference internal" href="#pointworld">PointWorld</a></li>
+<li><a class="reference internal" href="#rynnworld4d">RynnWorld4D</a></li>
+<li><a class="reference internal" href="#embodiedreamer">EmbodieDreamer</a></li>
+<li><a class="reference internal" href="#flowdreamer">FlowDreamer</a></li>
+<li><a class="reference internal" href="#contactflow">ContactFlow</a></li>
+<li><a class="reference internal" href="#phantom">PHANTOM</a></li>
+<li><a class="reference internal" href="#rla-wm">RLA-WM</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#evaluation-action-response-and-reliability">Evaluation, action response and reliability</a><ul>
+<li><a class="reference internal" href="#worldgym">WorldGym</a></li>
+<li><a class="reference internal" href="#worldarena">WorldArena</a></li>
+<li><a class="reference internal" href="#worldarena-2-0">WorldArena 2.0</a></li>
+<li><a class="reference internal" href="#worldeval">WorldEval</a></li>
+<li><a class="reference internal" href="#worldecho-worldsync">WorldEcho / WorldSync</a></li>
+<li><a class="reference internal" href="#moreworld">MoReWorld</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

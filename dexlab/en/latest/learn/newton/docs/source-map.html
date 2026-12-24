@@ -1,0 +1,664 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>newton-atlas 固定版本源码入口 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/newton/docs/source-map';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/newton/docs/source-map">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/newton/docs/source-map.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="newton-atlas">
+<h1>newton-atlas 固定版本源码入口<a class="headerlink" href="#newton-atlas" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Newton Physics contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>阅读基线：<code class="docutils literal notranslate"><span class="pre">713fecdc41caf0c9d726f5c016939f36e66e3dff</span></code>。以下入口已核对官方 Git 树与文件内容身份；不是全仓审查或运行验收记录。</p>
+<p>本阶段先理解引擎架构、建模、步进、控制、接触/求解、传感器/渲染、性能与扩展。独立实验、基准、训练和评分暂不开展，后续复用 DexLab。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/guide/overview.rst">docs/guide/overview.rst</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/guide/installation.rst">docs/guide/installation.rst</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/conventions.rst">docs/concepts/conventions.rst</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/collisions.rst">docs/concepts/collisions.rst</a></p></td>
+<td><p>区分接触几何、接触律与数值近似</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/worlds.rst">docs/concepts/worlds.rst</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/solvers/index.rst">docs/solvers/index.rst</a></p></td>
+<td><p>识别算法、输入状态、配置与限制</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/model.py">newton/_src/sim/model.py</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/state.py">newton/_src/sim/state.py</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py">newton/_src/sim/builder.py</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/control.py">newton/_src/sim/control.py</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py">newton/_src/solvers/xpbd/solver_xpbd.py</a></p></td>
+<td><p>识别算法、输入状态、配置与限制</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/mujoco/solver_mujoco.py">newton/_src/solvers/mujoco/solver_mujoco.py</a></p></td>
+<td><p>识别算法、输入状态、配置与限制</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/basic/example_basic_pendulum.py">newton/examples/basic/example_basic_pendulum.py</a></p></td>
+<td><p>理解官方最小使用顺序；本轮不执行</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="e1">
+<h2>E1 精读入口<a class="headerlink" href="#e1" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">正文</span></a>的行号链接指向下面的固定文件，身份见 <a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/sources.json">sources.json</a>。重点是实现分支，而不仅是 docstring。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>文件</p></th>
+<th class="head"><p>本章具体核对内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/articulation.py">newton/_src/sim/articulation.py</a></p></td>
+<td><p>关节父/子变换、COM 速度换点、eval_fk/ik 的输入输出边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/enums.py">newton/_src/sim/enums.py</a></p></td>
+<td><p>body flag 与不同 joint 的坐标/速度维度</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py">newton/_src/solvers/solver.py</a></p></td>
+<td><p>半隐式预测、局部惯量、kinematic 传递、base reset no-op</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/utils/import_urdf.py">newton/_src/utils/import_urdf.py</a></p></td>
+<td><p>visual/collision 分离，显式质量、惯量与 scale</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/utils/import_mjcf.py">newton/_src/utils/import_mjcf.py</a></p></td>
+<td><p>角度/四元数解析，显式 inertial 与缩放</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/utils/import_usd.py">newton/_src/utils/import_usd.py</a></p></td>
+<td><p>非单位 metadata 的不同路径及 legacy 刚体限制</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/geometry/inertia.py">newton/_src/geometry/inertia.py</a></p></td>
+<td><p>box 质量/惯量、旋转与平行轴定理</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/math/spatial.py">newton/_src/math/spatial.py</a></p></td>
+<td><p>Newton/Warp 空间量排列适配、换点和换系</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/kernels.py">newton/_src/solvers/xpbd/kernels.py</a></p></td>
+<td><p>以实际 COM 力臂与叉积核对 conventions 的符号冲突</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>E1 还精读上表已有的 builder.py（构建/导入/finalize）、model.py（状态/控制分配）、state.py（字段/assign）、control.py（FREE/DISTANCE 力约定）、XPBD step 与 MuJoCo reset。上游 conventions 存在本章记录的两处符号不一致，不能仅凭文件身份哈希认为其中所有公式都正确。</p>
+</section>
+<section id="e2">
+<h2>E2 精读入口<a class="headerlink" href="#e2" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="control-robotics-tasks.html"><span class="std std-doc">控制、机器人与任务专题</span></a>从公开导出、参数、执行分支追到输出数组。以下新增文件与 E1 的 builder/control/XPBD/MuJoCo 入口共同构成 E2 来源；仅核对所引关键分支，不宣称全文件全部功能审查。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>文件</p></th>
+<th class="head"><p>本章核对目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/actuators.rst">docs/concepts/actuators.rst</a></p></td>
+<td><p>原生概念、公开使用流程与当前版本限制</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/articulations.rst">docs/concepts/articulations.rst</a></p></td>
+<td><p>原生概念、公开使用流程与当前版本限制</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/sites.rst">docs/concepts/sites.rst</a></p></td>
+<td><p>原生概念、公开使用流程与当前版本限制</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/actuators/actuator.py">newton/_src/actuators/actuator.py</a></p></td>
+<td><p>Drive、Delay、Clamping、显式/隐式 effort、状态和输出生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/actuators/clamping/clamping_max_effort.py">newton/_src/actuators/clamping/clamping_max_effort.py</a></p></td>
+<td><p>Drive、Delay、Clamping、显式/隐式 effort、状态和输出生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/actuators/delay.py">newton/_src/actuators/delay.py</a></p></td>
+<td><p>Drive、Delay、Clamping、显式/隐式 effort、状态和输出生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/actuators/drives/drive_pd.py">newton/_src/actuators/drives/drive_pd.py</a></p></td>
+<td><p>Drive、Delay、Clamping、显式/隐式 effort、状态和输出生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/actuators/drives/drive_pid.py">newton/_src/actuators/drives/drive_pid.py</a></p></td>
+<td><p>Drive、Delay、Clamping、显式/隐式 effort、状态和输出生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/actuators/effort_mode_explicit.py">newton/_src/actuators/effort_mode_explicit.py</a></p></td>
+<td><p>Drive、Delay、Clamping、显式/隐式 effort、状态和输出生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/actuators/effort_mode_implicit.py">newton/_src/actuators/effort_mode_implicit.py</a></p></td>
+<td><p>Drive、Delay、Clamping、显式/隐式 effort、状态和输出生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/controllers/impl/_common.py">newton/_src/controllers/impl/_common.py</a></p></td>
+<td><p>模型型端口、工具 Jacobian 换点、DLS/阻抗的实际输出与能力边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/controllers/impl/differential_ik/_common.py">newton/_src/controllers/impl/differential_ik/_common.py</a></p></td>
+<td><p>模型型端口、工具 Jacobian 换点、DLS/阻抗的实际输出与能力边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/controllers/impl/differential_ik/model_based.py">newton/_src/controllers/impl/differential_ik/model_based.py</a></p></td>
+<td><p>模型型端口、工具 Jacobian 换点、DLS/阻抗的实际输出与能力边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/controllers/impl/differential_ik/model_free.py">newton/_src/controllers/impl/differential_ik/model_free.py</a></p></td>
+<td><p>模型型端口、工具 Jacobian 换点、DLS/阻抗的实际输出与能力边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/controllers/impl/joint_impedance/model_based.py">newton/_src/controllers/impl/joint_impedance/model_based.py</a></p></td>
+<td><p>模型型端口、工具 Jacobian 换点、DLS/阻抗的实际输出与能力边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/controllers/joint_selection.py">newton/_src/controllers/joint_selection.py</a></p></td>
+<td><p>关节 compact 映射、标签、1-DOF 限制与唯一工具 site</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/controllers/tool_selection.py">newton/_src/controllers/tool_selection.py</a></p></td>
+<td><p>关节 compact 映射、标签、1-DOF 限制与唯一工具 site</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/ik/ik_lm_optimizer.py">newton/_src/sim/ik/ik_lm_optimizer.py</a></p></td>
+<td><p>目标、residual、候选/采样、LM 与 scalar 限位的实现</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/ik/ik_objectives.py">newton/_src/sim/ik/ik_objectives.py</a></p></td>
+<td><p>目标、residual、候选/采样、LM 与 scalar 限位的实现</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/ik/ik_solver.py">newton/_src/sim/ik/ik_solver.py</a></p></td>
+<td><p>目标、residual、候选/采样、LM 与 scalar 限位的实现</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/featherstone/kernels.py">newton/_src/solvers/featherstone/kernels.py</a></p></td>
+<td><p>目标/广义力的具体消费者、内置驱动与限位路径</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/featherstone/solver_featherstone.py">newton/_src/solvers/featherstone/solver_featherstone.py</a></p></td>
+<td><p>目标/广义力的具体消费者、内置驱动与限位路径</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/mujoco/kernels.py">newton/_src/solvers/mujoco/kernels.py</a></p></td>
+<td><p>目标/广义力的具体消费者、内置驱动与限位路径</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/semi_implicit/kernels_body.py">newton/_src/solvers/semi_implicit/kernels_body.py</a></p></td>
+<td><p>目标/广义力的具体消费者、内置驱动与限位路径</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/semi_implicit/solver_semi_implicit.py">newton/_src/solvers/semi_implicit/solver_semi_implicit.py</a></p></td>
+<td><p>目标/广义力的具体消费者、内置驱动与限位路径</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/actuators.py">newton/actuators.py</a></p></td>
+<td><p>公开导出与实验性 API 边界，防止把内部 helper 当公共入口</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/controllers.py">newton/controllers.py</a></p></td>
+<td><p>公开导出与实验性 API 边界，防止把内部 helper 当公共入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/controllers/example_controller_differential_ik.py">newton/examples/controllers/example_controller_differential_ik.py</a></p></td>
+<td><p>核对官方示例是运动学展示还是物理执行；不运行、不复制资产</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/ik/example_ik_franka.py">newton/examples/ik/example_ik_franka.py</a></p></td>
+<td><p>核对官方示例是运动学展示还是物理执行；不运行、不复制资产</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/ik.py">newton/ik.py</a></p></td>
+<td><p>公开导出与实验性 API 边界，防止把内部 helper 当公共入口</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>E2 特别区分：<code class="docutils literal notranslate"><span class="pre">eval_ik</span></code> 状态重建与 <code class="docutils literal notranslate"><span class="pre">newton.ik.IKSolver</span></code> 目标优化；controller 输出接 State 的展示与接 Control 的动力学链；模型 effort_limit、单 actuator clamp 和任意外部力输入的不同作用范围。</p>
+</section>
+<section id="e3">
+<h2>E3：接触生成到力读回<a class="headerlink" href="#e3" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="contact-solvers-forces.html"><span class="std std-doc">专题正文</span></a>沿以下入口区分几何、材料、积分、求解和观测。链接都指向同一个 Newton 固定提交；可运行行为仍未验收。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>入口</p></th>
+<th class="head"><p>本章实际核对</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/collide.py#L2137-L2433">CollisionPipeline.collide</a></p></td>
+<td><p>计数/AABB、过滤/broad phase、writer/narrow phase、matching/sort；容量不能当活跃数</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/contacts.py#L253-L432">Contacts</a></p></td>
+<td><p>body-local support 点、world 法线、margin、可选 spatial force 契约</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/geometry/broad_phase_common.py#L234-L282">碰撞过滤</a></p></td>
+<td><p>world 与带正负号的 collision group，和位掩码区分</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/geometry/contact_reduction_hydroelastic.py#L983-L1017">hydroelastic reduction</a></p></td>
+<td><p>压力面积积分、等效刚度和 reduction 的有限表示</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py#L389-L569">XPBD.step</a></p></td>
+<td><p>临时 joint force、预测积分、位置/速度阶段</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/kernels.py#L2304-L2504">XPBD contact kernel</a></p></td>
+<td><p>算术材料组合、增量摩擦、COM 力臂、实际 count weighting</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/restitution_kernels.py#L416-L565">恢复 manifold</a></p></td>
+<td><p>固定内外迭代、首轮有界负增量与后续非负约束</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py#L1060-L1116">XPBD force readback</a></p></td>
+<td><p>等效 impulse/h；组成和 lifecycle 限制</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/semi_implicit/kernels_contact.py#L413-L556">penalty kernel</a></p></td>
+<td><p>SemiImplicit/Featherstone 的均值、覆盖、法向/摩擦与 body force 写入</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/featherstone/solver_featherstone.py#L765-L940">Featherstone 矩阵</a></p></td>
+<td><p>H、armature、Cholesky、缓存更新周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/mujoco/kernels.py#L123-L187">MuJoCo contact 转换</a></p></td>
+<td><p>priority/solmix/max friction 与 solref；非统一平均</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/solver_vbd.py#L144-L174">VBD</a> / <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/solver_vbd.py#L3705-L3762">原生力读回</a></p></td>
+<td><p>compliant ALM/legacy 与 body1 力，不冒充通用 Contacts.force</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/config.py#L470-L611">Kamino 配置</a> / <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/_src/solvers/padmm/kernels.py#L1343-L1367">PADMM 收敛</a></p></td>
+<td><p>原生 residual 与单位、预算停止/收敛、warm start</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/_src/geometry/contacts.py#L1265-L1296">Kamino COM wrench</a></p></td>
+<td><p>方向与 COM 参考点转换</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sensors/sensor_contact.py#L90-L155">SensorContact</a> / <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sensors/sensor_contact.py#L453-L487">构造器</a></p></td>
+<td><p>只消费线性力；聚合、friction 分解及加权中点</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/contact_kinematics.py#L35-L78">contact kinematics</a> / <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/__init__.py#L1-L120">公开出口</a></p></td>
+<td><p>几何重建与冻结接触集合导数边界，核实公开 API</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id1">
+<h3>外部依赖单列<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>为核对 Newton adapter 实际调用，本章读取 <a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e3-dependency-sources.json">独立 MuJoCo-Warp 依赖清单</a>。官方固定 commit 与 Newton uv.lock 锁定的 sdist 逐文件对照通过；它没有混入只代表 Newton 的 sources.json。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/google-deepmind/mujoco_warp/blob/087ac6f0ba9f33edb6bc284eb42aa6c3b16ef1f7/mujoco_warp/_src/support.py#L352-L391">contact_force_fn</a>：contact wrench 的 world 旋转，没有 COM 换点；与 Newton adapter 合看才确定固定组合的限制。</p></li>
+<li><p><a class="reference external" href="https://github.com/google-deepmind/mujoco_warp/blob/087ac6f0ba9f33edb6bc284eb42aa6c3b16ef1f7/mujoco_warp/_src/solver.py#L3432-L3496">后端停止规则</a>：scaled improvement/gradient 与 iteration 上限，不能译成物理穿透容差。</p></li>
+<li><p><a class="reference external" href="https://github.com/google-deepmind/mujoco_warp/blob/087ac6f0ba9f33edb6bc284eb42aa6c3b16ef1f7/mujoco_warp/_src/forward.py#L353-L612">积分器分支</a>：Euler damping、RK4、多种速度隐式矩阵和状态推进；积分器与约束优化器分别选择。</p></li>
+</ul>
+<p>专题正文和 <a class="reference internal" href="e3-validation.html"><span class="std std-doc">E3 验收</span></a>保留源码发现与未决项；源码身份核对不等于整文件或全部后端通过物理测试。</p>
+</section>
+</section>
+<section id="e4-producer">
+<h2>E4：观测 producer、相机几何与显示后端<a class="headerlink" href="#e4-producer" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">专题正文</span></a>将申请存储、producer、更新时间和 consumer 分开；没有 native import、渲染或物理执行。以下为固定实现的阅读入口，具体行号见正文。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>入口</p></th>
+<th class="head"><p>本章实际核对</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/sensors.py">公开 sensor 导出</a></p></td>
+<td><p>四类 sensor；不依概念页的计数字样推断额外能力</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sensors/sensor_frame_transform.py">FrameTransform</a></p></td>
+<td><p>shape/site 配对、广播、world 相对变换、只读 body_q</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sensors/sensor_imu.py">IMU</a></p></td>
+<td><p>body_qdd 申请与消费者、COM/site 加速度、重力、输出轴</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/mujoco/solver_mujoco.py">MuJoCo producer</a></p></td>
+<td><p>RNE 申请/禁用检查、step/FK/扩展字段转换阶段</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sensors/sensor_contact.py">Contact</a></p></td>
+<td><p>flat sensing rows、per-world counterpart 列、可选 State 与缓存清理</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/model.py">shape BVH</a></p></td>
+<td><p>VISIBLE 默认 mask、build/refit、model 共享缓存</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/geometry/raycast.py">射线查询</a></p></td>
+<td><p>newton.intersect_ray 的 world/global roots、距离/normal/miss</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sensors/sensor_tiled_camera.py">TiledCamera</a></p></td>
+<td><p>七类通道、输入输出维度、sync_transforms 范围</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sensors/warp_raytrace/camera_utils.py">相机射线</a></p></td>
+<td><p>pinhole/标定反解、坐标轴、像素中心、无效零射线</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sensors/warp_raytrace/utils.py">图像工具</a></p></td>
+<td><p>输出分配、原始图像与显示 RGBA 变换</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sensors/warp_raytrace/render_context.py">render/context</a></p></td>
+<td><p>是否存在几何、shape 校验、复用输出与实际 launch</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sensors/warp_raytrace/render.py">render writer</a></p></td>
+<td><p>ray/forward depth、world normal、hit/miss 与禁用反传</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sensors/warp_raytrace/types.py">默认值/特殊 ID</a></p></td>
+<td><p>ClearData、RenderConfig；另沿 raytrace.py 识别集合 ID</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/viewer/viewer.py">ViewerBase</a></p></td>
+<td><p>begin/log/end 与显示布局；log_image 基类 no-op</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/viewer/viewer_gl.py">GL viewer</a></p></td>
+<td><p>log_image override、最后 framebuffer RGB、host/GPU 读回</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/viewer/gl/opengl.py">GL context</a></p></td>
+<td><p>headless 仍建立隐藏图形上下文</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/viewer/viewer_rtx.py">RTX adapter</a></p></td>
+<td><p>OVRTX/OVStage 依赖和异步呈现上一帧</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/viewer/viewer_file.py">File recording</a></p></td>
+<td><p>克隆直接 State 数组；不同于完整 solver checkpoint</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/viewer/viewer_usd.py">USD samples</a></p></td>
+<td><p>int(time*fps) 量化与 close 保存</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/guide/visualization.rst">宿主与显示指南</a></p></td>
+<td><p>Rerun/Viser/RTX/文件模式和上游验证边界</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>来源身份、静态检查、保留问题与下一阶段见 <a class="reference internal" href="e4-validation.html"><span class="std std-doc">E4 验收</span></a>。没有把图像尺寸、数组分配或窗口存在当作有效观测证明。</p>
+</section>
+<section id="e5-world">
+<h2>E5：world 隔离、学习时序与数据生命周期<a class="headerlink" href="#e5-world" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="batch-learning-data.html"><span class="std std-doc">专题正文</span></a>与<a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/examples/e5_world_reset_snapshot.py">静态例子</a>串起实体布局、选择性重置、策略输入和保存/回放。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>入口</p></th>
+<th class="head"><p>本章实际核对</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/worlds.rst#L117-L168">worlds</a> / <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L3130-L3220">replicate</a></p></td>
+<td><p>B+2 starts、global 前后段、复制对象生命周期、同构/异构边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/control.py#L76-L117">Control.clear</a> / <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/state.py#L202-L255">State.assign</a></p></td>
+<td><p>target quaternion、全量与局部 reset、namespace 与 graph 地址</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/mujoco/solver_mujoco.py#L4180-L4312">MuJoCo.reset</a> / <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/solver_vbd.py#L2370-L2425">VBD.reset</a></p></td>
+<td><p>权威状态、flags、后端历史和更新阶段；基类/XPBD 不是自动恢复初值</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L75-L170">policy</a> / <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L325-L417">推进顺序</a></p></td>
+<td><p>12+3n 观测、关节映射、外部 ONNX、capture 范围、物理/展示时间差异</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/viewer/viewer_file.py#L1201-L1297">ViewerFile</a></p></td>
+<td><p>顶层 State clone、Model 引用、playback 别名、缺失的 checkpoint/时间信息</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/custom_attributes.rst#L858-L923">custom attributes</a></p></td>
+<td><p>归属/频率/namespace、合并时实体和 world 引用重映射</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/runtime.rst#L1536-L1606">Warp runtime</a> / <a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/runtime.rst#L1850-L1952">CPU graphs</a></p></td>
+<td><p>不重放任意 Python；CPU graph 的实验性与操作集合</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/_src/types.py#L4521-L4559">Warp 数组</a> / <a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/interoperability/pytorch.rst#L44-L97">Torch 互操作</a></p></td>
+<td><p>host 读回、共享视图、同步与流、梯度所有权</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/native/rand.h#L29-L81">Warp RNG</a></p></td>
+<td><p>seed/offset、局部 RNG 状态、跨 launch 重复；不是全系统随机种子</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Warp 身份保存在<a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e5-warp-sources.json">独立清单</a>，没有混入 Newton manifest；外部策略 runtime、Torch 和 Isaac Lab 的完整实现未在本章验收。详细保留项和检查见 <a class="reference internal" href="e5-validation.html"><span class="std std-doc">E5 验收</span></a>。</p>
+</section>
+<section id="e6">
+<h2>E6：材料、原生耦合与完整导数链<a class="headerlink" href="#e6" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="extensions-boundaries.html"><span class="std std-doc">专题正文</span></a>和<a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/examples/e6_differentiable_drag.py">原创阻力例子</a>以实际消费者区分共同 API 与具体算法；B7 串联前述 E1–E5 的字段到观测链。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>入口</p></th>
+<th class="head"><p>本章实际核对</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py#L538-L644">SolverBase</a></p></td>
+<td><p>基类 no-op/拒绝、reset、step、读回与碰撞调度</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/semi_implicit/kernels_particle.py#L250-L325">tet forces</a></p></td>
+<td><p>材料参数乘体积、偏量因子；与 VBD 比较</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/particle_vbd_kernels.py#L173-L265">VBD tetrahedron</a></p></td>
+<td><p>Lamé 变换、guard、cofactor 与单顶点 block Hessian</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/style3d/solver_style3d.py#L166-L179">Style3D</a></p></td>
+<td><p>输入位置原地修改；另追 PD matrix 和 PCG 固定预算</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solver_implicit_mpm.py#L2875-L2970">ImplicitMPM</a></p></td>
+<td><p>FEM 流变/粒子状态顺序、实际网格速度消费者；reset/隔离/graph 分支</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/implicit_mpm/solve_rheology.py#L1776-L1899">MPM stopping</a></p></td>
+<td><p>残差缩放、检查粒度、host/graph 停止条件</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/_src/solvers/dvi/solver.py#L745-L857">Kamino DVI</a></p></td>
+<td><p>bilateral direct solve 与着色 unilateral 迭代交替</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/_src/integrators/moreau.py#L250-L304">Moreau</a></p></td>
+<td><p>configuration 半步、midpoint forward、更新 twist 后半步</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/coupling.rst#L48-L139">Coupling contract</a></p></td>
+<td><p>ModelView、ownership、hooks、有效质量与重力责任</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled_proxy.py#L1316-L1335">Proxy restart</a></p></td>
+<td><p>inner iterations 重解同一区间、反馈松弛</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/solver_coupled_admm.py#L2530-L2637">ADMM joint mapping</a></p></td>
+<td><p>支持 BALL/FIXED/REVOLUTE，跳过 FREE/DISTANCE，拒绝其他类型</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/coupled/admm_utils.py#L737-L767">ADMM local/dual</a></p></td>
+<td><p>实际加权速度更新；dual 不冒称物理力</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/_src/tape.py#L70-L175">Warp Tape</a></p></td>
+<td><p>逆序 adjoint、loss 前提、禁用 backward 分支</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/differentiability.rst#L8-L58">Warp differentiation</a></p></td>
+<td><p>前向覆写、梯度消费与 retain_grad 限制</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Newton 来源进入 <a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/sources.json">sources.json</a>；两项 Warp 来源独立进入 <a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e6-warp-sources.json">E6 Warp 清单</a>，与 E5 相同固定 commit。公式前提、源码缺项和静态检查见 <a class="reference internal" href="e6-validation.html"><span class="std std-doc">E6 验收</span></a>，没有以导数存储或例子语法通过代替 native/gradient 验证。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/source-map.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/26aae62858685706eaa427163e75e551/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="extensions-boundaries.html"><small>Previous</small>E6：特色求解、可微路径与原生扩展</a>
+        
+        
+        <a class="next" href="../CONTRIBUTING.html"><small>Next</small>贡献与维护 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">newton-atlas 固定版本源码入口</a><ul>
+<li><a class="reference internal" href="#e1">E1 精读入口</a></li>
+<li><a class="reference internal" href="#e2">E2 精读入口</a></li>
+<li><a class="reference internal" href="#e3">E3：接触生成到力读回</a><ul>
+<li><a class="reference internal" href="#id1">外部依赖单列</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#e4-producer">E4：观测 producer、相机几何与显示后端</a></li>
+<li><a class="reference internal" href="#e5-world">E5：world 隔离、学习时序与数据生命周期</a></li>
+<li><a class="reference internal" href="#e6">E6：材料、原生耦合与完整导数链</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

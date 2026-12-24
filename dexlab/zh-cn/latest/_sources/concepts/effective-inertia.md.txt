@@ -1,0 +1,29 @@
+# 有效惯量
+
+<p class="concept-page-summary">有效惯量把质量、阻尼、刚度、传动或执行器反馈合并为当前步更新使用的系统。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：有效质量</p>
+
+如果动力学更新与约束求解使用不同有效系统，强阻尼和小输出惯量会放大不一致。
+
+## 看一个具体差别
+
+闭链脚踝的 implicitfast 不一致正是通过有效惯量解释。
+
+## 容易混淆
+
+- 有效惯量不是简单读取单个 body 的质量。
+
+## 概念关系
+
+- **相关** · [惯量](inertia.md)
+- **相关** · [质量矩阵](mass-matrix.md)
+- **相关** · [积分器](integrator.md)
+- **相关** · [implicitfast](implicitfast.md)
+- **相关** · [discrete 积分](discrete.md)
+
+## 依据与继续阅读
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

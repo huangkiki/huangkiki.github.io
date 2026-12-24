@@ -1,0 +1,31 @@
+# 刚度
+
+<p class="concept-page-summary">刚度描述位移偏离目标时恢复力增长的快慢。</p>
+<p class="concept-page-meta">动力学与守恒 · 核心 · 别名：弹性刚度 / kp</p>
+
+高刚度提高跟踪和穿透抑制，也可能放大时间离散、饱和和接触不稳定。
+
+## 看一个具体差别
+
+同一串行增益映射到闭链电机后可能产生不同的脚踝等效刚度。
+
+## 容易混淆
+
+- 接触刚度、执行器刚度和材料杨氏模量不是同一参数。
+
+## 概念关系
+
+- **相关** · [阻尼](damping.md)
+- **相关** · [软约束](soft-constraint.md)
+- **相关** · [投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验](../pd-soft-materials.md)
+- **相关** · [柔顺](compliance.md)
+- **相关** · [投影动力学](projective-dynamics.md)
+- **相关** · [超弹性](hyperelasticity.md)
+- **相关** · [近不可压缩性](near-incompressibility.md)
+
+## 依据与继续阅读
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [DexLab 接触响应](../contact-response.md)
+
+[← 返回概念星图](index.md)

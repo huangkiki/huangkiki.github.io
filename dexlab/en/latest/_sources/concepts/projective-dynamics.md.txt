@@ -1,0 +1,36 @@
+# Projective Dynamics
+
+<p class="concept-page-summary">Projective Dynamics splits implicit elastic dynamics into local projections and a constant global linear solve with one reusable prefactorization.</p>
+<p class="concept-page-meta">Numerical stepping · Core · Also: PD / Projective Dynamics</p>
+
+Each step projects elements or constraints locally, then solves a global linear system whose matrix stays constant; alternating-solve truncation depends on the projection operator, iteration count and material model, not only per-step time.
+
+## A concrete distinction
+
+One prefactored PD matrix can serve L-BFGS, Signorini-Coulomb friction projection and a DiffPD adjoint PCG preconditioner; a fixed-matrix penalty instead penetrates and pushes normal force to about 4.8x weight.
+
+## Common confusion
+
+- PD is not an iteration-free closed form: the constant matrix fixes only the linear part while nonlinearity and contact still need outer iterations.
+- The 'projection' is a local constraint solve, not a projection of the whole step onto a manifold.
+
+## Relations
+
+- **Related** · [PBD](solver-pbd.md)
+- **Related** · [XPBD](solver-xpbd.md)
+- **Related** · [VBD](solver-vbd.md)
+- **Related** · [Stiffness](stiffness.md)
+- **Related** · [Solver iteration](solver-iteration.md)
+- **Related** · [Convergence](convergence.md)
+- **Related** · [Hyperelasticity](hyperelasticity.md)
+- **Related** · [Contact](contact.md)
+- **Related** · [Projective Dynamics for soft materials: survey and controlled experiments](../pd-soft-materials.md)
+- **Related** · [Near-incompressibility](near-incompressibility.md)
+- **Related** · [Differentiable simulation](differentiable-simulation.md)
+
+## Sources and further reading
+
+- [Bouaziz et al., Projective Dynamics (SIGGRAPH 2014)](https://doi.org/10.1145/2601097.2601116)
+- [DexLab Projective Dynamics soft-material survey and five experiments](../pd-soft-materials.md)
+
+[← Back to concept atlas](index.md)

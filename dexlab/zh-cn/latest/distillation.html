@@ -1,0 +1,280 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蒸馏 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'distillation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="distillation">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="#" aria-current="page">全部蒸馏</a></li>
+          
+          <li><a href="#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/distillation.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-12-18">2026-12-18</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>蒸馏<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p>从外部论文和项目里提炼 DexLab 值得借鉴的做法，先完整讲清外部工作本身，再分清作者验证了什么、还有什么要自己测。</p>
+<div class="toctree-wrapper compound">
+</div>
+<dl class="decision-legend" aria-label="蒸馏决策说明"><div class="decision-legend-row"><dt><span class="decision-badge is-tone-action" data-decision="adopt-existing" title="现有代码或流程已支持，直接复用">adopt-existing</span></dt><dd>现有代码或流程已支持，直接复用</dd></div><div class="decision-legend-row"><dt><span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span></dt><dd>值得先做小范围、可证伪试验</dd></div><div class="decision-legend-row"><dt><span class="decision-badge is-tone-action" data-decision="experiment" title="需要正式受控实验判断">experiment</span></dt><dd>需要正式受控实验判断</dd></div><div class="decision-legend-row"><dt><span class="decision-badge is-tone-watch" data-decision="watch" title="先观察，暂不投入开发">watch</span></dt><dd>先观察，暂不投入开发</dd></div><div class="decision-legend-row"><dt><span class="decision-badge is-tone-reject" data-decision="reject" title="当前不值得采用">reject</span></dt><dd>当前不值得采用</dd></div></dl><section id="distill-solvers-runtime">
+<span id="id2"></span><h2>求解器与运行路径<a class="headerlink" href="#distill-solvers-runtime" title="链接到此标题。">#</a></h2>
+<ul>
+<li><p><a class="reference internal" href="bipc-batched-ipc.html"><span class="std std-doc">B-IPC 锐评：把批量 IPC 提速一个数量级，但它解决了哪一层瓶颈？</span></a> <span class="decision-badge is-tone-watch" data-decision="watch" title="先观察，暂不投入开发">watch</span> · 更新于 2026-12-18</p>
+<p>拆解 B-IPC 如何用只读共享模板、环境最内层布局、低秩接触因子和 Newton 轮级 refill 把批量 IPC 提速 4.9–10.0×，并标定大 DOF 退化、硬同拓扑墙、无梯度、H100 FP64 门槛与 DexLab libuipc 既有差距。</p>
+</li>
+<li><p><a class="reference internal" href="nedo-learned-cloth-solver.html"><span class="std std-doc">NeDO 锐评：它加速了迭代步，但离“解决物理仿真”还有多远？</span></a> <span class="decision-badge is-tone-watch" data-decision="watch" title="先观察，暂不投入开发">watch</span> · 更新于 2026-12-09</p>
+<p>结合最新开源训练代码拆解 NeDO 如何在单点小时间步舒适区学出无矩阵迭代步，以及碰撞/DAT 占比、人工双钳位稳态、梯度截断、断裂范式与 Tensor Core/FP32 调度边界。</p>
+</li>
+<li><p><a class="reference internal" href="mjbench-step-timing.html"><span class="std std-doc">mjbench 测到 MuJoCo 快了 9.34 倍，快在哪？</span></a> <span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span> · 更新于 2026-12-01</p>
+<p>用软夹爪的两次变化区分接触数量、求解耗时与抓持结果，拆开柔性组加速比的分母。</p>
+</li>
+<li><p><a class="reference internal" href="cfc-character-fluid-coupling.html"><span class="std std-doc">CFC：角色与流体怎么互相影响，训练为何快 3 倍和 8 倍？</span></a> <span class="decision-badge is-tone-watch" data-decision="watch" title="先观察，暂不投入开发">watch</span> · 更新于 2026-11-27</p>
+<p>核对固定迭代数和固定回报的训练耗时，以及关节外力接口和原生梯度的证据边界。</p>
+</li>
+</ul>
+</section>
+<section id="distill-skills-evaluation">
+<span id="id3"></span><h2>技能与评测<a class="headerlink" href="#distill-skills-evaluation" title="链接到此标题。">#</a></h2>
+<ul>
+<li><p><a class="reference internal" href="sapo-soft-adaptive-policy.html"><span class="std std-doc">SAPO 锐评：硬裁剪之外，那半截梯度该怎样保留？</span></a> <span class="decision-badge is-tone-watch" data-decision="watch" title="先观察，暂不投入开发">watch</span> · 更新于 2026-12-09</p>
+<p>拆解 SAPO 如何用正负非对称温度的连续门控替代硬裁剪，并区分作者曲线、Swift 实现与 DexLab 当前可直接采用的策略训练诊断。</p>
+</li>
+<li><p><a class="reference internal" href="dexretargetbench.html"><span class="std std-doc">DexRetargetBench：机器人手跟上时，物体真的跟着走了吗？</span></a> <span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span> · 更新于 2026-12-07</p>
+<p>固定示范、机器人、物理和逐帧物体跟踪指标，同时保留没有排行榜结果与单机器人设置的证据边界。</p>
+</li>
+<li><p><a class="reference internal" href="embodiverse-evaluation.html"><span class="std std-doc">EmbodiVerse 的机器人换了身体，还能把活干完吗？</span></a> <span class="decision-badge is-tone-watch" data-decision="watch" title="先观察，暂不投入开发">watch</span> · 更新于 2026-12-04</p>
+<p>拧灯泡和推箱子的完工时间方向相反。逐项核对计时、扰动成功率，以及能下载的任务和资产。</p>
+</li>
+<li><p><a class="reference internal" href="dexmimicanything-in-hand.html"><span class="std std-doc">DMA 怎么用一套控制器转动没见过的工具？</span></a> <span class="decision-badge is-tone-watch" data-decision="watch" title="先观察，暂不投入开发">watch</span> · 更新于 2026-12-02</p>
+<p>比较同预算的局部与全局表征，读清两指接触奖励、未见物体跟踪与真机参考的适用条件。</p>
+</li>
+<li><p><a class="reference internal" href="robot-world-models.html"><span class="std std-doc">机器人世界模型：从动作预测到可信训练环境</span></a> <span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span> · 更新于 2026-11-30</p>
+<p>比较机器人动作条件环境、策略优化与结构化状态，保留固定来源、独立验证和公开实现边界。</p>
+</li>
+<li><p><a class="reference internal" href="roboagentlab-episode-evidence.html"><span class="std std-doc">RoboAgentLab：怎样让机器人 Agent 的动作和结果对得上？</span></a> <span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span> · 更新于 2026-11-27</p>
+<p>用 HumanCLAW 沙发回放说明动作请求、原生指标和任务验收为何需要分别留证。</p>
+</li>
+<li><p><a class="reference internal" href="donic-bimanual-tracking.html"><span class="std std-doc">DONIC 的双手跟踪分，能看出交接成功吗？</span></a> <span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span> · 更新于 2026-11-24</p>
+<p>用杯子交接解释参考跟踪、实际接触与阶段任务结果各需要什么证据。</p>
+</li>
+<li><p><a class="reference internal" href="code-as-policy.html"><span class="std std-doc">Code as Policy：从“模型写代码”到可验证的机器人技能</span></a> <span class="decision-badge is-tone-action" data-decision="experiment" title="需要正式受控实验判断">experiment</span> · 更新于 2026-11-18</p>
+<p>把任务语义、反馈、动作顺序和失败恢复写成可检查、可修改的程序。</p>
+</li>
+<li><p><a class="reference internal" href="physcapbench.html"><span class="std std-doc">物理 caption 怎样进入 DexLab：先评参考覆盖，再查视频事实</span></a> <span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span> · 更新于 2026-11-18</p>
+<p>在比较物理描述前，先确认参考记录是否覆盖对象、接触、因果和时间顺序。</p>
+</li>
+<li><p><a class="reference internal" href="mask-conditioned-gcrl.html"><span class="std std-doc">视觉目标 mask 怎样进入 DexLab：先证明它是进度信号，再谈 GCRL</span></a> <span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span> · 更新于 2026-11-18</p>
+<p>目标 mask 进入策略或奖励前，必须先通过单调性、遮挡和误检检查。</p>
+</li>
+</ul>
+</section>
+<section id="distill-physics-contact">
+<span id="id4"></span><h2>物理与接触<a class="headerlink" href="#distill-physics-contact" title="链接到此标题。">#</a></h2>
+<ul>
+<li><p><a class="reference internal" href="dat-geometric-safety.html"><span class="std std-doc">DAT：没有穿透，为什么布料还会被卡住？</span></a> <span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span> · 更新于 2026-12-07</p>
+<p>区分几何无穿透、切向位移保留和物理正确性，并给出 DexLab 的接触安全审计切片。</p>
+</li>
+<li><p><a class="reference internal" href="pd-soft-materials.html"><span class="std std-doc">投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验</span></a> <span class="decision-badge is-tone-action" data-decision="experiment" title="需要正式受控实验判断">experiment</span> · 更新于 2026-12-04</p>
+<p>系统调研 2013–2026 年 Projective Dynamics 柔性材料仿真谱系，并在同网格五组对照实验中量化 PD、Chebyshev-PD、ADMM-PD、PD-LBFGS、VBD、干摩擦接触与 DiffPD 反传的精度和边界。</p>
+</li>
+<li><p><a class="reference internal" href="physicsnemo-contact-surrogates.html"><span class="std std-doc">PhysicsNeMo：位置预测准了，接触事件也准吗？</span></a> <span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span> · 更新于 2026-11-26</p>
+<p>用车壳穿越和握球卸载说明：动作输入、接触事件和探针覆盖要分别验证。</p>
+</li>
+</ul>
+</section>
+<section id="sim-to-real">
+<span id="distill-sim2real"></span><h2>Sim-to-Real<a class="headerlink" href="#sim-to-real" title="链接到此标题。">#</a></h2>
+<ul>
+<li><p><a class="reference internal" href="real2worlds2real-collision-geometry.html"><span class="std std-doc">Real2Worlds2Real：先验收碰撞几何，再扩大训练世界</span></a> <span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span> · 更新于 2026-11-27</p>
+<p>借齿轮插入和叠杯区分任务几何验收、仿真泛化和真机结果。</p>
+</li>
+<li><p><a class="reference internal" href="robosimstudio-real2sim.html"><span class="std std-doc">RoboSimStudio：让场景改动和接触结果对得上</span></a> <span class="decision-badge is-tone-watch" data-decision="watch" title="先观察，暂不投入开发">watch</span> · 更新于 2026-11-27</p>
+<p>从海绵擦杆看参数生效、真机支撑失配和仿真辅助保持。</p>
+</li>
+<li><p><a class="reference internal" href="neural-actuator.html"><span class="std std-doc">NeuralActuator：执行器误差要单独建模，接触仍要交给物理</span></a> <span class="decision-badge is-tone-action" data-decision="pilot" title="值得先做小范围、可证伪试验">pilot</span> · 更新于 2026-11-19</p>
+<p>先证明命令、状态、telemetry 与力参考能区分执行器误差和接触载荷，再谈学习型 torque surrogate。</p>
+</li>
+</ul>
+</section>
+</section>
+
+      
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

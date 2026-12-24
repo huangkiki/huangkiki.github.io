@@ -1,0 +1,53 @@
+# 接触求解器四大门派（凸优化牛顿 / PGS-TGS / XPBD-VBD / IPC）
+
+<p class="concept-page-summary">按“撞上之后怎么算力与防穿模”的数学机制，把常见接触求解路线分为四大门派：全局凸优化牛顿、逐接触点迭代（PGS/TGS）、位置/顶点迭代（XPBD/VBD）与势垒+CCD 防穿模（IPC）。</p>
+<p class="concept-page-meta">Solver 与数值选项 · 核心 · 别名：接触求解器路线 / PGS / TGS / XPBD / VBD / IPC 势垒 / 全局凸优化牛顿</p>
+
+同一引擎内部往往同时包含多条求解路径（如 MuJoCo 可选 Newton/CG/PGS，Genesis 刚体与柔体分走不同路径），因此对比必须落到“具体求解路线与配置”，而不是给引擎贴单一标签。
+
+## 先用 10 秒大白话看懂
+
+碰撞检测找出“谁撞上了谁”之后，物理引擎要回答一个核心问题：**每个接触点该给多大的支持力和摩擦力，才能既不穿模、又符合摩擦规律？**
+
+目前机器人与图形学仿真里，解决这个问题主要有 **4 个门派**（注意：这里分的是**求解算法路线**，不是给引擎贴死标签——很多引擎内部同时支持不止一种）：
+
+| 门派 | 大白话怎么干活 | 典型代表（主流路径） | 强项 | 常见短板 / 代价 |
+| --- | --- | --- | --- | --- |
+| **1. 全局凸优化 + 牛顿法** | 把“不穿模 + 接触弹性 + 摩擦”揉进**一个只有唯一碗底的能量碗**，用牛顿法直接滚到碗底，一次解出所有物体的耦合速度与接触力 | **MuJoCo（Newton）**、**Drake（SAP）** | 全局收敛、解唯一、复杂多点耦合和静摩擦精度高；Drake SAP 还把刚体、水弹性与 FEM 柔体放进同一个碗里解 | 需要构造并求解全局/块稀疏线性系统，单步计算比逐点迭代重；柔顺正则化会引入一定物理柔度（需调参/标定） |
+| **2. 逐接触点迭代（PGS / TGS）** | 像修晃动的桌脚一样，**一个接触点一个接触点轮流微调**冲量，多扫几轮慢慢凑平（Projected Gauss-Seidel / Temporal Gauss-Seidel） | **PhysX（PGS / TGS）**、**Bullet**、**RaiSim**（LCP/MLCP 路线） | 速度快、内存小、极易扩展到大规模场景与实时交互，游戏与海量并行 RL 非常成熟 | 强耦合/高质量比/高刚度接触下收敛慢，迭代次数不够时容易出现抖动、微滑移或“捏不紧” |
+| **3. 位置 / 顶点迭代（XPBD / VBD）** | 不先解全局速度冲量矩阵，而是**直接在位置层面逐约束投影或逐顶点局部松弛**，靠高频子步/多轮扫掠把形变和碰撞推回合法位置 | **Genesis（PBD 柔体）**、**Newton（XPBD / VBD）** | 天然贴合 **GPU 超大规模并行**，特别擅长布料、软体、大规模粒子与实时可变形操作 | 刚度与摩擦表现容易受迭代次数、子步数和松弛顺序影响；刚体强耦合接触精度通常不如全局牛顿 |
+| **4. 势垒函数 + CCD 防穿模（IPC 路线）** | 在物体表面周围立一道“越靠近斥力越趋近无穷大”的**光滑势垒墙**，每一步牛顿搜索都用**连续碰撞检测（CCD）**卡死步长上限，从数学上保证轨迹绝不穿透 | **libuipc**、**SuperDex（高精度全局牛顿 / IPC 思路）** | **硬保证不穿模、不翻转**，对薄布料、细小尖锐几何（如苹果梗/针尖）和复杂自碰撞极度稳健 | 单步算力开销最重（线性求解 + CCD 线搜索），实时大吞吐门槛高 |
+
+## 选型与读 DexLab 实验时的 3 个提醒
+
+1. **同一引擎可以跨门派**：例如 MuJoCo 除了默认的 `Newton`，也自带 `CG` 和 `PGS`；Genesis 刚体可用 `Newton / CG`，布料则走 `PBD`；Newton Physics 同时封装了 `XPBD`、`VBD`、`Featherstone`、`SemiImplicit` 和 `Kamino`。读结果时务必核对具体运行的 solver 配置，不要只看引擎名字。
+2. **没有“全能第一”的门派**：
+   - 做**高精度接触操作、精细插拔、斜面静摩擦核验**：优先关注门派 1（全局凸优化牛顿）与门派 4（IPC / 高精度全局求解）；
+   - 做**大规模刚体并行、实时游戏级交互**：门派 2（PGS / TGS）依然是工程主力；
+   - 做**GPU 实时布料与软体大并行**：门派 3（XPBD / VBD）吞吐优势显著，但涉及薄片自穿模与硬接触时需对照门派 4 核查。
+3. **别把碰撞粗筛混进求解器门派**：PhysX CPU 配置里的 `eSAP`（Sweep-and-Prune）是**碰撞粗筛（Broadphase）**，不是接触求解器；Drake 的 `SAP`（Semi-Analytic Primal）才属于上面的**门派 1**。详见 [Broadphase SAP 与 Drake SAP 辨析](broadphase-sap.md)。
+
+## 看一个具体差别
+
+面对高刚度细小接触或强耦合摩擦（如苹果梗抓取、斜面静摩擦），全局牛顿或势垒类路线更容易把耦合约束一次算准；面对万级刚体或实时布料，PGS/TGS 或 XPBD/VBD 的并行吞吐优势更明显。
+
+## 容易混淆
+
+- “四大门派”区分的是接触求解算法路线，不是引擎排名，也不代表某个引擎只支持其中一种。
+- PhysX CPU 的 `eSAP` 属于碰撞粗筛（Broadphase），不在这四个接触求解门派之内。
+
+## 概念关系
+
+- **相关** · [SAP](solver-sap.md)
+- **相关** · [Broadphase SAP（Sweep-and-Prune）与 Drake SAP 辨析](broadphase-sap.md)
+- **相关** · [接触](contact.md)
+- **相关** · [摩擦](friction.md)
+- **相关** · [非穿模](non-penetration.md)
+
+## 依据与继续阅读
+
+- [Drake SAP 论文：Unconstrained Convex Optimization for Compliant Contact（Castro et al., IEEE TRO 2022）](https://arxiv.org/abs/2110.10107)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [NVIDIA PhysX 5 官方文档：Broad-Phase 碰撞算法（eSAP / eABP / eMBP）](https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyCollision.html#broad-phase-algorithms)
+
+[← 返回概念星图](index.md)

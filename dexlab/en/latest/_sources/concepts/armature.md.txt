@@ -1,0 +1,27 @@
+# Armature
+
+<p class="concept-page-summary">Armature is joint-space inertia reflecting motor or geared rotor inertia.</p>
+<p class="concept-page-meta">Dynamics and conservation · Advanced · Also: rotor inertia</p>
+
+It is especially important for light fingers and ankles, improving conditioning and reducing velocity jumps.
+
+## A concrete distinction
+
+Without armature, a low-inertia link can gain a large velocity change in one saturated-force step.
+
+## Common confusion
+
+- Armature is not damping; it primarily changes the mass matrix.
+
+## Relations
+
+- **Related** · [Inertia](inertia.md)
+- **Related** · [Mass matrix](mass-matrix.md)
+- **Related** · [Actuator saturation](actuator-saturation.md)
+
+## Sources and further reading
+
+- [MuJoCo actuator force limits](https://mujoco.readthedocs.io/en/stable/modeling.html#force-limits)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← Back to concept atlas](index.md)

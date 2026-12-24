@@ -1,0 +1,393 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E3 · 接触几何、材料与物理模型 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/contact-models';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/contact-models">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/drake/docs/contact-models.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e3">
+<h1>E3 · 接触几何、材料与物理模型<a class="headerlink" href="#e3" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake 目录</span></a></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · 先修 <a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1 模型与坐标</span></a>、<a class="reference internal" href="control-robotics.html"><span class="std std-doc">E2 控制</span></a> · 后续 <a class="reference internal" href="contact-solvers.html"><span class="std std-doc">离散求解</span></a>、<a class="reference internal" href="contact-observation.html"><span class="std std-doc">力观测</span></a></p>
+<p>本专题使用 Drake <strong>1.57.0</strong> 官方固定提交 <code class="docutils literal notranslate"><span class="pre">1e1466ba466e7ce8fa9fcca4e086ce1383e5427d</span></code>，覆盖 A4、B1–B5，并补齐 B0 的动力学装配基础。本文先回答“两个几何为何产生什么接触”，再由下一篇解释如何求解。全部是源码教学与静态核验；没有安装/导入引擎、执行接触、积分或数值求解。<a class="reference internal" href="evidence/e3-validation.html"><span class="std std-doc">验证记录</span></a></p>
+<section id="solver">
+<h2>1. 几何查询、接触模型和 solver 是三个选择<a class="headerlink" href="#solver" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层次</p></th>
+<th class="head"><p>原生对象/入口</p></th>
+<th class="head"><p>决定什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>几何与候选对</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SceneGraph</span></code>、proximity role、<code class="docutils literal notranslate"><span class="pre">CollisionFilterManager</span></code></p></td>
+<td><p>哪些形状参与查询，哪些对被排除</p></td>
+</tr>
+<tr class="row-odd"><td><p>几何接触表示</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ContactModel.kPoint</span> <span class="pre">/</span> <span class="pre">kHydroelastic</span> <span class="pre">/</span> <span class="pre">kHydroelasticWithFallback</span></code></p></td>
+<td><p>单点穿透或带压力场的面片</p></td>
+</tr>
+<tr class="row-even"><td><p>离散接触近似</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DiscreteContactApproximation.kSap</span> <span class="pre">/</span> <span class="pre">kSimilar</span> <span class="pre">/</span> <span class="pre">kLagged</span></code></p></td>
+<td><p>柔顺、耗散和摩擦的离散方程</p></td>
+</tr>
+<tr class="row-odd"><td><p>优化算法</p></td>
+<td><p>当前 <code class="docutils literal notranslate"><span class="pre">DiscreteContactSolver.kSap</span></code></p></td>
+<td><p>对所装配的凸问题执行 Newton/线搜索</p></td>
+</tr>
+<tr class="row-even"><td><p>时间推进</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MultibodyPlant(time_step)</span></code>、连续系统的 <code class="docutils literal notranslate"><span class="pre">Simulator</span></code> 积分器</p></td>
+<td><p>离散更新周期，或连续微分方程的积分</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>当前三种离散近似均进入 SAP solver；<code class="docutils literal notranslate"><span class="pre">kSap</span></code> 近似不等于 SAP 算法的所有用法。</strong> 默认几何接触模型是 hydroelastic with fallback，默认离散近似是 Lagged。TAMSI 在本固定版本的 solver 枚举及实际 getter 中已无入口；不能把历史教程的 <code class="docutils literal notranslate"><span class="pre">kTamsi</span></code> 或论文引用当成 1.57.0 配置。这里不拼接旧版 TAMSI 方程来伪造当前分支。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L145-L246">枚举</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.cc#L870-L892">实际 getter 与 setter</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L6948-L6952">固定默认值</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">AddMultibodyPlantSceneGraph</span></code> 将 Plant 的 geometry poses 输出送到 SceneGraph，把后者 query 输出接回 Plant。必须在 Finalize 前注册几何；只创建一个与注册时不同的 SceneGraph 或孤立 Plant Context，不能得到正确查询环境。读取运行中的材料，应通过该 Plant 子 Context 的 <code class="docutils literal notranslate"><span class="pre">EvalSceneGraphInspector(context)</span></code>；<code class="docutils literal notranslate"><span class="pre">scene_graph.model_inspector()</span></code> 反映模型默认值，不会自动反映另一个 Context 的修改。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L737-L764">注册和连接合同</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L2729-L2735">Context inspector</a></p>
+<section id="id1">
+<h3>1.1 看得见与碰得着<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h3>
+<p>visual/illustration、perception、proximity 是不同 role。<code class="docutils literal notranslate"><span class="pre">RegisterCollisionGeometry</span></code> 添加 proximity geometry，并要求材料中含 <code class="docutils literal notranslate"><span class="pre">coulomb_friction</span></code>；视觉网格并不会自动成为碰撞网格。保存返回的 <code class="docutils literal notranslate"><span class="pre">GeometryId</span></code>，不要用名字猜几何身份；一个 body 可有多个碰撞几何，一个接触 surface 也不等于一个 body。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L2574-L2648">碰撞注册</a></p>
+<p>候选对过滤先于接触求解。SceneGraph 固有排除包括自身、两个 anchored 几何、同 frame 的刚性几何；这些不能用 AllowBetween 恢复。Plant 在 Finalize 时还按拓扑施加相邻刚体等过滤。额外排除用原生 <code class="docutils literal notranslate"><span class="pre">CollisionFilterDeclaration().ExcludeBetween(GeometrySet(...),</span> <span class="pre">GeometrySet(...))</span></code> 等 API，分别通过模型或 Context 的 manager 应用。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/collision_filter_manager.h#L24-L102">固有过滤和生命周期</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L924-L943">Plant Finalize 工作</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L2661-L2682">原生过滤示例</a></p>
+<p>过滤应用时只包含<strong>当时已注册并具有 proximity role</strong> 的几何，之后新增几何不会自动继承这次声明；模型上的修改也不会追溯改变已经创建的 Context。调试“没有接触”应依次核对 role、active/filtered 状态、注册对象和实际姿态，再核对接触模型，而不是直接加大刚度。</p>
+</section>
+</section>
+<section id="point-hydroelastic">
+<h2>2. Point 与 hydroelastic：被离散的物理对象不同<a class="headerlink" href="#point-hydroelastic" title="链接到此标题。">#</a></h2>
+<section id="point">
+<h3>2.1 Point：穿透深度、见证点和作用点<a class="headerlink" href="#point" title="链接到此标题。">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">PenetrationAsPointPair</span></code> 给 <code class="docutils literal notranslate"><span class="pre">id_A/id_B</span></code>、两个 world 见证点 <code class="docutils literal notranslate"><span class="pre">p_WCa/p_WCb</span></code>、指向 <strong>B→A</strong> 的 <code class="docutils literal notranslate"><span class="pre">nhat_BA_W</span></code> 和正穿透深度 x。它们满足 <code class="docutils literal notranslate"><span class="pre">x=(p_WCb−p_WCa)·nhat_BA_W</span></code>。深度是几何查询结果，不是广义位置，也不等于两个 body 原点的距离。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/query_results/penetration_as_point_pair.h#L11-L48">字段与符号</a></p>
+<p>令法向分离速度 vn&gt;0 表示远离，ẋ=−vn。连续 point 的法向力幅值为</p>
+<div class="math notranslate nohighlight">
+\[f_n=k[x]_+[1-dv_n]_+,\qquad [a]_+=\max(0,a).\]</div>
+<p>k 单位 N/m，d 单位 s/m，fn 单位 N；这是线性柔顺乘 Hunt–Crossley 耗散，不是 N·s/m 的线性阻尼常数，也不是直接设置 restitution。减小 d 往往减小耗散，但恢复速度还受质量、刚度、入射速度、摩擦及离散方式影响，不能跨引擎一比一替换“恢复系数”。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/contact_model_doxygen.h#L230-L258">方程与参数</a></p>
+<p>连续 point 路径使用两个见证点的中点作为作用点。离散路径会按双方刚度确定作用点，必须从结果读出 <code class="docutils literal notranslate"><span class="pre">contact_point()</span></code>；不要在后处理重新取一个“更好看”的中点并沿用旧力矩。单个最深穿透点无法完整表达平面接触的压力分布，特征切换也可能造成作用点跳变。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.cc#L2417-L2435">连续作用点</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/discrete_update_manager.cc#L671-L711">离散接触点装配</a></p>
+</section>
+<section id="hydroelastic">
+<h3>2.2 Hydroelastic：刚体运动上的压力场接触<a class="headerlink" href="#hydroelastic" title="链接到此标题。">#</a></h3>
+<p>compliant hydroelastic 几何带体积压力场，表面为零压力、内部按 extent field 和 hydroelastic modulus E 增长；两个物体以相等压力的接触面连接。rigid hydroelastic 提供不随压力变形的接触边界。这里的 rigid/compliant 描述<strong>接触表示</strong>，并不自动添加有限元自由度；本课讨论刚性 Multibody bodies 上的 hydroelastic 几何。E 的单位 Pa，不能把它当成 point stiffness 的 N/m，或无需校准便认定等于真实 Young 模量。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/contact_model_doxygen.h#L316-L465">压力场与模型</a></p>
+<p>局部弹性压力 pe 和耗散后的压力 p 有</p>
+<div class="math notranslate nohighlight">
+\[p=p_e[1-dv_n]_+,\quad f_A=\int_S t_A\,dA,\quad
+\tau_{A,C}=\int_S(p_{WQ}-p_{WC})\times t_A(Q)\,dA.\]</div>
+<p>压力/traction 单位 N/m²；积分后才是 N 和 N·m。可视化的 surface field 是弹性压力，不是已经包含所有耗散、摩擦和离散修正的最终力场。表面积、压力、摩擦分布和力臂共同决定合 wrench。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/contact_model_doxygen.h#L516-L539">耗散作用在压力层</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/hydroelastic_traction_calculator.cc#L24-L76">连续牵引与积分</a></p>
+<p>严格 <code class="docutils literal notranslate"><span class="pre">kHydroelastic</span></code> 要求被查询的对有可用表示，且至少一方 compliant；无法剔除的 rigid–rigid 对会抛错。fallback 先尝试 surface，再尝试 point；后者也不支持时仍会抛错。它不是“所有形状都支持”，而且同一场景可能同时返回 point 和 hydroelastic 结果。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/query_object.h#L345-L405">支持表和失败条件</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/query_object.h#L412-L452">fallback 合同</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>原生几何属性 API</p></th>
+<th class="head"><p>单位与含义</p></th>
+<th class="head"><p>易错点</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AddRigidHydroelasticProperties</span></code></p></td>
+<td><p>resolution hint 为 m</p></td>
+<td><p>HalfSpace 等不需 tessellation 的形状有无 hint 重载</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AddCompliantHydroelasticProperties</span></code></p></td>
+<td><p>resolution hint 为 m；modulus 为 Pa</p></td>
+<td><p>网格分辨率会改变压力场离散，不是 solver 容差</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AddCompliantHydroelasticPropertiesForHalfSpace</span></code></p></td>
+<td><p>slab thickness 为 m；modulus 为 Pa</p></td>
+<td><p>compliant HalfSpace 使用专用的有限厚度场定义</p></td>
+</tr>
+<tr class="row-odd"><td><p>proximity <code class="docutils literal notranslate"><span class="pre">hydroelastic</span></code> margin</p></td>
+<td><p>m</p></td>
+<td><p>只适用于 hydroelastic 的数值机制，不是 point 穿透 allowance</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>属性名称、约束和重载见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/proximity_properties.h#L110-L188">原生属性</a>。compliant <code class="docutils literal notranslate"><span class="pre">Mesh(.obj)</span></code> 使用 convex hull，而 <code class="docutils literal notranslate"><span class="pre">.vtk</span></code> 体网格可直接使用；rigid Mesh 的表示另有规则。凹视觉网格的图像相同，不证明实际接触表面相同。增加 resolution 不修复错误的 convex hull 选择。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/query_object.h#L355-L369">形状表示</a></p>
+<p>margin 扩展接触作用区域，以缓解固定步长的间歇接触问题；不能据此宣称连续碰撞检测、零穿透或任意高速物体不穿透。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/contact_model_doxygen.h#L637-L666">margin 的适用范围与目的</a></p>
+</section>
+</section>
+<section id="id2">
+<h2>3. 材料组合必须按具体字段分别读<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>设几何 1/2 的参数为 k1,k2,d1,d2,μ1,μ2,τ1,τ2。下式适用于非负参数且分母非零；原生实现对零/∞另有分支。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>组合量</p></th>
+<th class="head"><p>组合律</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>point 刚度 k</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">k1</span> <span class="pre">k2/(k1+k2)</span></code></p></td>
+<td><p>两个柔顺体串联；两者相等时变一半</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hunt–Crossley d</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(k2</span> <span class="pre">d1+k1</span> <span class="pre">d2)/(k1+k2)</span></code></p></td>
+<td><p>更软的一侧耗散权重更高</p></td>
+</tr>
+<tr class="row-even"><td><p>hydroelastic d</p></td>
+<td><p>同样加权，但把 k 换成两侧 E</p></td>
+<td><p>rigid 方视作 E=∞，结果取 compliant 方的 d</p></td>
+</tr>
+<tr class="row-odd"><td><p>μs 与 μd</p></td>
+<td><p>分别 <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">μ1</span> <span class="pre">μ2/(μ1+μ2)</span></code></p></td>
+<td><p>调和平均；相同材料保持原 μ，不是刚度的串联公式</p></td>
+</tr>
+<tr class="row-even"><td><p>SAP relaxation time τ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">τ1+τ2</span></code></p></td>
+<td><p>直接相加，单位 s；不是加权平均</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>源码：<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/contact_properties.cc#L65-L166">刚度、耗散、relaxation time</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/coulomb_friction.h#L110-L139">摩擦组合</a>。例如 k1=k2=200000 N/m 得 k=100000 N/m；μ1=.6, μ2=.5 得 μ=6/11；τ1=.01 s, τ2=.02 s 得 .03 s。它们没有共同的“取最小值”法则。</p>
+<p><code class="docutils literal notranslate"><span class="pre">AddContactMaterial</span></code> 只写非空参数，不帮所有消费者填默认值。point stiffness、Hunt–Crossley d 的缺省可走 Plant 的 penetration-allowance 启发式；这不是从真实材料自动识别。<code class="docutils literal notranslate"><span class="pre">relaxation_time</span></code> 公开表格仍说缺失会异常，但当前离散装配实际给每侧 0.1 s fallback，并由 getter 相加；本课示例<strong>显式写每侧参数</strong>，不让这个注释/实现差异悄悄决定模型。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/proximity_properties.h#L110-L129">属性写入合同</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L770-L803">公开参数表</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/discrete_update_manager.cc#L752-L768">当前默认读取</a></p>
+<p>选 <code class="docutils literal notranslate"><span class="pre">kSap</span></code> 时使用 relaxation time，忽略 Hunt–Crossley d；选 Similar/Lagged 时使用 d，忽略 relaxation time；连续模型也使用 Hunt–Crossley。源码中“SAP solver”有时被旧注释用来代指 <code class="docutils literal notranslate"><span class="pre">kSap</span></code> 近似，读字段时必须分清两者。</p>
+</section>
+<section id="id3">
+<h2>4. 摩擦正则化不只有一种曲线<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>理想滑动 Coulomb 为 <code class="docutils literal notranslate"><span class="pre">ft=−μd</span> <span class="pre">fn</span> <span class="pre">vt/||vt||</span></code>，静摩擦满足 <code class="docutils literal notranslate"><span class="pre">||ft||≤μs</span> <span class="pre">fn</span></code>。速度为零处不能直接做除法；Drake 的不同路径用不同正则化。</p>
+<ul class="simple">
+<li><p><strong>连续 point</strong>：用 s=||vt||/vs 和 quintic <code class="docutils literal notranslate"><span class="pre">S(s)=10s³−15s⁴+6s⁵</span></code>。0≤s&lt;1 时 μ=μs S(s)；1≤s&lt;3 时 μ=μs−(μs−μd)S((s−1)/2)；s≥3 时 μ=μd。因此零速下正则化摩擦趋零，“stiction tolerance”不是精确粘着的二值判定。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.cc#L4738-L4759">实际函数</a></p></li>
+<li><p><strong>连续 hydroelastic</strong>：实际 traction 路径用 <code class="docutils literal notranslate"><span class="pre">μeff=(2/π)</span> <span class="pre">μd</span> <span class="pre">atan(||vt||/vs)</span></code>，再在零速附近稳定计算 atan(x)/x。不能因为都叫连续接触，就把 point 的 Stribeck 曲线套在 hydro 上。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/hydroelastic_traction_calculator.cc#L240-L280">牵引公式</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.cc#L2628-L2671">Plant 传入动态摩擦</a></p></li>
+<li><p><strong>离散三种近似</strong>：实际装配使用组合后的 μd，μs 不参与离散摩擦。kSap 用数值驱动的 Rt 正则化；Similar/Lagged 用 soft norm，下一篇给出精确表达。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/contact_properties.cc#L166-L174">离散摩擦读取</a></p></li>
+</ul>
+<p>减小 vs 会缩小近零速的过渡区，也可能让连续 ODE 更刚、更难积分；增加 Newton 迭代数不能把错用的 μs 变成真实静摩擦。摩擦系数、正则化速度、solver tolerance 和 time step 是不同参数。</p>
+</section>
+<section id="api">
+<h2>5. 原创 API 阅读与练习<a class="headerlink" href="#api" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/contact_inspection.py">contact_inspection.py</a> 显式建立一个 1 kg、半径 0.05 m 的原创球、compliant hydroelastic sphere 和 rigid HalfSpace，设置两侧材料，构造 Diagram/Context，并提供原生结果字段读取函数。没有调用 Simulator、强制事件或接触 Eval，也没有运行模型构建。它是配置/读回方法说明，不是球落地实验。</p>
+<ol class="arabic simple">
+<li><p>把两侧 point stiffness 都设成 100000 N/m，组合刚度是否仍是 100000？</p></li>
+<li><p>模型返回一个 hydro surface，是否可断言它有正的最终净法向力？</p></li>
+<li><p>rigid–rigid 在严格 hydro 模式中发生未过滤相交时，能否自动变成 point？</p></li>
+<li><p>两侧 friction 都是 μ=.5，为何不能套刚度组合公式算成 .25？</p></li>
+<li><p>只改 μs 而保留 μd，能否期待本版本离散接触的摩擦变大？</p></li>
+<li><p>设置 E=1e6 Pa 与 k=1e6 N/m，是否表示同一硬度？</p></li>
+<li><p>连续 point 和连续 hydroelastic 是否使用相同的速度正则化函数？</p></li>
+</ol>
+<details><summary>答案</summary>
+<ol class="arabic simple">
+<li><p>不是，是 50000 N/m。串联柔顺不能按单体 stiffness 理解。</p></li>
+<li><p>不可。surface 描述弹性几何压力；耗散截断、离散求解及采样决定实际报告力，还可能存在零力面片。</p></li>
+<li><p>不能；严格模式会报错。只有显式选择 fallback 才尝试 point，而且 point 也须支持该几何对。</p></li>
+<li><p>摩擦组合有分子系数 2，为相同表面保持原值而定义，μ仍为 .5。</p></li>
+<li><p>不能。实际离散装配取 dynamic_friction；应查看当前配置而非只看参数对象有两个字段。</p></li>
+<li><p>不是，单位和几何依赖都不同；hydro 的离散局部 k 还由面片面积和压力梯度共同决定。</p></li>
+<li><p>不是。前者使用分段 quintic Stribeck，后者实际使用动态摩擦的 atan 正则化。</p></li>
+</ol>
+</details>
+<p>继续：<a class="reference internal" href="contact-solvers.html"><span class="std std-doc">从动力学装配到 SAP 终止</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/contact-models.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="control-robotics.html"><small>上一篇</small>E2 · 从控制输入到机器人运动</a>
+        
+        
+        <a class="next" href="sensors-rendering.html"><small>下一篇</small>E4：相机、图像与渲染的原生数据路径 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E3 · 接触几何、材料与物理模型</a><ul>
+<li><a class="reference internal" href="#solver">1. 几何查询、接触模型和 solver 是三个选择</a><ul>
+<li><a class="reference internal" href="#id1">1.1 看得见与碰得着</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#point-hydroelastic">2. Point 与 hydroelastic：被离散的物理对象不同</a><ul>
+<li><a class="reference internal" href="#point">2.1 Point：穿透深度、见证点和作用点</a></li>
+<li><a class="reference internal" href="#hydroelastic">2.2 Hydroelastic：刚体运动上的压力场接触</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">3. 材料组合必须按具体字段分别读</a></li>
+<li><a class="reference internal" href="#id3">4. 摩擦正则化不只有一种曲线</a></li>
+<li><a class="reference internal" href="#api">5. 原创 API 阅读与练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

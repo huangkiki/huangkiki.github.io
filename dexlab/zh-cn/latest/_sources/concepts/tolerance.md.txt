@@ -1,0 +1,30 @@
+# 容差
+
+<p class="concept-page-summary">容差定义求解器何时认为残差已足够小。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：求解容差</p>
+
+收紧容差可能改善局部解，却不消除模型误差或步长敏感性。
+
+## 看一个具体差别
+
+SuperDex 容差收紧 100/10,000 倍后，跨步长位置差仍约 3.206 mm。
+
+## 容易混淆
+
+- 到达容差不是到达高精度真值。
+
+## 概念关系
+
+- **相关** · [残差](residual.md)
+- **相关** · [求解迭代](solver-iteration.md)
+- **相关** · [收敛](convergence.md)
+- **相关** · [AUTO](solver-auto.md)
+- **相关** · [100 sweeps](solver-100-sweeps.md)
+- **相关** · [external forces every iteration](solver-external-forces-every-iteration.md)
+- **相关** · [friction every iteration](solver-friction-every-iteration.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,29 @@
+# Effective inertia
+
+<p class="concept-page-summary">Effective inertia combines mass, damping, stiffness, transmission or actuator feedback for the current update.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: effective mass</p>
+
+If dynamics update and constraint solve use different effective systems, strong damping and small output inertia amplify mismatch.
+
+## A concrete distinction
+
+The implicitfast inconsistency in the closed-chain ankle is explained by effective inertia.
+
+## Common confusion
+
+- Effective inertia is not simply one body's mass.
+
+## Relations
+
+- **Related** · [Inertia](inertia.md)
+- **Related** · [Mass matrix](mass-matrix.md)
+- **Related** · [Integrator](integrator.md)
+- **Related** · [implicitfast](implicitfast.md)
+- **Related** · [discrete integration](discrete.md)
+
+## Sources and further reading
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

@@ -1,0 +1,29 @@
+# 动量
+
+<p class="concept-page-summary">线动量等于质量乘质心速度。</p>
+<p class="concept-page-meta">动力学与守恒 · 核心 · 别名：线动量</p>
+
+逐步动量残差用于检查接触、重力与外力冲量是否在同一时间窗闭合。
+
+## 看一个具体差别
+
+Genesis 布料耦合在第 56 步先改变布动量，板到第 57 步才收到相反变化。
+
+## 容易混淆
+
+- 末态抵消不能消除中间一步的动量失败。
+
+## 概念关系
+
+- **相关** · [冲量](impulse.md)
+- **相关** · [角动量](angular-momentum.md)
+- **相关** · [数值一致性](numerical-consistency.md)
+- **相关** · [非穿模](non-penetration.md)
+- **相关** · [质量](mass.md)
+
+## 依据与继续阅读
+
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

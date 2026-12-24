@@ -1,0 +1,42 @@
+# 任务成功
+
+<p class="concept-page-summary">任务成功是任务定义的最终状态和过程条件全部满足。</p>
+<p class="concept-page-meta">验证与证据 · 核心 · 别名：最终成功</p>
+
+任务完成、物理有效性和记录有效性是不同维度。
+
+## 看一个具体差别
+
+物体到达目标并不证明持续摩擦支撑或无穿透。
+
+## 容易混淆
+
+- 运行退出 0 和视频生成都不是物理成功。
+
+## 概念关系
+
+- **相关** · [支撑](support.md)
+- **相关** · [正负对照](positive-negative-control.md)
+- **相关** · [SAPO 锐评：硬裁剪之外，那半截梯度该怎样保留？](../sapo-soft-adaptive-policy.md)
+- **相关** · [机器人世界模型：从动作预测到可信训练环境](../robot-world-models.md)
+- **相关** · [当我们在讨论仿真 Sim-to-Real Gap 问题时，我们在讨论什么？](../failure-root-cause-atlas.md)
+- **相关** · <a href="../_static/research/dexterous-simulation.html">当我们在讨论灵巧操作仿真时，我们在讨论什么？</a>
+- **相关** · [LIBERO：从原生任务到可验证的改进](../libero-workflow.md)
+- **相关** · [Code as Policy：从“模型写代码”到可验证的机器人技能](../code-as-policy.md)
+- **相关** · [物理 caption 怎样进入 DexLab：先评参考覆盖，再查视频事实](../physcapbench.md)
+- **相关** · [视觉目标 mask 怎样进入 DexLab：先证明它是进度信号，再谈 GCRL](../mask-conditioned-gcrl.md)
+- **相关** · [DONIC 的双手跟踪分，能看出交接成功吗？](../donic-bimanual-tracking.md)
+- **相关** · [DMA 怎么用一套控制器转动没见过的工具？](../dexmimicanything-in-hand.md)
+- **相关** · [EmbodiVerse 的机器人换了身体，还能把活干完吗？](../embodiverse-evaluation.md)
+- **相关** · [DexRetargetBench：机器人手跟上时，物体真的跟着走了吗？](../dexretargetbench.md)
+- **相关** · [RoboAgentLab：怎样让机器人 Agent 的动作和结果对得上？](../roboagentlab-episode-evidence.md)
+- **相关** · [布料：同一场景，不同引擎](../cloth-comparison.md)
+- **相关** · [仿真里，怎么知道豆腐和香蕉真的切开了？](../cut-push.md)
+- **相关** · [留出集](held-out.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+
+[← 返回概念星图](index.md)

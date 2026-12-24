@@ -1,0 +1,33 @@
+# 收敛
+
+<p class="concept-page-summary">收敛指随步长或求解预算变细，结果趋于稳定且残差减小。</p>
+<p class="concept-page-meta">验证与证据 · 进阶 · 别名：时间收敛 / 求解收敛</p>
+
+必须用多档步长和误差曲线证明，不能因两个相邻点接近就宣称收敛。
+
+## 看一个具体差别
+
+接触响应空间细化最初并非单调，最后才出现稳定改善。
+
+## 容易混淆
+
+- 求解器达到容差与整个模型时间收敛不是同一结论。
+
+## 概念关系
+
+- **依赖** · [步长](timestep.md)
+- **相关** · [容差](tolerance.md)
+- **相关** · [敏感性](sensitivity.md)
+- **相关** · [投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验](../pd-soft-materials.md)
+- **相关** · [NeDO 锐评：它加速了迭代步，但离“解决物理仿真”还有多远？](../nedo-learned-cloth-solver.md)
+- **相关** · [步长](timestep.md)
+- **相关** · [求解状态](solver-status.md)
+- **相关** · [投影动力学](projective-dynamics.md)
+- **相关** · [可微仿真](differentiable-simulation.md)
+- **相关** · [B-IPC 锐评：把批量 IPC 提速一个数量级，但它解决了哪一层瓶颈？](../bipc-batched-ipc.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

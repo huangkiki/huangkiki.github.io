@@ -1,0 +1,29 @@
+# Momentum
+
+<p class="concept-page-summary">Linear momentum equals mass times center-of-mass velocity.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: linear momentum</p>
+
+Stepwise momentum residuals check whether contact, gravity and external impulses close over the same time window.
+
+## A concrete distinction
+
+In Genesis cloth coupling, cloth momentum changes at step 56 while the plate receives the opposite change at step 57.
+
+## Common confusion
+
+- Cancellation at the endpoint does not erase a one-step transient momentum failure.
+
+## Relations
+
+- **Related** · [Impulse](impulse.md)
+- **Related** · [Angular momentum](angular-momentum.md)
+- **Related** · [Numerical consistency](numerical-consistency.md)
+- **Related** · [Non-penetration](non-penetration.md)
+- **Related** · [Mass](mass.md)
+
+## Sources and further reading
+
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

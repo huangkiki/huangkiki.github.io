@@ -1,0 +1,36 @@
+# 投影动力学
+
+<p class="concept-page-summary">投影动力学把隐式弹性动力学拆成局部投影与全局常量线性求解，并复用一次预分解。</p>
+<p class="concept-page-meta">数值推进 · 核心 · 别名：PD / Projective Dynamics</p>
+
+每个时间步先对单元或约束做局部投影，再解一个刚度矩阵不变的全局线性系统；交替求解的截断误差取决于投影算子、迭代次数和材料模型，而不只看单步耗时。
+
+## 看一个具体差别
+
+同一预分解 PD 矩阵可复用于 L-BFGS、Signorini-Coulomb 干摩擦投影和 DiffPD 伴随 PCG 预条件子；而固定矩阵罚力法会在接触中穿模并把法向力推到约 4.8 倍自重。
+
+## 容易混淆
+
+- PD 不是无迭代的闭式解：常量矩阵只固定线性部分，非线性与接触仍靠外层迭代。
+- 这里的“投影”是局部约束求解，不是把整步动力学投影到某个流形。
+
+## 概念关系
+
+- **相关** · [PBD](solver-pbd.md)
+- **相关** · [XPBD](solver-xpbd.md)
+- **相关** · [VBD](solver-vbd.md)
+- **相关** · [刚度](stiffness.md)
+- **相关** · [求解迭代](solver-iteration.md)
+- **相关** · [收敛](convergence.md)
+- **相关** · [超弹性](hyperelasticity.md)
+- **相关** · [接触](contact.md)
+- **相关** · [投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验](../pd-soft-materials.md)
+- **相关** · [近不可压缩性](near-incompressibility.md)
+- **相关** · [可微仿真](differentiable-simulation.md)
+
+## 依据与继续阅读
+
+- [Bouaziz et al., Projective Dynamics（SIGGRAPH 2014）](https://doi.org/10.1145/2601097.2601116)
+- [DexLab 投影动力学柔性材料调研与五组对照实验](../pd-soft-materials.md)
+
+[← 返回概念星图](index.md)

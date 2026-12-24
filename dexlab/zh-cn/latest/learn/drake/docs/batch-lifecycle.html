@@ -1,0 +1,390 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E5：多环境的 Context、Simulator 与执行边界 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/batch-lifecycle';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/batch-lifecycle">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/drake/docs/batch-lifecycle.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e5-contextsimulator">
+<h1>E5：多环境的 Context、Simulator 与执行边界<a class="headerlink" href="#e5-contextsimulator" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake 目录</span></a></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · <a class="reference internal" href="randomness-learning.html"><span class="std std-doc">随机化与学习接口</span></a> · <a class="reference internal" href="data-replay.html"><span class="std std-doc">日志与回放</span></a></p>
+<p>先修：<a class="reference internal" href="state-time.html"><span class="std std-doc">E1 状态与时间</span></a>、<a class="reference internal" href="task-interfaces.html"><span class="std std-doc">E2 原生任务事件</span></a>、<a class="reference internal" href="sensor-timing.html"><span class="std std-doc">E4 传感器时间</span></a>。阅读基线为 Drake 1.57.0，官方提交 <code class="docutils literal notranslate"><span class="pre">1e1466ba466e7ce8fa9fcca4e086ce1383e5427d</span></code>。本篇完成 A8 的环境隔离与 B6 的线程、回调、存储和执行边界；源码与语法核对不代表运行或吞吐验收。</p>
+<section id="id1">
+<h2>1. “一个环境”由哪些对象组成<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>一个 Diagram 描述连接好的系统拓扑，Context 保存该拓扑的一次运行实例，Simulator 管理其中一次时间演化。批量的首要问题是哪些对象可以共享，哪些对象有独立的可变历史；不能把 <code class="docutils literal notranslate"><span class="pre">contexts</span> <span class="pre">=</span> <span class="pre">[context]</span> <span class="pre">*</span> <span class="pre">N</span></code> 当成 N 个环境。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>对象</p></th>
+<th class="head"><p>典型内容与所有权</p></th>
+<th class="head"><p>多环境合同</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>System / Diagram</p></td>
+<td><p>端口、声明的状态结构、固定拓扑、系统成员、子系统；Diagram 拥有子系统</p></td>
+<td><p>可考虑共享只读拓扑，但成员可变对象、回调闭包、外部资源须另审；有 N 个 Context 不构成线程安全证明</p></td>
+</tr>
+<tr class="row-odd"><td><p>根 Context</p></td>
+<td><p>时间、状态、参数、固定输入、子 Context、依赖追踪与计算缓存</p></td>
+<td><p>每个活跃 worker 独立一份；从根取匹配的子 Context，不跨环境复用子 Context</p></td>
+</tr>
+<tr class="row-even"><td><p>Simulator</p></td>
+<td><p>当前 Context、积分器、初始化标记、事件推进及统计</p></td>
+<td><p>每条正在演化的轨迹独立一份；Context 和 System 必须匹配</p></td>
+</tr>
+<tr class="row-odd"><td><p>Python / 外部资源</p></td>
+<td><p>NumPy 数据、策略对象、网络连接、文件、Meshcat、renderer、回调捕获变量</p></td>
+<td><p>不在 Context 的对象不会因为多建 Context 自动隔离；逐项决定独享、只读共享或显式同步</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>C++ Simulator 的引用式构造器要求 System 存活得更久，另一重载可接管 System。Python 绑定保持相关对象寿命，却直接共享传入的 Context 包装对象，源码明确警告不要让多个 Simulator 使用同一个 Context；它不会替你 <code class="docutils literal notranslate"><span class="pre">Clone()</span></code>。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/analysis/simulator.h#L260-L291">构造合同</a>与<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/analysis_py.cc#L294-L334">Python 构造绑定</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">Context&amp;</span></code> 也不是完全不写内存：缓存可以在 <code class="docutils literal notranslate"><span class="pre">Eval</span></code> 时更新。因此“两个线程只读同一状态”仍不足以证明同时 Eval 安全。原生 logger 将数据放入每份 Context 的 cache，也正是为了独立日志和每线程 Context 的使用方式。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/context_base.h#L140-L148">可变缓存</a>与<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log_sink.h#L124-L137">日志缓存设计</a>。</p>
+</section>
+<section id="id2">
+<h2>2. 复制、默认化与重新建回合不是同一件事<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>定义一次环境配置为拓扑 S，运行上下文 C，推进器内部状态 I，外部状态 E。能够复现某时刻的完整执行，至少需要说明 <code class="docutils literal notranslate"><span class="pre">(S,C,I,E)</span></code> 中保存了什么；仅有 q/v 数组或 RNG 种子不是完整 checkpoint。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>原生操作</p></th>
+<th class="head"><p>实际改变</p></th>
+<th class="head"><p>没有自动完成的事</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">system.CreateDefaultContext()</span></code></p></td>
+<td><p>分配匹配拓扑的新 Context，再设置默认参数/状态</p></td>
+<td><p>不建立 Simulator、不生成历史传感数据、不替应用修复未连接输入</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">system.SetDefaultContext(context)</span></code></p></td>
+<td><p>默认参数先于默认状态，结构大小不变</p></td>
+<td><p>不改时间、不清固定输入、不清 logger 的独立缓存历史、不复位 Simulator</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">system.SetRandomContext(context,</span> <span class="pre">generator)</span></code></p></td>
+<td><p>先随机状态，后随机参数；没有覆盖的虚函数回落到默认实现</p></td>
+<td><p>不随机全部模型字段、不改时间或固定输入、不替 Simulator 初始化</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">context.SetStateAndParametersFrom(other)</span></code></p></td>
+<td><p>复制状态/参数并通知依赖失效</p></td>
+<td><p>不复制时间/精度或固定输入</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">context.SetTimeStateAndParametersFrom(other)</span></code></p></td>
+<td><p>根 Context 的时间/精度、状态/参数复制</p></td>
+<td><p>仍不复制固定输入；原生 <code class="docutils literal notranslate"><span class="pre">FixInputPortsFrom</span></code> 是另一个动作</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">root_context.Clone()</span></code></p></td>
+<td><p>克隆整棵 Context，复制缓存/依赖图并修复内部指针</p></td>
+<td><p>不克隆 System 或 Simulator，不保证任意 abstract 值所引用外部对象深拷贝；复制的 logger 历史也不是新空日志</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulator.ResetStatistics()</span></code></p></td>
+<td><p>清积分/事件/时间统计基准</p></td>
+<td><p>不重置系统状态、时间、输入、日志或 RNG</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>对应<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/system.cc#L99-L165">默认与随机 Context 实现</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/context.h#L425-L474">状态复制范围</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/context_base.cc#L11-L28">根 Context 克隆实现</a>及<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/context_base.h#L254-L259">缓存复制合同</a>。所有权的深浅还要追踪具体 AbstractValue 类型，不能把 C++ <code class="docutils literal notranslate"><span class="pre">Clone</span></code> 名称解释为外部文件、GPU allocation、网络连接、策略模型的完整快照。</p>
+<p>原生状态访问器负责依赖失效；绕过它写旧 NumPy 视图、私自修改输出缓存或在 System 成员里藏回合状态，会破坏缓存推理和环境隔离。Task 的 phase、累计量、过滤器历史应按其语义声明为连续、离散或 abstract 状态，见 E2 状态机；不可把 Python <code class="docutils literal notranslate"><span class="pre">self.phase</span></code> 当成每 Context 自动独立的物理状态。</p>
+<p>对教学和将来的回合构建，一个容易审查的顺序是：创建新根 Context → 设置时间 → 默认/随机参数与状态 → 应用合法的回合参数和初始 q/v → 固定必要输入 → 给该 Context 建立 Simulator（或 <code class="docutils literal notranslate"><span class="pre">reset_context</span></code>）→ 按约定配置积分器/monitor → <code class="docutils literal notranslate"><span class="pre">Initialize()</span></code> → 推进。若选择复用原 Context，必须另外处理旧固定输入、日志、外部状态和初始化事件。本轮只解释顺序，不执行任何一步。</p>
+</section>
+<section id="initializeadvanceto">
+<h2>3. Initialize、AdvanceTo 与事件边界<a class="headerlink" href="#initializeadvanceto" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Initialize()</span></code> 初始化积分器、统计与事件处理，可能执行初始化更新、发布与 monitor；它不是零副作用的状态检查，也不会自动把任意非法 q/v 投影到约束流形。首次 <code class="docutils literal notranslate"><span class="pre">AdvanceTo</span></code> 可以隐式调用它，但明确初始化更容易定义第一次观测发生在哪个阶段。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/analysis/simulator.h#L296-L345">Initialize 合同</a>。</p>
+<p>设策略在时刻 <span class="math notranslate nohighlight">\(t_k\)</span> 给出动作 <span class="math notranslate nohighlight">\(a_k\)</span>，应用以零阶保持把它固定在区间内，策略周期为 <span class="math notranslate nohighlight">\(\Delta t_\pi&gt;0\)</span>，单位 s。外层调用的目标是：</p>
+<div class="math notranslate nohighlight">
+\[
+t_{\mathrm{target}} = t_k + \Delta t_\pi.
+\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">AdvanceTo(t_target)</span></code> 的参数是<strong>绝对仿真时间</strong>，不是“再走多少秒”。内部可以有多个连续积分步、离散 Plant 更新、传感事件和发布；策略周期、Plant time_step、logger 周期、相机捕获周期均需分别记录。提前终止时实际 Context 时间可能小于目标时间，不能仍用外层计数乘周期伪造时间戳。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/analysis/simulator.h#L349-L380">AdvanceTo 合同</a>。</p>
+<p>在边界 <span class="math notranslate nohighlight">\(t\)</span>，<code class="docutils literal notranslate"><span class="pre">AdvanceTo(t)</span></code> 返回时可能还有待处理的离散/abstract 更新；<code class="docutils literal notranslate"><span class="pre">AdvancePendingEvents()</span></code> 在不推进时间的情况下处理这些更新，把边界的 <span class="math notranslate nohighlight">\(x^-(t)\)</span> 转到 <span class="math notranslate nohighlight">\(x^+(t)\)</span>，还可能发布或调用 monitor。它不是“刷新输出缓存”，更不是幂等的通用读传感器函数。需要明确数据集选择边界前还是边界后的状态，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/analysis/simulator.h#L382-L405">边界事件</a>和 E3/E4 的 sampled 输出解释。</p>
+<p>Simulator monitor 在内部步及初始化等规定阶段调用，不保证恰好每个策略步一次；若奖励按内部步累计，需要定义实际积分规则，而不是在 monitor 中无条件加一个策略周期。返回终止状态和抛出异常也是不同控制流。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/analysis/simulator.h#L409-L481">monitor 时机</a>。</p>
+<p>把 Context 时间从 <span class="math notranslate nohighlight">\(t\)</span> 改回 0 后直接再次 AdvanceTo 会触发显式检查，要求重新 Initialize。<code class="docutils literal notranslate"><span class="pre">reset_context</span></code> 会替换 Context 并令初始化标记失效；ResetStatistics 只清统计。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/analysis/simulator.cc#L294-L309">时间回退检查</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/analysis/simulator.cc#L879-L895">reset_context / ResetStatistics</a>。如果先 Initialize、后随机化状态，初始化处理面对的是旧状态；固定 Gym 包装器正有这个顺序，需要阅读<a class="reference internal" href="randomness-learning.html"><span class="std std-doc">下一篇</span></a>，不能用理想重置流程代替其实际实现。</p>
+</section>
+<section id="id3">
+<h2>4. 并行实际发生在哪里<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>原生批量并行不是给单个 Diagram 增加一个 batch 维。q、v、BasicVector、端口维度属于一个 System 的约定；把状态拼成 N 倍数组并不能生成 N 个动力学世界。每个实例是否共用只读 System、是否各自建 System，取决于具体系统的可变成员、外部依赖和绑定合同。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>路径</p></th>
+<th class="head"><p>固定版本执行方式</p></th>
+<th class="head"><p>能够据此判断什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>C++ <code class="docutils literal notranslate"><span class="pre">MonteCarloSimulation(...,</span> <span class="pre">parallelism)</span></code></p></td>
+<td><p>支持多 worker；factory 与随机 Context 设置在主线程串行，AdvanceTo/output 在 worker</p></td>
+<td><p>已提供明确的独立 Simulator/Context 轨迹并行路径；不等于接触 kernel 的 GPU 批量</p></td>
+</tr>
+<tr class="row-odd"><td><p>Python <code class="docutils literal notranslate"><span class="pre">MonteCarloSimulation</span></code></p></td>
+<td><p>绑定内部传 <code class="docutils literal notranslate"><span class="pre">Parallelism::None()</span></code>，不暴露 parallelism 参数</p></td>
+<td><p>本版本该 Python helper 串行；设线程环境变量不会改变此绑定</p></td>
+</tr>
+<tr class="row-even"><td><p>Python <code class="docutils literal notranslate"><span class="pre">Simulator.AdvanceTo</span></code></p></td>
+<td><p>绑定用 <code class="docutils literal notranslate"><span class="pre">gil_scoped_release</span></code> 释放调用期间的 GIL</p></td>
+<td><p>纯 native 部分可以脱离 GIL；Python 回调仍受 Python 解释器同步限制，不保证任意 Diagram 线程安全或线性加速</p></td>
+</tr>
+<tr class="row-odd"><td><p>应用层多进程</p></td>
+<td><p>需要应用各进程建立原生对象、管理 IPC 与种子</p></td>
+<td><p>属于外部编排；本课不假设 Context 可 pickle，也不提供未经验证的进程/GPU向量环境</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>源码见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/analysis/monte_carlo.cc#L61-L128">MonteCarlo worker 路径</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/analysis_py.cc#L531-L548">Python 串行绑定</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/analysis_py.cc#L335-L356">AdvanceTo 绑定</a>。结果存入预先分配的 sample_num 位置；完成先后顺序不改变结果索引，但共享 output 回调若修改全局容器仍需线程安全。</p>
+<p><code class="docutils literal notranslate"><span class="pre">Parallelism</span></code> 表达一个接受它的操作的线程意图：默认 1，<code class="docutils literal notranslate"><span class="pre">Max()</span></code> 根据硬件/环境配置，首次访问后锁存。<code class="docutils literal notranslate"><span class="pre">DRAKE_NUM_THREADS</span></code> 的优先级及仅在未设置它时使用 <code class="docutils literal notranslate"><span class="pre">OMP_NUM_THREADS</span></code> 的规则，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/common/parallelism.h#L11-L48">线程数合同</a>。这不是给所有算法打开线程的全局开关；显式线程数过大会竞争 CPU，多层并行还可能超额订阅。此处没有测吞吐或推荐线程数。</p>
+</section>
+<section id="cpu-gpu">
+<h2>5. CPU 数据、GPU 与成本分解<a class="headerlink" href="#cpu-gpu" title="链接到此标题。">#</a></h2>
+<p>此处的 Systems 状态、Eigen 向量与 NumPy 日志走 host 内存接口。学习框架把这些数组转成 GPU tensor，是另一个库的内存/同步动作；它不能使 MultibodyPlant 的这条 CPU 执行链自动成为 GPU 物理批量器。GPU 图形 backend、相机 Async worker 和 GPU 策略推理也各有职责，不能互相代替证明。</p>
+<p>原生返回值按<strong>具体 API</strong>判断：<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/framework_py_semantics.cc#L49-L70">Python OutputPort.Eval</a> 对 vector 输出先复制 Eigen 向量再转 Python；abstract 输出可以持有 Context 内值的引用。<code class="docutils literal notranslate"><span class="pre">EvalBasicVector</span></code> 是另一种借用接口；<code class="docutils literal notranslate"><span class="pre">VectorLog.data()</span></code> 的 double 绑定及图像 <code class="docutils literal notranslate"><span class="pre">.data</span></code> 又可以是视图。不能用一个“所有 Python 输出零拷贝/全拷贝”的规则覆盖它们，详见<a class="reference internal" href="data-replay.html"><span class="std std-doc">数据篇</span></a>。</p>
+<p>对顺序执行的一次 rollout，可把 wall time 的账本写为：</p>
+<div class="math notranslate nohighlight">
+\[
+T = T_{\mathrm{build}} + T_{\mathrm{initialize}} + T_{\mathrm{native\ advance}} + T_{\mathrm{policy}} + T_{\mathrm{copy}} + T_{\mathrm{I/O}}.
+\]</div>
+<p>这是成本分类，不是测量结论：若 native advance 内触发了 renderer 或 Python 回调，其时间不能再重复加在另一个栏里；异步执行有重叠，更不能直接把各线程 wall time 相加当端到端延迟。区分 C++ 源码构建、Python wheel 加载、Diagram.Build/Plant.Finalize 的拓扑工作、Context 分配、首次事件和稳态步进；不要统称“JIT”。本课没有实现自动学习编译器或声称 Drake 原生 step 被某策略框架 JIT 编译。</p>
+<p><code class="docutils literal notranslate"><span class="pre">set_target_realtime_rate(r)</span></code> 通过等待限制过快的推进，不能让慢于目标的系统加速，也不给硬实时保证。它不应充当性能测试的加速开关，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/analysis/simulator.h#L498-L522">实时节流</a>。</p>
+</section>
+<section id="id4">
+<h2>6. 原生扩展接缝与正确的状态位置<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">LeafSystem</span></code> 是扩展系统行为的原生入口。先声明输入/输出类型及依赖，再声明状态/参数与事件；用连续导数描述连续变化，用离散/非受限更新写下一状态，用 publish 输出外部消息。事件分派在源码中明确区分只读 publish、离散更新、非受限更新，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/leaf_system.h#L225-L245">LeafSystem 事件合同</a>；Python 的回调通过绑定进入虚函数或事件 handler，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/framework_py_systems.cc#L148-L202">Python callback 包装</a>。</p>
+<p>例如学习控制器的循环网络隐藏状态、观测滤波器历史和 task phase 都会影响未来行为，应放在对应 Context 状态或明确由每环境独享的外部策略对象管理。输出 <code class="docutils literal notranslate"><span class="pre">Eval</span></code> 可能因为缓存而不执行回调，也可能因失效而重复执行；不要在其中随机抽样、增加 episode step、写状态或推进策略隐藏状态。输出回调应计算当前输入/状态对应的值，采样更新放在显式事件中；<a class="reference internal" href="randomness-learning.html"><span class="std std-doc">RandomSource</span></a> 正展示这一设计。</p>
+<p>C++ 自定义系统可以进一步选择标量转换及原生性能实现；Python LeafSystem 方便接外部策略，但必须处理 GIL、异常、数组生命周期、每环境状态与单位。renderer 的插件式工厂、消息通信、用户 force element 等具体扩展不能因为本课讲过回调就宣称兼容；E6 再审引擎特色和能力边界。本篇 B6 完成的是系统层扩展与执行合同，不包含新插件实现或兼容性运行报告。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/isolated_records.py">isolated_records.py</a> 用 RandomSource 和原生 logger 展示两个独立 Context/Simulator 与种子、日志副本；没有自造统一环境封装，文件没有自动执行入口。本轮连构建函数也未调用。</p>
+</section>
+<section id="id5">
+<h2>7. 易错点<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p>两个 Simulator 收到同一 Python Context，不会自动复制；两个 Context 也不会隔离共用的 Python 可变闭包。</p></li>
+<li><p>SetDefaultContext、SetTime、Clone、reset_context、Initialize、ResetStatistics 各有不同范围，不能只选一个就宣布回合清空。</p></li>
+<li><p>每步只读 <code class="docutils literal notranslate"><span class="pre">Eval</span></code> 也会使用缓存；同一 Context 的跨线程访问须有明确同步设计。</p></li>
+<li><p>外层步长不能证明内部控制/感知同频；边界事件前后与提前终止的实际时间必须记录。</p></li>
+<li><p>调用 native 时释放 GIL、GPU 渲染可用、安装 GPU 学习库，均不是 GPU 物理或并行吞吐验收。</p></li>
+</ul>
+</section>
+<section id="id6">
+<h2>8. 阅读练习与答案<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">[context]</span> <span class="pre">*</span> <span class="pre">8</span></code> 后各建 Simulator 得到八个环境吗？</strong> 答：只是八个同一引用；Python 构造不克隆。应各自创建根 Context，并审查共享 System 与外部对象。</p></li>
+<li><p><strong>SetDefaultContext 后 time=3、action 已固定、日志 50 帧会怎样？</strong> 答：状态/参数默认化，时间和 fixed action 保留，logger 缓存历史保留；随后 Initialize 还可能追加记录。</p></li>
+<li><p><strong>Clone 能完整恢复积分器步长选择历史吗？</strong> 答：Context clone 不克隆 Simulator/积分器内部状态或外部资源；它不是全执行 checkpoint。</p></li>
+<li><p><strong>t=1.2 s，策略周期 20 ms，应调用什么目标？</strong> 答：AdvanceTo(1.22)。若 monitor 在 1.213 终止，数据应记录实际 1.213，而非伪造 1.22。</p></li>
+<li><p><strong>Python MonteCarlo 设置 DRAKE_NUM_THREADS=8 会八线程吗？</strong> 答：此固定绑定强制 Parallelism::None，仍串行；不能从环境变量推导调用行为。</p></li>
+<li><p><strong>在输出回调中 <code class="docutils literal notranslate"><span class="pre">self.count</span> <span class="pre">+=</span> <span class="pre">1</span></code> 用作回合步数有什么问题？</strong> 答：共享 System 的多个 Context 共用成员，且 Eval 的缓存/重算不等于时间更新；应以事件维护 Context 中的状态。</p></li>
+<li><p><strong>AdvancePendingEvents 为何会改变同一时间戳下观测？</strong> 答：它可处理待定离散/abstract 更新，使边界状态由 x⁻ 到 x⁺，没有推进时间；记录必须注明采样阶段。</p></li>
+</ol>
+<p><a class="reference internal" href="evidence/e5-validation.html"><span class="std std-doc">静态验证与未执行范围</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/batch-lifecycle.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="task-interfaces.html"><small>上一篇</small>E2 · 任务状态如何进入 Drake 控制图</a>
+        
+        
+        <a class="next" href="randomness-learning.html"><small>下一篇</small>E5：随机化、MonteCarlo 与原生学习接口 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E5：多环境的 Context、Simulator 与执行边界</a><ul>
+<li><a class="reference internal" href="#id1">1. “一个环境”由哪些对象组成</a></li>
+<li><a class="reference internal" href="#id2">2. 复制、默认化与重新建回合不是同一件事</a></li>
+<li><a class="reference internal" href="#initializeadvanceto">3. Initialize、AdvanceTo 与事件边界</a></li>
+<li><a class="reference internal" href="#id3">4. 并行实际发生在哪里</a></li>
+<li><a class="reference internal" href="#cpu-gpu">5. CPU 数据、GPU 与成本分解</a></li>
+<li><a class="reference internal" href="#id4">6. 原生扩展接缝与正确的状态位置</a></li>
+<li><a class="reference internal" href="#id5">7. 易错点</a></li>
+<li><a class="reference internal" href="#id6">8. 阅读练习与答案</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

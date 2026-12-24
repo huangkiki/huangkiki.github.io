@@ -1,0 +1,27 @@
+# Torque
+
+<p class="concept-page-summary">Torque is the rotational effect of a force about a point.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: joint torque</p>
+
+Contact torque requires force arm, normal, tangential and intrinsic torsional components.
+
+## A concrete distinction
+
+A Wuji point contact can hold position while lacking the torque direction needed to stop rotation about the grasp line.
+
+## Common confusion
+
+- A zero linear-momentum residual does not cover angular-momentum residuals.
+
+## Relations
+
+- **Depends on** · [Force](force.md)
+- **Related** · [Angular momentum](angular-momentum.md)
+- **Related** · [Force](force.md)
+
+## Sources and further reading
+
+- [DexLab contact response](../contact-response.md)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

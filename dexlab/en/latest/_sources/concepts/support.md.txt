@@ -1,0 +1,29 @@
+# Support
+
+<p class="concept-page-summary">Support is the physical role through which a contact or force source carries weight or another load.</p>
+<p class="concept-page-meta">Contact and constraints · Core · Also: load support / bearing force</p>
+
+Contact and positive normal force do not prove the intended contact supports the load; table, other fingers or attachments may do so.
+
+## A concrete distinction
+
+Apple-grasp acceptance requires lift-off, persistent support from both pads and exclusion of table or other support.
+
+## Common confusion
+
+- An equilibrium can be produced by the wrong contacts.
+
+## Relations
+
+- **Depends on** · [Contact](contact.md)
+- **Related** · [Task success](task-success.md)
+- **Related** · [Contact](contact.md)
+- **Related** · [Friction](friction.md)
+- **Related** · [Gravity](gravity.md)
+
+## Sources and further reading
+
+- [DexLab contact response](../contact-response.md)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

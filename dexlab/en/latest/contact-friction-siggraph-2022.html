@@ -1,0 +1,379 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and Friction Simulation for Computer Graphics：计算机图形学中的接触与摩擦仿真 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'contact-friction-siggraph-2022';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="contact-friction-siggraph-2022">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/contact-friction-siggraph-2022.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="contact-and-friction-simulation-for-computer-graphics">
+<h1><span lang="en">Contact and Friction Simulation for Computer Graphics</span>：<br><span lang="zh-CN">计算机图形学中的接触与摩擦仿真</span><a class="headerlink" href="#contact-and-friction-simulation-for-computer-graphics" title="Link to this heading">#</a></h1>
+<p>Sheldon Andrews, Kenny Erleben, Zachary Ferguson · ACM SIGGRAPH 2022 Courses, Article 3, pp. 1–172</p>
+<p><strong><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf">阅读完整英文原文（172 页） · Read the complete author PDF</a></strong> · <a class="reference external" href="https://www.youtube.com/watch?v=vGfwbIShvog">观看课程录像（YouTube） · Watch the course recording</a></p>
+<p><a class="reference internal" href="paper-sharing.html#contact-friction-siggraph-2022"><span class="std std-ref">Paper Sharing</span></a> · <a class="reference external" href="https://siggraphcontact.github.io/">课程网站 Course website</a> · <a class="reference external" href="https://doi.org/10.1145/3532720.3535640">ACM 出版页 ACM publication</a></p>
+<section id="original-chapters">
+<h2>Original chapters · 原文目录<a class="headerlink" href="#original-chapters" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=6">前言与课程安排 · Preface and course outline（第 6 页 / p. 6）</a></p></li>
+<li><p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=9">第 1 章 接触模型入门 · Contact simulation basics（第 9 页 / p. 9）</a></p></li>
+<li><p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=41">第 2 章 如何生成接触 · Finding contacts（第 41 页 / p. 41）</a></p></li>
+<li><p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=60">第 3 章 接触问题的数值求解 · Solving the contact problem（第 60 页 / p. 60）</a></p></li>
+<li><p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=110">第 4 章 可变形物体的接触 · Contact between deformable bodies（第 110 页 / p. 110）</a></p></li>
+<li><p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=131">第 5 章 罚函数与屏障法 · Penalties and barriers（第 131 页 / p. 131）</a></p></li>
+<li><p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=146">第 6 章 方向相关的摩擦 · Direction-dependent friction（第 146 页 / p. 146）</a></p></li>
+<li><p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=160">附录 刚体仿真编程练习 · Rigid-body coding exercise（第 160 页 / p. 160）</a></p></li>
+<li><p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=166">参考文献 · References（第 166 页 / p. 166）</a></p></li>
+</ul>
+</section>
+<section id="dexlab-worked-examples-dexlab">
+<h2>DexLab worked examples · DexLab 中英算例<a class="headerlink" href="#dexlab-worked-examples-dexlab" title="Link to this heading">#</a></h2>
+<p lang="en">A block on a table can slide because the contact was missed, because the friction model permits it, or because the solver stopped early. This DexLab companion works through those three cases with numbers. The examples are calculations for the stated models. The linked DexLab experiments are separate measurements.</p>
+<p lang="zh-CN">桌上的方块滑了，可能是引擎漏了接触，也可能是摩擦模型本来就允许它滑，或是求解器提前结束了迭代。下面用带数字的例子把三种情况拆开。文中的算例都有明确的模型假设，链接里的 DexLab 实验则提供实际测量。</p>
+</section>
+<section id="what-happens-in-one-step">
+<h2>What happens in one step · 一步仿真里发生了什么<a class="headerlink" href="#what-happens-in-one-step" title="Link to this heading">#</a></h2>
+<p lang="en">For a velocity-level, hard-contact step, first apply external forces to obtain a predicted velocity. Collision detection supplies contact locations and directions. The contact Jacobian converts body velocities to relative velocities at those locations. The solver chooses impulses and maps them back to the bodies. The same impulse can affect several contacts through the bodies they share.</p>
+<p lang="zh-CN">用速度层的硬接触步进作例子。先把重力、推力等外力加进去，得到预测速度。碰撞检测提供接触的位置和方向，接触雅可比把刚体的速度换算成各接触点的相对速度。求解器再找出接触冲量，把它们传回刚体。同一个冲量可以通过共有的刚体影响多个接触点。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+v^\star &amp;= v+hM^{-1}f,\\
+v^+ &amp;= v^\star+M^{-1}J^\top\lambda.
+\end{aligned}
+\end{split}\]</div>
+<p lang="en">Here h is the timestep, M the mass matrix, f the external generalized force, J the contact Jacobian, and λ the contact impulse. At a closed, inelastic contact with no stabilization term, the outgoing normal speed w is nonnegative, the normal impulse is nonnegative, and their product is zero. A contact can push back while holding the normal speed at zero. If the bodies are already separating, no normal impulse is needed.</p>
+<p lang="zh-CN">这里 h 是时间步，M 是质量矩阵，f 是外部广义力，J 是接触雅可比，λ 是接触冲量。对已经闭合的完全非弹性接触，且省略稳定化项时，求解后的法向相对速度 w 和法向冲量都非负，两者乘积为零。接触可以用正冲量把法向速度托在零。如果物体自己就在分离，就不需要再推一把。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+w &amp;= J_n v^+,\\
+w &amp;\ge 0,\quad \lambda_n\ge 0,\quad w\lambda_n=0.
+\end{aligned}
+\end{split}\]</div>
+<p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=10">§1.2 时间积分 / Time integration</a> · <a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=14">§1.4 不穿透约束 / Non-penetration</a></p>
+</section>
+<section id="missed-contacts">
+<h2>Missed contacts · 物体穿过了表面<a class="headerlink" href="#missed-contacts" title="Link to this heading">#</a></h2>
+<p lang="en">Imagine a point starting 8 mm above a 2 mm thick sheet and moving down at 1.5 m/s. In a 10 ms step it travels 15 mm and ends 7 mm below the top face. Both sampled positions are outside the sheet, so an endpoint-overlap test can miss the crossing. The first continuous hit is at about 5.33 ms. With 5 ms steps, the 5 ms sample is still 0.5 mm above the sheet and the 10 ms sample is already past it. With 2 ms steps, the 6 ms sample sits 1 mm inside the sheet and an endpoint test can detect the overlap.</p>
+<p lang="zh-CN">一个点从厚 2 mm 的薄板上方 8 mm 出发，以 1.5 m/s 向下运动。10 ms 里它走了 15 mm，步末落在板上表面之下 7 mm。步首和步末都在板外，只检查端点重叠就可能漏掉穿越。连续轨迹约在 5.33 ms 首次碰到板。步长减到 5 ms 时，5 ms 的采样点仍在板上方 0.5 mm，10 ms 的采样点已经越过板。步长减到 2 ms 时，6 ms 的采样点在板内 1 mm，端点检查就有机会发现这次重叠。</p>
+<p lang="en">Capture the first crossing step and read back the collision pair, separation and normal. A missing pair with a verified geometric crossing puts detection first. If the solver received the pair with the wrong normal, inspect collision geometry and orientation before changing iterations. If it received a plausible pair and velocity still points into the surface, inspect the normal response and that engine’s tolerance or compliance. A plane represented as a solid half-space can report penetration at the endpoint, unlike the finite sheet in this example.</p>
+<p lang="zh-CN">记录第一次穿越发生的步，读出碰撞对、间距和法向。如果几何上确认穿越、但没有碰撞对，先查检测。如果有碰撞对但法向错了，先查碰撞几何和朝向。如果碰撞对和法向都合理、求解后仍朝表面内部运动，再查法向响应，以及引擎的容差或柔顺性。把地面建成实心半空间时，步末位置本身就可能被判为穿透，这与算例中的有限厚度薄板不同。</p>
+<p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=41">§2 接触生成 Contact generation（p. 41）</a> · <a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=49">§2.2.1 连续碰撞检测 Continuous collision detection（p. 49）</a></p>
+</section>
+<section id="stick-slip-and-jitter">
+<h2>Stick, slip, and jitter · 黏滑和静止抖动<a class="headerlink" href="#stick-slip-and-jitter" title="Link to this heading">#</a></h2>
+<p lang="en">Take a 1 kg block initially at rest on a horizontal plane. Assume no tipping, a 10 ms step, gravity of 9.81 m/s², and the same isotropic coefficient of 0.4 for the ideal sticking limit and sliding friction. Supporting the block takes 0.09810 N·s of normal impulse per step. Its friction budget is 0.03924 N·s. Below that budget, friction can exactly cancel the push. Above it, the remaining impulse produces sliding.</p>
+<p lang="zh-CN">取一个静止在水平面上的 1 kg 方块。假设不会翻倒，步长 10 ms，重力加速度 9.81 m/s²，理想黏着上限和滑动摩擦共用各向同性系数 0.4。每步托住它需要 0.09810 N·s 的法向冲量，摩擦冲量上限是 0.03924 N·s。推力引起的冲量低于这个上限时，摩擦可以刚好抵消推力。超过上限时，剩余冲量会让它开始滑。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\lVert\lambda_t\rVert &amp;\le \mu\lambda_n,\\
+\lambda_n &amp;= mgh,\quad \lambda_{\rm push}=Fh.
+\end{aligned}
+\end{split}\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>推力 / Push</p></th>
+<th class="head"><p>推力冲量 / Push impulse</p></th>
+<th class="head"><p>摩擦冲量大小 / Friction magnitude</p></th>
+<th class="head"><p>步末切向速度 / End speed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>3 N</p></td>
+<td><p>0.03000 N·s</p></td>
+<td><p>0.03000 N·s</p></td>
+<td><p>0 m/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>5 N</p></td>
+<td><p>0.05000 N·s</p></td>
+<td><p>0.03924 N·s</p></td>
+<td><p>0.01076 m/s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p lang="en">This gives a debugging measurement. If the 3 N case slides, compare measured support and tangential impulse in the first slipping step. Low normal support can shrink the available friction even when μ is correct. Adequate support and too little tangential impulse instead point to the effective friction law, regularization, or solver accuracy. A real engine can also report a force or a sum across substeps. Compare quantities over the same interval and in the same contact frame.</p>
+<p lang="zh-CN">用这组数字来排查。如果 3 N 那组也滑了，先比第一次滑动那一步的法向支撑和切向冲量。即使 μ 填对了，法向支撑偏低也会缩小可用摩擦。如果支撑足够、切向冲量却偏小，再查实际生效的摩擦模型、正则化或求解精度。引擎可能读出的是力，也可能是多个子步的累积冲量，比较前要对齐时间窗和接触坐标系。</p>
+<p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=18">§1.5 库仑摩擦 Coulomb friction（p. 18）</a> · <a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=60">§3 数值方法 Numerical methods（p. 60）</a> · <a class="reference internal" href="complementarity-contact-models.html"><span class="std std-doc">DexLab 滑块实验 / Sliding-block experiment</span></a></p>
+</section>
+<section id="solver-iterations">
+<h2>Solver iterations · 两个接触为什么会互相拖累<a class="headerlink" href="#solver-iterations" title="Link to this heading">#</a></h2>
+<p lang="en">Stack two 1 kg blocks at rest, touching each other and a fixed floor. Use a 10 ms step, solve only the normal direction, start both impulses at zero, and sweep the floor contact before the block-to-block contact. Each predicted velocity is −0.09810 m/s. The floor contact first stops the lower block. The upper contact then pushes the upper block up and the lower one back down. The floor constraint is violated again after that one sweep.</p>
+<p lang="zh-CN">把两个 1 kg 方块叠在固定地面上，初始静止、两个接触都闭合。取 10 ms 的步长，只解法向，两个冲量都从零开始，每轮先算地面接触再算方块间接触。两个预测速度都是 −0.09810 m/s。地面接触先停住下方块。随后方块间的接触冲量把上方块往上推，也把下方块又往下推了一点。一轮扫完，地面约束再次被违反。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\lambda_{\rm floor} &amp;\leftarrow \max(0,\,mgh+\lambda_{\rm stack}),\\
+\lambda_{\rm stack} &amp;\leftarrow \max(0,\,\lambda_{\rm floor}/2).
+\end{aligned}
+\end{split}\]</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>迭代轮 / Sweeps</p></th>
+<th class="head"><p>地面冲量 / Floor impulse</p></th>
+<th class="head"><p>下方块速度 / Lower block velocity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>0.098100 N·s</p></td>
+<td><p>−0.049050 m/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>0.183938 N·s</p></td>
+<td><p>−0.006131 m/s</p></td>
+</tr>
+<tr class="row-even"><td><p>8</p></td>
+<td><p>0.195434 N·s</p></td>
+<td><p>−0.000383 m/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>精确解 / Exact</p></td>
+<td><p>0.196200 N·s</p></td>
+<td><p>0 m/s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p lang="en">The floor impulse converges toward the weight of both blocks integrated over the step. The lower block’s approach speed is halved each sweep for this ordering. If a finite solve is followed by a position update, residual approach speed can create overlap. Real solvers can change the result through contact ordering, warm starts, compliance, or stabilization. Hold the geometry, model and timestep fixed when testing whether a tighter solve improves support, and read both the residual and the block motion.</p>
+<p lang="zh-CN">地面冲量逐步逼近两个方块的总重力在这一步内形成的冲量。按这个顺序，每扫一轮，下方块向地面逼近的速度减半。有限轮求解后若直接更新位置，这个残余速度可能造成穿透。引擎里的接触排序、热启动、柔顺性和稳定化都会影响结果。要判断加迭代能否改善支撑，固定几何、模型和时间步，同时看残差和方块实际运动。</p>
+<p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=68">§3.2 固定点方法 / Fixed-point methods</a> · <a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=85">§3.3 非光滑牛顿方法 / Nonsmooth Newton methods</a></p>
+</section>
+<section id="deformable-contact">
+<h2>Deformable contact · 软体、布料和绳子的接触<a class="headerlink" href="#deformable-contact" title="Link to this heading">#</a></h2>
+<p lang="en">Reduce the scene to one deformable patch or short strand touching a simple surface. Compare how the material deforms in free motion and what changes at contact. If it is already unstable before impact, inspect the material and time integration first. If the change starts at impact, use the chapters on deformable contact and penalties or barriers to decide what to measure next.</p>
+<p lang="zh-CN">把场景缩到一小片布或一小段绳与简单表面接触。先比较自由运动中的变形和碰到表面后发生的变化。碰之前就不稳，先查材料和时间积分。变化从接触那一刻才开始，再借软体接触、罚函数和屏障法的章节，决定下一步测什么。</p>
+<p lang="en">A single undamped spring shows why contact-free testing matters. With mass 0.01 kg and stiffness 1,000 N/m its angular frequency is about 316 rad/s. For this linear oscillator, semi-implicit Euler has bounded oscillations when 0 &lt; hω &lt; 2. A 10 ms step gives hω ≈ 3.16 and an unstable update. A 5 ms step gives about 1.58 and bounded oscillation, with phase error. No contact forces enter this calculation.</p>
+<p lang="zh-CN">一根无阻尼弹簧就能说明为什么要先测无接触。质量 0.01 kg、刚度 1,000 N/m 时，角频率约为 316 rad/s。对这个线性振子，半隐式欧拉在 0 &lt; hω &lt; 2 时振幅有界。10 ms 得到 hω ≈ 3.16，更新会发散。5 ms 得到约 1.58，振荡有界，但相位仍有误差。这个算例里根本没有接触力。</p>
+<p lang="en">For cloth, first compare strain and fold shape in free motion, then add one rounded obstacle and record the first change in minimum gap and contact impulse. For rope, also vary segment length while keeping its physical radius fixed. A coarse proxy and an integration failure can both look like penetration. An observed gap change at first contact, together with a working free-motion baseline, narrows the next test to geometry, collision detection, or response.</p>
+<p lang="zh-CN">布料先对照自由运动时的应变和褶皱，再加一件圆滑障碍物，记录最小间距和接触冲量第一次变化的时刻。绳子还可以固定物理半径，只改变离散段长。碰撞代理太粗和积分失稳看起来都可能像穿透。自由运动先通过，再看首次接触附近的间距变化，就能把下一轮排查缩到几何、检测或响应。</p>
+<p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=110">§4 软体接触 Soft-body contact（p. 110）</a> · <a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=131">§5 罚函数与屏障法 Penalties and barriers（p. 131）</a> · <a class="reference internal" href="cloth-comparison.html"><span class="std std-doc">DexLab 布料对照 / Cloth comparison</span></a></p>
+</section>
+<section id="choosing-a-model">
+<h2>Choosing a model · 何时看硬约束、罚函数或屏障<a class="headerlink" href="#choosing-a-model" title="Link to this heading">#</a></h2>
+<p lang="en">For a hard velocity constraint, inspect post-solve approach speed and normal impulse. For a simple spring penalty, the repulsion comes from overlap. Static balance with a 1 kg block and a linear normal stiffness of 10,000 N/m needs about 0.98 mm of compression, even with a converged solve. Raising stiffness reduces that equilibrium overlap and makes the fastest contact dynamics harder to integrate. An IPC-style barrier instead preserves feasibility through its distance potential and a collision-aware line search. Chapter 5 shows how that method couples the choice of contact model to the time-step optimization.</p>
+<p lang="zh-CN">硬速度约束优先看求解后的逼近速度和法向冲量。简单的弹簧罚函数用压入产生斥力。1 kg 方块、法向线性刚度 10,000 N/m 时，即使求解收敛，静力平衡也需要约 0.98 mm 压入。调高刚度会减小这个平衡压入，也会提高接触振动的频率，让积分更难。IPC 一类方法通过间距势能和带碰撞检查的线搜索保持可行性。讲义第 5 章把这些模型选择和时间步内的优化放在一起讲。</p>
+<p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=138">§5.3 IPC（p. 138）</a> · <a class="reference external" href="https://ipc-sim.github.io/">IPC 原论文 / Original IPC paper</a></p>
+</section>
+<section id="direction-dependent-friction">
+<h2>Direction-dependent friction · 同一表面换个方向就滑了<a class="headerlink" href="#direction-dependent-friction" title="Link to this heading">#</a></h2>
+<p lang="en">Keep the 1 kg block and horizontal plane. Suppose the measured sticking limits along two material axes correspond to coefficients of 0.25 and 0.55. The same 4 N pull exceeds the 2.45 N limit along the first axis and remains below the 5.40 N limit along the second. One coefficient cannot match both outcomes on this setup. When testing a simulated fabric or textured surface, rotate the material axes by 90° and keep load, pull speed, geometry, and the solver budget fixed. If the preferred slip direction rotates with the material, test a directional friction model before tuning a global coefficient.</p>
+<p lang="zh-CN">还是 1 kg 方块和水平面。假设材料两个主轴方向测到的黏着上限，分别对应 0.25 和 0.55 的摩擦系数。同样的 4 N 拉力，超过第一轴的 2.45 N 上限，却低于第二轴的 5.40 N 上限。一个各向同性系数无法同时匹配这两个结果。测布料或有纹理的表面时，可以只把材料主轴旋转 90°，固定法向载荷、拉动速度、几何和求解预算。如果容易滑的方向跟着材料一起转，先对照方向相关的摩擦模型，再调全局系数。</p>
+<p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=146">§6 各向异性摩擦 / Anisotropic friction（p. 146）</a></p>
+</section>
+<section id="follow-a-full-step-in-code">
+<h2>Follow a full step in code · 沿着代码读完一步<a class="headerlink" href="#follow-a-full-step-in-code" title="Link to this heading">#</a></h2>
+<p lang="en">The appendix and its C++ starter project let you trace one rigid-body step from integration and contact generation to the contact Jacobian and a projected Gauss–Seidel solve. The code is a guided exercise with TODOs.</p>
+<p lang="zh-CN">附录和配套的 C++ 起始项目，适合顺着代码读完一个刚体时间步。从积分、生成接触点，到组装接触雅可比，再用投影高斯–赛德尔法求解。代码里的 TODO 对应讲义的练习步骤。</p>
+<p><a class="reference external" href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf#page=160">附录 Appendix（p. 160）</a> · <a class="reference external" href="https://github.com/siggraphcontact/rigidBodyTutorial">作者配套代码 Course exercise</a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="paper-sharing.html"><small>Previous</small>Paper sharing：论文分享</a>
+        
+        
+        <a class="next" href="concepts/index.html"><small>Next</small>Concept atlas <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#"><span lang="en">Contact and Friction Simulation for Computer Graphics</span>：<br><span lang="zh-CN">计算机图形学中的接触与摩擦仿真</span></a><ul>
+<li><a class="reference internal" href="#original-chapters">Original chapters · 原文目录</a></li>
+<li><a class="reference internal" href="#dexlab-worked-examples-dexlab">DexLab worked examples · DexLab 中英算例</a></li>
+<li><a class="reference internal" href="#what-happens-in-one-step">What happens in one step · 一步仿真里发生了什么</a></li>
+<li><a class="reference internal" href="#missed-contacts">Missed contacts · 物体穿过了表面</a></li>
+<li><a class="reference internal" href="#stick-slip-and-jitter">Stick, slip, and jitter · 黏滑和静止抖动</a></li>
+<li><a class="reference internal" href="#solver-iterations">Solver iterations · 两个接触为什么会互相拖累</a></li>
+<li><a class="reference internal" href="#deformable-contact">Deformable contact · 软体、布料和绳子的接触</a></li>
+<li><a class="reference internal" href="#choosing-a-model">Choosing a model · 何时看硬约束、罚函数或屏障</a></li>
+<li><a class="reference internal" href="#direction-dependent-friction">Direction-dependent friction · 同一表面换个方向就滑了</a></li>
+<li><a class="reference internal" href="#follow-a-full-step-in-code">Follow a full step in code · 沿着代码读完一步</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

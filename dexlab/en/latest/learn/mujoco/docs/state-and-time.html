@@ -1,0 +1,564 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E1 · 状态、所有权、快照与一步时间 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/state-and-time';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/state-and-time">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/mujoco/docs/state-and-time.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e1">
+<h1>E1 · 状态、所有权、快照与一步时间<a class="headerlink" href="#e1" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>本篇基于 <strong>MuJoCo 3.15.0 原生 C 核心与官方 Python 绑定</strong>，固定提交 <code class="docutils literal notranslate"><span class="pre">9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5</span></code>。先修为<a class="reference internal" href="modeling-and-frames.html"><span class="std std-doc">建模与坐标</span></a>、线性代数和基本微分方程；覆盖 A2，以及 B0/B4 的状态与积分基础。目标是解释“谁拥有状态、数组代表什么、何时才是新观测、怎样恢复”，不是通过跑通脚本证明物理模型正确。</p>
+<p><a class="reference internal" href="../examples/modeling-state-time/README.html"><span class="std std-doc">原创阅读片段</span></a>未执行；本轮不运行物理实验、基准或训练。接触目标函数、求解器推导和完整力观测已在 <a class="reference internal" href="dynamics-and-pipeline.html"><span class="std std-doc">E3</span></a>展开，GPU 后端支持差异留给 E5/E6。</p>
+<section id="id1">
+<h2>1. 配置空间与速度空间不是同一个数组<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>令 <span class="math notranslate nohighlight">\(q\)</span> 为配置，<span class="math notranslate nohighlight">\(v\)</span> 为广义速度。铰链/滑轨上可以把 <span class="math notranslate nohighlight">\(v\)</span> 看作标量配置的时间导数；自由或球关节用四元数存姿态时，<span class="math notranslate nohighlight">\(q\)</span> 的存储维度大于 <span class="math notranslate nohighlight">\(v\)</span> 的维度。单位四元数属于 <span class="math notranslate nohighlight">\(S^3\)</span>，并以 <span class="math notranslate nohighlight">\(Q\)</span> 与 <span class="math notranslate nohighlight">\(-Q\)</span> 的二重覆盖表示 <span class="math notranslate nohighlight">\(SO(3)\)</span>；不能把旋转群直接认成四维欧氏空间。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>joint 类型</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">qpos</span></code> 分量数</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">qvel</span></code> 分量数</p></th>
+<th class="head"><p>语义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>slide</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p>沿关节轴的位移 m、速度 m/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>hinge</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p>关节角 rad、角速度 rad/s</p></td>
+</tr>
+<tr class="row-even"><td><p>ball</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>3</p></td>
+<td><p>相对参考姿态的单位四元数、局部旋转切空间速度</p></td>
+</tr>
+<tr class="row-odd"><td><p>free</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>6</p></td>
+<td><p>body 世界位置 3 + 世界姿态四元数 4；世界平移速度 3 + body 局部角速度 3</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>free 的角速度与平移速度甚至不在同一表达轴系。源码中平移直接加到世界位置；旋转则右乘由局部角速度产生的增量四元数。这个表描述 free joint 的 <strong>qvel</strong>，不是任何六维空间向量的通用布局。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_support.c#L693">配置积分实现</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_util_spatial.c#L232">局部四元数增量</a>。</p>
+<p>模型中的 <code class="docutils literal notranslate"><span class="pre">njnt</span></code> 是 joint 个数，<code class="docutils literal notranslate"><span class="pre">nq</span></code> 是 qpos 标量数，<code class="docutils literal notranslate"><span class="pre">nv</span></code> 是速度/广义力维度。3.15.0 还单列 <code class="docutils literal notranslate"><span class="pre">nactuator</span></code> 与 <code class="docutils literal notranslate"><span class="pre">nu</span></code>：前者是 actuator 数，后者是 ctrl 标量数；多维 actuator 下二者不必相等。<code class="docutils literal notranslate"><span class="pre">na</span></code> 是 activation state 数，不能从 nu 推出。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjmodel.h#L242">模型尺寸定义</a>。</p>
+<p>使用名字找到 joint ID，再查 <code class="docutils literal notranslate"><span class="pre">jnt_qposadr[jid]</span></code> 与 <code class="docutils literal notranslate"><span class="pre">jnt_dofadr[jid]</span></code>。Python 的 <code class="docutils literal notranslate"><span class="pre">data.joint(name).qpos/qvel</span></code> 按 joint 类型给出对应长度视图。不能用 <code class="docutils literal notranslate"><span class="pre">qpos[jid]</span></code> 代表某关节位置，也不能把 qpos 地址拿去索引 qvel。编译/重编译后重新绑定名称与地址。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjmodel.h#L412">地址字段</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/python.rst#L368">Python 命名访问</a>。</p>
+<section id="id2">
+<h3>配置的差分和积分<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">mj_differentiatePos(model,</span> <span class="pre">out_v,</span> <span class="pre">dt,</span> <span class="pre">q1,</span> <span class="pre">q2)</span></code> 从两个 nq 维配置得到 nv 维平均切空间速度。<code class="docutils literal notranslate"><span class="pre">mj_integratePos(model,</span> <span class="pre">q,</span> <span class="pre">v,</span> <span class="pre">dt)</span></code> 原位更新 q；它根据<strong>给定速度</strong>计算配置增量，并不求动力学、更新 data.time 或保证碰撞/关节约束成立。四元数在旋转流形上处理，别写 <code class="docutils literal notranslate"><span class="pre">qpos</span> <span class="pre">+=</span> <span class="pre">dt</span> <span class="pre">*</span> <span class="pre">qvel</span></code>。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_support.c#L659">差分与积分函数</a>。</p>
+<p>差分时 dt 必须非零，两个配置必须来自同一模型/编译坐标定义；有限姿态差得到的是对应增量的角速度表示，不等同于恢复中间真实轨迹。接近 180° 的旋转差还存在表示分支问题。优化中“沿切向扰动配置”与“施力让系统运动”是两种不同操作。</p>
+</section>
+</section>
+<section id="id3">
+<h2>2. 从动力学方程到数组<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>对于本版本传统连续时间路径，写成</p>
+<div class="math notranslate nohighlight">
+\[M(q)\dot v+c(q,v)=\tau_{\mathrm{passive}}+\tau_{\mathrm{actuator}}+\tau_{\mathrm{applied}}+J(q)^Tf.\]</div>
+<p><span class="math notranslate nohighlight">\(M\)</span> 是 nv × nv 广义惯量，不是把每个 body 的三个主惯量拼成对角阵；关节耦合、质量分布和配置都会参与。<span class="math notranslate nohighlight">\(c\)</span> 包含偏置力，<span class="math notranslate nohighlight">\(f\)</span> 属于活跃约束空间，<span class="math notranslate nohighlight">\(J^Tf\)</span> 才能与 nv 维广义力相加。<span class="math notranslate nohighlight">\(J\)</span> 的列数是 nv，不是 nq。标量关节上功率为 <span class="math notranslate nohighlight">\(\tau^Tv\)</span>，但混合平移和旋转的广义向量每个分量有各自量纲，不能把其欧氏范数不加单位解释为“总力”。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/computation/index.rst#L202">计算章节的尺寸与运动方程</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>尺寸</p></th>
+<th class="head"><p>身份与注意点</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qpos</span></code> / <code class="docutils literal notranslate"><span class="pre">qvel</span></code></p></td>
+<td><p>nq / nv</p></td>
+<td><p>配置/速度输入</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">act</span></code> / <code class="docutils literal notranslate"><span class="pre">act_dot</span></code></p></td>
+<td><p>na / na</p></td>
+<td><p>动态 actuator 的内部状态/导数；不是 ctrl 的副本</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ctrl</span></code></p></td>
+<td><p>nu</p></td>
+<td><p>持续存在的控制输入；单位由 actuator 定义</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qfrc_applied</span></code></p></td>
+<td><p>nv</p></td>
+<td><p>用户额外广义力；不自动在每步清零</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xfrc_applied</span></code></p></td>
+<td><p>nbody × 6</p></td>
+<td><p>用户施加于 body 质心、世界轴表达的 force:torque 输入；不同于 objectVelocity 的 rot:lin</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qacc</span></code></p></td>
+<td><p>nv</p></td>
+<td><p>前向结果；<code class="docutils literal notranslate"><span class="pre">discrete</span></code> 下语义变为速度差除以步长</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qfrc_bias</span></code> / <code class="docutils literal notranslate"><span class="pre">qfrc_passive</span></code> / <code class="docutils literal notranslate"><span class="pre">qfrc_actuator</span></code> / <code class="docutils literal notranslate"><span class="pre">qfrc_constraint</span></code></p></td>
+<td><p>nv</p></td>
+<td><p>动力学阶段产生的不同广义量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">history</span></code></p></td>
+<td><p>nhistory</p></td>
+<td><p>含时间戳的延迟控制/传感样本；3.15 的物理状态组成</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sensordata</span></code></p></td>
+<td><p>nsensordata</p></td>
+<td><p>传感输出，各传感器更新阶段不同</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">xfrc_applied</span></code> 的前 3 项作为 force、后 3 项作为 torque，作用点使用 <code class="docutils literal notranslate"><span class="pre">xipos</span></code>；这是 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_support.c#L497">mj_xfrcAccumulate</a> 调用 <code class="docutils literal notranslate"><span class="pre">mj_applyFT</span></code> 的实际顺序，不能套用其他六维量的顺序。</p>
+<p>这一课不把 <code class="docutils literal notranslate"><span class="pre">ctrl</span></code> 解释成统一力矩，也不展开约束求解近似；E2 追踪 transmission/gain/bias/activation，E3 追踪 <span class="math notranslate nohighlight">\(J,f\)</span>、接触与求解器。刚体字段表不覆盖所有 flex/IPC 状态。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/simulation.rst#L258">状态定义</a>。</p>
+<section id="id4">
+<h3>六维空间量要同时注明顺序、原点和轴系<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">mj_objectVelocity(...,</span> <span class="pre">objtype,</span> <span class="pre">id,</span> <span class="pre">out,</span> <span class="pre">flg_local)</span></code> 输出顺序是 <strong>角速度在前、线速度在后</strong>，与 free qvel 的平移在前不同。<code class="docutils literal notranslate"><span class="pre">flg_local=0</span></code> 使用世界轴，1 使用对象轴。原点由 objtype 决定：<code class="docutils literal notranslate"><span class="pre">mjOBJ_BODY</span></code> 用质心 <code class="docutils literal notranslate"><span class="pre">xipos</span></code>，局部轴用惯性主轴 <code class="docutils literal notranslate"><span class="pre">ximat</span></code>；<code class="docutils literal notranslate"><span class="pre">mjOBJ_XBODY</span></code> 用 body 原点 <code class="docutils literal notranslate"><span class="pre">xpos</span></code>，局部轴用 body <code class="docutils literal notranslate"><span class="pre">xmat</span></code>。geom/site 类似地用各自原点与轴。BODY 与 XBODY 的数值 ID 对应同一个 body，但选出的参考 frame 不同。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mujoco.h#L632">API 声明</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_util.c#L835">实际 frame 选择</a>。</p>
+<p>原点从 A 改到 B 时，线速度按 <span class="math notranslate nohighlight">\(v_B=v_A+\omega\times(p_B-p_A)\)</span> 转换；只旋转六个数不能完成参考点变换。<code class="docutils literal notranslate"><span class="pre">cvel</span></code> 的原点是树的质心参考，不能直接当 body 原点速度。本版本 <code class="docutils literal notranslate"><span class="pre">simulation.rst</span></code> 末尾声称该函数把平移放在旋转之前，与 API 的 rot:lin 声明及实际实现不一致，本课以 API 声明与函数实际分支为依据，记录为上游文档冲突而非悄悄统一说法。</p>
+</section>
+</section>
+<section id="id5">
+<h2>3. 数据所有权：视图、副本与可变模型<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>Python 数组通常直接暴露 C 内存。<code class="docutils literal notranslate"><span class="pre">sample</span> <span class="pre">=</span> <span class="pre">data.qpos</span></code> 和 <code class="docutils literal notranslate"><span class="pre">data.qpos[3:7]</span></code> 是视图；<code class="docutils literal notranslate"><span class="pre">mj_step</span></code> 或状态写入后，旧变量看到的内容也会改变。日志要使用 <code class="docutils literal notranslate"><span class="pre">.copy()</span></code>，并将时间戳和阶段作为同一条采样元数据。<code class="docutils literal notranslate"><span class="pre">data.body(name).xpos</span></code> 同样是视图，不因按名字取出就变成快照。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/python.rst#L244">绑定的零拷贝语义</a>。</p>
+<p>一个 model 可以配多份 data；每份 data 有独立状态/缓冲，但 model 的参数是共同的。多个工作线程各用 data，并将共享 model 视为只读；如果运行时改质量、选项或模型常量，就必须重新考虑同步与实例隔离。绑定在执行 C 函数时释放 GIL，不会因此保护同一 data 的并发写操作。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/simulation.rst#L570">线程组织说明</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/python.rst#L299">GIL 边界</a>。</p>
+<p>状态修改不会触发完整的自动依赖更新。直接写 qpos/qvel 后，通常调用 <code class="docutils literal notranslate"><span class="pre">mj_forward</span></code> 得到当前完整前向派生量；只需运动学可用更窄的原生函数，但必须满足对应前置阶段。<code class="docutils literal notranslate"><span class="pre">mj_forwardSkip</span></code> 是“这些阶段已有效”的承诺，不是“请引擎智能判断哪些值变了”。没有核对依赖时跳过位置阶段会继续使用陈旧碰撞、Jacobian 和惯量。</p>
+</section>
+<section id="resetkeyframe">
+<h2>4. reset、keyframe 和快照三种需求<a class="headerlink" href="#resetkeyframe" title="Link to this heading">#</a></h2>
+<section id="id6">
+<h3>从模型参考配置重置<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">mj_resetData</span></code> 不等于对整个对象 <code class="docutils literal notranslate"><span class="pre">memset(0)</span></code>：qpos 来自 <code class="docutils literal notranslate"><span class="pre">model.qpos0</span></code>，mocap pose 来自模型 body pose，<code class="docutils literal notranslate"><span class="pre">eq_active</span></code> 来自 <code class="docutils literal notranslate"><span class="pre">eq_active0</span></code>；四元数姿态不能清成全零。qvel、act、施加外力等按重置逻辑初始化。3.15 还初始化 history 的负时间样本与缓冲元数据；<code class="docutils literal notranslate"><span class="pre">mj_resetCtrl</span></code> 对四元数控制写单位四元数，其他控制写零。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_io.c#L1391">reset 实现</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_io.c#L1653">中性控制</a>。</p>
+<p>因此，旧文档“除 mocap 外所有输入默认零”的概述不能直接推广到本版本。重置后读取派生量前执行所需前向计算；若控制回调依赖外部积分器/滤波器，应用还需重置这些外部状态。MuJoCo 不知道你的 episode 计数、Python RNG、控制器积累误差和日志缓冲。</p>
+<p><code class="docutils literal notranslate"><span class="pre">mj_resetDataKeyframe</span></code> 先重置，再在 key ID 有效时覆盖 time、qpos、qvel、act、mocap pose、ctrl。它不是所有 data 字段的序列化文件；无效 key ID 的实现会保留普通 reset 结果，不应把这一行为当作拼错名称的容错策略。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_io.c#L1680">keyframe 重置字段</a>。</p>
+</section>
+<section id="id7">
+<h3>保存用于继续演算的输入<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>状态 mask 是 bitfield，由 <code class="docutils literal notranslate"><span class="pre">mj_stateSize</span></code> 计算长度，<code class="docutils literal notranslate"><span class="pre">mj_getState</span></code> 复制到平坦数组，<code class="docutils literal notranslate"><span class="pre">mj_setState</span></code> 按同一 mask 恢复。不要自己假设 qpos、qvel 在 C 内存中紧邻；不同数组可能有对齐填充。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>mask</p></th>
+<th class="head"><p>3.15.0 实际组成</p></th>
+<th class="head"><p>尚未包含</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mjSTATE_PHYSICS</span></code></p></td>
+<td><p>qpos、qvel、act、history</p></td>
+<td><p>time、ctrl、外力、plugin 等</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mjSTATE_FULLPHYSICS</span></code></p></td>
+<td><p>PHYSICS + time + plugin_state</p></td>
+<td><p>用户输入、warmstart</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mjSTATE_USER</span></code></p></td>
+<td><p>ctrl、两种外力、eq_active、mocap pose、userdata</p></td>
+<td><p>物理状态、warmstart</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mjSTATE_INTEGRATION</span></code></p></td>
+<td><p>FULLPHYSICS + USER + qacc_warmstart</p></td>
+<td><p>完整派生缓冲、sleep 潜在状态、IPC 额外状态、外部程序状态</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>以枚举定义为准，不能复用旧版本 bit 数值。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjtype.h#L507">mjtState 的确切组合</a>。<code class="docutils literal notranslate"><span class="pre">mj_setState</span></code> 只复制指定字段，不会替你运行前向计算；恢复后重新计算需要的派生量。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_support.c#L282">setState 实现</a>。</p>
+<p>在无 sleep、无 IPC 等额外状态的普通模型中，完整 integration 输入加相同模型/算法/控制逻辑支持复现后续计算。warmstart 虽不是机械状态，却会影响有限容差、有限迭代下的数值路径。不能用两个状态 qpos/qvel 一致就断言逐位轨迹一致；还要冻结模型、版本、精度、输入、回调与外部随机状态。</p>
+</section>
+<section id="id8">
+<h3>紧凑快照的两个重要边界<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Sleeping：</strong> 休眠岛把其派生位置/速度量当作潜在状态缓存。只保存 <code class="docutils literal notranslate"><span class="pre">tree_asleep</span></code> 或 integration mask 不足以完全保存休眠仿真；官方要求完整 <code class="docutils literal notranslate"><span class="pre">mj_copyData</span></code> 才能恢复这一语义。紧凑状态重建仍可用，但会隐式唤醒休眠岛。sleep 还改变阶段读取依赖，RK4 不支持该功能。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/simulation.rst#L1386">sleep 的快照与阶段限制</a>。</p></li>
+<li><p><strong>IPC flex：</strong> <code class="docutils literal notranslate"><span class="pre">flexvert_lambda/flexvert_conage</span></code> 在源码中标为跨步状态，却不在 <code class="docutils literal notranslate"><span class="pre">mjtState</span></code> 中；因此 <code class="docutils literal notranslate"><span class="pre">INTEGRATION</span></code> 不能被宣传成覆盖全部 3.15 模式的完整 checkpoint。IPC、插件外部资源与回调状态须另查生命周期，E6 展开。不在本例中启用它们，也不声称已验证 IPC 重放。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjdata.h#L249">IPC 状态字段</a>。</p></li>
+</ol>
+<p>保存 checkpoint 至少附模型/资产校验值、核心/绑定版本、mask、积分和 solver 设置、步长、外部控制/RNG 状态、采样阶段。没有这些信息的数组只是数据，不是可复现承诺。</p>
+</section>
+</section>
+<section id="forwardstep">
+<h2>5. forward、step 与观测的时间标签<a class="headerlink" href="#forwardstep" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mj_forward</span></code> 在当前输入上计算派生量及动力学，不负责完整时间推进；但是它会执行控制回调、传感器/插件等计算，有外部副作用时不能当成任意次数的纯函数。<code class="docutils literal notranslate"><span class="pre">mj_step</span></code> 先做状态检查和 forward，再按 integrator 分派，最后推进状态。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L2017">源码主入口</a>。</p>
+<p>以下时间表用于普通单步积分路径；RK4 有内部多次评估，discrete/IPC 的加速度语义另述，sleep 可保留部分旧派生量。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>调用点</p></th>
+<th class="head"><p>qpos/qvel/time</p></th>
+<th class="head"><p>位置/速度/力派生量</p></th>
+<th class="head"><p>合理的日志标签</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>写入 qpos 后、尚未 forward</p></td>
+<td><p>用户新输入</p></td>
+<td><p>可能对应旧配置</p></td>
+<td><p>不把派生量标为新状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mj_forward</span></code> 返回</p></td>
+<td><p>输入时刻 t</p></td>
+<td><p>本次前向评估对应当前输入</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">phase=forward,</span> <span class="pre">time=t</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mj_step1</span></code> 返回</p></td>
+<td><p>仍为 t</p></td>
+<td><p>位置/速度阶段已计算；本步新控制引起的力尚未完成</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">phase=pre_control,</span> <span class="pre">time=t</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mj_step2</span></code> 或 <code class="docutils literal notranslate"><span class="pre">mj_step</span></code> 返回</p></td>
+<td><p>通常为 t+h</p></td>
+<td><p>部分派生量仍来自本次积分前或内部阶段</p></td>
+<td><p>标明 <code class="docutils literal notranslate"><span class="pre">phase=post_step</span></code>，不要假定全部是 t+h</p></td>
+</tr>
+<tr class="row-even"><td><p>对 post-step 状态再 <code class="docutils literal notranslate"><span class="pre">mj_forward</span></code></p></td>
+<td><p>t+h</p></td>
+<td><p>在新状态上重新评估</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">phase=forward_at_new_state</span></code>，注意回调额外执行</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>如果只要新状态的 body/site pose，可在满足前置条件下重新做运动学；若要同步读取完整传感和力，需选择并记录完整前向计算时点。不能给上一阶段 contact/force 随手贴上新的 data.time；也不能用额外 forward 得到的“新状态力”替代刚才那一步实际使用的力。</p>
+<p><code class="docutils literal notranslate"><span class="pre">mj_step1</span></code> 更新到位置/速度阶段，允许随后写 ctrl 与外力；<code class="docutils literal notranslate"><span class="pre">mj_step2</span></code> 做执行器、加速度、约束和积分。在这一间隙改 qpos/qvel 会使前半段结果失效。sleep 开启时位置阶段还会读速度/外力用于唤醒判断，不能将分阶段接口理解成绝对独立的两块。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L2070">step1/step2 实现</a>。</p>
+<p><strong>RK4 特别容易误用：</strong> 3.15 的 <code class="docutils literal notranslate"><span class="pre">mj_step2</span></code> 遇到 RK4 设置会调用 Euler。需要 RK4 内部阶段重新计算反馈时，使用 <code class="docutils literal notranslate"><span class="pre">mj_step</span></code> 与合适的控制回调；回调可能每个物理步被调用多次，不能每次都把外部计数当作跨过一个 h。该差异直接来自分支，不能靠 XML 写了 <code class="docutils literal notranslate"><span class="pre">integrator=&quot;RK4&quot;</span></code> 就断言实际执行 RK4。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L2125">实际分派</a>。</p>
+</section>
+<section id="id9">
+<h2>6. 物理步长、控制周期与墙钟<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">model.opt.timestep=h</span></code> 是单次物理步的模拟时间增量；通常一步完成后 data.time 增加 h。solver 的迭代次数不是物理子步，RK4 的内部评估也不是多次外部控制周期。Python <code class="docutils literal notranslate"><span class="pre">mj_step(model,data,nstep=k)</span></code> 只是重复 k 次原生 mj_step，以减少 Python 边界开销，并非让一次积分精度自动提高为高阶。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/python.rst#L304">Python nstep</a>。</p>
+<p>例如教学设定 h=0.002 s，控制周期为 5h=0.01 s，则名义物理频率 500 Hz、控制频率 100 Hz。保持同一 ctrl 五步是零阶保持；每步重新计算反馈或回调是另一种控制系统。渲染可以每若干步执行，墙钟是否跟得上不改变 h 的单位。<code class="docutils literal notranslate"><span class="pre">sleep()</span></code> 只控制程序等待，不能作为推进物理时间的方法。</p>
+<p>下面仅是<strong>未执行</strong>的循环片段，假设 <code class="docutils literal notranslate"><span class="pre">model/data</span></code> 已建立、一个标量 motor 位于 ctrl[0]、无控制回调、无 sleep/IPC、采用普通单步积分；E2 才推导控制律与限幅。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Source-reviewed loop, not executed in this repository phase.</span>
+<span class="k">for</span> <span class="n">control_tick</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+    <span class="n">data</span><span class="o">.</span><span class="n">ctrl</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>  <span class="c1"># a motor input here, not a universal actuator meaning</span>
+    <span class="k">for</span> <span class="n">physics_tick</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+        <span class="n">mujoco</span><span class="o">.</span><span class="n">mj_step</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+    <span class="n">state_sample</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">time</span><span class="p">),</span> <span class="n">data</span><span class="o">.</span><span class="n">qpos</span><span class="o">.</span><span class="n">copy</span><span class="p">(),</span> <span class="n">data</span><span class="o">.</span><span class="n">qvel</span><span class="o">.</span><span class="n">copy</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>这里只采输入状态数组，未声称派生力/传感值同步。若发生数值异常，默认 autoreset 可能重置状态，data.time 未必继续单调增加；诊断要读取 warning/日志并记录 reset 事件，而不是忽略它继续计算“成功时长”。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L649">autoreset 选项</a>。</p>
+</section>
+<section id="id10">
+<h2>7. 积分器解决哪个问题<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<p>solver 在给定配置/速度与输入下解力/加速度或离散步问题；integrator 决定沿时间更新状态的方法。<code class="docutils literal notranslate"><span class="pre">Newton</span></code> 是约束求解算法名称，<code class="docutils literal notranslate"><span class="pre">implicitfast</span></code> 是积分器，<code class="docutils literal notranslate"><span class="pre">iterations/tolerance</span></code> 控制代数求解，h 控制时间离散。更多 solver 迭代不能消除一个过大 h 引入的离散误差。</p>
+<p>为说明一阶方法，暂限无四元数的局部坐标、平滑力与有限有效惯量。半隐式 Euler 为</p>
+<div class="math notranslate nohighlight">
+\[v^+=v+h\,a(q,v),\qquad q^+=q+h\,v^+.\]</div>
+<p>四元数情形把第二个加法换成配置流形上的 integratePos。MuJoCo 的 <code class="docutils literal notranslate"><span class="pre">Euler</span></code> 默认还对关节 damping 做隐式处理，不能简单当作所有项完全显式的课堂 Euler。</p>
+<p>对速度依赖力做一次线性化，令 <span class="math notranslate nohighlight">\(D=-\partial(\tau-c)/\partial v\)</span>（本式没有约束力导数），有</p>
+<div class="math notranslate nohighlight">
+\[(M+hD)(v^+-v)=hM a(q,v).\]</div>
+<p>这解释为什么“隐式”可能来自求解一个修正惯量系统，而非执行许多更小的物理步。若阅读旧来源采用 <span class="math notranslate nohighlight">\(D=+\partial(\tau-c)/\partial v\)</span>，相应写作 <span class="math notranslate nohighlight">\(M-hD\)</span>；符号约定必须和定义一起保留。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/computation/index.rst#L492">本版本积分推导</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>integrator</p></th>
+<th class="head"><p>本版本关键语义</p></th>
+<th class="head"><p>不能推出的结论</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Euler</span></code></p></td>
+<td><p>半隐式更新；默认隐式关节 damping，可由 eulerdamp flag 关闭</p></td>
+<td><p>不是所有力的后向 Euler</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">implicit</span></code></p></td>
+<td><p>速度线性化，忽略约束力导数，限制导数稀疏模式</p></td>
+<td><p>不是对所有位置/速度/接触非线性求完全隐式解</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">implicitfast</span></code></p></td>
+<td><p>简化 RNE 导数并对称化；独立自由体另有局部 gyroscopic 处理</p></td>
+<td><p>不是去掉一切旋转效应；与 implicit 不普遍等价</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RK4</span></code></p></td>
+<td><p>固定步长、多次内部动力学评估的四阶方法</p></td>
+<td><p>高阶阶数依赖平滑假设，不能保证刚性接触/大阻尼最稳定</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">discrete</span></code></p></td>
+<td><p>约束与隐式速度/位置更新在有效 metric 中联合求解，<code class="docutils literal notranslate"><span class="pre">qacc=(v⁺−v)/h</span></code></p></td>
+<td><p>不再遵循普通路径的连续瞬时加速度解释</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">discrete</span></code> 以正阻尼/刚度约定构造 <span class="math notranslate nohighlight">\(\widehat M=M+hD+h^2K\)</span>，但并非所有导数都无条件进入该矩阵。PGS 下 tendon/actuator metric 项被排除；flex 与 PGS/noslip 等组合有错误或限制；sleep 需 islands，sleep+flex 不支持。Newton 与某些插值 flex 的兼容性也有限。这里建立阅读边界，E3 详细追踪 metric/约束，E6 追踪 IPC；不能直接把这个新分支套入历史 DexLab 的 Euler 实验。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/computation/index.rst#L632">五种积分器与限制</a>。</p>
+<p>精度与稳定性不是同义词：隐式方法可能稳定却有数值耗散，刚度引入更短时间尺度，碰撞切换破坏平滑假设。缩小 h、收紧迭代容差、改变接触正则化分别影响不同误差。没有同工况数值证据，本课不推荐“某配置必定更准”，也不把语法检查当稳定性评测。</p>
+<p>可微性也不是“数组可求导”就结束：有限差分的 transition 导数依赖同一状态、步长和求解路径；接触切换处可能不光滑，sleep 下官方有限差分导数接口不支持。原生 C、MJX 和其他后端的导数能力要分开记录，E5/E6 再展开实现。</p>
+</section>
+<section id="id11">
+<h2>8. 常见错误的最短诊断路径<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>表现/错误写法</p></th>
+<th class="head"><p>先检查</p></th>
+<th class="head"><p>正确理解</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qpos[jid]</span></code> 得到不相关的数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jnt_qposadr</span></code>、joint 类型</p></td>
+<td><p>ID 不是数组地址</p></td>
+</tr>
+<tr class="row-odd"><td><p>历史位置列表最后全一样</p></td>
+<td><p>是否 <code class="docutils literal notranslate"><span class="pre">.copy()</span></code></p></td>
+<td><p>日志保存了活动内存视图</p></td>
+</tr>
+<tr class="row-even"><td><p>reset 后四元数为零</p></td>
+<td><p>是否手动全数组清零</p></td>
+<td><p>应由原生 reset 恢复合法参考配置</p></td>
+</tr>
+<tr class="row-odd"><td><p>改 qpos 后画面/位置不变</p></td>
+<td><p>派生量是否重新计算</p></td>
+<td><p>qpos 写入不自动更新 xpos</p></td>
+</tr>
+<tr class="row-even"><td><p>恢复 qpos/qvel 后轨迹不同</p></td>
+<td><p>ctrl/history/warmstart/模型/外部状态</p></td>
+<td><p>紧凑状态选择不完整或版本/逻辑不同</p></td>
+</tr>
+<tr class="row-odd"><td><p>六维速度互换或质心有偏差</p></td>
+<td><p>顺序、BODY/XBODY、local flag</p></td>
+<td><p>轴旋转与原点变换是不同操作</p></td>
+</tr>
+<tr class="row-even"><td><p>配置 RK4，分步行为像 Euler</p></td>
+<td><p>step2 的分支</p></td>
+<td><p>分步 API 改变实际积分方法</p></td>
+</tr>
+<tr class="row-odd"><td><p>solver 迭代增加仍不稳定</p></td>
+<td><p>h、力的刚度、单位、模型条件</p></td>
+<td><p>代数收敛不等于时间积分稳定</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id12">
+<h2>9. 阅读练习与答案<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<p><strong>练习 1：</strong> 一个 free、一个 ball、两个 hinge 的模型 nq/nv 各多少？为何 Jacobian 有 nv 列？</p>
+<p>答案：nq=7+4+2=13，nv=6+3+2=11。Jacobian 映射速度切空间到 Cartesian 速度，列对应自由度而非四元数四个存储分量。</p>
+<p><strong>练习 2：</strong> 为何保存 <code class="docutils literal notranslate"><span class="pre">mjSTATE_FULLPHYSICS</span></code> 仍可能不能复现下一步？</p>
+<p>答案：它没有 ctrl、用户外力、eq_active、mocap/userdata 与 warmstart；外部控制器、随机数及 sleep/IPC 额外状态也不由该 mask 完整表达。先定义恢复目标，再选 mask 或完整 data，不能只看名字中的 full。</p>
+<p><strong>练习 3：</strong> 对 frames.xml 的 free body，qvel 的最后三项与 <code class="docutils literal notranslate"><span class="pre">mj_objectVelocity(...</span> <span class="pre">BODY</span> <span class="pre">...,</span> <span class="pre">0)</span></code> 的前三项是否总相同？</p>
+<p>答案：不总相同。两者均涉及角速度，但 qvel 在 body 局部轴，objectVelocity 的 flag=0 在世界轴。质心和 body 原点偏移不会改变刚体角速度，却会改变对应线速度。</p>
+<p><strong>练习 4：</strong> <code class="docutils literal notranslate"><span class="pre">mj_step</span></code> 后记录 <code class="docutils literal notranslate"><span class="pre">(data.time,</span> <span class="pre">data.site('tip').xpos)</span></code>，为什么时间标签可能不准确？</p>
+<p>答案：time/qpos 已推进，site_xpos 可能还来自积分前或内部评估。明确采样阶段；如需新时刻 pose 则重算相关运动学，并在日志复制数组。额外 forward 可能调用控制回调，不能无视其副作用。</p>
+<p><strong>练习 5：</strong> h=1 ms、控制每 10 步更新，solver 迭代上限 100。模拟 1 s 名义上有多少物理步和控制更新？</p>
+<p>答案：1000 步、100 次控制更新（不计初始化及额外回调，假设无 reset/步长变化）。100 次 solver 迭代上限不能乘入模拟时长；实际迭代还可提前终止。</p>
+<p><strong>练习 6：</strong> 在 <code class="docutils literal notranslate"><span class="pre">discrete</span></code> 下两个相同状态、不同 h 得到不同 qacc，能否直接判定核心错误？</p>
+<p>答案：不能。该分支的 qacc 是一步速度差除以 h，求解 metric 和约束离散化都依赖 h；它不保证同一状态下与连续路径的瞬时加速度相同。</p>
+<p>E1 的完成范围是这些基础契约。现可继续读 <a class="reference internal" href="actuation-and-control.html"><span class="std std-doc">E2 驱动与机器人接口</span></a>，以及 <a class="reference internal" href="dynamics-and-pipeline.html"><span class="std std-doc">E3 接触/约束求解、力和积分推导</span></a>。验收边界与本版本上游文档冲突见 <a class="reference internal" href="validation/e1.html"><span class="std std-doc">E1 验证记录</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/state-and-time.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="modeling-and-frames.html"><small>Previous</small>E1 · 从 MJCF 到模型、坐标与惯量</a>
+        
+        
+        <a class="next" href="actuation-and-control.html"><small>Next</small>E2 · 从控制输入到实际驱动力 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E1 · 状态、所有权、快照与一步时间</a><ul>
+<li><a class="reference internal" href="#id1">1. 配置空间与速度空间不是同一个数组</a><ul>
+<li><a class="reference internal" href="#id2">配置的差分和积分</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">2. 从动力学方程到数组</a><ul>
+<li><a class="reference internal" href="#id4">六维空间量要同时注明顺序、原点和轴系</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">3. 数据所有权：视图、副本与可变模型</a></li>
+<li><a class="reference internal" href="#resetkeyframe">4. reset、keyframe 和快照三种需求</a><ul>
+<li><a class="reference internal" href="#id6">从模型参考配置重置</a></li>
+<li><a class="reference internal" href="#id7">保存用于继续演算的输入</a></li>
+<li><a class="reference internal" href="#id8">紧凑快照的两个重要边界</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#forwardstep">5. forward、step 与观测的时间标签</a></li>
+<li><a class="reference internal" href="#id9">6. 物理步长、控制周期与墙钟</a></li>
+<li><a class="reference internal" href="#id10">7. 积分器解决哪个问题</a></li>
+<li><a class="reference internal" href="#id11">8. 常见错误的最短诊断路径</a></li>
+<li><a class="reference internal" href="#id12">9. 阅读练习与答案</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

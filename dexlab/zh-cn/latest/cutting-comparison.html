@@ -1,0 +1,341 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>切后还能独立运动吗？ · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cutting-comparison';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="cutting-comparison">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/cutting-comparison.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>切后还能独立运动吗？<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p>本页保留 v0.66.0 历史三列对照，数值与 GIF 属于同一旧协议。最新豆腐／香蕉连续切到最后一刀再侧推，见<a class="reference internal" href="cut-push.html"><span class="std std-doc">当前展示</span></a>。</p>
+<div class="cutting-comparison">
+<div class="cutting-comparison-grid"><section class="cutting-comparison-panel"><header><h3>BladeMaster</h3></header>
+<img src="_static/cutting/references/blademaster.gif" alt="BladeMaster reference" width="100%" loading="lazy">
+<p>BladeMaster 作者提供 · 原站 GIF · <a href="https://jango6324.github.io/blademaster/#comparison">原始来源</a></p></section><section class="cutting-comparison-panel"><header><h3>CRESSim-MPM</h3></header>
+<img src="_static/cutting/references/cressim-mpm.gif" alt="CRESSim-MPM reference" width="100%" loading="lazy">
+<p>BladeMaster 作者提供 · 原站 GIF · <a href="https://jango6324.github.io/blademaster/#comparison">原始来源</a></p></section><section class="cutting-comparison-panel cutting-player"><header><h3>DexLab</h3><div class="cutting-view-switch" aria-label="视图"><button type="button" data-cutting-view="particles" data-src="_static/cutting/tofu-sequential/particles.gif" aria-pressed="true">粒子</button><button type="button" data-cutting-view="surface" data-src="_static/cutting/tofu-sequential/surface.gif" aria-pressed="false">表面</button></div></header>
+<img src="_static/cutting/tofu-sequential/particles.gif" alt="DexLab tofu two-cut comparison" width="100%" loading="lazy">
+<p>豆腐两刀 → 三块 → 刀面推动左块 · 本项目实测回放 · <a href="tofu-comparison.html">实验记录</a> · <a href="_static/cutting/tofu-sequential/particles.gif">数值 GIF</a> · <a href="cutting-fidelity.html">测量口径</a></p></section></div>
+<p class="cutting-showcase-note">三列都是软块连续两刀；末尾作者片施加初速度，DexLab 由刀面接触推动。前两列来自 BladeMaster 作者，第三列为 DexLab 自己的豆腐实验。原作完整配置尚未公开对齐；GIF 仅用于展示，不据此比较速度或排名。</p></div>
+<p>数值 GIF 直接显示保存状态计算的切口、内部体积、刀对材料的 x 接触力和各块位移；GIF 只用于展示，图和报告保留实际仿真时间。<a class="reference internal" href="cutting-fidelity.html"><span class="std std-doc">论文细节与测量定义</span></a>。</p>
+<section id="id2">
+<h2>原站对比在检验什么<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://jango6324.github.io/blademaster/#comparison">BladeMaster 项目页</a>及<a class="reference external" href="https://arxiv.org/abs/2609.27342v2">论文 v2，IV-A / Fig. 5</a>比较了两次平行切割后的历史保持：撤刀后，仅给左块一个向左的初速度，观察中、右块是否被共同网格速度带动。两段参考视频均由 BladeMaster 作者发布，其中 CRESSim-MPM 是作者对 <a class="reference external" href="https://arxiv.org/abs/2502.18437">Ou 与 Tavakoli (2025)</a> 方法的比较结果。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>测量事件与指标</p></th>
+<th class="head text-right"><p>BladeMaster¹</p></th>
+<th class="head text-right"><p>CRESSim-MPM¹</p></th>
+<th class="head text-right"><p>DexLab²</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>第一刀半深：平均切口宽度（mm）</p></td>
+<td class="text-right"><p>0.654</p></td>
+<td class="text-right"><p>4.059</p></td>
+<td class="text-right"><p>0.496（0.82 s）</p></td>
+</tr>
+<tr class="row-odd"><td><p>两刀撤出：中间块体积收缩（%）</p></td>
+<td class="text-right"><p>0.506</p></td>
+<td class="text-right"><p>8.746</p></td>
+<td class="text-right"><p>2.509（4.00 s）</p></td>
+</tr>
+<tr class="row-even"><td><p>刀面推动后：左块 x 位移（mm）</p></td>
+<td class="text-right"><p>不同输入</p></td>
+<td class="text-right"><p>不同输入</p></td>
+<td class="text-right"><p>-11.128</p></td>
+</tr>
+<tr class="row-odd"><td><p>同一窗口：中／右块 x 位移（mm）</p></td>
+<td class="text-right"><p>不同输入</p></td>
+<td class="text-right"><p>不同输入</p></td>
+<td class="text-right"><p>-0.038／-0.015</p></td>
+</tr>
+<tr class="row-even"><td><p>刀推阶段：净向左接触冲量（N·s）</p></td>
+<td class="text-right"><p>不同输入</p></td>
+<td class="text-right"><p>不同输入</p></td>
+<td class="text-right"><p>0.105801</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>末尾施力方式不同：</strong> 作者参考片给左块初速度；该历史 DexLab 记录由刀面接触向左推，材料没有直接速度增量。前两行切割指标仍可并列阅读，后三行仅说明 DexLab 刀推动作，不能作为相同输入的三方对比。</p>
+<p>¹ <a class="reference external" href="https://jango6324.github.io/blademaster/#comparison">BladeMaster 原站／论文 Fig. 5</a>报告的数值，包括其 CRESSim-MPM 对照。² <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/tofu-knife-push/evidence.json">DexLab 保存状态的事件测量</a>，5 mm 网格、0.25 ms 步长、0.5 mm 刀片；位移窗口为 4.00–7.00 s；刀接触冲量积分窗口为 4.00–6.60 s。半深事件为 0.82375 s，表中取最近保存帧 0.82 s。切口采用材料面仿射估计，体积采用中块内部四面体；收缩量等于负的体积相对变化（-ΔV/V₀）。三列为<strong>已报告／实测数值并列</strong>，原作完整配置与采样口径仍待<a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/200">对齐</a>，尚非同条件精度排名。</p>
+<p>参考 GIF 保留原站署名；DexLab 的原始记录、失败与负对照见<a class="reference internal" href="tofu-comparison.html"><span class="std std-doc">豆腐连续两刀实验</span></a>。</p>
+</section>
+<section id="mm">
+<h2>本项目的事件测量（5 mm 网格）<a class="headerlink" href="#mm" title="链接到此标题。">#</a></h2>
+<p>有符号切口为材料面仿射估计，体积来自中块内部四面体。以下属于本项目的独立口径与合成配置，不能与上方作者数值直接排名。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>事件</p></th>
+<th class="head text-right"><p>保存时间 (s)</p></th>
+<th class="head text-right"><p>第一刀 (mm)</p></th>
+<th class="head text-right"><p>第二刀 (mm)</p></th>
+<th class="head text-right"><p>中块体积变化 (%)</p></th>
+<th class="head text-right"><p>刀对材料 Fx (N)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>首刀半深</p></td>
+<td class="text-right"><p>0.82</p></td>
+<td class="text-right"><p>+0.496</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>-1.323</p></td>
+<td class="text-right"><p>-0.0133</p></td>
+</tr>
+<tr class="row-odd"><td><p>两刀撤出／推动基准</p></td>
+<td class="text-right"><p>4.00</p></td>
+<td class="text-right"><p>+0.124</p></td>
+<td class="text-right"><p>+0.250</p></td>
+<td class="text-right"><p>-2.509</p></td>
+<td class="text-right"><p>-0.0000</p></td>
+</tr>
+<tr class="row-even"><td><p>开始刀面横推</p></td>
+<td class="text-right"><p>4.80</p></td>
+<td class="text-right"><p>+0.100</p></td>
+<td class="text-right"><p>+0.543</p></td>
+<td class="text-right"><p>-2.598</p></td>
+<td class="text-right"><p>+0.0037</p></td>
+</tr>
+<tr class="row-odd"><td><p>横推结束</p></td>
+<td class="text-right"><p>6.00</p></td>
+<td class="text-right"><p>+0.134</p></td>
+<td class="text-right"><p>+11.491</p></td>
+<td class="text-right"><p>-2.479</p></td>
+<td class="text-right"><p>-0.0747</p></td>
+</tr>
+<tr class="row-even"><td><p>撤刀结束</p></td>
+<td class="text-right"><p>6.60</p></td>
+<td class="text-right"><p>+0.134</p></td>
+<td class="text-right"><p>+11.194</p></td>
+<td class="text-right"><p>-2.479</p></td>
+<td class="text-right"><p>-0.0000</p></td>
+</tr>
+<tr class="row-odd"><td><p>最终</p></td>
+<td class="text-right"><p>7.00</p></td>
+<td class="text-right"><p>+0.134</p></td>
+<td class="text-right"><p>+11.319</p></td>
+<td class="text-right"><p>-2.479</p></td>
+<td class="text-right"><p>-0.0000</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="_static/cutting/tofu-sequential/measurements.json">逐帧数值 JSON</a> · <a href="_static/cutting/tofu-sequential/particles.gif">带数值 GIF</a></p>
+<p>第三列采用与参考片接近的中性灰地面、米白粒子和正交相机。橙色框是中间原生粒子区域（含代理半径）的屏幕包围框；标注数值来自内部四面体，不由框面积计算。粒子数与几何尺寸不变；刀具位姿、材料运动和力值来自新的刀推原生记录。5 mm 网格比原站画面更粗，画面风格对齐不改变尚未对齐的物理配置。</p>
+<p><a class="reference internal" href="tofu-scoring.html"><span class="std std-doc">交叉浅划两刀、保留底部连接</span></a>是另一项任务。</p>
+</section>
+<section id="id3">
+<h2>后续同条件比较协议<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>锁定同一个问题。</strong> 两次切割后，第一条切面的机械分离能否保持？在试验前冻结块体尺寸、材料参数、粒子采样、刀片几何、切割轨迹和接触模型；先解决原站未公开的参数，不从画面猜数值。</p></li>
+<li><p><strong>对齐事件。</strong> 保存第一刀半深、第一刀撤出、第二刀撤出、单块初速度施加和固定时长后的状态。GIF 不提供可比较的共同时间轴，不能通过播放速度暗示同等速度或成本。</p></li>
+<li><p><strong>分别量化。</strong> 在同一材料坐标带测平均切口及分布；用声明的体积估计方法测中块收缩；记录所有块的质心位移、动量与外部冲量。切面看起来分开不能替代连接图验收。</p></li>
+<li><p><strong>保留反例。</strong> 未切、仅部分切、撤刀后移除历史标签的消融；核对半步长与更细采样的敏感性。失败、无效记录和未运行方法都保留。</p></li>
+<li><p><strong>先完成资格，再出排名。</strong> 每个实际实现需有源码/二进制版本、同输入记录、独立评分、预算和原始数据；作者 GIF 只作参考。目前尚未执行同条件三方比较，不作优劣排名。</p></li>
+</ol>
+<p>这是本项目后续比较的可复用检查顺序，实际新增基准仍需单独冻结协议与资源预算。当前页面先交付三列 GIF 和明确的来源边界。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="cutting-fidelity.html"><small>上一篇</small>切割保真度与带数值回放</a>
+        
+        
+        <a class="next" href="cutting-surface.html"><small>下一篇</small>切割表面重建：实现了什么，仍与 BladeMaster 差什么 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">切后还能独立运动吗？</a><ul>
+<li><a class="reference internal" href="#id2">原站对比在检验什么</a></li>
+<li><a class="reference internal" href="#mm">本项目的事件测量（5 mm 网格）</a></li>
+<li><a class="reference internal" href="#id3">后续同条件比较协议</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

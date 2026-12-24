@@ -1,0 +1,28 @@
+# 人工阻尼
+
+<p class="concept-page-summary">人工阻尼不是材料指定阻尼，而是由积分、投影、截断或稳定化引入的额外耗散。</p>
+<p class="concept-page-meta">动力学与守恒 · 核心 · 别名：数值阻尼 / 算法阻尼</p>
+
+它能让结果稳定，却可能压低理想运动、改变接触冲量并掩盖能量问题。
+
+## 看一个具体差别
+
+方向截断若连切向运动也限制，会产生非材料来源的阻尼。
+
+## 容易混淆
+
+- 画面更平滑不是物理更准确；必须检查驱动功与耗散账。
+
+## 概念关系
+
+- **依赖** · [阻尼](damping.md)
+- **相关** · [能量交换](energy-exchange.md)
+- **相关** · [非穿模](non-penetration.md)
+- **相关** · [阻尼](damping.md)
+
+## 依据与继续阅读
+
+- [DAT 论文](https://arxiv.org/abs/2604.15513v1)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

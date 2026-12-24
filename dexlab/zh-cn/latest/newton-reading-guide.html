@@ -1,0 +1,443 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Newton 论文导读：35 篇在研究什么？ · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'newton-reading-guide';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="newton-reading-guide">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/newton-reading-guide.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="newton-35">
+<h1>Newton 论文导读：35 篇在研究什么？<a class="headerlink" href="#newton-35" title="链接到此标题。">#</a></h1>
+<p>这些工作分别研究物理计算、机器人学习和仿真验证。Newton 在其中可能是被改进的引擎，也可能用于训练、数据生成或对照评测。</p>
+<p>本导读覆盖<a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/newton-publications.html">完整书目</a>中的 <strong>35 篇文献</strong>，按主要问题分为七类。分类与一句话解释由 DexLab 整理，阅读范围为 <strong>2026-11-02 核对的摘要及作者页面</strong>，不代表逐篇全文评审或复现。上游的 34 项研究与 1 项仅作对照的归属保持不变；外部结果不计入 DexLab 实验成绩。</p>
+<section id="id1">
+<h2>按问题开始阅读<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>想弄清什么</p></th>
+<th class="head"><p>推荐顺序</p></th>
+<th class="head"><p>阅读时关注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>接触怎么求解，梯度从哪里来？</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2609.08800">Ostrich</a> → <a class="reference external" href="https://arxiv.org/abs/2610.09130">FlashNeRD</a></p></td>
+<td><p>前者研究硬接触求解与隐式梯度；后者保留解析碰撞检测、学习机器人动力学。分别核查接触判定、力的计算和反向传播。</p></td>
+</tr>
+<tr class="row-odd"><td><p>仿真与实物哪里不一致，怎么修改？</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2608.05948">GAUGE</a> → <a class="reference external" href="https://arxiv.org/abs/2610.10801">Same Action, Different Outcome</a> → <a class="reference external" href="https://arxiv.org/abs/2610.18835">RoboSimStudio</a></p></td>
+<td><p>依次看实测评测、重复实验的变化、模型与参数校准。</p></td>
+</tr>
+<tr class="row-even"><td><p>世界模型如何支持动作选择？</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/abs/2609.28393">PointCast</a> → <a class="reference external" href="https://arxiv.org/abs/2609.22858">PileBelief</a></p></td>
+<td><p>区分未来运动预测、交互历史记忆和下游动作选择；预测准确并不自动保证控制成功。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>以下顺序是阅读建议，不是论文质量排名。</p>
+</section>
+<section id="id2">
+<h2>物理引擎与接触求解 · 4<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>论文</p></th>
+<th class="head"><p>研究问题</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.08800">Ostrich</a></p></td>
+<td><p>在硬接触与摩擦下使用较大的仿真时间步，并计算用于动作优化的梯度。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2603.16536">Kamino</a></p></td>
+<td><p>在 GPU 上并行模拟闭环连杆等关节相互牵制的复杂机械结构。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://research.nvidia.com/labs/prl/mixed_mpm/">Mixed Material Point Methods</a></p></td>
+<td><p>改进沙子、雪和弹塑性材料的计算，并处理材料与刚体之间的双向作用。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2607.19599">Exact Reduced Coulomb Friction</a></p></td>
+<td><p>改进摩擦求解，在保留库仑摩擦规律的条件下处理粘住与滑动。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id3">
+<h2>检查和校准仿真 · 7<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>论文</p></th>
+<th class="head"><p>研究问题</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2608.05948">GAUGE</a></p></td>
+<td><p>用真实实验数据检查物理引擎和视频世界模型中的碰撞、摩擦与变形。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.18835">RoboSimStudio</a></p></td>
+<td><p>让人和编程智能体调整求解器、接触模型及参数，使仿真更接近观测到的实物行为。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2606.25212">RigPI</a></p></td>
+<td><p>用视觉语言模型提供参数初值，再根据运动和力的测量，通过可微仿真修正参数。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.10905">Informationally Decoupled Trajectory Design</a></p></td>
+<td><p>选择能区分不同物理参数影响的机器人动作，让参数辨识更可靠。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.10801">Same Action, Different Outcome</a></p></td>
+<td><p>测量相同甩布动作产生的结果变化，并检查仿真是否能复现这种变化。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.24512">ContactBench 1.0</a></p></td>
+<td><p>建立可重复制作实物、且配有仿真模型的接触操作任务，用于比较机器人能力。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.19336">Probabilistic Physics Digital Twin</a></p></td>
+<td><p>将质量、摩擦等不确定参数表示为分布，预测动作的多种可能结果及概率。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id4">
+<h2>学习动力学和世界模型 · 4<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>论文</p></th>
+<th class="head"><p>研究问题</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.09130">FlashNeRD</a></p></td>
+<td><p>保留传统碰撞检测，用神经网络加速机器人动力学，并与解析求解的物体双向耦合。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.28393">PointCast</a></p></td>
+<td><p>根据三维点和机器人动作预测物体运动；同一架构用于刚体、关节物体、布和绳子，各类分别训练。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.22858">PileBelief</a></p></td>
+<td><p>记住过去挖掘透露的物理信息，预测下一铲的土堆变化与挖掘量。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.07609">PhysLDM</a></p></td>
+<td><p>用潜空间扩散模型生成三维软物体的变形轨迹。<strong>Newton 仅作对照基线。</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id5">
+<h2>布料、绳子与软物体操作 · 6<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>论文</p></th>
+<th class="head"><p>研究问题</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.18455">ForwardDLO</a></p></td>
+<td><p>快速预测双臂拉动绳子后的形状，让规划器比较更多候选动作。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.23432">RopeFormer</a></p></td>
+<td><p>保留前几次甩绳的动作与响应，使固定策略适应当前绳子的动力学。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.22827">DefFlow</a></p></td>
+<td><p>联合预测机器人和软物体的三维运动，学习朝目标形状抓取、移动、松手与重抓。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2605.16043">Learning Sim-Grounded Policies for Bimanual Rope Manipulation</a></p></td>
+<td><p>比较图像观测与仿真维护的绳子状态，研究少量遥操作示范下的策略泛化。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2604.08544">SIM1</a></p></td>
+<td><p>从少量真实示范重建并校准软物体仿真，再扩充合成训练数据。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://graphics.cs.utah.edu/research/projects/two-level-cloth-capture-pattern/two-level-cloth-capture-pattern.pdf">High-Fidelity 4D Cloth Capture</a></p></td>
+<td><p>用多相机和布上的特殊图案精细记录真实运动，并用物理约束补全遮挡区域。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id6">
+<h2>机器人控制与强化学习 · 6<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>论文</p></th>
+<th class="head"><p>研究问题</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2606.21525">Backpropagating Through Simulation</a></p></td>
+<td><p>利用仿真梯度直接更新控制策略，并与 PPO 的采样学习方式比较。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.13354">AlphaNIST</a></p></td>
+<td><p>在仿真中用成功或失败的二值奖励，让策略自行学习抓取、调整和装配动作。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.12465">A Balanced Data Diet</a></p></td>
+<td><p>优先采样接近策略当前能力边界的任务，减少大规模强化学习中的无效经验。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.10286">GM-Loco</a></p></td>
+<td><p>让人形机器人适应沙地等会下陷的颗粒地面，研究足部与地形的相互作用。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.26414">RoboMMT</a></p></td>
+<td><p>让机器人执行朝向、指向等有表现力的交互动作，同时保持动态平衡。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.37677">Spectral Skills</a></p></td>
+<td><p>将动作片段编码成可衔接、可组合的技能，供上层规划器控制人形机器人。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id7">
+<h2>智能体、建环境与规划 · 3<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>论文</p></th>
+<th class="head"><p>研究问题</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.40565">Gym-Anything</a></p></td>
+<td><p>让编程智能体创建机器人仿真任务，再通过创建与审查循环检查质量。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2607.05369">GaP</a></p></td>
+<td><p>让智能体把感知、规划和控制模块组织成执行图，在仿真中反复测试与修改。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.18395">DetAug</a></p></td>
+<td><p>扩充已有操作轨迹，让策略执行时能够选择绕开新障碍物的路线。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id8">
+<h2>具体应用 · 5<a class="headerlink" href="#id8" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>论文</p></th>
+<th class="head"><p>研究问题</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.18165">LUMO</a></p></td>
+<td><p>设计会发光的软指垫，通过受压后的光学变化定位手指接触位置。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2606.03479">PersistGS</a></p></td>
+<td><p>在动态三维重建中，用物理仿真推算被完全遮挡物体的运动。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2607.06337">OrchardBench</a></p></td>
+<td><p>模拟摘苹果，包括树枝弯曲、果实脱落、树叶遮挡与植物损伤。</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://arxiv.org/abs/2609.37560">RoboFin3D</a></p></td>
+<td><p>模拟机器人打磨与砂磨，记录工件几何和表面外观的变化。</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://arxiv.org/abs/2610.02874">SceneFactory-3D</a></p></td>
+<td><p>固定交通场景和控制器，改变路面摩擦与坡度，检查车辆安全性。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>完整题名、作者、日期和上游署名见<a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/newton-publications.html">完整书目</a>。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="dexterous-hand-simulation.html"><small>上一篇</small>当我们在讨论灵巧手仿真时，我们在讨论什么</a>
+        
+        
+        <a class="next" href="newton-publications.html"><small>下一篇</small>使用 Newton 的研究论文 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">Newton 论文导读：35 篇在研究什么？</a><ul>
+<li><a class="reference internal" href="#id1">按问题开始阅读</a></li>
+<li><a class="reference internal" href="#id2">物理引擎与接触求解 · 4</a></li>
+<li><a class="reference internal" href="#id3">检查和校准仿真 · 7</a></li>
+<li><a class="reference internal" href="#id4">学习动力学和世界模型 · 4</a></li>
+<li><a class="reference internal" href="#id5">布料、绳子与软物体操作 · 6</a></li>
+<li><a class="reference internal" href="#id6">机器人控制与强化学习 · 6</a></li>
+<li><a class="reference internal" href="#id7">智能体、建环境与规划 · 3</a></li>
+<li><a class="reference internal" href="#id8">具体应用 · 5</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

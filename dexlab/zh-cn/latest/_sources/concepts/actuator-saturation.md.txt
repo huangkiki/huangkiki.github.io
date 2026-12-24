@@ -1,0 +1,28 @@
+# 执行器饱和
+
+<p class="concept-page-summary">执行器饱和是控制律要求的输出超过执行器或关节允许的力或力矩上限。</p>
+<p class="concept-page-meta">动力学与守恒 · 核心 · 别名：力限位 / 力限幅 / forcerange / actuatorfrcrange</p>
+
+饱和输出是平台而不是线性增益；位置执行器在饱和时可能失去原有的速度反馈阻尼。
+
+## 看一个具体差别
+
+小惯量关节在力上限和较大步长下，一步速度变化可近似达到 hF/M。
+
+## 容易混淆
+
+- 命令值、限幅前执行器力和关节侧实际合力不是同一个读数。
+
+## 概念关系
+
+- **依赖** · [力](force.md)
+- **相关** · [步长](timestep.md)
+- **相关** · [电枢惯量](armature.md)
+- **相关** · [力](force.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 执行器力限幅](https://mujoco.readthedocs.io/en/stable/modeling.html#force-limits)
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

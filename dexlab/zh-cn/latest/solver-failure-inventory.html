@@ -1,0 +1,771 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>求解器复盘完整清单 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'solver-failure-inventory';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="solver-failure-inventory">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/solver-failure-inventory.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>求解器复盘完整清单<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="solver-failure-audit.html"><span class="std std-doc">回到结论</span></a></p>
+<section id="rss-50">
+<h2>RSS 全部 50 个公开入口<a class="headerlink" href="#rss-50" title="链接到此标题。">#</a></h2>
+<p>40 个入口有任务范围断言，10 个为教学、渲染或硬件 mock。目标评分与其对应场景可能共享一次回合，不是 50 种独立操作。以下通过仅指表中范围，预期失败负对照通过不等于操作成功。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>入口</p></th>
+<th class="head"><p>当前结果</p></th>
+<th class="head"><p>验收范围与条件</p></th>
+<th class="head"><p>上游测试</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/00_getting_started/00_hello_world.py">00_getting_started/ 00_hello_world.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版场景、控制与验收；非真机标定</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rigid.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/00_getting_started/01_core_concepts.py">00_getting_started/ 01_core_concepts.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版场景、控制与验收；非真机标定</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rigid.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/01_cloth/00_towel.py">01_cloth/ 00_towel.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>MuJoCo/VBD one_way；手臂不接收布料反力</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_cloth.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/01_cloth/01_fabrics.py">01_cloth/ 01_fabrics.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>构建并走20步，不验收操作成功</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_new_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/01_cloth/02_engines.py">01_cloth/ 02_engines.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>默认Newton；构建和20步检查，未穷举全部外部引擎</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/01_cloth/03_scrub_a_stain.py">01_cloth/ 03_scrub_a_stain.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>one_way + contact_forces只读回力；污渍模型不是物理磨损标定</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_scrub_a_stain.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/01_cloth/04_your_own_cloth.py">01_cloth/ 04_your_own_cloth.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>MuJoCo/VBD one_way；手臂不接收布料反力</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_cloth.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/02_soft/00_sponge.py">02_soft/ 00_sponge.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>SuperDex软体；无latch抬升保持，区别于承载擦拭</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_soft.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/02_soft/01_tet_mesh.py">02_soft/ 01_tet_mesh.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>四面体导入；构建和20步</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/02_soft/02_your_own_soft.py">02_soft/ 02_your_own_soft.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>自定义软体类；构建和20步</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_new_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/00_rope.py">03_materials/ 00_rope.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>VBD历史接触＋sticky；mu_gripper=60</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rope.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/01_rope_memory.py">03_materials/ 01_rope_memory.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>机器人摩擦抓取，塑性记忆；弹性负对照另留</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_cable_robot.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/02_twist.py">03_materials/ 02_twist.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>机器人摩擦扭转；硬绳滑移是验收预期，不是失败</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_cable_robot.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/03_knot.py">03_materials/ 03_knot.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>SuperDex，反馈关闭；自接触关闭负对照另留</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_knot_pull.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/04_band.py">03_materials/ 04_band.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>SuperDex闭环绳；反馈关闭；断带负对照另留</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_band_on_pegs.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/05_paper.py">03_materials/ 05_paper.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>VBD one_way＋slide_feedback；反馈只驱动滑动关节，整臂不受净反力</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_fold_paper_robot.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/06_bag.py">03_materials/ 06_bag.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>SuperDex自接触薄壳；非固定节点抓取</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_open_a_bag.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/07_brush.py">03_materials/ 07_brush.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版刷擦任务与局部清洁模型</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_scrub_bench.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/08_tape.py">03_materials/ 08_tape.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>30g刚性拉片与布料连接；不是直接夹薄膜</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_peel_a_label.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/09_adhesion.py">03_materials/ 09_adhesion.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版黏附模型与按压任务；非真实胶材料标定</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_stick_a_label.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/10_cutting.py">03_materials/ 10_cutting.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版切割模型；刀钝负对照另留</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_cut_tofu.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/11_granular.py">03_materials/ 11_granular.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>MPM颗粒；原版推米入托盘</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_sweep_rice.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/12_liquid.py">03_materials/ 12_liquid.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>MPM黏性液体；夹杯倾倒</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_pour_honey.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/13_dough.py">03_materials/ 13_dough.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>MPM塑性；按压后保留形变</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_press_dough.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/03_materials/14_water.py">03_materials/ 14_water.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>Genesis SPH；夹杯倾倒；浅倾和偏移负对照另留</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_pour_water.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/04_extending/00_add_a_robot.py">04_extending/ 00_add_a_robot.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版场景、控制与验收；非真机标定</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rigid.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/04_extending/01_new_kind.py">04_extending/ 01_new_kind.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>自定义链条类；构建和20步</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/04_extending/02_suction.py">04_extending/ 02_suction.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>吸盘默认weld保持；另有wrench负载阈值测试，非纯摩擦</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_suction_pick.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/05_studio/00_your_own_panel.py">05_studio/ 00_your_own_panel.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版场景、控制与验收；非真机标定</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rigid.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/05_studio/01_render.py">05_studio/ 01_render.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>图片/视频文件有效性，不是视觉控制</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_new_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/00_your_first_task.py">06_tasks/ 00_your_first_task.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版场景、控制与验收；非真机标定</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_example_grasps_rigid.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/01_goals_and_rewards.py">06_tasks/ 01_goals_and_rewards.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>目标求值教学，不是操作回合</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/02_episodes.py">06_tasks/ 02_episodes.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>初态采样重置教学</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/03_granular_scored.py">06_tasks/ 03_granular_scored.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版目标评分</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_sweep_rice.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/04_brush_scored.py">06_tasks/ 04_brush_scored.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版目标评分</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_scrub_bench.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/05_suction_scored.py">06_tasks/ 05_suction_scored.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版目标评分与吸附保持</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_suction_pick.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/06_bag_scored.py">06_tasks/ 06_bag_scored.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版目标评分</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_open_a_bag_scored.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/07_band_scored.py">06_tasks/ 07_band_scored.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版目标评分</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_band_on_pegs.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/08_tape_scored.py">06_tasks/ 08_tape_scored.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版目标评分；刚性拉片</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_peel_a_label_scored.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/09_cutting_scored.py">06_tasks/ 09_cutting_scored.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版目标评分</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_cut_tofu_scored.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/06_tasks/10_water_scored.py">06_tasks/ 10_water_scored.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>原版目标评分</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_pour_water.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/07_policies/00_pick_and_place.py">07_policies/ 00_pick_and_place.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>固定GaP动作图；不训练</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/07_policies/01_check_and_retry.py">07_policies/ 01_check_and_retry.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>固定GaP动作图；4回合至少3成功</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/07_policies/02_without_privilege.py">07_policies/ 02_without_privilege.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>示例相机感知图；不是通用视觉策略</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/07_policies/03_many_worlds.py">07_policies/ 03_many_worlds.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>固定图；16世界至少14成功</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_task_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/08_demos/fold_the_towel/fold_the_towel.py">08_demos/ fold_the_towel/ fold_the_towel.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>one_way；模型/几何与论文参考存在明示差异</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_demo_fold_the_towel.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/08_demos/route_the_cable/route_the_cable.py">08_demos/ route_the_cable/ route_the_cable.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>摩擦＋历史接触；mu_gripper60；端口方向与参考不同</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_demo_route_the_cable.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/08_demos/wipe_the_bar/wipe_the_bar.py">08_demos/ wipe_the_bar/ wipe_the_bar.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>抓稳后latch辅助保持；非纯摩擦擦拭</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_demo_wipe_the_bar.py">原版测试</a></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/09_teleop/00_leader_arm.py">09_teleop/ 00_leader_arm.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>硬件mock；另有模拟从臂抓取检查，无硬件动作</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_teleop_examples.py">原版测试</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/09_teleop/01_force_feedback.py">09_teleop/ 01_force_feedback.py</a></p></td>
+<td><p>通过该范围断言</p></td>
+<td><p>力反馈接口mock；不构成真机力反馈验收</p></td>
+<td><p><a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/tests/test_teleop_examples.py">原版测试</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id2">
+<h2>论文场景与公开入口的范围差异<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>README 展示图的说明另写有 48 个任务，但所查公开 checkout 没有与该数字一一对应的可执行任务清单。50 个入口、18 个论文展示和这个图注数字不能相互替代。</p>
+<p>论文 v2 图5的18项展示，与当前公开 examples 的50个入口不是同一分母。公开 source 没有 .task/.suite 内容目录；任务教学使用内嵌字符串。项目网站仓库的 pipeline 提供部分旧场景驱动，但依赖缺失的 gallery 原始回合、phone_demo 等旁路目录；网站 README 链接的 robosimstudio/demo 当前 API 返回404，不能据此判断私有还是已移除。公开示例只是部分同类重建，不能冒称精确复现全部论文场景。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>论文展示任务</p></th>
+<th class="head"><p>公开代码可支持的核查</p></th>
+<th class="head"><p>本轮处理</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>工具归类</p></td>
+<td><p>网站管线有驱动 syringe.py，依赖未发布场景/数据</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>锐器投放</p></td>
+<td><p>syringe.py 描述 tool_sort/syringe 投入锐器盒，论文身份仍未核对</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-even"><td><p>篮子装载</p></td>
+<td><p>未找到该完整场景与验收入口</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>齿轮啮合</p></td>
+<td><p>网站管线有驱动 gears.py，依赖未发布场景/数据</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-even"><td><p>工具悬挂</p></td>
+<td><p>网站管线有驱动 scissors.py，依赖未发布场景/数据</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>盘子上架</p></td>
+<td><p>网站管线有驱动 plates.py，依赖未发布场景/数据</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-even"><td><p>插接USB-C</p></td>
+<td><p>网站管线有驱动 usbc.py，依赖未发布场景/数据</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>线缆布线</p></td>
+<td><p>网站管线有驱动 weave.py，依赖未发布场景/数据；同类公开示例 examples/08_demos/route_the_cable/route_the_cable.py</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-even"><td><p>抽屉解锁</p></td>
+<td><p>未找到该完整场景与验收入口</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>穿过导管</p></td>
+<td><p>网站管线有驱动 conduit.py，依赖未发布场景/数据</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-even"><td><p>翻转箱体</p></td>
+<td><p>网站管线有驱动 crate.py，依赖未发布场景/数据</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>按压叶片</p></td>
+<td><p>未找到该完整场景与验收入口</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-even"><td><p>毛巾折叠</p></td>
+<td><p>网站管线有驱动 towel.py，依赖未发布场景/数据；同类公开示例 examples/08_demos/fold_the_towel/fold_the_towel.py</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>手机揭膜</p></td>
+<td><p>网站管线有驱动 peel.py，依赖未发布场景/数据；同类公开示例 examples/03_materials/08_tape.py</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-even"><td><p>割开纸箱胶带</p></td>
+<td><p>未找到该完整场景与验收入口</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>海绵擦拭</p></td>
+<td><p>网站管线有驱动 wipe.py，依赖未发布场景/数据；同类公开示例 examples/08_demos/wipe_the_bar/wipe_the_bar.py</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-even"><td><p>条带抛光</p></td>
+<td><p>未找到该完整场景与验收入口</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>热转印</p></td>
+<td><p>未找到该完整场景与验收入口</p></td>
+<td><p>精确论文场景阻塞；保留来源，不记solver失败</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>网站另有交互预录管线，peel 明示 latch，towel 维护 ParticleDragger，whip 固定绳子。代码和 README 把这套 pipeline/site 与当前发布的 www 页面分开；这些事实不能自动证明当前网页的每一个视频用了相同夹持方式。已发布视频缺少原始轨迹/场景身份时，不从画面推断纯摩擦成功。</p>
+<p>来源：<a class="reference external" href="https://arxiv.org/pdf/2610.18835v2">论文 v2 图 5</a>、<a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/b001cc7e10a83577261aac4471fa45e0ced6d415/examples/08_demos/README.md">公开示例与原场景差异</a>、<a class="reference external" href="https://github.com/robosimstudio/robosimstudio.github.io/blob/47b0796e9bc41103c05d089cb3aeb483ebd40b76/README.md">网站 README</a>、<a class="reference external" href="https://github.com/robosimstudio/robosimstudio.github.io/blob/47b0796e9bc41103c05d089cb3aeb483ebd40b76/pipeline/demos/_bench.py">重建数据依赖</a>、<a class="reference external" href="https://github.com/robosimstudio/robosimstudio.github.io/blob/47b0796e9bc41103c05d089cb3aeb483ebd40b76/pipeline/demos/peel.py">揭膜管线</a>。</p>
+<p>网站管线还保留了作者报告的历史回归：conduit.py 记载场景从 54 变为 59 个刚体后，2026-09-30 两次新运行未夹住或仅前进 21 mm；weave.py 记载旧 weave5 被替换，近似 port_medium 只完成四个绕柱中的三个且未插入端口，reward 0.5。这些是作者记录的场景/控制回归，不是本轮独立重现，也未定位为 solver 缺陷。来源：<a class="reference external" href="https://github.com/robosimstudio/robosimstudio.github.io/blob/47b0796e9bc41103c05d089cb3aeb483ebd40b76/pipeline/demos/conduit.py">conduit</a>、<a class="reference external" href="https://github.com/robosimstudio/robosimstudio.github.io/blob/47b0796e9bc41103c05d089cb3aeb483ebd40b76/pipeline/demos/weave.py">weave</a>。</p>
+</section>
+<section id="id3">
+<h2>全部既有证据目录<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>目录来源：<a class="reference external" href="https://github.com/huangkiki/Dexlab/tree/c0c0aa6e2a99c22d07ea4caddab7a427b35e10a3/docs/evidence">冻结的证据树</a>、<a class="reference external" href="https://github.com/huangkiki/Dexlab/tree/c0c0aa6e2a99c22d07ea4caddab7a427b35e10a3/demos">全部 demo</a>。以下路径均相对仓库根；“不构成solver失败”也属于本轮结论，不能删除这些成功或反例。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>docs/evidence目录</p></th>
+<th class="head"><p>已有结果与本轮判断</p></th>
+<th class="head"><p>归因层级</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cloth-studio</p></td>
+<td><p>旧夹布在线协议通过，但独立桌面几何检查揭示侵入；后续settling开发记录单独通过。旧评分不能当完整几何有效性</p></td>
+<td><p>评分范围/碰撞几何，见cloth-folding</p></td>
+</tr>
+<tr class="row-odd"><td><p>cutting</p></td>
+<td><p>各切割demo的展示与参考索引；与下表合并解读，不重复计数</p></td>
+<td><p>自建TLMPM参考，不是六引擎横评</p></td>
+</tr>
+<tr class="row-even"><td><p>drake-contact-paths</p></td>
+<td><p>6种路径，正例通过0–6/9；5条微小冲量残差未解释。Lagged摩擦逐面公式重构误差约1e-13N，解释额外切向支撑</p></td>
+<td><p>接触模型机制 + 未解数值残差</p></td>
+</tr>
+<tr class="row-odd"><td><p>drake-incline</p></td>
+<td><p>历史kLagged/hydroelastic 6/9；滑动不符理想Coulomb，后续路径诊断承接</p></td>
+<td><p>历史配置失败</p></td>
+</tr>
+<tr class="row-even"><td><p>elastic-impact</p></td>
+<td><p>MuJoCo3.15最初18/18终态通过</p></td>
+<td><p>有限终态检查成功</p></td>
+</tr>
+<tr class="row-odd"><td><p>engine-qualification</p></td>
+<td><p>版本/API/原生路径准入；3.16布料静置第45个采样出现桌面侵入，不能说新版本已修好</p></td>
+<td><p>准入与局部几何诊断</p></td>
+</tr>
+<tr class="row-even"><td><p>force-limit</p></td>
+<td><p>Genesis刚体0.2/0.4N不保持，0.8/10N保持释放</p></td>
+<td><p>受限驱动力造成合理任务失败，非solver缺陷</p></td>
+</tr>
+<tr class="row-odd"><td><p>framework-mjwarp</p></td>
+<td><p>原生与框架参数/核心对齐后仍有轨迹与一致性差异；根因未唯一确定</p></td>
+<td><p>框架路径/配置，不直接判核心算法</p></td>
+</tr>
+<tr class="row-even"><td><p>genesis-cloth</p></td>
+<td><p>上述无切向摩擦、延迟动量；重力补偿后抬升79.988mm而布料仍在4mm高度，保持失败</p></td>
+<td><p>最强局部耦合机制证据</p></td>
+</tr>
+<tr class="row-odd"><td><p>genesis-incline</p></td>
+<td><p>Signorini6/9；convex3/9；其余0/9，7条CG一致性拒绝。零摩擦下限和停止条件已部分定位</p></td>
+<td><p>接触表达/停止精度</p></td>
+</tr>
+<tr class="row-even"><td><p>impact-discrete</p></td>
+<td><p>54/54原轨迹通过逐步离散方程重构</p></td>
+<td><p>说明与离散模型一致，不等于连续物理精确</p></td>
+</tr>
+<tr class="row-odd"><td><p>impact-phase</p></td>
+<td><p>36条含9历史复用；终态30通过，联合穿透检查14通过</p></td>
+<td><p>接触到达相位/离散误差</p></td>
+</tr>
+<tr class="row-even"><td><p>impact-stiffness</p></td>
+<td><p>27条含9复用；终态24通过，联合检查2通过</p></td>
+<td><p>刚度、步长与穿透的共同影响</p></td>
+</tr>
+<tr class="row-odd"><td><p>incline-comparison</p></td>
+<td><p>MuJoCo/SuperDex同几何不同接触模型；保留各9条件，无同材料精度排名</p></td>
+<td><p>固定配置比较</p></td>
+</tr>
+<tr class="row-even"><td><p>incline-diagnosis</p></td>
+<td><p>MuJoCo12条impratio诊断0全通过</p></td>
+<td><p>单一参数调节不能消除整套要求失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>incline-friction</p></td>
+<td><p>MuJoCo18条9通过；软接触静漂与滑动误差保留</p></td>
+<td><p>模型/配置失败</p></td>
+</tr>
+<tr class="row-even"><td><p>libero</p></td>
+<td><p>数据集任务可成功但接触诊断失败；已定位settling后陈旧观测4.481mm，非核心solver证据。未完成的LIBERO父范围仍未完成</p></td>
+<td><p>封装缺陷与物理诊断分开</p></td>
+</tr>
+<tr class="row-odd"><td><p>mujoco-incline</p></td>
+<td><p>6配置，elliptic各3/9，pyramidal各0/9；6条数值一致性拒绝未唯一归因</p></td>
+<td><p>原生固定配置，不称普遍失效</p></td>
+</tr>
+<tr class="row-even"><td><p>newton-incline</p></td>
+<td><p>7配置；XPBD/PADMM各1/9、DVI4/9，其余0；49正例及2负例被数值门禁拒绝。FP32门禁不是严格误差上界</p></td>
+<td><p>数值/表示边界，不等于任务不可能</p></td>
+</tr>
+<tr class="row-odd"><td><p>newton-xpbd</p></td>
+<td><p>1.6.1球—平面正例、重复及禁用碰撞负例通过</p></td>
+<td><p>成功的局部接触准入</p></td>
+</tr>
+<tr class="row-even"><td><p>physx-incline</p></td>
+<td><p>PGS两种各7/9，TGS两种各3/9；13正例数值门禁拒绝；TGS微小残差原因未完全解释</p></td>
+<td><p>保留不确定性</p></td>
+</tr>
+<tr class="row-odd"><td><p>pinch-impulse</p></td>
+<td><p>6条诊断重现原始前缀；残差随停止容差下降，蠕滑未消除</p></td>
+<td><p>数值闭合与物理保持分离</p></td>
+</tr>
+<tr class="row-even"><td><p>pinch-load</p></td>
+<td><p>MuJoCo18条：3通过、9物理失败、6数值拒绝；高阻抗减小蠕滑，临界载荷残差由后续诊断承接</p></td>
+<td><p>固定夹具配置</p></td>
+</tr>
+<tr class="row-odd"><td><p>rss-wiping</p></td>
+<td><p>匹配3对latch对照；原版通过，无latch失败</p></td>
+<td><p>辅助保持依赖，未唯一归因solver</p></td>
+</tr>
+<tr class="row-even"><td><p>studio</p></td>
+<td><p>从已有轨迹展示刚体/布料/力控结果</p></td>
+<td><p>复用展示，不新增物理证据</p></td>
+</tr>
+<tr class="row-odd"><td><p>superdex-incline</p></td>
+<td><p>12配置：9种8/9、3种CG6/9；全部0.5ms静漂失败。CG部分步STOPPED且残差不闭合；BFGS/SR1当前assembly=1实际等效Newton</p></td>
+<td><p>摩擦正则化/数值停止/有效配置身份</p></td>
+</tr>
+<tr class="row-even"><td><p>synthetic-tactile</p></td>
+<td><p>三批：重力补偿掩盖支撑→端点误差→延长跟踪后局部通过</p></td>
+<td><p>控制与观测语义，非接触力传感器真实性</p></td>
+</tr>
+<tr class="row-odd"><td><p>unisim-contact-migration</p></td>
+<td><p>21对原生/适配器重评分一致，包含保留低力失败</p></td>
+<td><p>适配正确性不等于每次任务成功</p></td>
+</tr>
+<tr class="row-even"><td><p>unisim-reuse</p></td>
+<td><p>原生夹持与开爪负对照、力账本通过；框架修补另记</p></td>
+<td><p>包装层可复用，不是新solver能力</p></td>
+</tr>
+<tr class="row-odd"><td><p>visual</p></td>
+<td><p>首页/视频来源与匹配回放记录</p></td>
+<td><p>视觉证据来源，不新增任务成功</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="demo">
+<h2>全部15个demo目录<a class="headerlink" href="#demo" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>demo</p></th>
+<th class="head"><p>结论 / 关联</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>apple-stem-grasp</p></td>
+<td><p>MuJoCo/SuperDex完整14s脚本开发记录通过；不是Wuji手内操作或真实苹果标定</p></td>
+</tr>
+<tr class="row-odd"><td><p>banana-cut</p></td>
+<td><p>合成香蕉连续三刀、四段机械分离；自建TLMPM，原始失败保留</p></td>
+</tr>
+<tr class="row-even"><td><p>banana-force</p></td>
+<td><p>20采样及一因子敏感性完成；64×粒子版本0.5s内未触及支撑，验收失败，力曲线归一化RMSE2.05054；不能声称细化收敛</p></td>
+</tr>
+<tr class="row-odd"><td><p>cloth-benchmark</p></td>
+<td><p>七配置105条历史记录：MuJoCo4/15、SuperDex7/15、Newton四种8/15、Style3D9/15；材料未做等效标定，不能排名</p></td>
+</tr>
+<tr class="row-even"><td><p>cloth-folding</p></td>
+<td><p>旧单手桌面侵入、旧双手应变/释放/终放失败；新9s单手开发协议通过。真正双手折叠仍未验收</p></td>
+</tr>
+<tr class="row-odd"><td><p>contact-benchmark</p></td>
+<td><p>38开发实验25通过13失败；SuperDex边缘离散敏感性；法向、瞬态、响应成本、质量尺寸迁移各有独立协议</p></td>
+</tr>
+<tr class="row-even"><td><p>cut-push</p></td>
+<td><p>刀面连续推动与无推对照、黏性与纯弹性分开；数值抖动及缩步影响不能包装成真实食材精度</p></td>
+</tr>
+<tr class="row-odd"><td><p>cutting-refinement</p></td>
+<td><p>豆腐/香蕉细化记录逐项通过机械检查；历史粗网格保持原样；不是真实材料收敛认证</p></td>
+</tr>
+<tr class="row-even"><td><p>libero-contact</p></td>
+<td><p>官方任务示范动作回放和物理诊断分开；无固定策略/真机闭环结论</p></td>
+</tr>
+<tr class="row-odd"><td><p>physx-contact</p></td>
+<td><p>三种原生基元接触通过；UniSim接触报告API缺失由适配器修补。另15布料：10通过、1表面穿越、4外力接口不支持</p></td>
+</tr>
+<tr class="row-even"><td><p>rss-wiping</p></td>
+<td><p>见三对latch对照；latch是柔顺附加节点约束，不是纯摩擦，也不是刚性焊接</p></td>
+</tr>
+<tr class="row-odd"><td><p>tofu-comparison</p></td>
+<td><p>历史两刀+单侧初速度诊断；与当前刀推不同协议，不能混成同一对照</p></td>
+</tr>
+<tr class="row-even"><td><p>tofu-cut</p></td>
+<td><p>单刀、未切/部分切负对照及动态反力；独立合成参考任务</p></td>
+</tr>
+<tr class="row-odd"><td><p>tofu-knife-push</p></td>
+<td><p>四组刀面推动、半步长与无推对照；推动前状态一致性已检查</p></td>
+</tr>
+<tr class="row-even"><td><p>tofu-scoring</p></td>
+<td><p>两侧浅切保持连通、无切负对照与连续切割回归；不是任意姿态自由切割</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id4">
+<h2>8项研究经验与额外证据<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>normal-response、transient-cost、mass-size-transfer归入contact-benchmark：静态法向刚度可匹配但质量迁移需明确补偿；瞬态阻尼模型不等效；30个固定参数尺寸/质量迁移只1个工程通过、0个联合瞬态通过。physx-observation、pinch-load、six-engine-incline、framework-path、libero-workflow已逐项落到上述对应行。README与经验注册表不应把固定参数失败改写成引擎无法完成。</p>
+<p>docs/evidence根目录还包含版本迁移、成本、框架和历史归档JSON，属于上述cohort的附属证据；本轮147个注册绑定全部一致。不宣称逐个重算每个压缩轨迹、审查每一行源码或重跑所有旧任务。</p>
+<p>另有输出生命周期问题 <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/243">#243</a>：重复使用苹果默认输出目录可能混合新 manifest 与旧成功报告。它是证据记录风险，不是 solver 失败；尚未发现本轮核查的已发布证据因此污染，该 Issue 保持开放。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="solver-failure-audit.html"><small>上一篇</small>到底哪个 solver 失败了？2026-10-21 复盘</a>
+        
+        
+        <a class="next" href="contact-response.html"><small>下一篇</small>从合格抓持中预测接触丢失 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">求解器复盘完整清单</a><ul>
+<li><a class="reference internal" href="#rss-50">RSS 全部 50 个公开入口</a></li>
+<li><a class="reference internal" href="#id2">论文场景与公开入口的范围差异</a></li>
+<li><a class="reference internal" href="#id3">全部既有证据目录</a></li>
+<li><a class="reference internal" href="#demo">全部15个demo目录</a></li>
+<li><a class="reference internal" href="#id4">8项研究经验与额外证据</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Semi-implicit
+
+<p class="concept-page-summary">A semi-implicit method updates velocity first and then position with the new velocity.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: semiimplicit</p>
+
+Semi-implicit is not one implicit solve and not fully implicit position update.
+
+## A concrete distinction
+
+Old-old and old-new labels teach update order but do not replace source inspection.
+
+## Common confusion
+
+- Semi-implicit is a family; implementations may treat different force terms differently.
+
+## Relations
+
+- **Related** · [Euler integration](euler.md)
+- **Related** · [implicitfast](implicitfast.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

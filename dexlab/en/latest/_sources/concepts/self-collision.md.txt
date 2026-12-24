@@ -1,0 +1,26 @@
+# Self-collision
+
+<p class="concept-page-summary">Self-collision is contact among geometry within the same robot or multibody system.</p>
+<p class="concept-page-meta">Contact and constraints · Advanced · Also: self-contact</p>
+
+Filtering parent-child adjacency is not disabling all self-collision; preserve exclusion semantics across imports.
+
+## A concrete distinction
+
+Cloth self-penetration beyond 1.5 mm fails acceptance even when external grasping passes.
+
+## Common confusion
+
+- Disabling all self-collision changes reachability and contact outcomes.
+
+## Relations
+
+- **Related** · [Contact](contact.md)
+- **Related** · [Penetration](penetration.md)
+- **Related** · [Collision filtering](collision-filtering.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

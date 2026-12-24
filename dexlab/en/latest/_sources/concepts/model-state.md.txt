@@ -1,0 +1,29 @@
+# State
+
+<p class="concept-page-summary">State is the position, velocity and required internal quantities at one simulation instant.</p>
+<p class="concept-page-meta">Motion and time · Core · Also: qpos</p>
+
+The same joint angles do not imply the same dynamic future; velocity, actuator state, contact history and reset semantics can also change the next step.
+
+## A concrete distinction
+
+Writing only the ankle angle without restoring motor angles can make rod lengths inconsistent and create corrective forces.
+
+## Common confusion
+
+- State is not observation; an observation may expose only part of the state.
+
+## Relations
+
+- **Related** · [Coordinate frame](coordinate-frame.md)
+- **Related** · [Native readback](readback.md)
+- **Related** · [Velocity](velocity.md)
+- **Related** · [Degrees of freedom](degrees-of-freedom.md)
+- **Related** · [Reset](reset.md)
+
+## Sources and further reading
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+
+[← Back to concept atlas](index.md)

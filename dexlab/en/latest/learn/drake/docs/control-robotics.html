@@ -1,0 +1,422 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E2 · 从控制输入到机器人运动 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/control-robotics';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/control-robotics">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/drake/docs/control-robotics.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e2">
+<h1>E2 · 从控制输入到机器人运动<a class="headerlink" href="#e2" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>本课解释三个不同问题：<strong>向哪个端口发送什么量、这些量怎样变成驱动、机器人目标怎样转为可追踪参考</strong>。先修 <a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1 模型与坐标</span></a>、<a class="reference internal" href="state-time.html"><span class="std std-doc">状态与时间</span></a>。后半部分的状态机见<a class="reference internal" href="task-interfaces.html"><span class="std std-doc">任务接口</span></a>。</p>
+<p>覆盖 A3 驱动控制、A5 机器人运动学与 IK、A7 任务接口，基线仍为 Drake <strong>1.57.0</strong>，固定官方提交 <code class="docutils literal notranslate"><span class="pre">1e1466ba466e7ce8fa9fcca4e086ce1383e5427d</span></code>。C++ 核心与 pydrake 绑定分别核对；本轮没有导入或运行 Drake，也没有控制/抓取实验。示例是阅读用的原生 API，不是已验证机器人驱动或实机方案。<a class="reference internal" href="evidence/e2-validation.html"><span class="std std-doc">验收边界</span></a></p>
+<section id="id1">
+<h2>1. 四类输入不能互相替代<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>原生入口</p></th>
+<th class="head"><p>输入量与排列</p></th>
+<th class="head"><p>物理意义/限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SetPositions</span></code> / <code class="docutils literal notranslate"><span class="pre">SetVelocities</span></code></p></td>
+<td><p>q / v，按各自维度</p></td>
+<td><p>编辑当前状态；没有驱动机器人从旧状态走到新状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_actuation_input_port()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">u∈R^nu</span></code>，按 actuator <code class="docutils literal notranslate"><span class="pre">input_start()</span></code></p></td>
+<td><p>关节坐标下的力/力矩前馈，不是 motor-side 电流或转速</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_actuation_input_port(instance)</span></code></p></td>
+<td><p>该实例 actuator 索引递增的紧凑向量</p></td>
+<td><p>与全 Plant actuation 输入<strong>相加</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_desired_state_input_port(instance)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[qd;vd]</span></code>，各按该实例 actuator 索引递增</p></td>
+<td><p>供已配置的内建 PD 使用；不是任意 q/v 状态 setter</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">get_applied_generalized_force_input_port()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">τ_ext∈R^nv</span></code>，按广义速度排列</p></td>
+<td><p>直接加入广义力，不等于经过 actuator 的输入</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_applied_spatial_force_input_port()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ExternallyAppliedSpatialForce</span></code> 列表</p></td>
+<td><p>指定 body、作用点和 world 表达的空间力</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>转动关节的 u 单位为 N·m，移动关节为 N。Plant 的 actuation 输入和 effort limit 都是关节侧量，<strong>不会再自动乘 actuator gear ratio</strong>。转子惯量/传动比造成的反射惯量与命令单位是两回事。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L535-L565">驱动端口规则</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L1169-L1186">广义力和空间力端口</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">ExternallyAppliedSpatialForce.body_index</span></code> 是刚体身份；<code class="docutils literal notranslate"><span class="pre">p_BoBq_B</span></code> 是 body 原点到作用点、在 body frame 中表达的向量；<code class="docutils literal notranslate"><span class="pre">F_Bq_W</span></code> 则是作用于该点、<strong>在 world 中表达</strong>的 <code class="docutils literal notranslate"><span class="pre">[力矩;力]</span></code>。同一个结构有两个表达系，不能因点坐标用了 B 就把力也按 B 填入。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/externally_applied_spatial_force.h#L10-L21">字段定义</a></p>
+<section id="id2">
+<h3>1.1 从名字到命令位置<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>导入模型后保留 <code class="docutils literal notranslate"><span class="pre">ModelInstanceIndex</span></code>，用模型实例和关节名确认机器人映射，再检查 actuator 是否存在及它对应哪个 joint。<code class="docutils literal notranslate"><span class="pre">JointIndex</span></code>、<code class="docutils literal notranslate"><span class="pre">JointActuatorIndex</span></code>、<code class="docutils literal notranslate"><span class="pre">joint.position_start()</span></code>、<code class="docutils literal notranslate"><span class="pre">joint.velocity_start()</span></code> 和 <code class="docutils literal notranslate"><span class="pre">actuator.input_start()</span></code> 分别回答不同问题。即使某个两关节示例恰好全为 0/1，也不能将此当作普遍布局。</p>
+<p>本课 URDF 只声明关节及其 limit，没有 transmission，随后用 <code class="docutils literal notranslate"><span class="pre">AddJointActuator</span></code> 显式添加驱动器和 20 N·m 限额。固定 URDF Parser 实现先暂存 joint effort，再在解析 transmission 时创建 actuator；不能仅看到 joint 的 effort 字段就认为已有驱动端口对应项。本版本该导入路径只支持 SimpleTransmission，其它类型会告警。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/parsing/detail_urdf_parser.cc#L591-L595">effort 暂存</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/parsing/detail_urdf_parser.cc#L927-L1004">URDF 驱动装配</a></p>
+<p>全模型驱动映射是</p>
+<div class="math notranslate nohighlight">
+\[\tau_u=B u,\qquad B\in\mathbb R^{n_v\times n_u}.\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">MakeActuationMatrix()</span></code> 描述 u 到广义力的映射；对于欠驱动/浮动基座，不能因为有 B 就假定存在任意目标力的可实现逆映射。按模型实例填充全局 u 时可用 <code class="docutils literal notranslate"><span class="pre">SetActuationInArray</span></code>；读取反向子集可用 <code class="docutils literal notranslate"><span class="pre">GetActuationFromArray</span></code>。不要按 <code class="docutils literal notranslate"><span class="pre">q</span></code> 的 slice 去填 u。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L4754-L4774">映射与索引</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/joint_actuator.h#L141-L157">actuator 输入位置</a></p>
+</section>
+<section id="fixvalueconnect">
+<h3>1.2 FixValue、Connect 与控制循环<a class="headerlink" href="#fixvalueconnect" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">DiagramBuilder.Connect</span></code> 描述系统间的信号依赖；<code class="docutils literal notranslate"><span class="pre">InputPort.FixValue(context,</span> <span class="pre">value)</span></code> 在特定 Context 中固定输入值。<strong>FixValue 可以覆盖已连接的上游源</strong>，并复制传入向量；之后改变原 NumPy 数组不会自动更新端口。调试时遗留一个 FixValue，可能让新控制器接好了却始终不起作用。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/input_port.h#L111-L150">FixValue 的覆盖与复制合同</a></p>
+<p>外部程序按周期提交命令时，要使用 Plant 对应子 Context，处理仿真时间、输入保持和读取阶段；不能以 Python <code class="docutils literal notranslate"><span class="pre">sleep</span></code> 决定物理控制周期。原生 Systems 图可以用 <code class="docutils literal notranslate"><span class="pre">LeafSystem</span></code> 的周期事件保存控制器状态，用输出端口供 Plant 求值。输出计算可能按需重复发生，不能把“输出计算被调用一次”当成“控制时间前进一步”。任务页给出实际的事件接口。</p>
+</section>
+</section>
+<section id="pd">
+<h2>2. PD、限额和实际驱动<a class="headerlink" href="#pd" title="Link to this heading">#</a></h2>
+<section id="pd-pd">
+<h3>2.1 内建 PD 与外部 PD 的计算边界<a class="headerlink" href="#pd-pd" title="Link to this heading">#</a></h3>
+<p>内建 PD 的公开表达为</p>
+<div class="math notranslate nohighlight">
+\[\tilde u=K_p(q_d-q)+K_d(v_d-v)+u_{ff},\qquad u=\operatorname{clip}(\tilde u,-e,e).\]</div>
+<p>比例项 Kp：转动关节用 N·m/rad，移动关节用 N/m；微分项 Kd：对应 N·m·s/rad 或 N·s/m。这里 kd 乘的是速度误差，不是“误差差分后又除一次 dt”的任意替代。所有这些单位是力/力矩 PD 的单位；下面 inverse-dynamics controller 的加速度反馈增益单位不同。</p>
+<p>通过 <code class="docutils literal notranslate"><span class="pre">JointActuator.set_controller_gains(PdControllerGains(...))</span></code> 配置非负有限增益，二者都为零会移除内建 controller。其公开合同承诺离散 Plant 的用法，本课只采用该模式；不要把内部出现连续净驱动函数或一段可编译配置当成其它模式已获运行验证。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/joint_actuator.h#L291-L310">增益与适用模式合同</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/joint_actuator.cc#L32-L42">设置增益实现</a></p>
+<p>desired-state 端口包含所有 actuator 的 qd/vd；只使用启用 PD 且关节未锁定的条目。<strong>desired-state 未连接会 disarm 该模型实例的内建 PD</strong>；actuation 未连接按零前馈处理。锁定关节也会使其 PD 不起作用。配置了增益、<code class="docutils literal notranslate"><span class="pre">has_controller()</span></code> 为真，仍不证明此刻 PD 已在执行。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L603-L653">端口与 disarm 规则</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L1120-L1138">desired-state 排列</a></p>
+<p>外部 <code class="docutils literal notranslate"><span class="pre">PidController</span></code> 则是单独的 System，它读 estimated-state 和 desired-state 并输出控制量；带积分状态，允许状态/输出投影。基本构造器要求受控 q/v 和目标 q/v 均各有相同数量分量，不能把含四元数的整个浮动基座状态直接喂进朴素关节 PID。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/controllers/pid_controller.h#L18-L70">PID 方程和维度</a></p>
+<p>Plant 内建 PD 在 SAP 路径中作为约束项与一步动力学联合处理；外部 PD 经端口提供某时刻算好的 u。这两者在有限 h、高增益、有饱和时一般不等价。不能把同一组 kp/kd 搬过去就声称同样闭环响应。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/sap_driver.cc#L720-L765">离散 PD 装配</a></p>
+</section>
+<section id="id3">
+<h3>2.2 限额应用在哪里<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>源码先收集各模型实例的 actuation，再加全模型 actuation；不是后者覆盖前者。限额路径按 actuator.input_start 逐项 clip。SAP 中启用 PD 的条目将<strong>反馈加前馈的总表达式</strong>交给带 effort limit 的约束处理，不能先夹住前馈就认为等效。例：e=5 N·m，反馈为 −8、前馈为 +10，总和是 +2；若先把前馈夹成 +5 再相加，会错误地得到 −3。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.cc#L2937-L3001">输入装配和限额</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/sap_driver.cc#L724-L761">SAP 前馈与总限额</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">get_net_actuation_output_port</span></code> 是 actuator 的总驱动输出，不是接触力、手指夹持力，也不是任意外部广义力。SAP 从求解结果恢复 PD 对应驱动；无 PD 项以 effort-limited 输入为基线。读取时还要遵守 E1 的 sampled/live 区分。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/sap_driver.cc#L1206-L1255">SAP 净驱动读回</a></p>
+<p>外部 <code class="docutils literal notranslate"><span class="pre">Saturation</span></code> 可显式限制控制器送出的信号，也可使用比模型 actuator limit 更紧的命令预算；它是逐元素硬限幅和 direct feedthrough。它不会自动给外部 PID 提供 anti-windup：若积分误差一直累积，解除饱和后的响应仍可能过冲。Ki 非零时需设计积分保持/回算等实际策略，重置时也要重置 controller Context，不能只重置 Plant。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/saturation.h#L10-L33">Saturation 合同</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/controllers/pid_controller.h#L148-L159">PID 积分状态入口</a></p>
+</section>
+<section id="id4">
+<h3>2.3 三个周期和初始保持值<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>设 Plant h=1 ms、命令更新 H=5 ms、任务阶段更新 T=10 ms，它们分别定义动力学更新、控制信号保持、任务决策。H/h 是整数有助于说明，但不自动消除更新顺序、延迟和采样阶段问题。任务层根据上一次观察产生新参考，再由低层控制计算驱动，必须知道每一级何时可见。</p>
+<p><code class="docutils literal notranslate"><span class="pre">ZeroOrderHold(H,</span> <span class="pre">size)</span></code> 将端口值锁存在离散 State，中间时间输出不变；它的默认初值为零，offset=0 时首次周期更新在 t=0，Initialize 后仍可能先看到初值，第一步起点才采样输入。本例不实际运行，课程用该规则提醒：<strong>建立连接不代表初始命令已经锁存</strong>。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/zero_order_hold.h#L24-L64">ZOH 状态与初始事件</a></p>
+<p>若把 ZOH 放在 PID 输出之后，它保持的是驱动力；PID 的输入和其积分状态仍按原 System 语义演化。若只保持目标 qd/vd，则控制器仍可能持续重算驱动力。这两种拓扑不等价。示例 Ki=0，明确采用“PID → Saturation → ZOH → actuation”，没有声称 PID 变成离散积分器。</p>
+</section>
+</section>
+<section id="frame">
+<h2>3. 机器人运动学：先对齐 frame，再看数值<a class="headerlink" href="#frame" title="Link to this heading">#</a></h2>
+<section id="fk">
+<h3>3.1 FK、末端点和工具偏置<a class="headerlink" href="#fk" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">CalcRelativeTransform(context,</span> <span class="pre">frame_A,</span> <span class="pre">frame_B)</span></code> 给出 <code class="docutils literal notranslate"><span class="pre">X_AB(q)</span></code>。工具末端可能不在 link 的 body 原点：需要 <code class="docutils literal notranslate"><span class="pre">FixedOffsetFrame</span></code> 或显式 <code class="docutils literal notranslate"><span class="pre">p_BoT_B</span></code>。<code class="docutils literal notranslate"><span class="pre">CalcPointsPositions</span></code> 计算 B 上固定点在 A 中的坐标，适合同时传多个点；不要用末端 link 的 body pose 代替实际 TCP pose。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L3970-L3985">相对位姿</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L4025-L4059">固定点位置</a></p>
+<p>本课原创模型是两个长度 L1=L2=1 m 的平面转动杆，基座焊在 world，关节绕 +z，零角度两杆沿 +x，末端点在第二杆原点的 +x 方向 1 m。只对这个布局，有</p>
+<div class="math notranslate nohighlight">
+\[p_x=L_1\cos q_1+L_2\cos(q_1+q_2),\quad p_y=L_1\sin q_1+L_2\sin(q_1+q_2).\]</div>
+<p>q=(π/4,−π/2) 时几何推导得到 TCP=(√2,0,0) m；这是用于源码阅读的解析预期，<strong>没有执行 Drake 来验证它</strong>。如果忘记 TCP 偏置，得到的是 elbow/link2 原点，差一个完整杆长。</p>
+</section>
+<section id="jacobian">
+<h3>3.2 Jacobian 必须注明对什么速度求导<a class="headerlink" href="#jacobian" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">CalcJacobianSpatialVelocity(...,</span> <span class="pre">JacobianWrtVariable.kV,</span> <span class="pre">frame_B,</span> <span class="pre">p_BoBp_B,</span> <span class="pre">frame_A,</span> <span class="pre">frame_E)</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">6×nv</span></code> 的 J，满足 <code class="docutils literal notranslate"><span class="pre">V_ABp_E=Jv</span></code>，前 3 行角速度、后 3 行线速度。选择 <code class="docutils literal notranslate"><span class="pre">kQDot</span></code> 时返回 <code class="docutils literal notranslate"><span class="pre">6×nq</span></code>；两种雅可比通过 <code class="docutils literal notranslate"><span class="pre">q̇=N(q)v</span></code> 关联，不能仅因 shape 恰巧相同就忽略变量含义。<code class="docutils literal notranslate"><span class="pre">CalcJacobianTranslationalVelocity</span></code> 给多个点的 <code class="docutils literal notranslate"><span class="pre">3p×nv</span></code> 或 <code class="docutils literal notranslate"><span class="pre">3p×nq</span></code> Jacobian。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L4869-L4923">完整参数合同</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L5002-L5059">平移 Jacobian</a></p>
+<p>对上述两杆且 v=q̇，二维平移 Jacobian 为</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J=\begin{bmatrix}-L_1\sin q_1-L_2\sin(q_1+q_2)&amp;-L_2\sin(q_1+q_2)\\L_1\cos q_1+L_2\cos(q_1+q_2)&amp;L_2\cos(q_1+q_2)\end{bmatrix}.\end{split}\]</div>
+<p><code class="docutils literal notranslate"><span class="pre">det</span> <span class="pre">J=L1</span> <span class="pre">L2</span> <span class="pre">sin(q2)</span></code>，伸直/折叠时奇异。因此 <code class="docutils literal notranslate"><span class="pre">J⁻¹</span></code> 不存在或条件很差；即使使用伪逆，也不能保证速度限额、位置限额或障碍约束。J 的转动关节列是米/弧度，乘 rad/s 才得到 m/s。六维空间速度同时包含 rad/s 和 m/s，优化代价中的旋转/平移权重需要明确尺度，不能将六项盲目当成同一量纲。</p>
+</section>
+</section>
+<section id="ik">
+<h2>4. 位置 IK 是约束优化，不是动态控制<a class="headerlink" href="#ik" title="Link to this heading">#</a></h2>
+<section id="q">
+<h3>4.1 从 q 变量到约束<a class="headerlink" href="#q" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">InverseKinematics</span></code> 以整 Plant 的广义位置 q 为决策变量。构造时加入模型支持的运动学约束、关节限位和单位四元数等；<code class="docutils literal notranslate"><span class="pre">with_joint_limits=False</span></code> 只移除相应关节限位约束，不等于清掉一切模型约束。需要对一个子集做 IK 时，在专用 Context 中锁定其它关节并使用接收 Context 的构造入口。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/inverse_kinematics/inverse_kinematics.h#L12-L87">IK 构造</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/inverse_kinematics/inverse_kinematics.cc#L25-L74">实际装配</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>约束/代价</p></th>
+<th class="head"><p>含义</p></th>
+<th class="head"><p>不能据此保证</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AddPositionConstraint(B,p_BQ,A,lower,upper)</span></code></p></td>
+<td><p>B 上固定点 Q 在 A 中落入三维盒，单位 m</p></td>
+<td><p>末端姿态、路径无碰撞、动态可达</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AddOrientationConstraint(...)</span></code></p></td>
+<td><p>两指定 frame 的相对角度不超过 θ，单位 rad</p></td>
+<td><p>角速度/加速度或关节驱动力满足限额</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AddMinimumDistanceLowerBoundConstraint</span></code></p></td>
+<td><p>当前配置的候选几何对有最小 signed distance</p></td>
+<td><p>整条插值轨迹无碰撞、所有被过滤几何都被检查</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AddQuadraticErrorCost(W,q_nominal,q)</span></code></p></td>
+<td><p>偏好某个姿态/分支；权重应与变量尺度相符</p></td>
+<td><p>必然全局最优或必然求到可行解</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>姿态角度约束可写为 <code class="docutils literal notranslate"><span class="pre">trace(R_AB)</span> <span class="pre">≥</span> <span class="pre">1+2cos</span> <span class="pre">θ_bound</span></code>；它约束相对旋转角，不是对 roll/pitch/yaw 三项各做独立上下界。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/inverse_kinematics/inverse_kinematics.h#L89-L108">位置参数</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/inverse_kinematics/inverse_kinematics.h#L153-L183">姿态公式</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/inverse_kinematics/inverse_kinematics.h#L286-L302">距离候选与前置条件</a></p>
+<p>闭链并不意味着 IK 可以忽略模型约束：本版本的装配入口列出 coupler、distance、ball、weld 等；无限刚度 distance 可成为硬运动学约束，有限刚度的弹簧距离不会作为同样硬约束加入。存在不支持的注册约束时会抛错。需要逐个查看模型实际进入了哪些约束，不把“优化器返回一个 q”当作模型等价性证明。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/inverse_kinematics/add_multibody_plant_constraints.h#L12-L34">模型约束装配合同</a></p>
+<p>关节位置、速度、加速度和 effort 限额属于不同空间：分别对应 nq、nv、nv 和 actuator 输入。<code class="docutils literal notranslate"><span class="pre">GetPositionLowerLimits</span></code> 等 getter 返回模型元数据，不会替任意外部参考生成器做时间参数化或自动限幅。规划时应显式加入实际需要的约束，控制时检查参考变化率与可实现驱动力；E1 已说明连续 Plant 的位置限位仿真限制。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L5965-L6007">限位读取维度</a></p>
+</section>
+<section id="context">
+<h3>4.2 Context、碰撞查询和结果验收<a class="headerlink" href="#context" title="Link to this heading">#</a></h3>
+<p>使用无 Context 的 IK 构造器时，它自己创建 Plant Context，该入口不支持碰撞相关约束。需要碰撞约束时，必须让 Plant 与 SceneGraph 在 Diagram 中连接，并传对应 Diagram 的 Plant 子 Context。IK 过程会修改这个 Context；本课先克隆根 Context，再从克隆取 Plant 子 Context，保留根对象生命周期，避免规划线程污染控制现场。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/inverse_kinematics/inverse_kinematics.h#L30-L87">Context 与碰撞前置条件</a></p>
+<p>非线性 IK 依赖初值、约束一致性和优化器能力。只在 <code class="docutils literal notranslate"><span class="pre">result.is_success()</span></code> 为真并重新检查目标/限位/距离残差后，才考虑使用 <code class="docutils literal notranslate"><span class="pre">GetSolution(ik.q())</span></code>；失败时返回的数值不应发给机器人。多初值可能找到不同肘部构型，但不能因此宣称全局穷举成功。对真实运行，还要生成满足速度/加速度/驱动力约束的连续参考并闭环追踪；直接 SetPositions 是编辑状态。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/solvers/mathematical_program_result.h#L78-L91">结果接口</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/solvers/mathematical_program_result.h#L179-L202">变量解与约束诊断</a></p>
+<p>本课例子只构造 IK 问题，不调用 Solve。它没有碰撞几何，也没有添加距离约束，不能表述成避障 IK；SceneGraph 的存在不自动添加障碍约束。</p>
+</section>
+<section id="ik-inverse-dynamics">
+<h3>4.3 微分 IK 和 inverse dynamics 是两个后续环节<a class="headerlink" href="#ik-inverse-dynamics" title="Link to this heading">#</a></h3>
+<p>经典 <code class="docutils literal notranslate"><span class="pre">DoDifferentialInverseKinematics</span></code> 寻找下一速度 v，使 <code class="docutils literal notranslate"><span class="pre">Jv=αV_desired</span></code>，<code class="docutils literal notranslate"><span class="pre">0≤α≤1</span></code>，同时满足下一配置近似、速度、加速度和附加线性速度约束。其一步配置预测使用 <code class="docutils literal notranslate"><span class="pre">q_next≈q+N(q)v·dt</span></code>；dt 是优化合同的一部分，控制周期改变而 dt 没改会改变限位预测的物理含义。结果状态包括 solution found、no solution、stuck；小 α 表示无法按所需速度方向充分前进，不应默默当成任务成功。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/inverse_kinematics/differential_inverse_kinematics.h#L298-L345">优化结构与状态</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/inverse_kinematics/differential_inverse_kinematics.h#L222-L228">stuck 阈值</a></p>
+<p>本版本还提供 <code class="docutils literal notranslate"><span class="pre">DifferentialInverseKinematicsSystem</span></code>：原生端口接收全模型位置、nominal posture 和目标 frame 的姿态或速度，输出 active dofs 的速度；它是无状态系统，需要按已知固定周期求值。该类明确要求 <strong>v=q̇</strong>，两个笛卡尔目标端口不能同时连接；不能把它的接口和经典函数的 N(q) 支持混写成同一个保证。其可选约束按实际构造配方添加。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/inverse_kinematics/differential_inverse_kinematics_system.h#L22-L96">Systems 形式及限制</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">InverseDynamicsController</span></code> 更靠近驱动层：PID 先构造期望广义加速度，再经 inverse dynamics 转成广义力和 actuation。对满足假设的模型，</p>
+<div class="math notranslate nohighlight">
+\[a_{cmd}=\ddot q_d+K_p(q_d-q)+K_d(v_d-v)+K_i\int(q_d-q)dt,\]</div>
+<div class="math notranslate nohighlight">
+\[\tau_{id}=M(q)a_{cmd}+C(q,v)v-\tau_g-\tau_{force\ elements},\quad u=B^{-1}\tau_{id}.\]</div>
+<p>这里 M 是质量矩阵，Cv 是科氏/陀螺偏置项，τg 是重力广义力；最后一项指另列的阻尼、弹簧等模型力，不应再重复减一次重力。InverseDynamics 的计算本身不考虑 actuator effort limit，输出仍需按实际控制合同处理限额；补偿公式不是力矩可行性证明。</p>
+<p>这里 Kp 的单位是 s⁻²，Kd 是 s⁻¹，Ki 是 s⁻³；不要照搬 torque-PD 的数值解释。本类要求完全驱动、nq=nv、无浮动基座，不为受约束 Plant 设计，也不考虑约束反力。控制模型与仿真模型的质量/阻尼等参数不一致时，补偿会有偏差；构造时传入的 model Context 会被复制，不会自动追踪之后的随机化参数。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/controllers/inverse_dynamics_controller.h#L21-L61">控制器假设</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/controllers/inverse_dynamics_controller.h#L73-L103">参数 Context 生命周期</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/controllers/inverse_dynamics.h#L20-L47">力项与重力补偿</a></p>
+</section>
+</section>
+<section id="id5">
+<h2>5. 最小例子与带答案练习<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/arm_kinematics.py">arm_kinematics.py</a>：原创两杆 URDF、显式基座焊接和 actuator、FK/TCP Jacobian、独立 Context 中的 IK 问题。没有 Solve 或步进。</p></li>
+<li><p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/sampled_pd.py">sampled_pd.py</a>：明确关节/actuator 排列，搭建原生 PID → 限幅 → 保持 → Plant 的控制图；没有执行控制回路。</p></li>
+<li><p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/task_sequencer.py">task_sequencer.py</a>：周期事件维护任务 State，下一页解释每个 guard 的数据合同。</p></li>
+</ul>
+<ol class="arabic simple">
+<li><p>同一 actuator 在实例端口给 3 N·m，全 Plant 端口给 4 N·m，effort limit 为 5，且没有内建 PD。原始输入和限额后的输入各是多少？</p></li>
+<li><p>为什么 gear ratio=100 不能令 actuation 输入 1 自然变成关节侧 100 N·m？</p></li>
+<li><p>内建 PD 已配置增益，但 desired-state 端口未连接，控制器是否一定在工作？</p></li>
+<li><p>两杆完全伸直时，为什么任意二维 TCP 速度不一定能用有限关节速度实现？</p></li>
+<li><p>为什么规划用 Context 不能直接借正在控制的 Context 给 IK 修改？</p></li>
+<li><p>把 ZOH 从驱动力输出移到参考 qd/vd，控制频率语义是否不变？</p></li>
+<li><p>静态 IK 可行，是否足以证明带质量、力限额和接触的机器人能完成该运动？</p></li>
+</ol>
+<details>
+<summary>答案</summary>
+<ol class="arabic simple">
+<li><p>原始和为 7，限额路径为 5。两端口相加而非覆盖；此结论以题设无内建 PD 和指定限额路径为前提。</p></li>
+<li><p>Plant 命令已经按 joint coordinates 解释；传动比影响反射惯量等建模量，不二次换算 actuation 单位。</p></li>
+<li><p>不一定。该实例的内建 PD 被 disarm；未接前馈则零。has_controller 只说明配置存在。</p></li>
+<li><p>det J=L1L2 sin(q2)=0，列向量相关。伪逆不能凭空增加缺失的瞬时运动方向，也不会自动满足驱动限额。</p></li>
+<li><p>IK 会修改该 Context 的状态并使用其查询环境；规划和执行需要独立状态副本与明确的结果接收时刻。</p></li>
+<li><p>不同。前者保持力，后者保持目标但仍允许低层反馈持续变化；积分状态和事件顺序也要单独分析。</p></li>
+<li><p>不能。静态姿态约束不包含整条路径、速度/加速度、驱动力和接触动力学；需相应轨迹和控制验收，实验后续复用 DexLab。</p></li>
+</ol>
+</details>
+<p>继续：<a class="reference internal" href="task-interfaces.html"><span class="std std-doc">接近、闭合、保持、释放的任务接口</span></a>。完整接触参数、力观测和 SAP 数值推导仍由 E3 交付。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/control-robotics.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="state-time.html"><small>Previous</small>E1 · 状态、Context 与时间</a>
+        
+        
+        <a class="next" href="contact-models.html"><small>Next</small>E3 · 接触几何、材料与物理模型 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E2 · 从控制输入到机器人运动</a><ul>
+<li><a class="reference internal" href="#id1">1. 四类输入不能互相替代</a><ul>
+<li><a class="reference internal" href="#id2">1.1 从名字到命令位置</a></li>
+<li><a class="reference internal" href="#fixvalueconnect">1.2 FixValue、Connect 与控制循环</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pd">2. PD、限额和实际驱动</a><ul>
+<li><a class="reference internal" href="#pd-pd">2.1 内建 PD 与外部 PD 的计算边界</a></li>
+<li><a class="reference internal" href="#id3">2.2 限额应用在哪里</a></li>
+<li><a class="reference internal" href="#id4">2.3 三个周期和初始保持值</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#frame">3. 机器人运动学：先对齐 frame，再看数值</a><ul>
+<li><a class="reference internal" href="#fk">3.1 FK、末端点和工具偏置</a></li>
+<li><a class="reference internal" href="#jacobian">3.2 Jacobian 必须注明对什么速度求导</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#ik">4. 位置 IK 是约束优化，不是动态控制</a><ul>
+<li><a class="reference internal" href="#q">4.1 从 q 变量到约束</a></li>
+<li><a class="reference internal" href="#context">4.2 Context、碰撞查询和结果验收</a></li>
+<li><a class="reference internal" href="#ik-inverse-dynamics">4.3 微分 IK 和 inverse dynamics 是两个后续环节</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">5. 最小例子与带答案练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

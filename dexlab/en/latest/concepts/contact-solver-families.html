@@ -1,0 +1,297 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four Contact Solver Families (Convex Newton / PGS-TGS / XPBD-VBD / IPC) · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'concepts/contact-solver-families';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../_static/site-search.css">
+<script src="../_static/language_data.js"></script>
+<script src="../_static/searchtools.js"></script>
+<script src="../_static/site-search.js"></script>
+</head>
+<body data-reader-page="concepts/contact-solver-families">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../dexterous-hand-simulation.html">Guide</a>
+  <a href="index.html">Concepts</a>
+  <a href="../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../distillation.html">All distillations</a></li>
+          
+          <li><a href="../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../about.html">Project and architecture</a></li>
+            <li><a href="../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../zh-cn/latest/concepts/contact-solver-families.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="four-contact-solver-families-convex-newton-pgs-tgs-xpbd-vbd-ipc">
+<h1>Four Contact Solver Families (Convex Newton / PGS-TGS / XPBD-VBD / IPC)<a class="headerlink" href="#four-contact-solver-families-convex-newton-pgs-tgs-xpbd-vbd-ipc" title="Link to this heading">#</a></h1>
+<p class="concept-page-summary">Groups common contact-resolution approaches by how they compute forces and prevent penetration: global convex Newton, per-contact iterative LCP/MLCP (PGS/TGS), position/vertex iteration (XPBD/VBD), and barrier + CCD non-penetration (IPC).</p>
+<p class="concept-page-meta">Solver and numerical options · Core · Also: contact solver families / PGS / TGS / XPBD / VBD / IPC barrier / convex Newton contact solver</p>
+<p>A single engine often ships multiple solver paths (for example, MuJoCo offers Newton/CG/PGS, and Genesis uses different paths for rigid bodies vs. cloth), so comparisons belong at the solver-route and configuration level rather than engine-wide labels.</p>
+<section id="the-10-second-plain-language-overview">
+<h2>The 10-Second Plain-Language Overview<a class="headerlink" href="#the-10-second-plain-language-overview" title="Link to this heading">#</a></h2>
+<p>Once collision detection reports which shapes are touching, the physics engine must answer one question: <strong>how much normal force and friction should act at each contact so bodies do not interpenetrate while obeying friction laws?</strong></p>
+<p>Across robotics and graphics engines, contact solvers broadly fall into <strong>four families</strong> (classifying <em>solver formulations</em>, not stereotyping an entire engine—many engines ship more than one):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Family</p></th>
+<th class="head"><p>Plain-language intuition</p></th>
+<th class="head"><p>Typical representatives</p></th>
+<th class="head"><p>Strengths</p></th>
+<th class="head"><p>Trade-offs / limits</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1. Global Convex Optimization + Newton</strong></p></td>
+<td><p>Packs non-penetration, compliance, and friction into <strong>one strictly convex bowl with a single unique bottom</strong>, then uses Newton’s method to roll straight to the minimum in velocity space</p></td>
+<td><p><strong>MuJoCo (Newton)</strong>, <strong>Drake (SAP)</strong></p></td>
+<td><p>Global convergence, unique solution, high accuracy on tightly coupled multi-contact and static friction; Drake SAP unifies rigid, hydroelastic, and FEM constraints</p></td>
+<td><p>Builds and solves coupled linear systems each step; compliant regularization introduces tunable softness</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2. Per-Contact Iterative (PGS / TGS)</strong></p></td>
+<td><p>Like leveling a wobbly table—adjusts impulses <strong>one contact at a time</strong> in repeated sweeps until residual errors shrink (Projected / Temporal Gauss-Seidel)</p></td>
+<td><p><strong>PhysX (PGS / TGS)</strong>, <strong>Bullet</strong>, <strong>RaiSim</strong> (LCP/MLCP paths)</p></td>
+<td><p>Fast, low memory, battle-tested for real-time scenes and massive parallel rollouts</p></td>
+<td><p>Slow convergence under high mass ratios, stiff chains, or tight multi-finger grasps; low iteration counts cause jitter or micro-slip</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3. Position / Vertex Iteration (XPBD / VBD)</strong></p></td>
+<td><p>Works <strong>directly on positions/vertices</strong> via local constraint projection or vertex-block relaxation across substeps instead of assembling a global velocity-impulse matrix</p></td>
+<td><p><strong>Genesis (PBD cloth)</strong>, <strong>Newton (XPBD / VBD)</strong></p></td>
+<td><p>Maps naturally to <strong>massive GPU parallelism</strong>; strong for real-time cloth, soft bodies, and large particle/deformable scenes</p></td>
+<td><p>Effective stiffness and friction depend on substep/iteration counts and sweep order; stiff rigid-body coupling is typically less accurate than global Newton</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4. Barrier + CCD Non-Penetration (IPC)</strong></p></td>
+<td><p>Places a smooth <strong>barrier wall</strong> that diverges as distance approaches zero, and caps every Newton line step with <strong>Continuous Collision Detection (CCD)</strong> so trajectories mathematically cannot tunnel</p></td>
+<td><p><strong>libuipc</strong>, <strong>SuperDex</strong> (high-precision global Newton / IPC-style routes)</p></td>
+<td><p><strong>Hard intersection-free guarantee</strong>; excels on thin cloth, sharp/tiny geometry (e.g., apple stems), and tangled self-contact</p></td>
+<td><p>Highest per-step compute cost (linear solves + CCD line search), demanding for real-time throughput</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="three-takeaways-when-reading-dexlab-results">
+<h2>Three Takeaways When Reading DexLab Results<a class="headerlink" href="#three-takeaways-when-reading-dexlab-results" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>One engine can span multiple families</strong>: MuJoCo ships <code class="docutils literal notranslate"><span class="pre">Newton</span></code>, <code class="docutils literal notranslate"><span class="pre">CG</span></code>, and <code class="docutils literal notranslate"><span class="pre">PGS</span></code>; Genesis uses different paths for rigid bodies vs. PBD cloth; Newton Physics exposes <code class="docutils literal notranslate"><span class="pre">XPBD</span></code>, <code class="docutils literal notranslate"><span class="pre">VBD</span></code>, <code class="docutils literal notranslate"><span class="pre">Featherstone</span></code>, <code class="docutils literal notranslate"><span class="pre">SemiImplicit</span></code>, and <code class="docutils literal notranslate"><span class="pre">Kamino</span></code>. Always read the active solver configuration, not just the engine brand.</p></li>
+<li><p><strong>No single family wins every regime</strong>: stiff precision grasping and static-friction verification favor Families 1 and 4; massive rigid-body throughput favors Family 2; GPU real-time cloth/deformables favor Family 3 (with Family 4 as the non-penetration gold standard).</p></li>
+<li><p><strong>Keep broad-phase culling separate from contact solvers</strong>: PhysX CPU <code class="docutils literal notranslate"><span class="pre">eSAP</span></code> (Sweep-and-Prune) is a <strong>broad-phase</strong> algorithm, not a contact solver; Drake <code class="docutils literal notranslate"><span class="pre">SAP</span></code> (Semi-Analytic Primal) belongs to <strong>Family 1</strong> above. See <a class="reference internal" href="broadphase-sap.html"><span class="std std-doc">Broadphase SAP vs. Drake SAP</span></a>.</p></li>
+</ol>
+</section>
+<section id="a-concrete-distinction">
+<h2>A concrete distinction<a class="headerlink" href="#a-concrete-distinction" title="Link to this heading">#</a></h2>
+<p>For stiff, tightly coupled contacts (such as apple-stem grasping or static incline friction), global Newton or barrier routes resolve coupling more accurately; for thousands of bodies or real-time cloth, PGS/TGS or XPBD/VBD offer higher parallel throughput.</p>
+</section>
+<section id="common-confusion">
+<h2>Common confusion<a class="headerlink" href="#common-confusion" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>The four families classify contact-solver formulations, not engine rankings, and one engine may implement more than one family.</p></li>
+<li><p>PhysX CPU <code class="docutils literal notranslate"><span class="pre">eSAP</span></code> is a broad-phase collision algorithm and does not belong to these contact-solver families.</p></li>
+</ul>
+</section>
+<section id="relations">
+<h2>Relations<a class="headerlink" href="#relations" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Related</strong> · <a class="reference internal" href="solver-sap.html"><span class="std std-doc">SAP</span></a></p></li>
+<li><p><strong>Related</strong> · <a class="reference internal" href="broadphase-sap.html"><span class="std std-doc">Broadphase SAP (Sweep-and-Prune) vs. Drake SAP</span></a></p></li>
+<li><p><strong>Related</strong> · <a class="reference internal" href="contact.html"><span class="std std-doc">Contact</span></a></p></li>
+<li><p><strong>Related</strong> · <a class="reference internal" href="friction.html"><span class="std std-doc">Friction</span></a></p></li>
+<li><p><strong>Related</strong> · <a class="reference internal" href="non-penetration.html"><span class="std std-doc">Non-penetration</span></a></p></li>
+</ul>
+</section>
+<section id="sources-and-further-reading">
+<h2>Sources and further reading<a class="headerlink" href="#sources-and-further-reading" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://arxiv.org/abs/2110.10107">Drake SAP paper: Unconstrained Convex Optimization for Compliant Contact (Castro et al., IEEE TRO 2022)</a></p></li>
+<li><p><a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html">MuJoCo numerical integration and constraints</a></p></li>
+<li><p><a class="reference external" href="https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyCollision.html#broad-phase-algorithms">NVIDIA PhysX 5 docs: Broad-Phase algorithms (eSAP / eABP / eMBP)</a></p></li>
+</ul>
+<p><a class="reference internal" href="index.html"><span class="std std-doc">← Back to concept atlas</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="held-out.html"><small>Previous</small>Held-out set</a>
+        
+        
+        <a class="next" href="solver-100-sweeps.html"><small>Next</small>100 sweeps <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Four Contact Solver Families (Convex Newton / PGS-TGS / XPBD-VBD / IPC)</a><ul>
+<li><a class="reference internal" href="#the-10-second-plain-language-overview">The 10-Second Plain-Language Overview</a></li>
+<li><a class="reference internal" href="#three-takeaways-when-reading-dexlab-results">Three Takeaways When Reading DexLab Results</a></li>
+<li><a class="reference internal" href="#a-concrete-distinction">A concrete distinction</a></li>
+<li><a class="reference internal" href="#common-confusion">Common confusion</a></li>
+<li><a class="reference internal" href="#relations">Relations</a></li>
+<li><a class="reference internal" href="#sources-and-further-reading">Sources and further reading</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../index.html#experiments">Findings</a>
+        <a href="../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

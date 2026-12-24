@@ -1,0 +1,369 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where does mjbench’s 9.34× MuJoCo speedup come from? · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'mjbench-step-timing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="mjbench-step-timing">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/mjbench-step-timing.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">Last updated <time datetime="2026-12-01">2026-12-01</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="where-does-mjbenchs-9-34-mujoco-speedup-come-from">
+<h1>Where does mjbench’s 9.34× MuJoCo speedup come from?<a class="headerlink" href="#where-does-mjbenchs-9-34-mujoco-speedup-come-from" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="step-timing.html"><span class="std std-doc">Physics step performance · DexLab</span></a></p>
+<p>A soft gripper closes on a box and lifts it. Change the MuJoCo build, and the same scene goes from 116 milliseconds per physics step to less than five. <strong>Did the solver get faster, or did the fingers make fewer contacts with the box?</strong> Kevin Zakka’s mjbench preserves contact counts, constraint rows, solver iterations and stage timings alongside the elapsed time for each measured engine commit. A jump in its chart can be traced to two specific builds and the work the engine did on each. <strong><a class="reference external" href="https://mjbench.org/">Open the author’s interactive mjbench dashboard</a></strong> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/tree/51c1fb3628ef9998d580b2611db70de52a3d30e4">Pinned repository</a></p>
+<p><a class="reference external" href="https://mjbench.org/#a=05c862b5b&amp;b=fa79308f9&amp;mean=deformable"><img alt="Kevin Zakka’s original mjbench dashboard showing an early-November jump in the deformable curve and a cumulative 9.34× speedup by November 30" src="_images/mjbench-author-dashboard.png" /></a></p>
+<p>Kevin Zakka’s dashboard, captured December 1, 2026. Select the preview to open the matching deformable timeline. Drag flags A and B to change the comparison window. To inspect the early-November jump, open <a class="reference external" href="https://mjbench.org/#a=8347901f3&amp;b=8892bf44b&amp;scene=flex_gripper&amp;mean=deformable">the two adjacent gripper builds</a>.</p>
+<details class="explanation">
+<summary>Explore the author’s dashboard within this article</summary>
+<iframe title="Interactive mjbench dashboard with the deformable comparison selected" src="https://mjbench.org/#a=05c862b5b&amp;b=fa79308f9&amp;mean=deformable" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;height:min(75vh,46rem);border:0"></iframe>
+</details><section id="does-every-build-get-the-same-contact-count">
+<span id="contact-count"></span><h2>Does every build get the same contact count?<a class="headerlink" href="#does-every-build-get-the-same-contact-count" title="Link to this heading">#</a></h2>
+<p>Imagine lowering a pen tip onto a desk and lifting it again. For the tip alone, the contact count goes <strong>0 → 1 → 0</strong>. The motion is prescribed. The simulation detects contacts at each step. In the ALOHA pot scene, both builds replay the same controls from the same initial state. The runner adds up the detected contacts and divides by <strong>2,800 steps</strong>. About 12 contacts means <strong>the average per step across the whole scene</strong>. Even identical averages can hide a different finger touching the lid at a different time. <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/config/scenes.json">Scene and step count</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/runner/testspeed.cc">Counter and averaging</a></p>
+<p>On November 27, MuJoCo removed redundant bounding-box tests during collision detection. The same two measured builds (<code class="docutils literal notranslate"><span class="pre">6e384ace0</span></code> → <code class="docutils literal notranslate"><span class="pre">27ebadaaa</span></code>) saved different amounts of time on different tasks. The table uses drift-corrected single-build timings. <a class="reference external" href="https://github.com/google-deepmind/mujoco/commit/27ebadaaab56486ba1ab52caed9610915b708bdf">Upstream change</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/6e384ace0.json">Record A</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/27ebadaaa.json">Record B</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Task (opens the author’s A/B view)</p></th>
+<th class="head text-right"><p>µs/step, A → B</p></th>
+<th class="head text-right"><p>Time saved</p></th>
+<th class="head text-right"><p>Mean contacts/step, A → B</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://mjbench.org/#a=6e384ace0&amp;b=27ebadaaa&amp;scene=aloha_pot">ALOHA pot lid</a></p></td>
+<td class="text-right"><p>36.848 → 30.282</p></td>
+<td class="text-right"><p>17.8%</p></td>
+<td class="text-right"><p>11.6982 → 11.6982</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://mjbench.org/#a=6e384ace0&amp;b=27ebadaaa&amp;scene=sharpa_baoding">Sharpa Baoding balls</a></p></td>
+<td class="text-right"><p>20.990 → 19.820</p></td>
+<td class="text-right"><p>5.6%</p></td>
+<td class="text-right"><p>5.3459 → 5.3459</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="what-goes-into-one-point">
+<h2>What goes into one point?<a class="headerlink" href="#what-goes-into-one-point" title="Link to this heading">#</a></h2>
+<p><strong>Fix the job first.</strong> The selector follows the first-parent history of MuJoCo’s main branch, filtering for changes to designated engine, header and build paths. Models come from pinned MuJoCo and Menagerie revisions. The start state, controls, step count and solver options are part of a scene’s definition. The suite contains nine rigid workloads, three deformable workloads and six probes. Probes expose paths such as PGS, RK4 or engine threading and are accounted for separately from both workload groups. <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/bench/select_commits.py">Commit selector</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/config/scenes.json">Scene definitions</a></p>
+<p>Consider the Sharpa hand circling two Baoding balls. Two targets turn in the palm. The policy reads the joints and the balls’ positions and velocities, among other observations, and updates its action every ten physics steps. The policy and starting state are fixed. A small change in motion can still feed back into the next action, so two builds can receive different commands later in the rollout. The policy runner starts and stops its clock around each call to <code class="docutils literal notranslate"><span class="pre">mj_step</span></code>, excluding inference and rendering. The ordinary <code class="docutils literal notranslate"><span class="pre">testspeed</span></code> runner takes precomputed noise or a control file and times the entire stepping loop, including the small cost of copying controls and accumulating counters. A claim about end-to-end control latency would need a timer spanning that entire path. <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/scenes/sharpa_baoding.py">Sharpa scene</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/runner/policy.cc">Policy runner</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/runner/testspeed.cc">Standard runner</a></p>
+<p><img alt="The two Baoding balls resting between the Sharpa fingers" src="_images/mjbench-sharpa.jpg" /></p>
+<p><em>The author’s Sharpa scene preview. The timing window covers 10,000 physics steps. A separate checker computes turns and detects dropped balls. The per-commit timing series does not publish either task outcome.</em> <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/site/media/sharpa_baoding.light.jpg">Source image</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/scenes/sharpa_baoding_check.py">Task checker</a></p>
+<p><strong>Give the stopwatch a reference.</strong> The published machine is an AMD Threadripper 7960X running Ubuntu 22.04 and GCC 11.4. Scenes use assigned cores. Each candidate is paired with the same MuJoCo reference build, <code class="docutils literal notranslate"><span class="pre">4a8ca04c2</span></code>, alternating which one runs first. The default is five pairs. A scene whose first candidate run is estimated to take more than eight seconds is timed alone with one pair. If <span class="math notranslate nohighlight">\(c_i\)</span> and <span class="math notranslate nohighlight">\(r_i\)</span> are the candidate and reference times for pair <span class="math notranslate nohighlight">\(i\)</span>, and <span class="math notranslate nohighlight">\(R\)</span> contains the reference timings pooled over all builds for that scene, the drift-corrected single-build time is</p>
+<div class="math notranslate nohighlight">
+\[
+T = \operatorname{median}_i(c_i/r_i)\;\operatorname{median}(R).
+\]</div>
+<p>If the machine runs a little slower one evening, the ratio can cancel part of the drift common to both measurements. Each input time is already an average over a rollout. Taking medians across pairs cannot recover the slowest individual step or a controller’s missed deadlines. <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/config/machines/threadripper-7960x.json">Machine configuration</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/bench/bench.py">Pairing</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/analysis/build.py">Drift correction and aggregation</a></p>
+</section>
+<section id="which-scenes-count-toward-9-34">
+<h2>Which scenes count toward 9.34×?<a class="headerlink" href="#which-scenes-count-toward-9-34" title="Link to this heading">#</a></h2>
+<p>The pinned mjbench revision <code class="docutils literal notranslate"><span class="pre">51c1fb3</span></code> contains 604 MuJoCo builds with commit dates from August 24 through November 30, 2026. There are <strong>10,406</strong> valid timings among 604 × 18 possible build–scene combinations. The analyzer fits plateaus to the timing history and divides each scene’s first fitted level by its last. For the full-range group figure, the scenes available at the group’s start receive equal weight in a geometric mean. A value above one means the same number of steps took less time. <a class="reference external" href="https://github.com/kevinzakka/mjbench/tree/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x">Raw records</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/analysis/build.py">Aggregation</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Scenes and comparison window, ending November 30</p></th>
+<th class="head text-right"><p>Fitted speedup</p></th>
+<th class="head"><p>What enters the comparison</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Nine rigid workloads, from August 24</p></td>
+<td class="text-right"><p><strong>1.8581×</strong></p></td>
+<td><p>Box pile 2.8056×. Sharpa hand 1.6748×, about 33.29 → 19.88 µs/step</p></td>
+</tr>
+<tr class="row-odd"><td><p>Flexible bunny shell and gripper, from September 2</p></td>
+<td class="text-right"><p><strong>9.3382×</strong></p></td>
+<td><p>Bunny shell 1.7010× and gripper 51.2651×. Their geometric mean is about 9.34×</p></td>
+</tr>
+<tr class="row-even"><td><p>Flexible bag alone, from November 4</p></td>
+<td class="text-right"><p><strong>1.3571×</strong></p></td>
+<td><p>Supported by 182 measured builds, with a shorter comparison window</p></td>
+</tr>
+<tr class="row-odd"><td><p>Six engine-option probes, from August 24</p></td>
+<td class="text-right"><p><strong>1.7014×</strong></p></td>
+<td><p>A separate analyzer output for inspecting numerical execution paths</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The bag’s missing history has a concrete explanation. Of its 422 earlier build records, 55 report an unrecognized <code class="docutils literal notranslate"><span class="pre">ipc</span></code> attribute and 367 require CG for IPC. The first 22 builds also reject the <code class="docutils literal notranslate"><span class="pre">discrete</span></code> integrator option for both the shell and the gripper. Those cells have no timings. For the two deformables with comparable endpoints, using the first and last single builds gives 9.4599×. Using the median of the first ten and last ten gives 9.2687×. The gain survives those changes in estimation. Its size for an unseen deformable model remains an open question. <a class="reference external" href="https://github.com/kevinzakka/mjbench/tree/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x">Per-build errors and timings</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/site/app.js">Dashboard range selection</a></p>
+</section>
+<section id="why-did-the-same-gripper-slow-down-in-october-and-speed-up-in-november">
+<h2>Why did the same gripper slow down in October and speed up in November?<a class="headerlink" href="#why-did-the-same-gripper-slow-down-in-october-and-speed-up-in-november" title="Link to this heading">#</a></h2>
+<p><img alt="Gripper step times and mean contacts aligned by build; both increase in October, while only time drops sharply in November" src="_images/mjbench-flex-gripper.png" /></p>
+<p><em>Replotted from the author’s data. Measured commits are equally spaced on the horizontal axis. The upper panel shows corrected milliseconds per step on a log scale, the lower one mean contacts per step. The guides mark the same build in both panels.</em> <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/config/scenes.json">Scene settings</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/tree/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x">Raw measurements</a></p>
+<p><strong>A · October 8. More contacts reached the solver.</strong> A fixed 700-step control sequence closes the soft pads and lifts the box. Commit <code class="docutils literal notranslate"><span class="pre">871e3725b</span></code> changes contact reduction so a flex with degrees of freedom at its vertices can retain more contacts. Across adjacent measured builds, mean contacts per step rose from <strong>93.29 to 361.04</strong>, scalar constraint rows from <strong>2,021.89 to 3,633.71</strong>, and iterations from 1.91 to 2.15. Corrected time rose from <strong>75.34 to 155.47 ms/step</strong>, with one timing pair on either side. The solver accounted for the largest change between fitted plateaus. The measurements establish that the engine handled more constraints. Determining what the extra contacts did for the grasp would require lift height, slip and forces aligned to the same phases. <a class="reference external" href="https://github.com/google-deepmind/mujoco/commit/871e3725bf38b4e004c48ff84b1ea5a24cff0453">Contact reduction change</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/ea5e711c1.json">Before</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/871e3725b.json">After</a></p>
+<p><strong>B · November 3. Comparable workload counts, much cheaper solves.</strong> Commit <code class="docutils literal notranslate"><span class="pre">8892bf44b</span></code> changes the elimination order in sparse Newton solves to reduce fill-in. Think of solving the same simultaneous equations in a different order. The number of original equations stays fixed, but the number of intermediate terms you have to write down can change substantially. The analogy explains computational cost. The force on the box still needs a measurement. Both builds report <strong>360.286 contacts, 3,629.16 rows and 2.14429 iterations per step</strong> at the published precision. Corrected step time fell from <strong>115.650 to 4.6748 ms</strong>, about <strong>24.74×</strong>, and the largest saving was in the solver. The older build had one timing pair, the newer one five. Their state fingerprints differ. To establish equivalent grasps, a follow-up would have to align closing, lift-off and hold and compare box pose, contact impulse and task acceptance throughout. <strong>24.74× compares these two builds. The gripper’s 51.27× compares fitted endpoints almost three months apart.</strong> <a class="reference external" href="https://github.com/google-deepmind/mujoco/commit/8892bf44b07c20f0e4dcd8b8c34ca46683b97b76">Ordering change</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/8347901f3.json">Before</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/8892bf44b.json">After</a></p>
+<p>Open <a class="reference external" href="https://mjbench.org/#a=8347901f3&amp;b=8892bf44b&amp;scene=flex_gripper&amp;mean=deformable">this A/B comparison on the author’s dashboard</a> and the scene detail reads <strong>25.3×</strong>. It divides the two fitted levels, 118,050 and 4,675 µs/step. The <strong>24.74×</strong> above divides the drift-corrected single-build measurements at the same two commits.</p>
+</section>
+<section id="what-can-you-compare-when-both-contact-count-and-time-change">
+<span id="solver-accuracy"></span><h2>What can you compare when both contact count and time change?<a class="headerlink" href="#what-can-you-compare-when-both-contact-count-and-time-change" title="Link to this heading">#</a></h2>
+<p>To decide <strong>which engine build to use for a box lift</strong>, give both builds the same task. The October gripper retained more contacts and took longer per step. That time matters to someone running the scene. To judge what the extra time bought, check whether the box left the ground, how far it slipped, and whether the gripper held it. <a class="reference external" href="https://mjbench.org/#a=ea5e711c1&amp;b=871e3725b&amp;scene=flex_gripper&amp;mean=deformable">October gripper comparison</a></p>
+<p>To isolate <strong>which solver computes these contact forces faster</strong>, save one solver input just as the gripper closes. Include the body state, masses and inertias, applied forces, contact locations and directions, friction and compliance parameters, and the initial iterate. Give this same problem to both solvers. They now face the same equations, and each force has a corresponding contact to check.</p>
+<section id="how-does-the-solver-know-how-hard-a-wall-should-push">
+<h3>How does the solver know how hard a wall should push?<a class="headerlink" href="#how-does-the-solver-know-how-hard-a-wall-should-push" title="Link to this heading">#</a></h3>
+<p>Take a stationary <strong>1 kg</strong> box touching an ideal rigid wall. A hand pushes horizontally through the center of the box toward the wall with <strong>10 N</strong>. With the hand force alone, force divided by mass gives an acceleration of <strong>10 m/s²</strong> into the wall. Enforcing the rigid contact brings the acceleration into the wall to zero. That requires the wall to push back with <strong>10 N</strong>. This ideal, single-contact problem has an answer you can calculate by hand.</p>
+<p>In a gripper, an extra push from the left finger can turn the box and change the load on the right finger. The solver uses mass, inertia and contact location to work out how a change of force at one point affects motion at the others. It refines the result within the same simulation step. MuJoCo allows compliant contacts. Its default Newton solver works with the accelerations of the system and recovers the contact forces from the result. The rigid wall illustrates how force and motion are related. The gripper’s answer depends on the contact law used for the pads. <a class="reference external" href="https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#constraint-solver">MuJoCo 4.0 constraint model and solver algorithms</a></p>
+</section>
+<section id="where-does-a-reference-force-come-from-and-when-do-you-stop-the-clock">
+<h3>Where does a reference force come from, and when do you stop the clock?<a class="headerlink" href="#where-does-a-reference-force-come-from-and-when-do-you-stop-the-clock" title="Link to this heading">#</a></h3>
+<p>A reference force is the answer used to score a solver. The wall’s 10 N follows from force balance. For a linear pad with zero preload and stiffness 2 N/mm, compressing it by 3 mm gives <strong>6 N</strong>. With several fingers, the total force on the box alone cannot tell you each finger’s share. For a numerical comparison, hold that one frame fixed and solve the same model carefully outside the timed run. Check the residual of the equations, then tighten the stopping criteria and verify that the contact forces change by much less than the error you intend to measure. The simulation clock stays on the same frame throughout. This gives a <strong>numerical reference for the chosen model</strong>. Establishing the forces on physical hardware requires independent measurements.</p>
+<p>One possible metric is the <strong>largest force error across matched contacts</strong>. Express the forces on the same body in the same coordinate frame. At each contact, take the length of the difference between the two force vectors, then take the largest of those errors in newtons. Suppose the agreed target is a maximum error <strong>≤ 0.1 N</strong>. Measure <strong>how long each solver takes to reach it for the first time</strong>. The following numbers illustrate the timing rule for a single contact in one direction with a reference force of 10.00 N.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Solver progress</p></th>
+<th class="head text-right"><p>Elapsed time</p></th>
+<th class="head text-right"><p>Computed force</p></th>
+<th class="head text-right"><p>Force error</p></th>
+<th class="head"><p>Decision</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Old build first reaches target</p></td>
+<td class="text-right"><p>60 µs</p></td>
+<td class="text-right"><p>9.96 N</p></td>
+<td class="text-right"><p>0.04 N</p></td>
+<td><p>Stop</p></td>
+</tr>
+<tr class="row-odd"><td><p>New build, intermediate result</p></td>
+<td class="text-right"><p>30 µs</p></td>
+<td class="text-right"><p>9.60 N</p></td>
+<td class="text-right"><p>0.40 N</p></td>
+<td><p>Continue</p></td>
+</tr>
+<tr class="row-even"><td><p>New build first reaches target</p></td>
+<td class="text-right"><p>45 µs</p></td>
+<td class="text-right"><p>9.94 N</p></td>
+<td class="text-right"><p>0.06 N</p></td>
+<td><p>Stop</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Compare <strong>60 and 45 µs</strong> in this example. If the budget runs out first, record that the target was missed. MuJoCo’s internal <code class="docutils literal notranslate"><span class="pre">tolerance</span></code> controls early termination using quantities such as cost improvement and gradient norm. A claim of 0.1 N accuracy requires a force check in newtons. The gripper’s <strong>24.74×</strong> above comes from the author’s whole-step timings. Those records do not measure time to a force-error target. <a class="reference external" href="https://mujoco.readthedocs.io/en/4.0.0/XMLreference.html#option-tolerance">MuJoCo stopping criteria</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/8892bf44b.json">Timing record for the gripper build</a></p>
+<p>DexLab replayed the same 700 gripper commands in SuperDex on a second host. With a cap of four nonlinear iterations, the solver returned <code class="docutils literal notranslate"><span class="pre">STOPPED</span></code> on 629 steps and the box origin finished at 96.2 mm. Raising only the cap to 12 reduced that count to 308 and produced a final height of 97.1 mm. The MuJoCo box finished at 96.6 mm. Height measures the lift. Measuring force error would require a reference contact force at each point. <a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/step-timing.html#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=flex_gripper&amp;device=cpu&amp;la=records%2Fmujoco%2Fjf-4090%2Fflex_gripper.json&amp;lb=records%2Fsuperdex%2Fjf-4090%2Fflex_gripper-cpu.json">Inspect the gripper records</a></p>
+</section>
+</section>
+<section id="how-far-does-attribution-reach">
+<h2>How far does attribution reach?<a class="headerlink" href="#how-far-does-attribution-reach" title="Link to this heading">#</a></h2>
+<p>The analyzer looks for persistent level changes in log time and estimates background variation using adjacent builds with matching reachable-engine-code and state fingerprints. Of 603 adjacent comparisons, 265 had the same normalized engine machine-code hash. When engine code differs, a shift of more than 5% in contacts or constraint rows, or more than 10% in iterations, earns a <code class="docutils literal notranslate"><span class="pre">workload</span></code> label. Otherwise the label is <code class="docutils literal notranslate"><span class="pre">code</span></code>. When engine hashes match, the state fingerprint distinguishes <code class="docutils literal notranslate"><span class="pre">layout</span></code>, <code class="docutils literal notranslate"><span class="pre">model</span></code> and <code class="docutils literal notranslate"><span class="pre">unverified</span></code> for missing or invalid fingerprints. The labels tell the reader where to look. Contact locations can change even when the mean counts stay within the thresholds. <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/analysis/build.py">Classifier</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/bench/engine_hash.py">Reachable-code hash</a></p>
+<p>The state fingerprint hashes joint positions and velocities, actuator activations and controls at the end of a separate run capped at <strong>2,000 steps</strong>. For Sharpa that leaves 8,000 timed steps beyond the fingerprint horizon. The author provides a follow-up A/B tool for surprising changes. It pairs a baseline with itself for an A/A noise control, pairs the candidate with that baseline for the actual comparison, and estimates a bootstrap interval for the median time ratio. It defaults to 20 pairs. The routine one- or five-pair records do not establish that this separate confirmation ran. <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/bench/fingerprint.py">Fingerprint horizon</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/runner/fingerprint.cc">Hashed fields</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/bench/ab.py">A/B tool</a></p>
+</section>
+<section id="what-should-dexlab-take-into-its-next-upgrade">
+<h2>What should DexLab take into its next upgrade?<a class="headerlink" href="#what-should-dexlab-take-into-its-next-upgrade" title="Link to this heading">#</a></h2>
+<p>DexLab’s existing contact-response protocol times the native call, observation extraction, outer step and full episode separately. In the low-impedance MuJoCo profile with 0.5 ms steps, the medians across three 0.8-second simulated episodes were <strong>4.482 ms</strong> of accumulated native calls, <strong>57.212 ms</strong> of observation extraction and <strong>274.5 ms</strong> for the complete call. Native stepping is one small part of what the user waits for. mjbench adds two practices that the next upgrade could use directly: same-host version controls and workload counts attached to each timing change. <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/4ef4ed9f6e43c0e3cfaae8874496eba657c85b11/demos/contact-benchmark/RESPONSE_COST.md">DexLab protocol and measurements</a></p>
+<p><strong>Decision — pilot.</strong> When a specific MuJoCo upgrade needs qualification, start with that one condition. Freeze the model, timestep, controls, cores, toolchain and existing scorer. Alternate 20 candidate/baseline pairs, then run 20 baseline/baseline pairs. Keep raw timings and the contact, row and iteration counts. Require the A/A 95% interval to contain a time ratio of one, and the A/B interval to lie wholly on one side of the A/A interval before calling the change distinguishable. Interpret it as a comparable-workload speed change only when load/unload order, original response acceptance and phase-level workload also agree. If noise dominates, record an unresolved timing difference. If events or workload diverge, inspect their earliest divergence. This is a proposed review slice awaiting its first run. <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/4ef4ed9f6e43c0e3cfaae8874496eba657c85b11/benchmarks/contact-response-cost-v1.json">Frozen scene matrix</a></p>
+<p><strong>Verification scope · December 1, 2026.</strong> Running the analyzer on the published JSON reproduced every field of the online data except its generation timestamp. The upstream analysis and retry suite passed all 17 tests. The underlying timings come from the author’s machine. This review did not remeasure the 604 physics builds. The repository publishes the C++ runners, analyzer, controls and policy assets. Its preparation script fetches some meshes from upstream, and its third-party inventory identifies their licenses. <a class="reference external" href="https://github.com/kevinzakka/mjbench/tree/51c1fb3628ef9998d580b2611db70de52a3d30e4">Pinned revision</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/analysis/build.py">Analyzer</a> · <a class="reference external" href="https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/THIRD_PARTY.md">Asset provenance</a> · <a class="reference external" href="https://mjbench.org/data.json">Live data</a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="cfc-character-fluid-coupling.html"><small>Previous</small>CFC: how characters and fluid interact, and what the 3× and 8× speedups measure</a>
+        
+        
+        <a class="next" href="embodiverse-evaluation.html"><small>Next</small>Can an EmbodiVerse agent finish the job in a new body? <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Where does mjbench’s 9.34× MuJoCo speedup come from?</a><ul>
+<li><a class="reference internal" href="#does-every-build-get-the-same-contact-count">Does every build get the same contact count?</a></li>
+<li><a class="reference internal" href="#what-goes-into-one-point">What goes into one point?</a></li>
+<li><a class="reference internal" href="#which-scenes-count-toward-9-34">Which scenes count toward 9.34×?</a></li>
+<li><a class="reference internal" href="#why-did-the-same-gripper-slow-down-in-october-and-speed-up-in-november">Why did the same gripper slow down in October and speed up in November?</a></li>
+<li><a class="reference internal" href="#what-can-you-compare-when-both-contact-count-and-time-change">What can you compare when both contact count and time change?</a><ul>
+<li><a class="reference internal" href="#how-does-the-solver-know-how-hard-a-wall-should-push">How does the solver know how hard a wall should push?</a></li>
+<li><a class="reference internal" href="#where-does-a-reference-force-come-from-and-when-do-you-stop-the-clock">Where does a reference force come from, and when do you stop the clock?</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-far-does-attribution-reach">How far does attribution reach?</a></li>
+<li><a class="reference internal" href="#what-should-dexlab-take-into-its-next-upgrade">What should DexLab take into its next upgrade?</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

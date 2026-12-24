@@ -1,0 +1,27 @@
+# Euler 积分
+
+<p class="concept-page-summary">Euler 积分用当前或新速度推进状态，计算简单但对刚度和高速接触更敏感。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：半隐式 Euler</p>
+
+MuJoCo 的默认 Euler 会隐式处理关节阻尼，但这不等于所有阻尼都隐式。
+
+## 看一个具体差别
+
+同一步长下 Euler 与 discrete 的稳定范围可能完全不同。
+
+## 容易混淆
+
+- Euler 不是“没有阻尼处理”的同义词。
+
+## 概念关系
+
+- **属于** · [积分器](integrator.md)
+- **相关** · [步长](timestep.md)
+- **相关** · [积分器](integrator.md)
+- **相关** · [半隐式](semi-implicit.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

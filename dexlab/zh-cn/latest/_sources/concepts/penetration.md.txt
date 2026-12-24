@@ -1,0 +1,34 @@
+# 穿模
+
+<p class="concept-page-summary">穿模是碰撞表面在记录时刻进入彼此内部或跨越表面。</p>
+<p class="concept-page-meta">接触与约束 · 核心 · 别名：穿透 / 重叠</p>
+
+原生接触深度、独立表面距离、盒内距离和视频画面不是同一指标。
+
+## 看一个具体差别
+
+布料场景中独立桌内侵入为 2.556627 mm 时，原生接触最大穿透只有 0.001032 mm。
+
+## 容易混淆
+
+- 非穿透需要说明是在保存帧、物理步还是连续时间内成立。
+
+## 概念关系
+
+- **相关** · [接触深度](contact-depth.md)
+- **对照** · [非穿模](non-penetration.md)
+- **相关** · [敏感性](sensitivity.md)
+- **相关** · [DAT：没有穿透，为什么布料还会被卡住？](../dat-geometric-safety.md)
+- **相关** · [NeDO 锐评：它加速了迭代步，但离“解决物理仿真”还有多远？](../nedo-learned-cloth-solver.md)
+- **相关** · [Real2Worlds2Real：先验收碰撞几何，再扩大训练世界](../real2worlds2real-collision-geometry.md)
+- **相关** · [PhysicsNeMo：位置预测准了，接触事件也准吗？](../physicsnemo-contact-surrogates.md)
+- **相关** · [布料：同一场景，不同引擎](../cloth-comparison.md)
+- **相关** · [自碰撞](self-collision.md)
+- **相关** · [精度](precision.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+
+[← 返回概念星图](index.md)

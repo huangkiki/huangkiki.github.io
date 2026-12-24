@@ -1,0 +1,318 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real2Worlds2Real: verify collision geometry before scaling training worlds · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'real2worlds2real-collision-geometry';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="real2worlds2real-collision-geometry">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/real2worlds2real-collision-geometry.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">Last updated <time datetime="2026-11-27">2026-11-27</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="real2worlds2real-verify-collision-geometry-before-scaling-training-worlds">
+<h1>Real2Worlds2Real: verify collision geometry before scaling training worlds<a class="headerlink" href="#real2worlds2real-verify-collision-geometry-before-scaling-training-worlds" title="Link to this heading">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>At a glance</p></th>
+<th class="head"><p>Details</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Work</p></td>
+<td><p>Real2Worlds2Real, UC Berkeley, NVIDIA, UIUC, CMU, arXiv:2611.31098v1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Input → output</p></td>
+<td><p>RGB views or video, a task description, and available calibration and interaction evidence → executable twins, checked variants, candidate policies, and handoff records</p></td>
+</tr>
+<tr class="row-even"><td><p>Public materials</p></td>
+<td><p>MIT-licensed general tools, reconstructed examples, and hardware demos. Public reproduction of the paper tasks still lacks task-specific implementations, training artifacts, and the real-robot workers</p></td>
+</tr>
+<tr class="row-odd"><td><p>DexLab verdict</p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">pilot</span></code></strong>. Start with a test of whether asset validation catches a change that blocks insertion while leaving the rendered image intact</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://arxiv.org/html/2611.31098v1">Paper v1</a> · <a class="reference external" href="https://real2worlds2real.github.io/">Project page</a> · <a class="reference external" href="https://github.com/real2worlds2real/real2worlds2real/tree/576cbd561ad1853ee90b9a4c331d3029ee499687">Source at 576cbd5</a></p>
+<section id="what-comes-out-of-one-capture">
+<h2>What comes out of one capture?<a class="headerlink" href="#what-comes-out-of-one-capture" title="Link to this heading">#</a></h2>
+<p>Start with “stack the blue cup onto the white cup.” The cup colors and positions are only part of what the simulator needs. The blue cup’s outside wall, the white cup’s inside wall, the opening clearance, the table, and the robot’s approach space determine whether the objects can nest. The agent builds an editable, executable <strong>digital twin</strong> of the captured scene. It can also change cup shapes, layouts, or backgrounds to make <strong>digital cousins</strong>. Each variant gets feasibility checks of its own. Background variation and collision geometry test different things.</p>
+<p><img alt="Paper Figure 1, from real observations through world and policy development to hardware evaluation" src="https://arxiv.org/html/2611.31098v1/astra_teaser.png" /></p>
+<p><em>Figure 1. Evidence can send the agent back to refine either the world or the policy. The hardware outcome comes from a separate final evaluation.</em> <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S0.F1">Paper Figure 1</a></p>
+<section id="how-the-agent-constructs-the-world">
+<h3>How the agent constructs the world<a class="headerlink" href="#how-the-agent-constructs-the-world" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Separate manipulated assets from their surroundings.</strong> The agent writes Blender scripts for editable objects. Where available, calibrated silhouettes, depth, known dimensions, and camera poses constrain scale and placement. The background can be a mesh, Gaussian splats, or both. A table still needs a collider. A manipulated asset is removed from the static splat background and represented separately.</p></li>
+<li><p><strong>Preserve the structures that govern motion.</strong> Variants retain relevant joints, deformable attachments, stable support, functional relations, and enough room for manipulation. Rigid and articulated objects use PhysX. Cloth, ropes, and soft bodies use appropriate particle, rod, or volume representations with compatible PhysX or Newton simulation, with deformation driving the rendered surface. Reference views, support checks, and task-specific execution probes inspect different aspects of the result.</p></li>
+<li><p><strong>Bind evidence to the asset it checked.</strong> Reference views expose visual or geometric discrepancies. Execution reveals contact and joint problems. The agent can revise upstream work and repeat affected checks. Successful procedures become skills with triggers, steps, and evidence. The public implementation pins observations and assets by hash in a delivery record, and the policy station checks the dependencies against those pins. <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S3">Paper §§3.1–3.2</a> · <a class="reference external" href="https://github.com/real2worlds2real/real2worlds2real/blob/576cbd561ad1853ee90b9a4c331d3029ee499687/real2sim/src/real2sim_harness/delivery.py">Scene delivery code</a></p></li>
+</ol>
+<p>An interaction video lets the agent estimate parameters that affect the observed motion. It specifies candidate ranges and matching initial conditions and controls. For each trial it resets the simulator, applies candidate values, checks their effective readback, and compares the aligned simulated and observed trajectories. The expression below summarizes the procedure. The paper does not prescribe one objective implementation or optimizer.</p>
+<div class="math notranslate nohighlight">
+\[
+\widehat{\theta}\in\operatorname*{arg\,min}_{\theta\in\Theta}
+D(\operatorname{Align}(\tau_{\mathrm{sim}}(x_0,u;\theta)),\tau_{\mathrm{obs}})
+\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\theta\)</span> is a candidate parameter vector in <span class="math notranslate nohighlight">\(\Theta\)</span>, <span class="math notranslate nohighlight">\(x_0\)</span> is the initial state, <span class="math notranslate nohighlight">\(u\)</span> is the control, <span class="math notranslate nohighlight">\(\tau_{\mathrm{sim}}\)</span> and <span class="math notranslate nohighlight">\(\tau_{\mathrm{obs}}\)</span> are simulated and observed motion, and <span class="math notranslate nohighlight">\(D\)</span> measures discrepancy. Matching one slide can constrain friction in that condition. If an incorrect contact shape and an incorrect coefficient cancel each other’s effects, an independent trial or excitation is needed to tell them apart. <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S3.SS2.SSS4">Paper §3.2.4</a></p>
+</section>
+<section id="how-the-agent-develops-a-policy">
+<h3>How the agent develops a policy<a class="headerlink" href="#how-the-agent-develops-a-policy" title="Link to this heading">#</a></h3>
+<p>The agent can assemble BODex-style grasp optimization and cuRobo motion planning, use model predictive control, or train reinforcement learning from simulated state and task rewards. The resulting executor can run the task itself or generate demonstrations for ACT or Diffusion Policy. With an expert that can act in the states the current policy visits, DAgger adds corrective examples. An RL decorator instead freezes the base policy and learns residual actions from simulated reward. Rollout failures help choose where to refine the result. The public handoff binds the frozen checkpoint, normalization, I/O, and evaluations to the accepted artifacts. Its generic package marks <code class="docutils literal notranslate"><span class="pre">real_validation:</span> <span class="pre">pending</span></code>, where a human provides a separate hardware result. <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S3.SS3">Paper §3.3</a> · <a class="reference external" href="https://github.com/real2worlds2real/real2worlds2real/blob/576cbd561ad1853ee90b9a4c331d3029ee499687/end_to_end/docs/delivery_package.md">Handoff documentation</a></p>
+</section>
+</section>
+<section id="what-did-the-authors-measure">
+<h2>What did the authors measure?<a class="headerlink" href="#what-did-the-authors-measure" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Comparison</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Table 1a, world construction</p></td>
+<td><p>Hardware gear insertion <strong>28/30</strong> for Real2Worlds2Real, <strong>18/30</strong> PolaRiS, <strong>12/30</strong> SimFoundry, <strong>26/30</strong> real-world refinement. Peg insertion <strong>30/30</strong>, <strong>25/30</strong>, <strong>22/30</strong>, <strong>26/30</strong>, respectively</p></td>
+<td><p>Shared ACT initial policy from 60 real demonstrations and the same refinement budget. The three Real2Sim methods build twins from the same video. Each world-building method still changes multiple properties</p></td>
+</tr>
+<tr class="row-odd"><td><p>Table 1b, policy development</p></td>
+<td><p>Hardware nut tightening <strong>22/30</strong>, <strong>19/30</strong>, <strong>16/30</strong> for Real2Worlds2Real, ASPIRE, ENPIRE. Cup stacking <strong>30/30</strong> versus <strong>24/30</strong> and <strong>24/30</strong></p></td>
+<td><p>Same simulated worlds and access to the same 60 demonstrations, each development system using its own strategy</p></td>
+</tr>
+<tr class="row-even"><td><p>Table 2, world quality and ablations</p></td>
+<td><p>Full method, fixed pipeline, and no adaptive refinement yield visible-surface F-score at 1 cm <strong>0.108</strong>, <strong>0.002</strong>, <strong>0.012</strong>. Stability <strong>0.63</strong>, <strong>0.10</strong>, <strong>0.24</strong> and support recall <strong>0.58</strong>, <strong>0.47</strong>, <strong>0.23</strong></p></td>
+<td><p>Visibility, settling, penetration, and support have different meanings. The fixed pipeline has higher support recall than no refinement. These factorial choices were not isolated per tool</p></td>
+</tr>
+<tr class="row-odd"><td><p>Table 3, single RGB video calibration</p></td>
+<td><p>Seven friction, restitution, and pendulum-length tasks. Parameter error <strong>4.2%</strong>, held-out motion error <strong>2.6%</strong>, bound violations <strong>0.0%</strong>. A 2D tracking plus analytic method reports <strong>24.4% / 13.1%</strong> for the first two</p></td>
+<td><p>Author-reported results on the specified tasks, with differing baseline coverage. The main text refers to supplementary metric details</p></td>
+</tr>
+<tr class="row-even"><td><p>Figure 5, skill reuse</p></td>
+<td><p>Held-out lemon scene <strong>28.1M → 13.9M</strong> tokens with SSIM <strong>0.925 → 0.929</strong>. For LIBERO-Pro Long, 20 tasks × 50 states and 0 → 136 skills give <strong>52.9% → 82.2%</strong> overall and <strong>44.1% → 69.1%</strong> across all candidate programs</p></td>
+<td><p>Build efficiency and program quality are different outcomes. Both are measured within the stated task sets</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Hardware trials use Dexmate, Sharpa hands, and Orbbec RGB-D. Every cell in Table 1 has 30 trials. Table 2 uses PyBullet for settling and penetration. The public main text lacks per-trial failure traces and refers to supplementary metric definitions for which this review found no public link. <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S4.SS1">Table 1 and §4.1</a> · <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S4.T2">Table 2</a> · <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S4.SS3">Table 3 and Figure 5</a></p>
+<p><img alt="Paper Figure 4, adding demonstrations and adding worlds in two separate simulation comparisons" src="https://arxiv.org/html/2611.31098v1/cup_scaling_row.svg" /></p>
+<p><em>Figure 4. The learner is Diffusion Policy. The left adds demonstrations on a fixed set of worlds, then adds DAgger corrections after the curve plateaus. The right fixes 1,000 demonstrations and increases training worlds from 10 to 1,000. Success rises from 17% to 71% on 100 unseen simulated cup-stacking scenes. Object variants, layouts, and backgrounds are varied together.</em> <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S4.SS2">Paper §4.2</a></p>
+</section>
+<section id="what-do-the-hardware-counterexamples-identify">
+<h2>What do the hardware counterexamples identify?<a class="headerlink" href="#what-do-the-hardware-counterexamples-identify" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>SimFoundry gear insertion.</strong> The same input capture yields a task asset with missing teeth and inaccurate shaft spacing. The collision boundaries that guide alignment and insertion differ from the physical assembly, so a residual learned in simulation sees different contact feedback after deployment. The authors report 12/30 successes, versus 28/30 for the full method. The first evidenced defect is in task geometry. Missing teeth and shaft spacing both differ, and the relative contribution remains unresolved. Think of testing a press fit after sanding the tabs off one of the parts. That explains why contact can change, while identifying the actual cause requires freezing initial states and actions, correcting each geometric factor independently, and measuring first contact, insertion depth, and load.</p></li>
+<li><p><strong>ASPIRE and ENPIRE nut tightening.</strong> The bolt is fixed and initial nut placement can vary. Both baselines use scripted turning. The authors identify sensitivity to placement, while their combined scripted and closed-loop approach can correct from feedback. Success is 19/30 and 16/30 for the baselines, compared with 22/30. The first layer supported by the report is the execution strategy’s response to placement. The published evidence leaves the first disengagement, slip, or alignment error unresolved. Fix initial offsets, action budget, and target rotations in a feedback on/off control, then inspect six-axis pose, axial advance, torque, and cumulative turns at the first divergence. <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S4.SS1">Paper §4.1</a></p></li>
+</ul>
+</section>
+<section id="what-should-dexlab-borrow-first">
+<h2>What should DexLab borrow first?<a class="headerlink" href="#what-should-dexlab-borrow-first" title="Link to this heading">#</a></h2>
+<p>The existing <a class="reference internal" href="libero-workflow.html"><span class="std std-doc">native LIBERO records</span></a> already pin the Panda, controller, assets, and native success predicate, with actions and contacts available. The useful addition is to <strong>bind an independent check of task-critical geometry to the asset revision</strong>. Basket clearance, for example, governs whether a cream-cheese package fits on the recorded insertion path. A visually identical derivative can still change the physical opening.</p>
+<p>The smallest pilot uses one existing development episode as the reference and changes a single opening collider in an offline copy. Leave the render mesh identical. Freeze the units, frames, poses, action sequence, and score definition. Predeclare a clearance-changing offset and test it against the saved object poses and collision geometry. The same check must accept the reference, detect the negative control, name the first affected sample and collider pair, and reject reuse of the previous receipt after a geometry hash change. Static evidence establishes the sensitivity of this probe. If the installed collision shape cannot be recovered, record the result as unknown and stop at the static boundary. Only a separate native comparison can measure degradation in task completion.</p>
+<p>This review used the published v1 main text, pinned source, examples, and author results. The repository provides a general pipeline and handoff, and explicitly excludes the paper-task policy implementations and hardware workers. The reported evaluations are the authors’ evidence. DexLab registers the offline slice as a candidate. <a class="reference external" href="https://github.com/real2worlds2real/real2worlds2real/blob/576cbd561ad1853ee90b9a4c331d3029ee499687/README.md#scope-and-limits">Upstream release scope</a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="roboagentlab-episode-evidence.html"><small>Previous</small>RoboAgentLab: can you trace an agent’s command to the robot’s outcome?</a>
+        
+        
+        <a class="next" href="robosimstudio-real2sim.html"><small>Next</small>RoboSimStudio: trace scene edits to contact outcomes <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Real2Worlds2Real: verify collision geometry before scaling training worlds</a><ul>
+<li><a class="reference internal" href="#what-comes-out-of-one-capture">What comes out of one capture?</a><ul>
+<li><a class="reference internal" href="#how-the-agent-constructs-the-world">How the agent constructs the world</a></li>
+<li><a class="reference internal" href="#how-the-agent-develops-a-policy">How the agent develops a policy</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-did-the-authors-measure">What did the authors measure?</a></li>
+<li><a class="reference internal" href="#what-do-the-hardware-counterexamples-identify">What do the hardware counterexamples identify?</a></li>
+<li><a class="reference internal" href="#what-should-dexlab-borrow-first">What should DexLab borrow first?</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,239 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniCross：参考调研与 DexLab 的增量问题 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'unicross';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="unicross">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/unicross.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="unicross-dexlab">
+<h1>UniCross：参考调研与 DexLab 的增量问题<a class="headerlink" href="#unicross-dexlab" title="链接到此标题。">#</a></h1>
+<p><strong>核查日期：2026-10-11。状态：仅参考调研，未实现、未通过实验验收。</strong> 本文不启动跨引擎批次、不改变既有优先级，也不恢复定时开发。</p>
+<section id="id1">
+<h2>来源身份与阅读深度<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>参考：Hui Zhang、Julian Ferchow、Jie Song、Mirko Meboldt，<em>UniCross: Unified Cross-Skill Dexterous Manipulation Synthesis</em>，<a class="reference external" href="https://arxiv.org/abs/2607.28198v2">arXiv:2607.28198v2</a>，2026-10-07 更新；<a class="reference external" href="https://zdchan.github.io/UniCross/">官方项目页</a>。</p>
+<p>本次核查项目页及 arXiv 摘要／元数据，没有完成论文全文或实现源码审查。作者描述了抓取、搬移、手内旋转、手内平移的共享手物关系表达，以及逐手型统一策略的技能组合。项目页还描述 Isaac Gym、Isaac Lab、mjlab 实现，但核查时代码入口仍标注“Coming soon”。这些是作者报告的展示，不是 DexLab 已验证的可运行发布版本。</p>
+<p>代码提交、任务资产、策略／控制器可用性、再分发条款、原生 solver 身份和有效参数均未准入。论文许可不等于代码或资产授权；不能从视频推断源码可访问，也不能将不同框架计作独立物理引擎。本补充不改写历史 38 篇调研数量，不声称新增复现。</p>
+</section>
+<section id="id2">
+<h2>相比现有研究，究竟新增什么？<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>现有<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/dexterity-roadmap.zh-CN.md">灵巧操作路线</a>与 <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/48">#48</a>已经覆盖手内旋转、接触切换、掉落和独立评分。再加一个旋转演示，会与原范围大量重复。</p>
+<p>增量假设应收窄为：<strong>在不重置物体、不恢复预备抓姿的情况下，改变技能间的手物相对运动目标，是否会暴露单技能对照不能解释的可重复失败？</strong> 研究过渡历史、首次接触分歧、支撑保持和误差累积。这是 DexLab 拟研究的问题，不是 UniCross 已经证明的物理精度结论。</p>
+<p>借鉴任务／阶段表达，暂缓采用训练体系。场景选型与受控 solver 归因分开；策略成功率较低，本身不能定位几何、驱动、接触模型或求解过程的责任。</p>
+</section>
+<section id="id3">
+<h2>候选探针，不是已冻结的执行协议<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>可考虑原创的“保持 → 指定手内旋转或平移 → 再保持”探针。目标在手部坐标系定义，披露腕部约束、初始准备和所有外部支撑，禁止隐藏物体状态注入或技能之间重置。先验证可用控制器，随机动作不能称为复现操作技能。</p>
+<p>将连续序列与单独声明的组成技能对照比较。同 seed 不保证初态相同，不能静默恢复中途状态。最小片段必须先重现完整动作前缀的对应现象，才能用于归因。固定命令回放与固定闭环控制器是两种实验：引擎实测状态出现分歧后，同一控制器也可能发出不同命令。</p>
+<p>执行前冻结几何／惯量、有效材料／接触设置、时钟、控制、适用配置、工况、参照、阈值和资源预算。独立保留记录完整性、数值一致性、物理参照适用性、任务结果及剩余因果解释。所有失败、成本与缺失观测都保留；开发后须使用真正新的冻结验证条件，历史记录不能冒充未见留出。</p>
+<p>遵循已有六引擎适用范围与证据规则，但不因增加一条参考就启动六引擎实现计划。所选探针依赖细特征 SDF 时，才适用 <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/178">SDF #178</a>；<a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/179">布料 #179</a>只适用于布料／柔性扩展，不是刚体旋转的人为前置。真实材料验证仍需对应实测；独立合成参照研究不等待无关硬件数据。</p>
+</section>
+<section id="id4">
+<h2>复用／暂缓决定<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p><strong>复用：</strong> 手物相对目标与连续技能过渡问题，接回 #48，而非另起重复任务线。</p>
+<p><strong>暂缓：</strong> 上游复现、策略训练、新仿真框架、大规模资产下载和比较性能主张，直到来源、控制器、许可及运行时证据齐备。本文不授权训练、付费服务、新调度器、引擎修改、阈值修改或原生运行。</p>
+<p>只有可用控制器和合格夹具能够检验超出现有 #48 的过渡机制假设时，再推进实现；否则保留为参考。第一项交付是来源／准入核查与增量问题，而不是成功率表。相关分类与执行入口修正已由 <a class="reference external" href="https://github.com/huangkiki/Dexlab/pull/180">#177 / PR #180</a>交付；执行优先级以<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/current-work.zh-CN.md">当前工作</a>为准。<a class="reference external" href="https://github.com/huangkiki/Dexlab/pull/176">PR #176</a>记录本参考资料的文档审查与验证。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="manda-physics-engines.html"><small>上一篇</small>机器人仿真物理引擎对比：中文阅读导引</a>
+        
+        
+        <a class="next" href="dexterity.html"><small>下一篇</small>灵巧操作：从研究到可运行任务 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">UniCross：参考调研与 DexLab 的增量问题</a><ul>
+<li><a class="reference internal" href="#id1">来源身份与阅读深度</a></li>
+<li><a class="reference internal" href="#id2">相比现有研究，究竟新增什么？</a></li>
+<li><a class="reference internal" href="#id3">候选探针，不是已冻结的执行协议</a></li>
+<li><a class="reference internal" href="#id4">复用／暂缓决定</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

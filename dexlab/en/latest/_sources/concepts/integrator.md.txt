@@ -1,0 +1,34 @@
+# Integrator
+
+<p class="concept-page-summary">An integrator specifies how the next position and velocity are computed from the current state.</p>
+<p class="concept-page-meta">Numerical stepping · Core · Also: time integration</p>
+
+Euler, implicitfast, implicit and discrete use different effective systems for damping, stiffness and constraints.
+
+## A concrete distinction
+
+In the G1 closed-chain ankle, implicitfast and the constraint solve use inconsistent effective inertia, while discrete shares one system.
+
+## Common confusion
+
+- An integrator name does not alone determine gradients, energy or contact behavior.
+
+## Relations
+
+- **Depends on** · [Timestep](timestep.md)
+- **Related** · [Effective inertia](effective-inertia.md)
+- **Related** · [Timestep](timestep.md)
+- **Related** · [Acceleration](acceleration.md)
+- **Related** · [Euler integration](euler.md)
+- **Related** · [implicitfast](implicitfast.md)
+- **Related** · [discrete integration](discrete.md)
+- **Related** · [Euler](solver-euler.md)
+- **Related** · [implicitfast](solver-implicitfast.md)
+- **Related** · [approximate_implicitfast](solver-approximate-implicitfast.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← Back to concept atlas](index.md)

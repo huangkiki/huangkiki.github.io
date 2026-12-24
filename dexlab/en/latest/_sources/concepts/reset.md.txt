@@ -1,0 +1,27 @@
+# Reset
+
+<p class="concept-page-summary">Reset restores a task initial state and should also restore hidden quantities used by control and constraints.</p>
+<p class="concept-page-meta">Contact and constraints · Core · Also: state reset</p>
+
+Writing only part of qpos can leave velocity, actuators, closed loops or controller history inconsistent.
+
+## A concrete distinction
+
+Setting an ankle target while keeping old motor angles creates a force transient in the closed chain on the first step.
+
+## Common confusion
+
+- A successful reset call does not prove the resulting state is physically consistent.
+
+## Relations
+
+- **Related** · [State](model-state.md)
+- **Related** · [Equality constraint](equality-constraint.md)
+- **Related** · [LIBERO: from a native task to a verifiable change](../libero-workflow.md)
+
+## Sources and further reading
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+
+[← Back to concept atlas](index.md)

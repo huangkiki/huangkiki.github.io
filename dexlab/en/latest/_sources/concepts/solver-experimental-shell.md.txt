@@ -1,0 +1,31 @@
+# experimental-shell
+
+<p class="concept-page-summary">experimental-shell is a solver or runtime option whose role and activation conditions are determined by the full profile.</p>
+<p class="concept-page-meta">Solver and numerical options · Advanced · Also: experimental-shell</p>
+
+This concept treats `experimental-shell` as an independent token. It is currently registered in SuperDex (Deformable implementation); shared naming does not imply shared semantics, implementation, precision or computational budget.
+
+## Registered contexts
+
+- **SuperDex** · Deformable implementation
+
+## A concrete distinction
+
+Read the full profile, actual runtime path and role before claiming that `experimental-shell` executed or that two occurrences are equivalent.
+
+## Common confusion
+
+- Equal token names do not guarantee equal semantics, and an engine registration does not define the token by itself.
+
+## Relations
+
+- **Related** · [Contact](contact.md)
+
+## Sources and further reading
+
+- [DexLab SuperDex record](https://github.com/huangkiki/Dexlab/blob/main/docs/superdex-incline-results.md)
+- [DexLab SuperDex record](https://github.com/huangkiki/Dexlab/blob/main/docs/superdex-solver-audit.md)
+- [DexLab SuperDex record](https://github.com/huangkiki/Dexlab/blob/main/docs/sdf-backends.md)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

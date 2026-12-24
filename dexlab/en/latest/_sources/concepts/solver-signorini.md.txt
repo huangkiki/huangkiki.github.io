@@ -1,0 +1,31 @@
+# Signorini
+
+<p class="concept-page-summary">Signorini is a solver or runtime option whose role and activation conditions are determined by the full profile.</p>
+<p class="concept-page-meta">Solver and numerical options · Advanced · Also: signorini</p>
+
+This concept treats `Signorini` as an independent token. It is currently registered in Genesis (Contact model); shared naming does not imply shared semantics, implementation, precision or computational budget.
+
+## Registered contexts
+
+- **Genesis** · Contact model
+
+## A concrete distinction
+
+Read the full profile, actual runtime path and role before claiming that `Signorini` executed or that two occurrences are equivalent.
+
+## Common confusion
+
+- Equal token names do not guarantee equal semantics, and an engine registration does not define the token by itself.
+
+## Relations
+
+- **Related** · [Contact](contact.md)
+
+## Sources and further reading
+
+- [DexLab Genesis record](https://github.com/huangkiki/Dexlab/blob/main/docs/genesis-incline-results.md)
+- [DexLab Genesis record](https://github.com/huangkiki/Dexlab/blob/main/docs/genesis-cloth.md)
+- [DexLab Genesis record](https://github.com/huangkiki/Dexlab/blob/main/docs/genesis-solver-audit.md)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

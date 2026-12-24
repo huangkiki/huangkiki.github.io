@@ -1,0 +1,26 @@
+# Angular momentum
+
+<p class="concept-page-summary">Angular momentum combines rotational inertia and angular velocity, including contact-force moments.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: rotational momentum</p>
+
+An angular-momentum check cannot be replaced by a linear-momentum check.
+
+## A concrete distinction
+
+A ball can keep rotating about the grasp line while its position barely drifts.
+
+## Common confusion
+
+- Angular velocity is not angular momentum; inertia changes the relation.
+
+## Relations
+
+- **Related** · [Torque](torque.md)
+- **Related** · [Momentum](momentum.md)
+
+## Sources and further reading
+
+- [DexLab contact response](../contact-response.md)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

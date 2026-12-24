@@ -1,0 +1,27 @@
+# 重置
+
+<p class="concept-page-summary">重置把任务恢复到一个新的初始状态，并应恢复控制与约束依赖的隐藏量。</p>
+<p class="concept-page-meta">接触与约束 · 核心 · 别名：reset / 初态恢复</p>
+
+只写部分 qpos 可能让速度、执行器、闭链或控制器历史与目标状态不一致。
+
+## 看一个具体差别
+
+设定脚踝目标角但保留旧电机角，会使闭链在第一步产生力瞬态。
+
+## 容易混淆
+
+- reset 成功返回不等于 reset 后的状态物理一致。
+
+## 概念关系
+
+- **相关** · [状态](model-state.md)
+- **相关** · [等式约束](equality-constraint.md)
+- **相关** · [LIBERO：从原生任务到可验证的改进](../libero-workflow.md)
+
+## 依据与继续阅读
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+
+[← 返回概念星图](index.md)

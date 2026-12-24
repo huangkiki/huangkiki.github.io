@@ -1,0 +1,30 @@
+# 能量交换
+
+<p class="concept-page-summary">能量交换是驱动、重力、接触、阻尼和数值投影之间发生的能量转移。</p>
+<p class="concept-page-meta">动力学与守恒 · 核心 · 别名：能力交换 / 能量传递</p>
+
+含执行器与接触的系统不能假定机械能守恒，而应核对输入功、势能、动能和耗散。
+
+## 看一个具体差别
+
+非穿模投影通过几何安全时，仍要检查它是否额外耗散或注入了能量。
+
+## 容易混淆
+
+- 动量平衡不是能量守恒；二者必须分别验收。
+
+## 概念关系
+
+- **相关** · [功](work.md)
+- **相关** · [人工阻尼](artificial-damping.md)
+- **相关** · [非穿模](non-penetration.md)
+- **相关** · [动能](kinetic-energy.md)
+- **相关** · [势能](potential-energy.md)
+
+## 依据与继续阅读
+
+- [DAT 论文](https://arxiv.org/abs/2604.15513v1)
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

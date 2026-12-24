@@ -1,0 +1,387 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>共同基础：带着同一组问题读不同引擎 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/sim/docs/foundations';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/sim/docs/foundations">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/sim/docs/foundations.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>共同基础：带着同一组问题读不同引擎<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="../README.html"><span class="std std-doc">Sim Learning 目录</span></a></p>
+<p><a class="reference internal" href="../README.html"><span class="std std-doc">回到首页</span></a> · <a class="reference internal" href="learning-paths.html"><span class="std std-doc">学习路线</span></a></p>
+<p>推荐先读<a class="reference internal" href="physics-based-simulation.html"><span class="std std-doc">Physics-Based Simulation 的前四章及接触主线</span></a>，再结合<a class="reference internal" href="solver-guide/README.html"><span class="std std-doc">Solver 教程</span></a>使用本页查概念。</p>
+<p>本页统一概念与记号，帮助你定位各仓章节。公式注明假设；字段顺序、坐标约定、默认数值和支持矩阵仍以所选引擎的固定源码为准。原生接口之间的差异正是课程要解释的内容。</p>
+<section id="a1-b0">
+<h2>1. 单位、坐标、姿态与参考点 · A1 / B0<a class="headerlink" href="#a1-b0" title="链接到此标题。">#</a></h2>
+<p>采用 SI 时，长度为 m、质量为 kg、时间为 s，力为 N，力矩为 N·m，转动惯量为 kg·m²。角度输入是否需要 degree/radian 转换、网格文件使用何种长度单位，应在导入阶段明确记录。</p>
+<p>定义 <span class="math notranslate nohighlight">\(R_{WB}\)</span> 将 B 坐标中的列向量转换到世界 W，<span class="math notranslate nohighlight">\(p_{WB}\)</span> 是 B 原点在 W 中的位置，则 B 中一点 <span class="math notranslate nohighlight">\(r_B\)</span> 的世界位置为：</p>
+<div class="math notranslate nohighlight">
+\[p_W=p_{WB}+R_{WB}r_B.\]</div>
+<p>这里旋转矩阵正交，位置和向量必须使用同一长度单位。四元数的分量顺序并无跨库统一保证；<code class="docutils literal notranslate"><span class="pre">wxyz</span></code> 和 <code class="docutils literal notranslate"><span class="pre">xyzw</span></code> 不能直接互换。body 原点、质心、惯性主轴和 geom 原点也可能不同。</p>
+<p>同一刚体上 O、P 两点，在相同表达坐标中有 <span class="math notranslate nohighlight">\(v_P=v_O+\omega\times(p_P-p_O)\)</span>。同一外力系统换取矩点时，<span class="math notranslate nohighlight">\(\tau_P=\tau_O-(p_P-p_O)\times f\)</span>。换参考点与旋转表达坐标是两步操作；先写清这两个定义，再使用空间向量 API。</p>
+<p>阅读任务：找到一个状态数组，写下“分量顺序、表达坐标、参考点、单位”四项。只有“6 维向量”不足以说明含义。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/state.py">Newton 的原生 State 字段</a>与 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/simulation.rst">MuJoCo 的坐标说明</a>可作为两个不同入口；涉及文档冲突时继续查实现。</p>
+</section>
+<section id="id2">
+<h2>2. 几何与惯量 · A1 / B0<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>视觉网格、碰撞表示和质量分布服务不同目的。设质量为 <span class="math notranslate nohighlight">\(m\)</span>，质心 C 相对原点 O 的位移为 <span class="math notranslate nohighlight">\(r\)</span>，两个惯量张量在同一轴系表达，则平行轴公式为：</p>
+<div class="math notranslate nohighlight">
+\[I_O=I_C+m\big((r^Tr)\mathbf{1}-rr^T\big).\]</div>
+<p>若主轴惯量为 <span class="math notranslate nohighlight">\(I_D\)</span>，转到另一表达轴系用 <span class="math notranslate nohighlight">\(I=RI_DR^T\)</span>。这些变换不会自动解决错误的原单位、重复计入质量或不合理的碰撞近似。</p>
+<p>阅读任务：解释导入器是否使用资产内的惯量、根据几何/密度重新计算，或者覆盖缺失值；检查缩放对质量和惯量的影响。相关原生实例见 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/modeling.rst">MuJoCo 建模</a>与 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidBody.h">PhysX 刚体接口</a>。</p>
+</section>
+<section id="a2-b0">
+<h2>3. 状态、输入与派生量 · A2 / B0<a class="headerlink" href="#a2-b0" title="链接到此标题。">#</a></h2>
+<p>把数据分成至少四类：随时间推进的状态、用户输入、从状态计算的派生量、求解器工作缓存。配置 <span class="math notranslate nohighlight">\(q\)</span> 和广义速度 <span class="math notranslate nohighlight">\(v\)</span> 不总是同维；存在四元数等表示时，通常要用映射 <span class="math notranslate nohighlight">\(\dot q=N(q)v\)</span>，不能直接执行逐元素的 <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">+=</span> <span class="pre">dt</span> <span class="pre">*</span> <span class="pre">v</span></code>。</p>
+<p>“快照”需要说明其覆盖范围：模型拓扑/参数、物理状态、输入、时钟、历史缓存、求解器状态、控制器记忆、随机数发生器是否一起保存。将数组赋给另一个变量也可能只是别名；保存历史读数应核对复制语义。</p>
+<p>阅读任务：沿一个 reset 或 restore 调用找出实际写入字段，再指出未包含的状态。入口可选 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjtype.h">MuJoCo 状态枚举</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py">Genesis Scene</a>或 <a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/context.h">Drake Context</a>。</p>
+</section>
+<section id="a2-b1-b3-b4">
+<h2>4. 时间、积分器与求解器 · A2 / B1 / B3 / B4<a class="headerlink" href="#a2-b1-b3-b4" title="链接到此标题。">#</a></h2>
+<p>外部控制周期决定何时重新计算输入；物理步长决定一次推进覆盖的仿真时间；内部子步和迭代负责具体数值过程；显示刷新消费状态。它们可能有不同频率，迭代次数不是推进了多少个物理时刻。</p>
+<p>在最简单的光滑二阶系统中，半隐式 Euler 可以写成 <span class="math notranslate nohighlight">\(v_{k+1}=v_k+h\,a(q_k,v_k,u_k)\)</span>，然后按新速度更新配置。实际引擎还可能隐式处理阻尼、耦合接触/积分，或使用四元数积分，因此这只是理解入口，不能直接替代原生更新式。</p>
+<p>阅读任务：从 step 找到状态真正写回的位置，再找 solver 循环和终止条件。记录一步使用的 <span class="math notranslate nohighlight">\(h\)</span>、控制在哪个阶段生效、加速度的时间含义。固定源码入口：<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c">MuJoCo forward</a>、<a class="reference external" href="https://github.com/facebookresearch/project_superdex/blob/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6/superdex_physics/libraries/mochi/mochi_physics/src/mochi_integration.cpp">SuperDex integration</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/analysis/simulator.h">Drake Simulator</a>。</p>
+</section>
+<section id="a4-b2-b3">
+<h2>5. 接触模型与数值近似 · A4 / B2 / B3<a class="headerlink" href="#a4-b2-b3" title="链接到此标题。">#</a></h2>
+<p>碰撞检测给出几何候选、距离或接触信息；接触模型决定法向和切向的作用关系；求解器处理形成的数值问题。刚性约束、柔顺接触、penalty 和不同摩擦近似会有不同参数语义，填入相同数字不等于相同物理模型。</p>
+<p>例如在无黏附、各向同性 Coulomb 静摩擦模型下，切向合力满足 <span class="math notranslate nohighlight">\(\|f_t\|\leq\mu_s f_n\)</span>，其中 <span class="math notranslate nohighlight">\(f_n\geq0\)</span>。这是可行范围，不是说每个静止接触都取等号。真实引擎可能采用摩擦锥近似、速度正则化、接触柔顺或冲量形式，必须继续追实现。</p>
+<p>阅读任务：查两种材料怎样组合、接触参数的量纲、摩擦的分支和实际返回量。入门依据：<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/contact_model_doxygen.h">Drake 接触模型说明</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/computation/index.rst">MuJoCo computation</a>。</p>
+</section>
+<section id="a6-a9-b5">
+<h2>6. 观测、力与证据 · A6 / A9 / B5<a class="headerlink" href="#a6-a9-b5" title="链接到此标题。">#</a></h2>
+<p>力的单位为 N，冲量的单位为 N·s。给定明确时间窗 <span class="math notranslate nohighlight">\([t,t+h]\)</span> 的冲量 <span class="math notranslate nohighlight">\(J=\int_t^{t+h}f(s)\,ds\)</span>，可计算该窗平均力 <span class="math notranslate nohighlight">\(J/h\)</span>；它不自动等于某个时刻的瞬时力。控制命令、驱动输出、约束反力和传感器读数也需要分别说明。</p>
+<p>日志应至少包含：仿真时间、采样阶段、引擎/后端身份、字段名称、单位、坐标及参考点。图像用于观察，回放用于呈现状态历史；支持物理结论的证据需要相应协议与独立读回。</p>
+<p>阅读任务：从一个读回接口向上追踪生产者，判断它对应积分前、积分后、上一内部阶段还是某个平均窗口。然后进入 <a class="reference internal" href="dexlab.html"><span class="std std-doc">DexLab 案例入口</span></a>，核对报告是否具备你需要的版本与工况。</p>
+<p>已发布的深入阅读：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>引擎</p></th>
+<th class="head"><p>动力学与数值迭代</p></th>
+<th class="head"><p>材料与力观测</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MuJoCo</p></td>
+<td><p><a class="reference internal" href="../../mujoco/docs/dynamics-and-pipeline.html"><span class="std std-doc">流水线</span></a> · <a class="reference internal" href="../../mujoco/docs/solvers-and-integration.html"><span class="std std-doc">求解与积分</span></a></p></td>
+<td><p><a class="reference internal" href="../../mujoco/docs/contact-models.html"><span class="std std-doc">接触模型</span></a> · <a class="reference internal" href="../../mujoco/docs/force-observations.html"><span class="std std-doc">力观测</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>SuperDex</p></td>
+<td><p><a class="reference internal" href="../../superdex/docs/contact-solvers-forces.html"><span class="std std-doc">隐式积分与求解</span></a></p></td>
+<td><p><a class="reference internal" href="../../superdex/docs/contact-solvers-forces.html"><span class="std std-doc">接触、材料与 query</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Genesis</p></td>
+<td><p><a class="reference internal" href="../../genesis/docs/contact-solvers-forces.html"><span class="std std-doc">约束求解与积分</span></a></p></td>
+<td><p><a class="reference internal" href="../../genesis/docs/contact-solvers-forces.html"><span class="std std-doc">接触、材料与采样</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Newton Physics</p></td>
+<td><p><a class="reference internal" href="../../newton/docs/contact-solvers-forces.html"><span class="std std-doc">XPBD 与后端分支</span></a></p></td>
+<td><p><a class="reference internal" href="../../newton/docs/contact-solvers-forces.html"><span class="std std-doc">材料、wrench 与读回缺项</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>PhysX</p></td>
+<td><p><a class="reference internal" href="../../physx/docs/contact-solvers.html"><span class="std std-doc">CPU PGS/TGS 与积分</span></a></p></td>
+<td><p><a class="reference internal" href="../../physx/docs/contact-solvers.html"><span class="std std-doc">材料、法向点与切向 anchor</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Drake</p></td>
+<td><p><a class="reference internal" href="../../drake/docs/contact-solvers.html"><span class="std std-doc">动力学装配与 SAP</span></a></p></td>
+<td><p><a class="reference internal" href="../../drake/docs/contact-models.html"><span class="std std-doc">几何材料</span></a> · <a class="reference internal" href="../../drake/docs/contact-observation.html"><span class="std std-doc">力与采样</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>六仓 E3 专题均已发布。以上链接用于对照原生机制，不能组成性能或物理准确性排名。</p>
+<p>六个引擎的传感、查询与图像专题均已展开：</p>
+<ul class="simple">
+<li><p><strong>MuJoCo：</strong><a class="reference internal" href="../../mujoco/docs/sensors-and-sampling.html"><span class="std std-doc">传感与采样</span></a> → <a class="reference internal" href="../../mujoco/docs/cameras-and-geometry-queries.html"><span class="std std-doc">相机与几何查询</span></a> → <a class="reference internal" href="../../mujoco/docs/rendering-and-viewer.html"><span class="std std-doc">渲染与 viewer</span></a>。从输出块和采样阶段理解 history，再区分投影、射线、像素及窗口资源。</p></li>
+<li><p><strong>SuperDex：</strong><a class="reference internal" href="../../superdex/docs/sensors-rendering.html"><span class="std std-doc">传感器、渲染与可视化</span></a>。区分相机元数据、物理查询与图像宿主，追踪 RGBA、读回缓存和帧延迟。</p></li>
+<li><p><strong>Genesis：</strong><a class="reference internal" href="../../genesis/docs/sensors-rendering.html"><span class="std std-doc">传感器、渲染与可视化</span></a>。区分普通传感器与相机缓存，理解轴向深度、射线距离、分割映射及触觉感知模型。</p></li>
+<li><p><strong>Newton Physics：</strong><a class="reference internal" href="../../newton/docs/sensors-rendering.html"><span class="std std-doc">传感、查询与渲染</span></a>。追踪观测存储与加速度产生者，区分共享几何树、相机通道及 viewer 的数据生命周期。</p></li>
+<li><p><strong>PhysX：</strong><a class="reference internal" href="../../physx/docs/sensors-rendering.html"><span class="std std-doc">传感、场景查询与调试显示</span></a>。理解过滤、最近命中与多命中完整性，再区分力和加速度、调试图元以及宿主图像管线。</p></li>
+<li><p><strong>Drake：</strong><a class="reference internal" href="../../drake/docs/sensors-rendering.html"><span class="std std-doc">相机与渲染</span></a> → <a class="reference internal" href="../../drake/docs/sensor-timing.html"><span class="std std-doc">采样与延迟</span></a> → <a class="reference internal" href="../../drake/docs/inertial-force-sensing.html"><span class="std std-doc">惯性与力传感</span></a>。沿系统端口追踪图像、捕获位姿和时间，再核对动力学输入的采样阶段。</p></li>
+</ul>
+<p>阅读任务：为一项观测分别写下产生者、采样时间、坐标、单位、shape 和无效值，再解释为何一个 RGB 图像、接触力数组和当前关节状态可能并非同一时刻的观测。已有示例仅做源码与静态检查。</p>
+</section>
+<section id="a8-a9-b6">
+<h2>7. 批量、学习接口与数据归属 · A8 / A9 / B6<a class="headerlink" href="#a8-a9-b6" title="链接到此标题。">#</a></h2>
+<p>批量轴表示多个逻辑世界。执行它们的 CPU worker、设备线程和进程是调度资源，未必与世界一一对应。共享模型、复用工作区或共享一个 Scene 时，应分别检查哪些状态在每次调用前恢复、哪些参数仍共享、读回数组是否会被下一次调用覆盖。</p>
+<p>自动 reset 的返回观测可能已经属于新 episode。先保存真实终态观测，再按任务定义区分终止、时间截断和无效数据，才能解释学习目标与回放。记录逻辑世界、episode、物理时间、采样阶段和随机流；保存一个 state 数组不自动覆盖模型、控制器、随机数及外部资源。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>已发布专题</p></th>
+<th class="head"><p>建议追踪的问题</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MuJoCo：<a class="reference internal" href="../../mujoco/docs/cpu-batching.html"><span class="std std-doc">CPU 批量</span></a> → <a class="reference internal" href="../../mujoco/docs/mjx-and-device-data.html"><span class="std std-doc">MJX 与设备</span></a> → <a class="reference internal" href="../../mujoco/docs/learning-and-randomization.html"><span class="std std-doc">学习与随机化</span></a> → <a class="reference internal" href="../../mujoco/docs/recording-and-replay.html"><span class="std std-doc">记录与回放</span></a></p></td>
+<td><p>每个 worker 的 Data 怎样初始化？JAX/Warp 的状态和容量有何差异？state mask 没有保存什么？</p></td>
+</tr>
+<tr class="row-odd"><td><p>SuperDex：<a class="reference internal" href="../../superdex/docs/batch-learning-data.html"><span class="std std-doc">批量、学习与数据</span></a></p></td>
+<td><p>两层 vector 如何传递 seed 和 reset？共享 Scene 的延迟读取属于哪个环境？诊断 JSON 能恢复状态吗？</p></td>
+</tr>
+<tr class="row-even"><td><p>Genesis：<a class="reference internal" href="../../genesis/docs/batch-learning-data.html"><span class="std std-doc">批量、学习与数据</span></a></p></td>
+<td><p>局部 reset 改变哪些时钟？官方 Go2 环境何时覆盖终态？记录器和轨迹回放分别拥有哪些数据？</p></td>
+</tr>
+<tr class="row-odd"><td><p>Newton Physics：<a class="reference internal" href="../../newton/docs/batch-learning-data.html"><span class="std std-doc">批量、学习与数据</span></a></p></td>
+<td><p>多 world 如何分段和重置？策略循环的实际推进时间是什么？ViewerFile 保存了什么、没有保存什么？</p></td>
+</tr>
+<tr class="row-even"><td><p>PhysX：<a class="reference internal" href="../../physx/docs/batch-learning-data.html"><span class="std std-doc">批量、学习与数据</span></a></p></td>
+<td><p>Scene 隔离与 Direct GPU 布局/事件怎样配合？重置应清哪些输入？序列化对象与 backing memory 由谁释放？</p></td>
+</tr>
+<tr class="row-odd"><td><p>Drake：<a class="reference internal" href="../../drake/docs/batch-lifecycle.html"><span class="std std-doc">环境生命周期</span></a> → <a class="reference internal" href="../../drake/docs/randomness-learning.html"><span class="std std-doc">随机化与学习</span></a> → <a class="reference internal" href="../../drake/docs/data-replay.html"><span class="std std-doc">日志与回放</span></a></p></td>
+<td><p>Context、Simulator 和外部资源怎样隔离？Python MonteCarlo 是否并行？logger 的时间和 trajectory 的有效域如何解释？</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>六仓批量、学习接口与数据专题均已发布。这些章节建立原生机制与数据契约，没有训练、性能测量或跨后端重现结果。</p>
+</section>
+<section id="b4-b6-b7">
+<h2>8. 扩展、多物理与可微边界 · B4 / B6 / B7<a class="headerlink" href="#b4-b6-b7" title="链接到此标题。">#</a></h2>
+<p>判断一项能力时，沿着“公开入口 → 实际消费者 → 状态更新 → 恢复或反向路径”追踪。同名材料、存在的配置项或可构造的类，都需要继续核对实际调用者、后端和支持条件。梯度接口还要说明求导变量、离散事件、求解误差及缺失路径；有反向函数不代表整个任务处处光滑。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>已发布专题</p></th>
+<th class="head"><p>建议追踪的问题</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MuJoCo：<a class="reference internal" href="../../mujoco/docs/extensions-and-callbacks.html"><span class="std std-doc">回调与插件</span></a> · <a class="reference internal" href="../../mujoco/docs/flex-and-elasticity.html"><span class="std std-doc">flex 与弹性</span></a> · <a class="reference internal" href="../../mujoco/docs/ipc-contact-mode.html"><span class="std std-doc">IPC</span></a> · <a class="reference internal" href="../../mujoco/docs/backends-and-differentiation.html"><span class="std std-doc">后端与微分</span></a> · <a class="reference internal" href="../../mujoco/docs/multiphysics-and-source-trace.html"><span class="std std-doc">流体与源码追踪</span></a></p></td>
+<td><p>插件状态由谁拥有？材料与接触模式有哪些编译限制？有限差分、JAX 与 Warp 的状态及反向边界有何差异？</p></td>
+</tr>
+<tr class="row-odd"><td><p>SuperDex：<a class="reference internal" href="../../superdex/docs/extensions-boundaries.html"><span class="std std-doc">材料、扩展与可微</span></a></p></td>
+<td><p>壳、杆、ROM 的状态和量纲是什么？隐式伴随实际解什么方程？构建开关、绑定和接触反向如何限制可用组合？</p></td>
+</tr>
+<tr class="row-even"><td><p>Genesis：<a class="reference internal" href="../../genesis/docs/extensions-boundaries.html"><span class="std std-doc">多物理、可微与扩展</span></a></p></td>
+<td><p>material 怎样选择 solver？哪些材料函数被显式、隐式或外部耦合器消费？窗口重算、传感器历史和缺失反向怎样影响能力判断？</p></td>
+</tr>
+<tr class="row-odd"><td><p>Newton Physics：<a class="reference internal" href="../../newton/docs/extensions-boundaries.html"><span class="std std-doc">求解、耦合与可微</span></a></p></td>
+<td><p>同一材料在不同 solver 中如何离散？MPM 如何隔离与重置？耦合迭代及 Tape 需要保存哪些状态？</p></td>
+</tr>
+<tr class="row-even"><td><p>PhysX：<a class="reference internal" href="../../physx/docs/extensions-boundaries.html"><span class="std std-doc">扩展与多物理</span></a></p></td>
+<td><p>自定义几何和约束行由谁拥有？FEM 乘子与刚体冲量如何区分？GPU buffer、stream 和 event 有哪些同步责任？</p></td>
+</tr>
+<tr class="row-odd"><td><p>Drake：<a class="reference internal" href="../../drake/docs/systems-extensions.html"><span class="std std-doc">原生扩展</span></a> · <a class="reference internal" href="../../drake/docs/scalar-capabilities.html"><span class="std std-doc">标量与可微</span></a> · <a class="reference internal" href="../../drake/docs/engine-boundaries.html"><span class="std std-doc">特色与综合追踪</span></a></p></td>
+<td><p>System 转换后 Context 怎样建立？几何、SAP 与 FEM 各支持哪些标量？优化模型和仿真图有哪些不同前提？</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>六仓扩展专题均已发布。新的先修路线与 Solver 教程正在推进；E7 全路线安装与综合审校继续暂停；最新状态见<a class="reference internal" href="progress.html"><span class="std std-doc">交付进度</span></a>。</p>
+<p>阅读任务：从所选引擎找出一个“有入口但存在使用条件”的例子，分别写出源码版本、消费者、有效组合、状态所有者及未验证项。以上章节仅做源码与静态验证，没有进行梯度实验或物理资格测试。</p>
+</section>
+<section id="id3">
+<h2>到各引擎继续<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="../../mujoco/docs/curriculum.html"><span class="std std-doc">MuJoCo 课程</span></a> · <a class="reference internal" href="../../superdex/docs/curriculum.html"><span class="std std-doc">SuperDex 课程</span></a> · <a class="reference internal" href="../../genesis/docs/curriculum.html"><span class="std std-doc">Genesis 课程</span></a> · <a class="reference internal" href="../../newton/docs/curriculum.html"><span class="std std-doc">Newton 课程</span></a> · <a class="reference internal" href="../../physx/docs/curriculum.html"><span class="std std-doc">PhysX 课程</span></a> · <a class="reference internal" href="../../drake/docs/curriculum.html"><span class="std std-doc">Drake 课程</span></a></p>
+<p>对照阅读时保留引擎差异，分别记录接口、源码与实验证据。各课程目录中的待开发项仍是待开发项，本页的概念地图不替代它们。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-learning/blob/3946909f95067b95756ae53f364c372aaa44639e/docs/foundations.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/bb5273d40b61249994e896896bed46b6/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="learning-paths.html"><small>上一篇</small>两条路线，一张阅读地图</a>
+        
+        
+        <a class="next" href="dexlab.html"><small>下一篇</small>用 DexLab 案例检验自己的理解 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">共同基础：带着同一组问题读不同引擎</a><ul>
+<li><a class="reference internal" href="#a1-b0">1. 单位、坐标、姿态与参考点 · A1 / B0</a></li>
+<li><a class="reference internal" href="#id2">2. 几何与惯量 · A1 / B0</a></li>
+<li><a class="reference internal" href="#a2-b0">3. 状态、输入与派生量 · A2 / B0</a></li>
+<li><a class="reference internal" href="#a2-b1-b3-b4">4. 时间、积分器与求解器 · A2 / B1 / B3 / B4</a></li>
+<li><a class="reference internal" href="#a4-b2-b3">5. 接触模型与数值近似 · A4 / B2 / B3</a></li>
+<li><a class="reference internal" href="#a6-a9-b5">6. 观测、力与证据 · A6 / A9 / B5</a></li>
+<li><a class="reference internal" href="#a8-a9-b6">7. 批量、学习接口与数据归属 · A8 / A9 / B6</a></li>
+<li><a class="reference internal" href="#b4-b6-b7">8. 扩展、多物理与可微边界 · B4 / B6 / B7</a></li>
+<li><a class="reference internal" href="#id3">到各引擎继续</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

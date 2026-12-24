@@ -1,0 +1,866 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>physx-atlas 固定版本源码入口 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/physx/docs/source-map';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/physx/docs/source-map">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/physx/docs/source-map.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="physx-atlas">
+<h1>physx-atlas 固定版本源码入口<a class="headerlink" href="#physx-atlas" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">PhysX contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>阅读基线：<code class="docutils literal notranslate"><span class="pre">da950a3537927784951853c66618036f332ca0ce</span></code>。以下入口已核对官方 Git 树与文件内容身份；不是全仓审查或运行验收记录。</p>
+<p>本阶段先理解引擎架构、建模、步进、控制、接触/求解、传感器/渲染、性能与扩展。独立实验、基准、训练和评分暂不开展，后续复用 DexLab。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/README.md">README.md</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/foundation/PxPhysicsVersion.h">physx/include/foundation/PxPhysicsVersion.h</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneDesc.h">physx/include/PxSceneDesc.h</a></p></td>
+<td><p>追踪构建、步进、数据更新与生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxScene.h">physx/include/PxScene.h</a></p></td>
+<td><p>追踪构建、步进、数据更新与生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidBody.h">physx/include/PxRigidBody.h</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidDynamic.h">physx/include/PxRigidDynamic.h</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h">physx/include/PxArticulationReducedCoordinate.h</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpScene.cpp">physx/source/physx/src/NpScene.cpp</a></p></td>
+<td><p>追踪构建、步进、数据更新与生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyDynamics.cpp">physx/source/lowleveldynamics/src/DyDynamics.cpp</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSDynamics.cpp">physx/source/lowleveldynamics/src/DyTGSDynamics.cpp</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippethelloworld/SnippetHelloWorld.cpp">physx/snippets/snippethelloworld/SnippetHelloWorld.cpp</a></p></td>
+<td><p>理解官方最小使用顺序；本轮不执行</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/documentation/fetchcontent/FetchContent.md">physx/documentation/fetchcontent/FetchContent.md</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="e1">
+<h2>E1 增补阅读入口<a class="headerlink" href="#e1" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">课程</span></a>给出对应结论与行号；文件身份清单记录于 <a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/docs/sources.json">sources.json</a>。头文件依赖的编译检查不等于这些文件的全部功能已审查。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxPhysics.h">physx/include/PxPhysics.h</a></p></td>
+<td><p>对象工厂、Shape 创建引用、资源生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxShape.h">physx/include/PxShape.h</a></p></td>
+<td><p>simulation/query/trigger 标志、局部位姿与质量更新边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidActor.h">physx/include/PxRigidActor.h</a></p></td>
+<td><p>Actor 世界位姿、附着引用计数、动态形状限制</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationJointReducedCoordinate.h">physx/include/PxArticulationJointReducedCoordinate.h</a></p></td>
+<td><p>parent/child joint frame、关节类型与 motion</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationLink.h">physx/include/PxArticulationLink.h</a></p></td>
+<td><p>低层 link 索引与非 cache 更新后的速度查询</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationFlag.h">physx/include/PxArticulationFlag.h</a></p></td>
+<td><p>cache mask，尤其 eALL 不包含的控制和外力字段</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/common/PxTolerancesScale.h">physx/include/common/PxTolerancesScale.h</a></p></td>
+<td><p>尺度参考值与单位转换的区别</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/foundation/PxTransform.h">physx/include/foundation/PxTransform.h</a></p></td>
+<td><p>初始化、字段布局、旋转平移与复合顺序</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/foundation/PxQuat.h">physx/include/foundation/PxQuat.h</a></p></td>
+<td><p>xyzw 构造顺序、单位轴与弧度</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxRigidBodyExt.h">physx/include/extensions/PxRigidBodyExt.h</a></p></td>
+<td><p>质量/惯量扩展接口与参数契约</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxSerialization.h">physx/include/extensions/PxSerialization.h</a></p></td>
+<td><p>对象依赖闭包、格式兼容与序列化阶段限制</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/cooking/PxCooking.h">physx/include/cooking/PxCooking.h</a></p></td>
+<td><p>triangle/convex descriptor 到 collision mesh 的 cooking 路径</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxBoxGeometry.h">physx/include/geometry/PxBoxGeometry.h</a></p></td>
+<td><p>半边长与合法性</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxTriangleMeshGeometry.h">physx/include/geometry/PxTriangleMeshGeometry.h</a></p></td>
+<td><p>三角网格几何与缩放引用</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxConvexMeshGeometry.h">physx/include/geometry/PxConvexMeshGeometry.h</a></p></td>
+<td><p>凸网格几何与缩放引用</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/ExtRigidBodyExt.cpp">physx/source/physxextensions/src/ExtRigidBodyExt.cpp</a></p></td>
+<td><p>计算质心/对角化惯量与点速度的实现</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpRigidDynamic.cpp">physx/source/physx/src/NpRigidDynamic.cpp</a></p></td>
+<td><p>setGlobalPose/velocity 的运行阶段与 Direct GPU 限制</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpArticulationReducedCoordinate.cpp">physx/source/physx/src/NpArticulationReducedCoordinate.cpp</a></p></td>
+<td><p>root global pose 返回链与注释方向核对</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxCapsuleGeometry.h">physx/include/geometry/PxCapsuleGeometry.h</a></p></td>
+<td><p>X 轴和 halfHeight 的原生定义</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/foundation/PxSimpleTypes.h">physx/include/foundation/PxSimpleTypes.h</a></p></td>
+<td><p>PxReal 的实际 float 定义</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxMeshScale.h">physx/include/geometry/PxMeshScale.h</a></p></td>
+<td><p>mesh scaling 与刚性 Transform 的区别</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpSceneFetchResults.cpp">physx/source/physx/src/NpSceneFetchResults.cpp</a></p></td>
+<td><p>完成事件、fetch 前后处理与阶段切换</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/solver/PxSolverDefs.h">physx/include/solver/PxSolverDefs.h</a></p></td>
+<td><p>articulation 轴、motion、joint type 枚举</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpRigidActorTemplate.h">physx/source/physx/src/NpRigidActorTemplate.h</a></p></td>
+<td><p>attachShape 的实际检查与 ShapeManager 调用</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpShape.cpp">physx/source/physx/src/NpShape.cpp</a></p></td>
+<td><p>Shape 标志修改限制与 SDF 材料分支</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpShapeManager.cpp">physx/source/physx/src/NpShapeManager.cpp</a></p></td>
+<td><p>实际附着与重复 Shape 检查</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetsdf/SnippetSDF.cpp">physx/snippets/snippetsdf/SnippetSDF.cpp</a></p></td>
+<td><p>SDF triangle mesh 动态 Actor、cooking 与 CPU/GPU 示例分支（未运行）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="e2">
+<h2>E2 增补阅读入口<a class="headerlink" href="#e2" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="control-robotics.html"><span class="std std-doc">控制、机器人与任务接口</span></a>按 setter、数据映射、驱动参数准备与冲量限幅追踪。下列固定文件已做身份核对与对应段落阅读，不代表整个文件或引擎已全面审查。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxD6Joint.h">physx/include/extensions/PxD6Joint.h</a></p></td>
+<td><p>D6 隐式 drive、angular model、相对目标与 forceLimit</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxRevoluteJoint.h">physx/include/extensions/PxRevoluteJoint.h</a></p></td>
+<td><p>extension revolute velocity motor 与 drive flag</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxJoint.h">physx/include/extensions/PxJoint.h</a></p></td>
+<td><p>extension joint/constraint 的公共接口边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxConstraint.h">physx/include/PxConstraint.h</a></p></td>
+<td><p>constraint drive force/impulse flag 与版本迁移标记</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSimulationEventCallback.h">physx/include/PxSimulationEventCallback.h</a></p></td>
+<td><p>onContact/onAdvance 的阶段、写入与线程契约</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpArticulationJointReducedCoordinate.cpp">physx/source/physx/src/NpArticulationJointReducedCoordinate.cpp</a></p></td>
+<td><p>drive target/velocity/params 的实际入口检查与转发</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScArticulationJointCore.cpp">physx/source/simulationcontroller/src/ScArticulationJointCore.cpp</a></p></td>
+<td><p>关节轴到有效 DOF target 数组映射、dirty 更新</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/include/DyArticulationJointCore.h">physx/source/lowleveldynamics/include/DyArticulationJointCore.h</a></p></td>
+<td><p>drive、target、joint frame 在低层 core 的存储</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyFeatherstoneArticulation.cpp">physx/source/lowleveldynamics/src/DyFeatherstoneArticulation.cpp</a></p></td>
+<td><p>构造 drive、上限缩放/限幅与 dense Jacobian 布局</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyFeatherstoneForwardDynamic.cpp">physx/source/lowleveldynamics/src/DyFeatherstoneForwardDynamic.cpp</a></p></td>
+<td><p>articulation 动力学接口衔接；E3 补充 contact impulse response 与 TGS 步进边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/include/DyFeatherstoneArticulationUtils.h">physx/source/lowleveldynamics/include/DyFeatherstoneArticulationUtils.h</a></p></td>
+<td><p>低层空间量/关节工具入口；E3 说明接触树响应，未逐函数推导全部工具</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/ExtD6Joint.cpp">physx/source/physxextensions/src/ExtD6Joint.cpp</a></p></td>
+<td><p>D6 参数保存、相对 joint frame 误差与 drive row</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpRigidBodyTemplate.h">physx/source/physx/src/NpRigidBodyTemplate.h</a></p></td>
+<td><p>四种 force mode 的逆质量/逆惯量和累加器分支</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScBodyCore.cpp">physx/source/simulationcontroller/src/ScBodyCore.cpp</a></p></td>
+<td><p>Body core 与 simulation 状态接口的衔接</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetarticulationrc/SnippetArticulation.cpp">physx/snippets/snippetarticulationrc/SnippetArticulation.cpp</a></p></td>
+<td><p>原生 robot link/joint frame、额外 D6 约束与目标提交（未运行）</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/include/DyFeatherstoneArticulation.h">physx/source/lowleveldynamics/include/DyFeatherstoneArticulation.h</a></p></td>
+<td><p>articulation 与 CPU/GPU 共享驱动数据入口</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpArticulationJointReducedCoordinate.h">physx/source/physx/src/NpArticulationJointReducedCoordinate.h</a></p></td>
+<td><p>scSetDrive/Target/Velocity 向 core 转发</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationMimicJoint.h">physx/include/PxArticulationMimicJoint.h</a></p></td>
+<td><p>mimic ratio/offset/compliance 的公开入口</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/shared/DyCpuGpuArticulation.h">physx/source/lowleveldynamics/shared/DyCpuGpuArticulation.h</a></p></td>
+<td><p>force/acceleration 隐式 drive 公式、冲量计算与 envelope 限幅</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="e3">
+<h2>E3 增补阅读入口<a class="headerlink" href="#e3" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="contact-solvers.html"><span class="std std-doc">接触、求解器与力观测</span></a>沿 CPU 接触管线追踪。以下是已核对文件身份和所引用段落的入口，不代表所有几何组合、GPU 或完整文件均已审查。E0/E1 已登记的 <code class="docutils literal notranslate"><span class="pre">DyDynamics.cpp</span></code>、<code class="docutils literal notranslate"><span class="pre">DyTGSDynamics.cpp</span></code>、Scene/Body/Shape 头文件继续用于本章；E2 的 callback/D6 来源用于观测边界。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxMaterial.h">physx/include/PxMaterial.h</a></p></td>
+<td><p>摩擦/柔顺材料、combine mode 与原生 flags</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxFiltering.h">physx/include/PxFiltering.h</a></p></td>
+<td><p>检测、求解、通知、CCD 与 filter 返回值</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxContact.h">physx/include/PxContact.h</a></p></td>
+<td><p>friction anchor stream 的有效性与字段布局</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxContactModifyCallback.h">physx/include/PxContactModifyCallback.h</a></p></td>
+<td><p>求解前修改 target、impulse、mass scale 与线程契约</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowlevel/software/include/PxsMaterialCombiner.h">physx/source/lowlevel/software/include/PxsMaterialCombiner.h</a></p></td>
+<td><p>实际 combine 顺序、刚柔混合 damping 与静/动摩擦钳制</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyBodyCoreIntegrator.h">physx/source/lowleveldynamics/src/DyBodyCoreIntegrator.h</a></p></td>
+<td><p>外力/阻尼预积分、PGS motion velocity 和闭式 quaternion 更新</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyContactPrep.cpp">physx/source/lowleveldynamics/src/DyContactPrep.cpp</a></p></td>
+<td><p>PGS 接触准备、冲量初始化、anchor 位置/切向冲量写回</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyContactPrepShared.h">physx/source/lowleveldynamics/src/DyContactPrepShared.h</a></p></td>
+<td><p>unit response、恢复/偏置、force/acceleration compliant coefficients</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSContactPrep.cpp">physx/source/lowleveldynamics/src/DyTGSContactPrep.cpp</a></p></td>
+<td><p>TGS 位置增量更新、成对摩擦、torsion 与读回</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DySolverConstraints.cpp">physx/source/lowleveldynamics/src/DySolverConstraints.cpp</a></p></td>
+<td><p>PGS constraint block 布局、摩擦钳制和冲量 writeback</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DySolverControl.cpp">physx/source/lowleveldynamics/src/DySolverControl.cpp</a></p></td>
+<td><p>position/conclude/motion/velocity/writeback 的实际循环与最少一遍语义</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyCorrelationBuffer.h">physx/source/lowleveldynamics/src/DyCorrelationBuffer.h</a></p></td>
+<td><p>contact/friction patch 相关性数据结构</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowlevel/common/src/pipeline/PxcNpContactPrepShared.cpp">physx/source/lowlevel/common/src/pipeline/PxcNpContactPrepShared.cpp</a></p></td>
+<td><p>材料组合进入接触流、friction stream 分配与输出</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScScene.cpp">physx/source/simulationcontroller/src/ScScene.cpp</a></p></td>
+<td><p>CPU PGS/TGS/GPU context 选择与 scene 分步入口</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DySolverConstraintsShared.h">physx/source/lowleveldynamics/src/DySolverConstraintsShared.h</a></p></td>
+<td><p>法向累计冲量、投影、立即更新速度的 CPU 行迭代</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScShapeInteraction.cpp">physx/source/simulationcontroller/src/ScShapeInteraction.cpp</a></p></td>
+<td><p>discrete 与 CCD 接触通知，CCD friction stream 缺项</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpConstraint.cpp">physx/source/physx/src/NpConstraint.cpp</a></p></td>
+<td><p>getForce 的阶段检查与 core 转发</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyArticulationContactPrep.cpp">physx/source/lowleveldynamics/src/DyArticulationContactPrep.cpp</a></p></td>
+<td><p>link 接触响应、CFM 与禁用/未使用 self-response 分支</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScConstraintCore.cpp">physx/source/simulationcontroller/src/ScConstraintCore.cpp</a></p></td>
+<td><p>普通 joint constraint force 的 core/simulation 转发边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowlevel/software/src/PxsNphaseImplementationContext.cpp">physx/source/lowlevel/software/src/PxsNphaseImplementationContext.cpp</a></p></td>
+<td><p>CPU PCM/普通 narrow phase 的配置分支</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScPipeline.cpp">physx/source/simulationcontroller/src/ScPipeline.cpp</a></p></td>
+<td><p>simulate/collide/advance、岛/solver/积分/CCD 任务依赖</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="e4">
+<h2>E4 增补阅读入口<a class="headerlink" href="#e4" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">传感、查询与调试显示</span></a>给出固定行号和责任边界；继续复用 E1–E3 的 scene、rigid body、articulation 和 fetch 源码。来源身份收录 <a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/docs/sources.json">sources.json</a>，不因接口或 snippet 存在而宣称运行验收。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxQueryFiltering.h">physx/include/PxQueryFiltering.h</a></p></td>
+<td><p>静/动态与 hardcoded mask、pre/post filter、TOUCH/BLOCK/ANY/NO_BLOCK</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxQueryReport.h">physx/include/PxQueryReport.h</a></p></td>
+<td><p>hit callback/buffer、容量截断与 query cache 生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneQuerySystem.h">physx/include/PxSceneQuerySystem.h</a></p></td>
+<td><p>ray/sweep/overlap 契约、flush、独立 query system 与异步更新</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneQueryDesc.h">physx/include/PxSceneQueryDesc.h</a></p></td>
+<td><p>pruner 与 build/commit 更新模式、新对象可见性取舍</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxVisualizationParameter.h">physx/include/PxVisualizationParameter.h</a></p></td>
+<td><p>master/对象可视化开关、scaled impulse 和 deprecated force 别名</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/common/PxRenderBuffer.h">physx/include/common/PxRenderBuffer.h</a></p></td>
+<td><p>world 调试点/线/三角形与借用数组，非 framebuffer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxGeometryQuery.h">physx/include/geometry/PxGeometryQuery.h</a></p></td>
+<td><p>给定 geometry/pose 的查询，与 scene 发现/filter 责任分开</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/omnipvd/PxOmniPvd.h">physx/include/omnipvd/PxOmniPvd.h</a></p></td>
+<td><p>OVD 集成版本、writer 所有权/并发、采样与 stream/transport 生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/pvd/PxPvd.h">physx/include/pvd/PxPvd.h</a></p></td>
+<td><p>调试 instrumentation、连接与 cached 状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/pvd/PxPvdSceneClient.h">physx/include/pvd/PxPvdSceneClient.h</a></p></td>
+<td><p>调试 stream 开关、PVD viewer camera 与图元</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpSceneQueries.cpp">physx/source/physx/src/NpSceneQueries.cpp</a></p></td>
+<td><p>scene 查询转发、读写检查、manual update/fetch 的配对</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetrender/SnippetRender.cpp">physx/snippets/snippetrender/SnippetRender.cpp</a></p></td>
+<td><p>GLUT/OpenGL 显示、投影与 swap 的示例应用职责</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetrender/SnippetCamera.cpp">physx/snippets/snippetrender/SnippetCamera.cpp</a></p></td>
+<td><p>官方示例相机的坐标约定；不当作原生传感器</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxGeometryHit.h">physx/include/geometry/PxGeometryHit.h</a></p></td>
+<td><p>位置/法向/UV 有效位、face index、重叠与 distance</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/scenequery/src/SqQuery.cpp">physx/source/scenequery/src/SqQuery.cpp</a></p></td>
+<td><p>实际 mask/default hit type/ANY/cache 路径和输入检查</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/scenequery/src/SqManager.cpp">physx/source/scenequery/src/SqManager.cpp</a></p></td>
+<td><p>脏数据 flush、锁、shape 更新与 pruner commit</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetquerysystemallqueries/SnippetQuerySystemAllQueries.cpp">physx/snippets/snippetquerysystemallqueries/SnippetQuerySystemAllQueries.cpp</a></p></td>
+<td><p>独立 query system 的示例组织；不执行</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetomnipvd/SnippetOmniPvd.cpp">physx/snippets/snippetomnipvd/SnippetOmniPvd.cpp</a></p></td>
+<td><p>writer/stream 与 Physics 连接、窗口/非窗口应用分支；不执行</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/omnipvd/NpOmniPvd.cpp">physx/source/physx/src/omnipvd/NpOmniPvd.cpp</a></p></td>
+<td><p>编译支持、writer 获取、startSampling 快照与 callback 顺序</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/pvd/PxPvdTransport.h">physx/include/pvd/PxPvdTransport.h</a></p></td>
+<td><p>默认 socket/file transport 工厂边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScVisualize.cpp">physx/source/simulationcontroller/src/ScVisualize.cpp</a></p></td>
+<td><p>接触图元、impulse 缩放与 sleeping pair 缺项</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpScene.h">physx/source/physx/src/NpScene.h</a></p></td>
+<td><p>scene 持有的 render/query/acceleration 数据与内部辅助入口</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneLock.h">physx/include/PxSceneLock.h</a></p></td>
+<td><p>原生 scene read/write RAII，不代替物理完成事件</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpDebugViz.cpp">physx/source/physx/src/NpDebugViz.cpp</a></p></td>
+<td><p>清空并重建对象调试图元的实际阶段</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="e5">
+<h2>E5 增补阅读入口<a class="headerlink" href="#e5" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="batch-learning-data.html"><span class="std std-doc">批量、学习接口与数据</span></a>继续复用 E1–E4 的 Scene/cache/filter/材料源码；下列固定文件身份均收录 <a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/docs/sources.json">sources.json</a>。这里只证明来源与本章接口解释，不代表 GPU/序列化/学习宿主已经运行。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxDirectGPUAPI.h">physx/include/PxDirectGPUAPI.h</a></p></td>
+<td><p>Direct GPU 初始化/禁用 CPU readback、typed fields、scene-wide batch stride 和 CUDA events</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/cudamanager/PxCudaContextManager.h">physx/include/cudamanager/PxCudaContextManager.h</a></p></td>
+<td><p>CUDA context 获取/释放、driver API 边界、旧 helper deprecation</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxDefaultCpuDispatcher.h">physx/include/extensions/PxDefaultCpuDispatcher.h</a></p></td>
+<td><p>worker 数量、零 worker 语义与等待模式</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/common/PxCollection.h">physx/include/common/PxCollection.h</a></p></td>
+<td><p>对象集合、ID 与容器 release 的所有权</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/common/PxSerializer.h">physx/include/common/PxSerializer.h</a></p></td>
+<td><p>自定义对象类型 serializer 契约与对象图依赖入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxExtensionsAPI.h">physx/include/extensions/PxExtensionsAPI.h</a></p></td>
+<td><p>原生 extensions 初始化/关闭与库边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/task/PxCpuDispatcher.h">physx/include/task/PxCpuDispatcher.h</a></p></td>
+<td><p>SDK CPU task 的 submit/run/release 与 worker 计数契约</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/task/PxTask.h">physx/include/task/PxTask.h</a></p></td>
+<td><p>task run 的不可阻塞/线程安全要求与 continuation/reference 生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/task/PxTaskManager.h">physx/include/task/PxTaskManager.h</a></p></td>
+<td><p>SDK task 调度与 start/stopSimulation 管理入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetdirectgpuapiarticulation/SnippetDirectGPUAPIArticulation.cpp">physx/snippets/snippetdirectgpuapiarticulation/SnippetDirectGPUAPIArticulation.cpp</a></p></td>
+<td><p>首个物理步初始化、low-level link index、GPU typed 读写；只阅读</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetrbdirectgpuapi/SnippetRBDirectGPUAPI.cpp">physx/snippets/snippetrbdirectgpuapi/SnippetRBDirectGPUAPI.cpp</a></p></td>
+<td><p>原生刚体 GPU buffer/索引和数据交换应用示例；不执行</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetmultithreading/SnippetMultiThreading.cpp">physx/snippets/snippetmultithreading/SnippetMultiThreading.cpp</a></p></td>
+<td><p>simulate/fetch 之间的 query worker 交叠与应用等待</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetsplitsim/SnippetSplitSim.cpp">physx/snippets/snippetsplitsim/SnippetSplitSim.cpp</a></p></td>
+<td><p>collide/fetchCollision/advance/fetchResults 分阶段时序</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetserialization/SnippetSerialization.cpp">physx/snippets/snippetserialization/SnippetSerialization.cpp</a></p></td>
+<td><p>共享资产/实例 collection、128-byte backing allocation 与最终释放</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpDirectGPUAPI.cpp">physx/source/physx/src/NpDirectGPUAPI.cpp</a></p></td>
+<td><p>合法阶段/初始化/指针检查与 simulation controller 转发</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/ExtDefaultCpuDispatcher.cpp">physx/source/physxextensions/src/ExtDefaultCpuDispatcher.cpp</a></p></td>
+<td><p>零 worker 同步 run/release 与线程队列路径</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/serialization/Binary/SnBinarySerialization.cpp">physx/source/physxextensions/src/serialization/Binary/SnBinarySerialization.cpp</a></p></td>
+<td><p>binary header/version/platform 与对象数据序列化实现</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/serialization/SnSerialization.cpp">physx/source/physxextensions/src/serialization/SnSerialization.cpp</a></p></td>
+<td><p>完整对象图和可序列化条件实现</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxAggregate.h">physx/include/PxAggregate.h</a></p></td>
+<td><p>broad-phase 聚合与自碰撞，区别于环境隔离</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/common/PxSerialFramework.h">physx/include/common/PxSerialFramework.h</a></p></td>
+<td><p>serialization registry 的类型注册/反注册与生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxCollectionExt.h">physx/include/extensions/PxCollectionExt.h</a></p></td>
+<td><p>实际 createCollection API、可共享对象与 releaseObjects 引用前提</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxCudaHelpersExt.h">physx/include/extensions/PxCudaHelpersExt.h</a></p></td>
+<td><p>替代旧 context helper 的分配/拷贝扩展、context 锁与错误处理</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/serialization/Binary/SnBinaryDeserialization.cpp">physx/source/physxextensions/src/serialization/Binary/SnBinaryDeserialization.cpp</a></p></td>
+<td><p>header/GUID/platform 检查与提供内存内的对象构造</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>补充职责来源：<a class="reference external" href="https://isaac-sim.github.io/IsaacLab/main/source/overview/core-concepts/task_workflows.html">Isaac Lab 官方任务工作流</a>。该可变页面于 2026-10-09 查阅，只用于说明 RL 环境类属于宿主；不是固定 SDK 身份、版本兼容或运行证据。</p>
+</section>
+<section id="e6">
+<h2>E6 增补阅读入口<a class="headerlink" href="#e6" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="extensions-boundaries.html"><span class="std std-doc">原生扩展与能力边界</span></a>沿 constraint/geometry contracts、CPU DistanceJoint 全链、GPU 分派和代表性 FEM/PBD kernel 展开。下列新增来源与此前的 Scene/Constraint/CPU solver/Direct GPU 文件共同构成阅读地图；所有身份记录在 <a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/docs/sources.json">sources.json</a>。GPU CUDA 实现公开可读，driver/toolchain、实际加载 binary 和宿主运行仍是独立证据。地图收录接口、深入追踪和补充入口，不表示逐行审计所有 GPU 内核。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxConstraintDesc.h">physx/include/PxConstraintDesc.h</a></p></td>
+<td><p>一维行/Jacobian/单位与 flags、solver-prep/connector 生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxConstraintExt.h">physx/include/extensions/PxConstraintExt.h</a></p></td>
+<td><p>外部 constraint owner 类型 ID 的保留范围</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxCustomGeometry.h">physx/include/geometry/PxCustomGeometry.h</a></p></td>
+<td><p>geometry 的 callback 裸引用与碰撞/查询/质量/PCM 契约</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxCustomGeometryExt.h">physx/include/extensions/PxCustomGeometryExt.h</a></p></td>
+<td><p>现成 cylinder/cone 回调、尺寸/轴/margin 接口</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxDistanceJoint.h">physx/include/extensions/PxDistanceJoint.h</a></p></td>
+<td><p>距离上下限、spring 开关和原生 setter</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/ExtDistanceJoint.cpp">physx/source/physxextensions/src/ExtDistanceJoint.cpp</a></p></td>
+<td><p>配置/dirty、方向/死区/单边行、官方 shader table</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/ExtDistanceJoint.h">physx/source/physxextensions/src/ExtDistanceJoint.h</a></p></td>
+<td><p>DistanceJointData 布局和 extension 类型关系</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/ExtCustomGeometryExt.cpp">physx/source/physxextensions/src/ExtCustomGeometryExt.cpp</a></p></td>
+<td><p>convex 支持映射、cylinder bounds 与 margin 分支质量属性</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/geomutils/src/contact/GuContactCustomGeometry.cpp">physx/source/geomutils/src/contact/GuContactCustomGeometry.cpp</a></p></td>
+<td><p>普通接触生成对 custom callback 的转发和法向翻转</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/geomutils/src/pcm/GuPCMContactCustomGeometry.cpp">physx/source/geomutils/src/pcm/GuPCMContactCustomGeometry.cpp</a></p></td>
+<td><p>PCM 失效/重用、geometry 交换与法向方向</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxDeformableVolume.h">physx/include/PxDeformableVolume.h</a></p></td>
+<td><p>GPU-only 体、collision/simulation 网格状态与 dirty/lifetime</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxDeformableSurface.h">physx/include/PxDeformableSurface.h</a></p></td>
+<td><p>GPU-only 面、顶点状态与 collision update/substep 接口</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxDeformableBody.h">physx/include/PxDeformableBody.h</a></p></td>
+<td><p>非刚体基类的 shape、迭代和状态参数契约</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxDeformableVolumeMaterial.h">physx/include/PxDeformableVolumeMaterial.h</a></p></td>
+<td><p>co-rotational/neo-Hookean 材料模型枚举</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxDeformableSurfaceMaterial.h">physx/include/PxDeformableSurfaceMaterial.h</a></p></td>
+<td><p>surface 厚度、弯曲刚度和阻尼接口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxPBDParticleSystem.h">physx/include/PxPBDParticleSystem.h</a></p></td>
+<td><p>位置/速度迭代、phase/offset 与 particle stream callbacks</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxParticleSystem.h">physx/include/PxParticleSystem.h</a></p></td>
+<td><p>旧粒子头文件的兼容入口，不从名称推断额外实现</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxPBDMaterial.h">physx/include/PxPBDMaterial.h</a></p></td>
+<td><p>粒子材料参数与 particle-cloth/rigids 等 deprecated 注释</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxParticleBuffer.h">physx/include/PxParticleBuffer.h</a></p></td>
+<td><p>device 数组、active/capacity/flat index 和独立 buffer 生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxDeformableAttachment.h">physx/include/PxDeformableAttachment.h</a></p></td>
+<td><p>rigid/world/元素内 attachment 的坐标与固定拓扑</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxgpu/src/PxgPhysXGpu.cpp">physx/source/physxgpu/src/PxgPhysXGpu.cpp</a></p></td>
+<td><p>GPU PGS/TGS context 工厂与公开 GPU 实用对象入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/compiler/cmakegpu/PhysXGpuDependencies.cmake">physx/source/compiler/cmakegpu/PhysXGpuDependencies.cmake</a></p></td>
+<td><p>GPU 构建复用的公开 CPU/几何/foundation 对象依赖</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/compiler/cmakegpu/PhysXGpu.cmake">physx/source/compiler/cmakegpu/PhysXGpu.cmake</a></p></td>
+<td><p>GPU object targets 与平台链接/静态动态库组成</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/gpu/PxPhysXGpuModuleLoader.cpp">physx/source/physx/src/gpu/PxPhysXGpuModuleLoader.cpp</a></p></td>
+<td><p>GPU library/driver 装载、导出符号与版本兼容检查</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusolver/src/CUDA/solver.cu">physx/source/gpusolver/src/CUDA/solver.cu</a></p></td>
+<td><p>GPU articulation 约束批处理 kernel 入口，非完整后端证明</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusolver/src/CUDA/solverMultiBlockTGS.cu">physx/source/gpusolver/src/CUDA/solverMultiBlockTGS.cu</a></p></td>
+<td><p>GPU TGS 批量约束/接触求解及 writeback 分支</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusimulationcontroller/src/CUDA/softBody.cu">physx/source/gpusimulationcontroller/src/CUDA/softBody.cu</a></p></td>
+<td><p>deformable volume GPU 推进与顶点/碰撞状态路径</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusimulationcontroller/src/CUDA/softBodyGM.cu">physx/source/gpusimulationcontroller/src/CUDA/softBodyGM.cu</a></p></td>
+<td><p>材料分支、ARAP/volume compliance 更新及 TGS multiplier 处理</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusimulationcontroller/src/CUDA/FEMClothConstraintPrep.cu">physx/source/gpusimulationcontroller/src/CUDA/FEMClothConstraintPrep.cu</a></p></td>
+<td><p>surface–rigid 接触、重心数据与耦合 constraint prep</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusimulationcontroller/src/CUDA/particlesystem.cu">physx/source/gpusimulationcontroller/src/CUDA/particlesystem.cu</a></p></td>
+<td><p>粒子积分/接触/密度工作数组与缩放约束值</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpuarticulation/src/CUDA/forwardDynamic2.cu">physx/source/gpuarticulation/src/CUDA/forwardDynamic2.cu</a></p></td>
+<td><p>GPU reduced-coordinate articulation 前向动力学实现入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusimulationcontroller/src/PxgSoftBodyCore.cpp">physx/source/gpusimulationcontroller/src/PxgSoftBodyCore.cpp</a></p></td>
+<td><p>GPU volume core 的 buffer/kernel 调度入口</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxDeformableMaterial.h">physx/include/PxDeformableMaterial.h</a></p></td>
+<td><p>Young/Poisson/friction/elasticity damping 的原生参数</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxParticleGpu.h">physx/include/PxParticleGpu.h</a></p></td>
+<td><p>particle callback 暴露的 GPU 数据结构</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpDeformableVolume.cpp">physx/source/physx/src/NpDeformableVolume.cpp</a></p></td>
+<td><p>公开 volume 操作到 core、shape 和设备状态的实现</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpPBDParticleSystem.cpp">physx/source/physx/src/NpPBDParticleSystem.cpp</a></p></td>
+<td><p>原生粒子参数/phase/callback 到 core 的实现</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/ExtJoint.h">physx/source/physxextensions/src/ExtJoint.h</a></p></td>
+<td><p>createConstraint、数据块、COM/origin 更新与 connector 关系</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physxextensions/src/ExtConstraintHelper.h">physx/source/physxextensions/src/ExtConstraintHelper.h</a></p></td>
+<td><p>world attachment、力臂/force reporting 参考点及行帮助函数</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyConstraintSetup.cpp">physx/source/lowleveldynamics/src/DyConstraintSetup.cpp</a></p></td>
+<td><p>CPU PGS shader 调用、预处理/惯性响应、系数/输出标志</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/shared/DyCpuGpu1dConstraint.h">physx/source/lowleveldynamics/shared/DyCpuGpu1dConstraint.h</a></p></td>
+<td><p>共享 force/impulse 限幅转换、PGS/TGS spring 系数和速度 bias</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScConstraintSim.cpp">physx/source/simulationcontroller/src/ScConstraintSim.cpp</a></p></td>
+<td><p>constraint writeback 冲量除以 Scene dt 的 getter 路径</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpunarrowphase/src/PxgNphaseImplementationContext.cpp">physx/source/gpunarrowphase/src/PxgNphaseImplementationContext.cpp</a></p></td>
+<td><p>GPU pair 分派、custom/modify fallback 与受限 pair</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpunarrowphase/src/PxgShapeManager.cpp">physx/source/gpunarrowphase/src/PxgShapeManager.cpp</a></p></td>
+<td><p>GPU shape/材料数据管理入口，不是宿主视觉材质</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxParticleSystemFlag.h">physx/include/PxParticleSystemFlag.h</a></p></td>
+<td><p>particle phase group/behavior 与 device buffer dirty flags</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/compiler/cmakegpu/linux/PhysXGpu.cmake">physx/source/compiler/cmakegpu/linux/PhysXGpu.cmake</a></p></td>
+<td><p>GPU object targets 与平台链接/静态动态库组成</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusimulationcontroller/src/CUDA/FEMCloth.cu">physx/source/gpusimulationcontroller/src/CUDA/FEMCloth.cu</a></p></td>
+<td><p>surface membrane/bending 推进、位置修正与速度更新</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxImmediateMode.h">physx/include/PxImmediateMode.h</a></p></td>
+<td><p>显式 bodies/contact/batch/solve/integrate 的低层扩展入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/characterkinematic/PxController.h">physx/include/characterkinematic/PxController.h</a></p></td>
+<td><p>CCT collide-and-slide 与内部 kinematic actor 的应用边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/vehicle/PxVehicleComponentSequence.h">physx/include/vehicle/PxVehicleComponentSequence.h</a></p></td>
+<td><p>原生 vehicle component/substep group 调度契约</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxConvexCoreGeometry.h">physx/include/geometry/PxConvexCoreGeometry.h</a></p></td>
+<td><p>原生 convex core 类型与 custom callback dispatch 的区别</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusimulationcontroller/src/CUDA/FEMClothUtil.cuh">physx/source/gpusimulationcontroller/src/CUDA/FEMClothUtil.cuh</a></p></td>
+<td><p>三角膜能量/面积约束、thickness 与 Lamé/compliance 尺度</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowlevelaabb/src/BpFiltering.cpp">physx/source/lowlevelaabb/src/BpFiltering.cpp</a></p></td>
+<td><p>actor 类别交互过滤表的补充阅读</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusimulationcontroller/src/CUDA/deformableUtils.cuh">physx/source/gpusimulationcontroller/src/CUDA/deformableUtils.cuh</a></p></td>
+<td><p>Lamé 参数计算与 GPU deformable 数值辅助函数</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowlevelaabb/include/BpFiltering.h">physx/source/lowlevelaabb/include/BpFiltering.h</a></p></td>
+<td><p>broad-phase actor type 过滤定义的补充阅读</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusolver/src/PxgDynamicsContext.cpp">physx/source/gpusolver/src/PxgDynamicsContext.cpp</a></p></td>
+<td><p>公开 GPU PGS context 与 solver core/stream 初始化</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusolver/src/PxgTGSDynamicsContext.cpp">physx/source/gpusolver/src/PxgTGSDynamicsContext.cpp</a></p></td>
+<td><p>公开 GPU TGS context 与对应 solver core 初始化</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/gpusolver/src/CUDA/solverMultiBlock.cu">physx/source/gpusolver/src/CUDA/solverMultiBlock.cu</a></p></td>
+<td><p>GPU PGS 刚体批量求解/写回 kernel</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxMassProperties.h">physx/include/extensions/PxMassProperties.h</a></p></td>
+<td><p>密度 1 的质量属性约定、密度线性缩放与 custom 调用</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/docs/source-map.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/4674bb969c22a363edccb8c82fb50ded/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="guide.html"><small>Previous</small>PhysX 从 C++ SDK 到求解器</a>
+        
+        
+        <a class="next" href="modeling-state-time.html"><small>Next</small>E1 · 建模、坐标、状态与时间 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">physx-atlas 固定版本源码入口</a><ul>
+<li><a class="reference internal" href="#e1">E1 增补阅读入口</a></li>
+<li><a class="reference internal" href="#e2">E2 增补阅读入口</a></li>
+<li><a class="reference internal" href="#e3">E3 增补阅读入口</a></li>
+<li><a class="reference internal" href="#e4">E4 增补阅读入口</a></li>
+<li><a class="reference internal" href="#e5">E5 增补阅读入口</a></li>
+<li><a class="reference internal" href="#e6">E6 增补阅读入口</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

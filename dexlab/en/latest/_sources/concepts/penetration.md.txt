@@ -1,0 +1,34 @@
+# Penetration
+
+<p class="concept-page-summary">Penetration is collision geometry entering another surface or crossing it at the sampled state.</p>
+<p class="concept-page-meta">Contact and constraints · Core · Also: overlap / interpenetration</p>
+
+Native contact depth, independent surface distance, box-interior distance and visual overlap are different measurements.
+
+## A concrete distinction
+
+A cloth case measured 2.556627 mm independent table intrusion while native contact depth was only 0.001032 mm.
+
+## Common confusion
+
+- A non-penetration claim must state whether it covers saved frames, physics steps or continuous time.
+
+## Relations
+
+- **Related** · [Contact depth](contact-depth.md)
+- **Contrasts with** · [Non-penetration](non-penetration.md)
+- **Related** · [Sensitivity](sensitivity.md)
+- **Related** · [DAT: if nothing penetrates, why is the cloth still stuck?](../dat-geometric-safety.md)
+- **Related** · [NeDO under scrutiny: a clever learned update step, not a solved physics engine](../nedo-learned-cloth-solver.md)
+- **Related** · [Real2Worlds2Real: verify collision geometry before scaling training worlds](../real2worlds2real-collision-geometry.md)
+- **Related** · [PhysicsNeMo: does accurate position prediction get contact events right?](../physicsnemo-contact-surrogates.md)
+- **Related** · [Cloth: one scene, different engines](../cloth-comparison.md)
+- **Related** · [Self-collision](self-collision.md)
+- **Related** · [Precision](precision.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+
+[← Back to concept atlas](index.md)

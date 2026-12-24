@@ -1,0 +1,465 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>求解器、积分器与数值误差的边界 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/solvers-and-integration';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/solvers-and-integration">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/mujoco/docs/solvers-and-integration.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>求解器、积分器与数值误差的边界<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo 目录</span></a></p>
+<p>本篇完成 B3/B4；先修为<a class="reference internal" href="dynamics-and-pipeline.html"><span class="std std-doc">动力学执行链</span></a>、<a class="reference internal" href="contact-models.html"><span class="std std-doc">软接触与锥</span></a>、正定矩阵和梯度的概念。固定 MuJoCo 3.15.0 原生核心。这里只推导并追源码，没有运行收敛、稳定性、性能或可微实验；这些说明不能构成引擎排名。</p>
+<section id="id2">
+<h2>1. 三层问题各自改变什么<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>原生选项/字段</p></th>
+<th class="head"><p>改变的对象</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>接触与约束模型</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">condim</span></code>, <code class="docutils literal notranslate"><span class="pre">cone</span></code>, <code class="docutils literal notranslate"><span class="pre">solref/solimp</span></code>, <code class="docutils literal notranslate"><span class="pre">friction</span></code>, <code class="docutils literal notranslate"><span class="pre">impratio</span></code></p></td>
+<td><p>力可行域、参考加速度、正则化与几何装配</p></td>
+</tr>
+<tr class="row-odd"><td><p>约束数值算法</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">solver</span></code>, <code class="docutils literal notranslate"><span class="pre">iterations/tolerance</span></code>, <code class="docutils literal notranslate"><span class="pre">ls_*</span></code>, <code class="docutils literal notranslate"><span class="pre">noslip_*</span></code>, warmstart</p></td>
+<td><p>当前优化问题怎样近似求解及什么时候停</p></td>
+</tr>
+<tr class="row-even"><td><p>状态推进</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">integrator</span></code>, <code class="docutils literal notranslate"><span class="pre">timestep</span></code></p></td>
+<td><p>加速度怎样推进状态；discrete 更把有效惯量放进约束求解</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mj_defaultOption</span></code> 的本版默认是 Euler、pyramidal、Newton、100 次上限、tolerance=1e-8，line search 上限 50、ls_tolerance=0.01、noslip_iterations=0、timestep=0.002 s。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_init.c#L51">实际初始化</a> 这些默认值<strong>不是</strong> DexLab 的运行配置：报告中的 elliptic、1e-10 等需以各批 manifest 为准。100 次不能写成“每步实际执行 100 次”。</p>
+</section>
+<section id="dual">
+<h2>2. 从动力学消去加速度，得到 dual 问题<a class="headerlink" href="#dual" title="链接到此标题。">#</a></h2>
+<p>先限制在冻结当前 q/v、无 adhesion、无 IPC、无 NoSlip 后处理的连续加速度分支。令 <code class="docutils literal notranslate"><span class="pre">a0=M⁻¹τs</span></code>、<code class="docutils literal notranslate"><span class="pre">J</span></code> 为装配后的 Jacobian、<code class="docutils literal notranslate"><span class="pre">ar=efc_aref</span></code>、<code class="docutils literal notranslate"><span class="pre">R</span></code> 为正对角正则化，定义</p>
+<div class="math notranslate nohighlight">
+\[
+A=JM^{-1}J^T,\quad b=Ja_0-a_r.
+\]</div>
+<p>则 dual 优化为</p>
+<div class="math notranslate nohighlight">
+\[
+\min_{f\in\Omega}\ \frac12f^T(A+R)f+b^Tf,\qquad
+ a=a_0+M^{-1}J^Tf.
+\]</div>
+<p>Ω 是各行/块可行域的直积：等式力无符号限制；frictionloss 力在上下界内；limit/无摩擦接触是非负；摩擦接触是 elliptic 锥或非负 pyramid 边权。冻结的 M 正定且 R 正时目标严格凸；这说明固定接触集合的<strong>软模型优化问题</strong>有唯一最优力，不等于整个接触切换轨迹光滑、稳定或物理参数正确。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/computation/index.rst#L1464">约束优化与算法</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_constraint.c#L3240">AR 构造</a></p>
+<p>这不是硬刚体互补问题原封不动的求解：R 使力与约束加速度允许软偏差，有限阻抗下出现小量滑移并不自动说明 solver 未收敛。反过来，如果 f 的可行性已满足，动力学梯度仍可能没收敛。</p>
+<p><code class="docutils literal notranslate"><span class="pre">b</span></code> 是加速度型残差，<code class="docutils literal notranslate"><span class="pre">(A+R)f+b</span></code> 也是；<code class="docutils literal notranslate"><span class="pre">f</span></code> 包含 N/N·m 或变换后的边坐标。目标不是物理能量 J，也不能将任意约束分量不归一化地当成同单位误差相加。选定广义坐标与行标度后，源内的归一化才能解释 tolerance。</p>
+</section>
+<section id="primal">
+<h2>3. Primal：在加速度空间求解<a class="headerlink" href="#primal" title="链接到此标题。">#</a></h2>
+<p>定义软约束代价</p>
+<div class="math notranslate nohighlight">
+\[
+s(z)=\max_{f\in\Omega}\{-z^Tf-\tfrac12 f^TRf\},\qquad z=Ja-a_r,
+\]</div>
+<p>得到 reduced primal</p>
+<div class="math notranslate nohighlight">
+\[
+\min_a\ \frac12(a-a_0)^TM(a-a_0)+s(Ja-a_r).
+\]</div>
+<p>在相应光滑分区，梯度 <code class="docutils literal notranslate"><span class="pre">g=M(a−a0)−Jᵀf(a)</span></code>。等式行的 <code class="docutils literal notranslate"><span class="pre">f=−z/R</span></code>，frictionloss 在力限幅之外成为线性代价，单边行与 elliptic 锥按状态选分支。Newton 使用 <code class="docutils literal notranslate"><span class="pre">Htotal=M+JᵀHcJ</span></code> 形式的 Hessian，其中 Hc 表示约束代价的二阶块（elliptic 锥块可能耦合）。不是只用 <code class="docutils literal notranslate"><span class="pre">JᵀJ</span></code>，也不是每个接触都永远有相同二阶项。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_constraint.c#L3513">代价/力/状态更新</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L2800">primal 核心</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">discrete</span></code> 路径保留这一优化结构，但把 M 替成有效 metric，并将 τs 加上 stiffness/actuator shift。只有同时替换 metric、smooth acceleration、R 和 reference，方程才一致；不能仅在积分最后偷偷换一个质量矩阵。</p>
+</section>
+<section id="solver">
+<h2>4. 三个 solver 的实际工作<a class="headerlink" href="#solver" title="链接到此标题。">#</a></h2>
+<section id="pgs">
+<h3>PGS：约束力空间中的块更新<a class="headerlink" href="#pgs" title="链接到此标题。">#</a></h3>
+<p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L449">PGS 本版实现</a>预计算 AR 对角倒数。对标量行，在其他分量固定时先做无约束极小化，再投影到区间/非负轴。对 elliptic 接触，先沿 normal 或 cone ray 更新，再固定 normal，在至多 5 维摩擦椭球内解小型 QCQP；不是把每个切向简单独立 clamp。</p>
+<p>3.15 还包含默认打开的 thread-local <code class="docutils literal notranslate"><span class="pre">mj_nesterov_momentum=1</span></code>、外推后的可行域投影与自适应 restart；每轮以内部固定种子的 PCG32 洗牌<strong>约束块</strong>访问顺序。它不是每次随机 wall-clock seed，也不是文献中最朴素的固定次序 PGS。该符号是 benchmark/test 用内部开关，不把它教成公开 MJCF 选项。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L500">外推与乱序</a></p>
+</section>
+<section id="cg-cg">
+<h3>CG：非线性共轭方向，不是解一次线性 CG<a class="headerlink" href="#cg-cg" title="链接到此标题。">#</a></h3>
+<p>CG 优化加速度代价，使用预条件梯度（基础 metric solve，特殊 metric 有自己的近似预条件算子），再进行一维 line search。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L1528">预条件分支</a> 主编译分支为 <strong>Hager–Zhang</strong> 更新，共轭性丢失时重启，带 beta 下界；<code class="docutils literal notranslate"><span class="pre">mjCG_PRP</span></code> 条件宏才切到 Polak–Ribière Plus。因此不能用旧教程的一句“MuJoCo CG=PR+”覆盖这个固定提交。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L2942">方向更新</a></p>
+</section>
+<section id="newton-hessian">
+<h3>Newton：Hessian 与线搜索<a class="headerlink" href="#newton-hessian" title="链接到此标题。">#</a></h3>
+<p>Newton 用解析约束二阶块形成 <code class="docutils literal notranslate"><span class="pre">Htotal</span></code>，Cholesky 分解求方向 <code class="docutils literal notranslate"><span class="pre">−Htotal⁻¹g</span></code>，约束状态变化时增量更新分解；椭圆锥需要其耦合 Hessian。密集/稀疏路径及 discrete metric 的组装不同。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L2338">Hessian 装配</a> Newton 每轮工作更多或迭代更少是算法结构上的可能性，不能据此宣称对所有场景更快。</p>
+<p>CG/Newton 共用 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L1970">PrimalSearch</a>：沿搜索方向计算代价、导数和二阶导数，尝试一维 Newton，再括区间/中点更新，受 ls_iterations/ls_tolerance 限制。官方“exact line search”描述目标是求方向上的极小点，<strong>有限预算和数值停止并不保证精确达到它</strong>；源码可返回无改善、未成功括区间或预算耗尽后的候选。<code class="docutils literal notranslate"><span class="pre">alpha==0</span></code> 会使主循环退出。</p>
+</section>
+</section>
+<section id="id3">
+<h2>5. 真正的终止条件与诊断<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>主循环归一化系数在单块为 <code class="docutils literal notranslate"><span class="pre">scale=1/(meaninertia*max(1,nv))</span></code>；primal 岛路径改用岛内惯量对角和的倒数。统计量与原始 cost/gradient 不是同一尺度。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L2828">scale 与首轮判断</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>算法/阶段</p></th>
+<th class="head"><p>退出依据（另有 maxiter 上限）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PGS 每轮</p></td>
+<td><p>缩放的 cost improvement <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">tolerance</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>CG 首次</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max(0,</span> <span class="pre">0.5*scale*gᵀP⁻¹g)</span> <span class="pre">&lt;</span> <span class="pre">tolerance</span></code> 的预条件梯度证书；具体 P 由该路径决定</p></td>
+</tr>
+<tr class="row-even"><td><p>Newton 首次</p></td>
+<td><p>上述证书<strong>且</strong>缩放梯度范数过阈值；否则建 Hessian，再检查梯度与 Newton decrement 的组合</p></td>
+</tr>
+<tr class="row-odd"><td><p>CG/Newton 循环后</p></td>
+<td><p>正的 improvement 小于 tolerance，或缩放梯度范数过阈值；Newton 还接受 decrement 过阈值</p></td>
+</tr>
+<tr class="row-even"><td><p>CG/Newton line search</p></td>
+<td><p>alpha=0 可直接退出；内部另受 ls_* 控制</p></td>
+</tr>
+<tr class="row-odd"><td><p>NoSlip</p></td>
+<td><p>自己的 improvement 与 noslip_tolerance，自己迭代上限</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>普通 bare-M 情况，强凸性给出 <code class="docutils literal notranslate"><span class="pre">cost(a)−cost*</span> <span class="pre">≤</span> <span class="pre">0.5</span> <span class="pre">gᵀM⁻¹g</span></code>；源码注释指出仅小 cost gap 在很硬方向上仍可能留有较大力误差，所以 Newton 首次零轮判断加了 gradient gate。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L2850">准确条件</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L2920">主循环条件</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L715">PGS 条件</a></p>
+<p>这也修正官方 warmstart 简述的省略：<strong>Newton 不是仅 gap 小就一定零轮返回</strong>。<code class="docutils literal notranslate"><span class="pre">tolerance=0</span></code> 关闭正阈值意义的提前收敛判断，但不保证强制执行满次数；零搜索步/数值停滞等控制流仍存在，PGS 的实际 comparison 也不是计数器锁定。</p>
+<p>应联读 <code class="docutils literal notranslate"><span class="pre">solver_niter[island]</span></code>、<code class="docutils literal notranslate"><span class="pre">solver[island,iteration]</span></code> 的 improvement、gradient、lineslope、nactive、nchange、neval、nupdate 与模型选项；统计数组有固定存储上限，实际迭代计数可以超出保存条目。NoSlip 会把计数与统计追加到主 solver 后，不能把总数直接解释为 Newton 轮数。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjdata.h#L85">统计字段</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L935">NoSlip 追加</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">tolerance=1e-10</span></code> 不表示“接触力误差 ≤1e-10 N”，也不保证穿透 ≤1e-10 m。目标缩放、力/加速度条件、接触模型、步长误差和模型误差必须分别解释。</p>
+</section>
+<section id="warmstartnoslip">
+<h2>6. Warmstart、岛、NoSlip<a class="headerlink" href="#warmstartnoslip" title="链接到此标题。">#</a></h2>
+<p>Warmstart 保存的是 <code class="docutils literal notranslate"><span class="pre">qacc_warmstart</span></code>。下一次先在<strong>新的 J/R/reference</strong>下把旧加速度映射成候选力与代价，再比较：PGS 的 force candidate 若比零力差就清零；primal 比较旧加速度的 Gauss+constraint cost 与 qacc_smooth 的 cost，选择较好加速度。关闭 warmstart 则以 qacc_smooth 与零 efc_force 开始。不是拿旧 contact index 对应的 efc_force 生搬硬套。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L1071">完整 warmstart</a></p>
+<p>有限迭代下 warmstart 会影响最后值，读数重现需保存它；若完全收敛，则差异由同一个最优问题约束。sleep 的隐藏派生状态与 IPC 跨步状态还需要更严格恢复，不能以一个 qpos/qvel 文件声称完全复现，详见 E1。</p>
+<p><strong>Island</strong> 把树与约束构成的耦合图拆成独立块；同一机器人树中的远端 DOF 仍可能通过惯量耦合，不是“每个 contact 一个线程”。discrete 的跨树 tendon metric 也会连接岛，flex metric 当前仍可使约束求解退回单块。每岛可独立停，PGS/CG/Newton 都有岛入口；dispatch 的潜力不构成并行性能测量。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_island.c#L338">耦合建图</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L1237">求解与 fallback</a></p>
+<p><strong>NoSlip</strong> 是主 solver 后的摩擦后处理，重解 frictionloss 和接触摩擦，使用去掉 R 的 dual 残差；elliptic 固定法向，pyramid 调整相反边权而保持其和。它不改回一个统一的原始优化问题，也不保证消除一切滑动；不能和 “提高主 solver 精度” 视为同一动作。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c#L764">后处理源码</a></p>
+</section>
+<section id="id4">
+<h2>7. 从连续加速度到数值积分<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>把所有已求力合成 <code class="docutils literal notranslate"><span class="pre">F(q,v)</span></code>，暂时冻结 q，定义<strong>正阻尼符号</strong> <code class="docutils literal notranslate"><span class="pre">D=−∂F/∂v</span></code>。一阶线性化隐式速度更新为</p>
+<div class="math notranslate nohighlight">
+\[
+(M+hD)\Delta v=hF(q,v)=hMa,\quad
+v^+=v+\Delta v,\quad q^+=\operatorname{integrate}(q,hv^+).
+\]</div>
+<p>这是 frozen-q、一次线性化、所选导数范围内的公式；不是求完整非线性 backward Euler 到收敛。配置更新必须使用流形积分，四元数不能逐项相加。源内 <code class="docutils literal notranslate"><span class="pre">qDeriv=∂F/∂v</span></code>，所以实现写 <code class="docutils literal notranslate"><span class="pre">M−h*qDeriv</span></code>，与上式符号一致。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L1803">implicit 实现</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>integrator</p></th>
+<th class="head"><p>3.15 实际处理</p></th>
+<th class="head"><p>主要限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Euler</p></td>
+<td><p>先更新 v，再用新 v 更新 q；启用时把 DOF damping 导数加入对角 qH</p></td>
+<td><p>3.15 实现还含 damping polynomial 与映射到 joint 的 actuator damping；不是所有力都隐式</p></td>
+</tr>
+<tr class="row-odd"><td><p>implicit</p></td>
+<td><p>用 smooth-force 速度导数，包含 RNE 偏置导数，稀疏 LU</p></td>
+<td><p>不包括约束力导数；受 M 拓扑稀疏限制，跨分支 tendon damping 可能不能完整进入</p></td>
+</tr>
+<tr class="row-even"><td><p>implicitfast</p></td>
+<td><p>去掉全局 RNE 速度导数并作对称处理，用对称分解</p></td>
+<td><p>独立 free rigid subtree 的局部非对称陀螺项另算，不能说“一概删除所有陀螺项”</p></td>
+</tr>
+<tr class="row-odd"><td><p>RK4</p></td>
+<td><p>固定步长四 stage，阶段间重新 forward，四元数按配置增量积分</p></td>
+<td><p>不是四个长度 h 的物理子步；接触切换/饱和下不承诺全局四阶，split-step 不能保留 RK4</p></td>
+</tr>
+<tr class="row-even"><td><p>discrete</p></td>
+<td><p>把有效 metric 和隐式约束行放入 solver；最后直接 advance</p></td>
+<td><p>qacc 是 <code class="docutils literal notranslate"><span class="pre">(v⁺−v)/h</span></code>，与 h 相关；支持组合见下节</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/computation/index.rst#L630">五种积分器说明</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L1511">Euler 对角项</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative.c#L808">free-body 局部条件</a>。减小 h、增加 solver 迭代、增加应用控制频率分别作用在不同误差上；一个参数不能替代另一个。</p>
+</section>
+<section id="discrete-metricshift">
+<h2>8. discrete：metric、shift 与行权重必须一起变<a class="headerlink" href="#discrete-metricshift" title="链接到此标题。">#</a></h2>
+<p>在稳定符号的线性弹簧/阻尼局部近似下，让 <code class="docutils literal notranslate"><span class="pre">D,K</span></code> 为正半定贡献，</p>
+<div class="math notranslate nohighlight">
+\[
+\widehat M=M+hD+h^2K,\qquad
+\widehat M a_0=F(q,v)-hKv.
+\]</div>
+<p>推导：<code class="docutils literal notranslate"><span class="pre">F(q⁺,v⁺)≈F−Kh(v+ha)−Dha</span></code>，代入 <code class="docutils literal notranslate"><span class="pre">Ma=F(q⁺,v⁺)</span></code> 即得上式。此式假定当前切空间线性化、冻结几何/系数与符合稳定符号的力项；实际肌肉/PD、tendon、fluid、flex 分支还按各自算子和 shift 组装，不能把任意用户回调导数自动包括进去。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative.c#L4240">metric 构建</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative.c#L3913">stiffness shift</a></p>
+<p>一条参考弹簧阻尼行中，用本篇前文接触系数 Krow/Brow/I（与上面的广义矩阵 K/D 区分），隐式行因子为</p>
+<div class="math notranslate nohighlight">
+\[
+\gamma=1+hB_{row}+h^2K_{row}I,\quad
+R^+=R/\gamma,\quad
+ a_r^+=\frac{-B_{row}v_c-K_{row}I(r+h v_c)}{\gamma}.
+\]</div>
+<p>R 有阻抗上限对应的 floor，不能无限趋零；connect/weld 还有 Jdot·v 修正，adhesion 偏置在缩放后加入。对正格式、接触/limit 且 <code class="docutils literal notranslate"><span class="pre">h²Krow</span> <span class="pre">I&gt;1</span></code> 的过硬行，refsafe 把 Krow 改为 <code class="docutils literal notranslate"><span class="pre">1/(h²I)</span></code> 并调整/限制 B；这与连续路径 timeconst≥2h 不同。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_constraint.c#L2225">R/refsafe 更新</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_constraint.c#L3470">reference 同步</a></p>
+<p>线性隐式处理能缓解刚度造成的步长限制，但几何穿透、未解析的碰撞时刻、控制延迟、力饱和和条件数仍限制结果。不能把官方对单行稳定性的讨论扩大成“任意步长任意模型都正确”。加速度传感器得到的是该分支的有限差分量；是否等同真实传感器还需其滤波、带宽、噪声与采样协议，不能从公式直接推定。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>组合</p></th>
+<th class="head"><p>固定源码支持边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>discrete + PGS</p></td>
+<td><p>tendon/actuator coupling metric 类被排除，相关力显式积分；不是与 primal 完全相同的有效 metric</p></td>
+</tr>
+<tr class="row-odd"><td><p>discrete + primal + NoSlip</p></td>
+<td><p>主求解使用完整 metric，后处理用已分解 backbone 的 AR 近似，漏掉 coupling</p></td>
+</tr>
+<tr class="row-even"><td><p>discrete + flex metric + PGS/NoSlip</p></td>
+<td><p>运行时拒绝</p></td>
+</tr>
+<tr class="row-odd"><td><p>discrete + flex + Newton</p></td>
+<td><p>一般 attachment 或不可装配 interpolated 节点会拒绝，需 CG 路径</p></td>
+</tr>
+<tr class="row-even"><td><p>discrete + sleep</p></td>
+<td><p>无 islands 或有 flex metric 时拒绝</p></td>
+</tr>
+<tr class="row-odd"><td><p>implicit/implicitfast + flex elasticity</p></td>
+<td><p>本版要求改用 discrete；Euler/RK4 的原有显式处理不等于稳定性保证</p></td>
+</tr>
+<tr class="row-even"><td><p>IPC</p></td>
+<td><p>要求 discrete+CG，拒绝 fwdinv、sleep；涉及 2D flex 时常规 constraint stage 可跳过，最终步在 IPC 积分器里产生</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L1715">运行时 option 校验</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative.c#L4287">PGS coupling 排除</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L1944">IPC stage 分支</a>。这里明确支持边界，不声称完成 E6 的 IPC 内循环、完整 flex 弹性与各 GPU 后端课程。discrete 的独立 free-body 陀螺修正还要求其 DOF 无约束/metric 耦合，不能只凭 freejoint 就假定启用。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative.c#L895">解耦检查</a></p>
+</section>
+<section id="id5">
+<h2>9. 可微与误差预算<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p>原生 <code class="docutils literal notranslate"><span class="pre">mjd_transitionFD</span></code> 是有限差分的离散转移 Jacobian，状态扰动维度 <code class="docutils literal notranslate"><span class="pre">2*nv+na</span></code>，不是 <code class="docutils literal notranslate"><span class="pre">2*nq+na</span></code>；不等于核心已经提供所有接触的端到端解析自动微分。该函数明确拒绝 RK4、history delays 和 sleep；会恢复所需 state/ctrl/warmstart，并考虑 control clamp。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative_fd.c#L538">函数边界</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative_fd.c#L300">状态恢复</a></p>
+<p>即使导数函数可调用，接触集合变化、锥状态切换、饱和和几何非光滑仍可使导数不连续。差分步长太小放大浮点/迭代误差，太大跨过活动集边界；warmstart/solver 停止的变化也会污染差分。教程不把 FD 接口存在视为任意控制任务的梯度正确性证明。IPC 还含不在该状态向量内的跨步量，不能把这套 compact FD 契约外推为完整 IPC 状态的 Jacobian。</p>
+</section>
+<section id="id6">
+<h2>10. 阅读练习与答案<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p><strong>题 1：</strong> Newton + pyramidal 是不合法组合吗？</p>
+<p><strong>答：</strong> 合法。cone 定义可行域，solver 定义算法，两个 option 独立；本版默认就是这个组合。</p>
+<p><strong>题 2：</strong> solver_niter=0 能证明没接触或没求解吗？</p>
+<p><strong>答：</strong> 不能。无约束会是零；CG/Newton 的 warmstart 证书也可零轮退出。查 nefc、efc_force、warmstart、tolerance 和返回路径。</p>
+<p><strong>题 3：</strong> 两次设置 tolerance 相同，为什么不能说绝对力误差相同？</p>
+<p><strong>答：</strong> 检查量可能是 cost improvement、梯度、decrement，且按惯量/岛缩放；模型刚度、坐标与条件数改变 cost 到力误差的关系。</p>
+<p><strong>题 4：</strong> <code class="docutils literal notranslate"><span class="pre">solref=(-k,-b)</span></code> 很硬，换 discrete 后是否仍把 t 下限设成 2h？</p>
+<p><strong>答：</strong> 非正直接格式没有正 timeconst 下限；discrete 对正格式过硬接触/limit 用另一套 K/B 调整和 R floor。不能套连续分支的统一夹法。</p>
+<p><strong>题 5：</strong> qacc 在 discrete 下变了，是不是只是积分器最后改了 qvel？</p>
+<p><strong>答：</strong> 不是。有效 metric、smooth solve、约束 reference/R 都已改变，qacc 本身就是步的速度差除以 h；同状态不同 h 可产生不同 qacc。</p>
+<p><strong>题 6：</strong> NoSlip 打开后 solver_niter 超过 iterations，是否越界？</p>
+<p><strong>答：</strong> 统计把主解与后处理追加累计；两者各有上限。还需区分固定统计存储容量与实际总迭代数。</p>
+<p><strong>题 7：</strong> 为什么缩小 h 不能修复漏掉的碰撞 pair？</p>
+<p><strong>答：</strong> 过滤/几何表示决定是否装配力；时间离散化再细也不能补回被过滤掉的约束。</p>
+<p><strong>题 8：</strong> 为什么 FD 状态用 nv 扰动 qpos？</p>
+<p><strong>答：</strong> 配置在流形上，单位四元数只有三个局部旋转自由度；差分需切空间扰动与配置积分，不能四个四元数分量独立扰动后当同一物理系统。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/solvers-and-integration.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="dynamics-and-pipeline.html"><small>上一篇</small>从广义动力学到一次 mj_step</a>
+        
+        
+        <a class="next" href="extensions-and-callbacks.html"><small>下一篇</small>回调与插件：扩展逻辑由谁调用，状态由谁拥有 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">求解器、积分器与数值误差的边界</a><ul>
+<li><a class="reference internal" href="#id2">1. 三层问题各自改变什么</a></li>
+<li><a class="reference internal" href="#dual">2. 从动力学消去加速度，得到 dual 问题</a></li>
+<li><a class="reference internal" href="#primal">3. Primal：在加速度空间求解</a></li>
+<li><a class="reference internal" href="#solver">4. 三个 solver 的实际工作</a><ul>
+<li><a class="reference internal" href="#pgs">PGS：约束力空间中的块更新</a></li>
+<li><a class="reference internal" href="#cg-cg">CG：非线性共轭方向，不是解一次线性 CG</a></li>
+<li><a class="reference internal" href="#newton-hessian">Newton：Hessian 与线搜索</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">5. 真正的终止条件与诊断</a></li>
+<li><a class="reference internal" href="#warmstartnoslip">6. Warmstart、岛、NoSlip</a></li>
+<li><a class="reference internal" href="#id4">7. 从连续加速度到数值积分</a></li>
+<li><a class="reference internal" href="#discrete-metricshift">8. discrete：metric、shift 与行权重必须一起变</a></li>
+<li><a class="reference internal" href="#id5">9. 可微与误差预算</a></li>
+<li><a class="reference internal" href="#id6">10. 阅读练习与答案</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

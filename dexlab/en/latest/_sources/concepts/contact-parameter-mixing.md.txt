@@ -1,0 +1,26 @@
+# Contact parameter mixing (priority / solmix)
+
+<p class="concept-page-summary">When editing one geom seems to do nothing, check the effective contact parameters produced from both sides.</p>
+<p class="concept-page-meta">Contact and constraints · Advanced · Also: priority / solmix / geom priority / contact mixing</p>
+
+For a dynamically generated geom contact, the higher-priority side supplies `condim`, `friction`, `solref` and `solimp`. With equal `priority`, the larger `condim` and elementwise larger friction values win, while `solmix` weights `solref` and `solimp`. If either side uses direct-format `solref`, the elementwise minimum is used for `solref`.
+
+## A concrete distinction
+
+With equal priority and floor sliding friction of 1, changing a box from 0.6 to 0.2 leaves the effective coefficient at 1. Read `contact.friction` before and after. To target just that combination, check or define an explicit `contact/pair` and measure slip under the same normal load.
+
+## Common confusion
+
+- Since MuJoCo 3.9, ordinary dynamically paired geoms add their `margin` and `gap` separately, independent of priority and mixing weights. Explicit pairs use their own attributes.
+
+## Relations
+
+- **Related** · [condim](condim.md)
+- **Related** · [Soft constraint](soft-constraint.md)
+- **Related** · [Friction](friction.md)
+
+## Sources and further reading
+
+- [MuJoCo 4.0 contact parameter mixing](https://mujoco.readthedocs.io/en/4.0.0/modeling.html#contact-parameters)
+
+[← Back to concept atlas](index.md)

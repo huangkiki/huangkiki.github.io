@@ -1,0 +1,642 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E1 · 模型、坐标、状态与时间 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/newton/docs/modeling-state-time';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/newton/docs/modeling-state-time">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/newton/docs/modeling-state-time.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e1">
+<h1>E1 · 模型、坐标、状态与时间<a class="headerlink" href="#e1" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Newton Physics contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>先修：<a class="reference internal" href="guide.html"><span class="std std-doc">对象导读</span></a>。应用路线读第 1–5、7–9 节；原理路线连同第 6、10 节一起读。本章完成 A1、A2，并交付 B0 的配置/空间量/惯量基础与 B4 的时间/积分基础。约束方程、完整求解过程和数值误差分析留在 E3，不把本章当作完整动力学课程。</p>
+<p>阅读基线为 Newton <strong>1.6.1</strong>、固定提交 <code class="docutils literal notranslate"><span class="pre">713fecdc41caf0c9d726f5c016939f36e66e3dff</span></code>。Newton Python API、Warp 数组/内核运行时、具体 Solver 后端是三个层次；候选 Warp 1.18.0 不是本章实测环境。<code class="docutils literal notranslate"><span class="pre">SolverMuJoCo</span></code> 还涉及 MuJoCo/MuJoCo Warp 的单独身份。<strong>本章仅核对官方源码、文件身份和片段语法，没有执行引擎、导入资产、仿真实验或性能测试。</strong> 本文的数字算例是公式推导，不是测量结果。</p>
+<section id="id1">
+<h2>1. 先决定谁描述结构、谁保存状态<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Newton 将可编辑模型组装与设备数组分开。<code class="docutils literal notranslate"><span class="pre">ModelBuilder</span></code> 的 <code class="docutils literal notranslate"><span class="pre">add_link</span></code>、<code class="docutils literal notranslate"><span class="pre">add_joint_*</span></code>、<code class="docutils literal notranslate"><span class="pre">add_shape_*</span></code> 把结构写入构建器；<code class="docutils literal notranslate"><span class="pre">finalize(device=...)</span></code> 验证结构、组织索引并将模型数据转到指定 Warp 设备。修改构建器不会自动修改已生成 Model。固定拓扑的参数更新也需按相应 Solver 的通知协议处理，不能将 Model 理解为任意写入后自动传播的 Python 配置。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>对象</p></th>
+<th class="head"><p>本章关注的内容</p></th>
+<th class="head"><p>创建/消费位置</p></th>
+<th class="head"><p>所有权与边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ModelBuilder</span></code></p></td>
+<td><p>body、shape、joint、articulation 与初始值</p></td>
+<td><p>组装后 <code class="docutils literal notranslate"><span class="pre">finalize</span></code></p></td>
+<td><p>构建阶段的 Python 数据；添加拓扑后重新 finalize</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Model</span></code></p></td>
+<td><p>质量、惯量、形状、索引及初始 <code class="docutils literal notranslate"><span class="pre">joint_q/body_q</span></code></p></td>
+<td><p>Solver 构造、<code class="docutils literal notranslate"><span class="pre">state()</span></code>、<code class="docutils literal notranslate"><span class="pre">control()</span></code></p></td>
+<td><p>设备数组；初始值与当前 State 是不同数组</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">State</span></code></p></td>
+<td><p>粒子/刚体/关节位置、速度与力缓冲</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.state()</span></code>；传入/传出 <code class="docutils literal notranslate"><span class="pre">solver.step</span></code></p></td>
+<td><p>新 state 克隆模型初值；没有通用仿真时钟字段</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Control</span></code></p></td>
+<td><p>目标、广义力等时变输入</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.control()</span></code></p></td>
+<td><p>默认克隆；<code class="docutils literal notranslate"><span class="pre">clone_variables=False</span></code> 时引用 Model 的控制数组</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CollisionPipeline</span></code> / <code class="docutils literal notranslate"><span class="pre">Contacts</span></code></p></td>
+<td><p>碰撞生成和接触缓存</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pipeline.contacts()</span></code>、<code class="docutils literal notranslate"><span class="pre">pipeline.collide(state,</span> <span class="pre">contacts)</span></code></p></td>
+<td><p>接触几何是对某次状态采样的结果，不等于步后状态</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Solver</span></code></p></td>
+<td><p>推进、约束处理及后端内部数据</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">step(state_in,</span> <span class="pre">state_out,</span> <span class="pre">control,</span> <span class="pre">contacts,</span> <span class="pre">dt)</span></code></p></td>
+<td><p>支持能力、权威状态表示和历史缓冲随 Solver 改变</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>依据：<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L12445-L12510">finalize</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/model.py#L1809-L1946">state/control 分配</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/basic/example_basic_pendulum.py#L66-L123">官方双摆调用链</a>。Model 的 <code class="docutils literal notranslate"><span class="pre">set_gravity</span></code> 要求随后通知 Solver，见<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/model.py#L1948-L1972">参数更新入口</a>。</p>
+<section id="bodyshapejoint-articulation">
+<h3>body、shape、joint 与 articulation<a class="headerlink" href="#bodyshapejoint-articulation" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">add_body()</span></code> 是便利入口：它创建一个 link、一条连接 world 的 FREE joint，以及单体 articulation。多体机构用 <code class="docutils literal notranslate"><span class="pre">add_link</span></code> 加各条 joint，再用 <code class="docutils literal notranslate"><span class="pre">add_articulation</span></code> 组织。<strong>body ID、shape ID、joint ID、坐标数组起始位置不是同一个编号空间。</strong> <code class="docutils literal notranslate"><span class="pre">add_body(label=&quot;block&quot;)</span></code> 的返回值是 body ID，不是 <code class="docutils literal notranslate"><span class="pre">joint_q</span></code> 的下标。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L5104-L5169">实现</a></p>
+<p>shape 的 <code class="docutils literal notranslate"><span class="pre">xform</span></code> 相对于所属 body；body 的 <code class="docutils literal notranslate"><span class="pre">xform</span></code> 是世界位姿。<code class="docutils literal notranslate"><span class="pre">body=-1</span></code> 的 shape 属于静态世界几何。<code class="docutils literal notranslate"><span class="pre">add_shape_box</span></code> 的 <code class="docutils literal notranslate"><span class="pre">hx/hy/hz</span></code> 是半边长，不是全尺寸。一个 body 可以有多个 shape；形状的视觉开关、碰撞开关和质量贡献需分别检查。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L7281-L7321">shape 契约</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L7730-L7761">box 半边长</a></p>
+<p>静态世界 shape、由 FIXED joint 约束的 body、<code class="docutils literal notranslate"><span class="pre">is_kinematic=True</span></code> 的 body 是不同建模方式。KINEMATIC 是用户指定运动、不受外力推进的刚体；公共积分 kernel 会把输入位姿/速度原样复制到输出，<strong>仅赋一个非零速度不会自动生成 kinematic 轨迹</strong>。本版本存储的 body flag 是 DYNAMIC 或 KINEMATIC，不能凭其他引擎经验猜一个 <code class="docutils literal notranslate"><span class="pre">STATIC</span></code> flag。<code class="docutils literal notranslate"><span class="pre">is_static=True</span></code> 是 shape 的零质量贡献选项，也不等于冻结它所属的动态 body。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/enums.py#L119-L145">flags</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py#L133-L141">kinematic 分支</a></p>
+</section>
+</section>
+<section id="id2">
+<h2>2. 坐标与姿态：先写定义，再代数计算<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>本文定义 <span class="math notranslate nohighlight">\(T_{WB}=(R_{WB},p_{WB})\)</span> 为将 body 坐标变到 world 的刚体变换：</p>
+<div class="math notranslate nohighlight">
+\[
+x^W=R_{WB}x^B+p_{WB},\qquad T_{WC}=T_{WB}T_{BC}.
+\]</div>
+<p>旋转矩阵满足 <span class="math notranslate nohighlight">\(R^TR=I\)</span>、<span class="math notranslate nohighlight">\(\det R=1\)</span>；向量只乘 <span class="math notranslate nohighlight">\(R\)</span>，点还要加 <span class="math notranslate nohighlight">\(p\)</span>。因此局部 shape 位姿要和 body 位姿组合，不能直接当作世界坐标。关节的 <code class="docutils literal notranslate"><span class="pre">parent_xform</span></code>、<code class="docutils literal notranslate"><span class="pre">child_xform</span></code> 分别在父/子 body 局部系中定义关节锚点；可运动变换夹在两者之间：<span class="math notranslate nohighlight">\(T_{WC}=T_{WP}T_{PJ_p}T_{J_pJ_c}(q)T_{CJ_c}^{-1}\)</span>。源码对应 <code class="docutils literal notranslate"><span class="pre">X_wpj</span> <span class="pre">*</span> <span class="pre">X_j</span> <span class="pre">*</span> <span class="pre">inverse(X_cj)</span></code>。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/articulation.py#L342-L386">关节递推</a></p>
+<p>Newton 默认右手系、Z-up，<code class="docutils literal notranslate"><span class="pre">ModelBuilder(up_axis=...)</span></code> 可指定其他 up 轴。显式 <code class="docutils literal notranslate"><span class="pre">gravity=(gx,gy,gz)</span></code> 不受 up 轴约束；省略时才默认沿 up 的反向取 9.81 m/s²。换 up 轴时，要一起检查重力、地面、资产方向和相机，不只是改绘图。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/conventions.rst#L341-L415">轴系与重力</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L1480-L1498">构造参数</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>量</p></th>
+<th class="head"><p>Newton API 表示</p></th>
+<th class="head"><p>单位/约定</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>位置、COM、形状长度</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vec3</span></code>、transform 平移</p></td>
+<td><p>m；必须标注 frame</p></td>
+</tr>
+<tr class="row-odd"><td><p>旋转</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wp.quat(x,y,z,w)</span></code></p></td>
+<td><p>单位四元数，标量在最后；<span class="math notranslate nohighlight">\(q\)</span> 与 <span class="math notranslate nohighlight">\(-q\)</span> 表示同一旋转</p></td>
+</tr>
+<tr class="row-even"><td><p>revolute 坐标/速度</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">joint_q</span></code> / <code class="docutils literal notranslate"><span class="pre">joint_qd</span></code> 的标量片段</p></td>
+<td><p>rad / rad·s⁻¹</p></td>
+</tr>
+<tr class="row-odd"><td><p>prismatic 坐标/速度</p></td>
+<td><p>同上</p></td>
+<td><p>m / m·s⁻¹</p></td>
+</tr>
+<tr class="row-even"><td><p>质量、密度、惯量</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body_mass</span></code>、shape density、<code class="docutils literal notranslate"><span class="pre">body_inertia</span></code></p></td>
+<td><p>kg、kg·m⁻³、kg·m²</p></td>
+</tr>
+<tr class="row-odd"><td><p>外力/力矩、时间步</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body_f</span></code>、<code class="docutils literal notranslate"><span class="pre">dt</span></code></p></td>
+<td><p>N / N·m；s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>四元数为 <span class="math notranslate nohighlight">\(q=(\hat a\sin(\theta/2),\cos(\theta/2))\)</span>，其中 <span class="math notranslate nohighlight">\(\hat a\)</span> 是单位轴，<span class="math notranslate nohighlight">\(\theta\)</span> 用弧度。不能将 <code class="docutils literal notranslate"><span class="pre">[roll,pitch,yaw]</span></code> 塞进 quaternion 的前三项。MJCF 文件四元数采用 wxyz，Newton 导入器会显式重排为 xyzw；原生 <code class="docutils literal notranslate"><span class="pre">wp.quat</span></code> 调用则由使用者保证顺序。MJCF Euler 的角度单位还取决于 compiler，文件角度约定不是 State 的关节角单位。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/conventions.rst#L291-L339">四元数约定</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/utils/import_mjcf.py#L885-L917">MJCF 姿态解析</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/utils/import_mjcf.py#L425-L440">compiler angle</a></p>
+</section>
+<section id="model">
+<h2>3. 质量和惯量如何进入 Model<a class="headerlink" href="#model" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">body_com</span></code> 是 body 局部系中的质心位置 <span class="math notranslate nohighlight">\(c^B\)</span>；<code class="docutils literal notranslate"><span class="pre">body_q</span></code> 的平移是 body 原点的世界位置。世界质心为 <span class="math notranslate nohighlight">\(c^W=p_{WB}+R_{WB}c^B\)</span>。<code class="docutils literal notranslate"><span class="pre">body_inertia</span></code> 是绕 COM、在 body 局部方向表达的 <span class="math notranslate nohighlight">\(3\times3\)</span> 惯量；公共积分函数将世界角速度/力矩旋回局部系后使用该矩阵。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/model.py#L1079-L1095">字段</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py#L79-L109">积分中的惯量坐标</a></p>
+<p>对质量 <span class="math notranslate nohighlight">\(m\)</span>、COM 惯量 <span class="math notranslate nohighlight">\(I_C\)</span> 的刚体，换表达方向 <span class="math notranslate nohighlight">\(R\)</span>、再从 COM 换到偏移为 <span class="math notranslate nohighlight">\(d\)</span> 的平行轴：</p>
+<div class="math notranslate nohighlight">
+\[
+I_O=RI_CR^T+m\big((d^Td)I_3-dd^T\big).
+\]</div>
+<p>这是质量分布的几何关系；不是随意把每个对角元乘相同系数。组合多个 shape 时先用 <span class="math notranslate nohighlight">\(c=\sum_i m_i c_i/\sum_i m_i\)</span> 得到新 COM，再将每个形状的旋转惯量平移到该点相加。Builder 的 <code class="docutils literal notranslate"><span class="pre">_update_body_mass</span></code> 正是这条路径。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/geometry/inertia.py#L570-L603">惯量变换</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L11082-L11114">累加质量与 COM</a></p>
+<p>默认 shape density 为 1000 kg/m³。shape 只有在非 static、密度大于零、附着于 body 且该 body 未锁惯量时才计算并累加质量。若你已经显式给定 body 的 mass/com/inertia，再添加有密度的 shape，会额外增加质量；<code class="docutils literal notranslate"><span class="pre">lock_inertia=True</span></code> 可禁止后续 shape 修改这三项，但它不阻止 fixed-joint 合并时的质量汇总。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L790-L799">默认密度</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L7487-L7496">累加条件</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L5019-L5053">lock 语义</a></p>
+<p><strong>手算检查。</strong> 均匀实心 box 的全尺寸为 <span class="math notranslate nohighlight">\((2h_x,2h_y,2h_z)\)</span>：</p>
+<div class="math notranslate nohighlight">
+\[
+m=8\rho h_xh_yh_z,\quad I_{xx}=\frac{m}{3}(h_y^2+h_z^2),
+\]</div>
+<p>其余对角项循环置换，COM 在 shape 中心。取半边长 <span class="math notranslate nohighlight">\((0.10,0.05,0.025)\)</span> m、密度 1000 kg/m³，则质量为 1 kg；COM 三个主惯量分别约为 <span class="math notranslate nohighlight">\((0.00104167,0.00354167,0.00416667)\)</span> kg·m²。若将 shape 放在 body 局部 <code class="docutils literal notranslate"><span class="pre">(0.10,0,0)</span></code>，COM 会随之偏移，但仅由该 shape 构成的 body 绕其 COM 惯量不因此增加平行轴项。算法参见<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/geometry/inertia.py#L258-L297">box 质量/惯量</a>。</p>
+<p>物理上非退化三维刚体的惯量应对称正定，主惯量还满足三角不等式。不要用负惯量或乱填很小的数来“调稳定”。Builder 的 <code class="docutils literal notranslate"><span class="pre">balance_inertia</span></code>、<code class="docutils literal notranslate"><span class="pre">bound_mass</span></code>、<code class="docutils literal notranslate"><span class="pre">bound_inertia</span></code> 以及 finalize 的校正可能改变输入数据，因此应将导入前数据与最终 Model 字段分开记录；校正通过不等于测得了真实物体参数。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L1572-L1590">校正设置</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L12461-L12489">finalize 说明</a></p>
+</section>
+<section id="id3">
+<h2>4. 导入资产不是照搬文件名<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>原生入口是 <code class="docutils literal notranslate"><span class="pre">builder.add_urdf</span></code>、<code class="docutils literal notranslate"><span class="pre">add_mjcf</span></code>、<code class="docutils literal notranslate"><span class="pre">add_usd</span></code>。导入器把各自文件语义变成 Newton 的 bodies/shapes/joints；之后仍要检查所选 Solver 是否支持生成的字段。文件解析成功不能证明驱动、接触或闭环行为等价于原宿主。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>入口</p></th>
+<th class="head"><p>此版本要核对的选项/行为</p></th>
+<th class="head"><p>读入后需要保留的记录</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L3878-L4000">URDF</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scale</span></code>、<code class="docutils literal notranslate"><span class="pre">up_axis</span></code>、<code class="docutils literal notranslate"><span class="pre">ignore_inertial_definitions</span></code>、<code class="docutils literal notranslate"><span class="pre">parse_visuals_as_colliders</span></code>、fixed-joint collapse</p></td>
+<td><p>源单位、根连接方式、最终 body/joint 标签与索引；不要把 visual mesh 默认当 collider</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L4342-L4488">MJCF</a></p></td>
+<td><p>compiler angle、inertiafromgeom、<code class="docutils literal notranslate"><span class="pre">ignore_inertial_definitions</span></code>、<code class="docutils literal notranslate"><span class="pre">scale</span></code>；四元数重排</p></td>
+<td><p>compiler 与显式 inertial 的优先关系、最终惯量、solver 不支持的属性</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L4024-L4150">USD</a></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">apply_up_axis_from_stage</span></code>；stage 单位；碰撞/视觉导入分支</p></td>
+<td><p>stage 元数据、物理 schema、路径到实体映射及所有导入警告</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id4">
+<h3>缩放必须和质量假设一起说<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>几何相似、均匀缩放因子 <span class="math notranslate nohighlight">\(s&gt;0\)</span>，<strong>若保持密度</strong>，理论上长度乘 <span class="math notranslate nohighlight">\(s\)</span>、质量乘 <span class="math notranslate nohighlight">\(s^3\)</span>、COM 惯量乘 <span class="math notranslate nohighlight">\(s^5\)</span>；<strong>若保持质量</strong>，惯量乘 <span class="math notranslate nohighlight">\(s^2\)</span>。这是两种不同假设。</p>
+<p>v1.6.1 的 URDF 显式 <code class="docutils literal notranslate"><span class="pre">&lt;inertial&gt;</span></code> 路径将 COM 长度乘 <code class="docutils literal notranslate"><span class="pre">scale</span></code>、惯量乘 <code class="docutils literal notranslate"><span class="pre">scale**2</span></code>，显式 mass 原样读取；MJCF 显式 inertial 路径也是如此。不能以为对已有显式质量的机器人设置 <code class="docutils literal notranslate"><span class="pre">scale=2</span></code> 会自动令质量变为 8 倍。几何/密度推导走另一条路径。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/utils/import_urdf.py#L646-L706">URDF 处理</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/utils/import_mjcf.py#L2293-L2358">MJCF 处理</a></p>
+</section>
+<section id="usd">
+<h3>USD 的版本限制必须保留<a class="headerlink" href="#usd" title="Link to this heading">#</a></h3>
+<p>该版本对 legacy 刚体/collider 导入仍要求 <code class="docutils literal notranslate"><span class="pre">metersPerUnit=1.0</span></code>、<code class="docutils literal notranslate"><span class="pre">kilogramsPerUnit=1.0</span></code>；非单位元数据会触发警告。粒子分支存在 SI 转换，但与 legacy 刚体混合时采用不同路径。<strong>不能把“读取了 metadata”写成“所有 USD 自动换算正确”</strong>。对本章的刚体资产，应事先把几何与物理量统一到米/千克，并令元数据一致；仅改 metadata 而不转换内容同样错误。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/utils/import_usd.py#L631-L711">实际分支与警告</a></p>
+<p>资产维护记录至少包括原始 URL/提交、作者与许可、尺寸/单位、视觉和碰撞网格是否相同、质量来源、导入选项、坐标变换以及哪些属性被忽略。引擎的 Apache-2.0 许可不会自动覆盖外部机器人/网格；本仓示例只使用原创 primitive，不分发第三方资产。</p>
+</section>
+</section>
+<section id="id5">
+<h2>5. 配置维度不等于速度维度<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>设配置是 <span class="math notranslate nohighlight">\(q\in\mathcal Q\)</span>，广义速度是 <span class="math notranslate nohighlight">\(v\in\mathbb R^{n_v}\)</span>。四元数用 4 个数表示 3 个旋转自由度，因此一般有 <span class="math notranslate nohighlight">\(\dot q=N(q)v\)</span>，而不是对所有关节都成立的 <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">+=</span> <span class="pre">dt</span> <span class="pre">*</span> <span class="pre">qd</span></code>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>joint type</p></th>
+<th class="head text-right"><p>配置坐标数</p></th>
+<th class="head text-right"><p>速度自由度数</p></th>
+<th class="head"><p>解释</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PRISMATIC / REVOLUTE</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p>一条平移/转动轴</p></td>
+</tr>
+<tr class="row-odd"><td><p>BALL</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>3</p></td>
+<td><p>quaternion 与角速度</p></td>
+</tr>
+<tr class="row-even"><td><p>FREE / DISTANCE</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>6</p></td>
+<td><p>平移 + quaternion；DISTANCE 仍有额外约束语义，数组长度不表示无约束</p></td>
+</tr>
+<tr class="row-odd"><td><p>FIXED</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>相对位姿固定；body 仍可随父体运动</p></td>
+</tr>
+<tr class="row-even"><td><p>D6</p></td>
+<td class="text-right"><p>所配置轴数</p></td>
+<td class="text-right"><p>所配置轴数</p></td>
+<td><p>不必恰好 6；查构建后 layout</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>依据：<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/enums.py#L178-L245">JointType 与 dof_count</a>。ROD 的材料槽和 VBD 路径在 E6 讨论，不混入普通六维自由关节表。</p>
+<p>每条关节分别使用 <code class="docutils literal notranslate"><span class="pre">model.joint_q_start[j:j+2]</span></code>、<code class="docutils literal notranslate"><span class="pre">joint_qd_start[j:j+2]</span></code> 定位；两个数组都有末尾 sentinel。<code class="docutils literal notranslate"><span class="pre">joint_coord_count</span></code> 与 <code class="docutils literal notranslate"><span class="pre">joint_dof_count</span></code> 才是全数组分配尺寸。不能用 joint ID 当 q 下标，不能拿 q 的切片切 qd，也不要在导入/合并/多 world 后假定旧索引仍有效。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/model.py#L1191-L1205">起始表定义</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">State</span></code> 同时能容纳 <code class="docutils literal notranslate"><span class="pre">body_q/body_qd</span></code> 和 <code class="docutils literal notranslate"><span class="pre">joint_q/joint_qd</span></code>，但<strong>存在数组不代表它是当前更新的权威状态</strong>：</p>
+<ul class="simple">
+<li><p>XPBD 使用 maximal coordinates，即逐 body 位姿/速度加关节约束。<code class="docutils literal notranslate"><span class="pre">step</span></code> 推进 body 字段；要获取对应的 generalized joint 数值，显式用 <code class="docutils literal notranslate"><span class="pre">newton.eval_ik(model,</span> <span class="pre">state,</span> <span class="pre">state.joint_q,</span> <span class="pre">state.joint_qd)</span></code> 做状态重建。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">eval_fk(model,</span> <span class="pre">joint_q,</span> <span class="pre">joint_qd,</span> <span class="pre">state)</span></code> 从关节输入更新 body 字段；它不是自动复制传入 q/qd 到 State 的万能同步器，也不是动力学步进。</p></li>
+<li><p>SolverMuJoCo/Featherstone 使用 generalized coordinates，不能把只改 body pose 当作有效机器人 reset。SolverMuJoCo 的同步周期和后端状态还需单独核查。</p></li>
+</ul>
+<p>依据：<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/solvers/index.rst#L55-L64">坐标表示分类</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/articulation.py#L539-L572">FK 输出契约</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/articulation.py#L958-L988">IK 输入/输出契约</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/mujoco/solver_mujoco.py#L4198-L4216">MuJoCo reset 同步说明</a>。这里的 <code class="docutils literal notranslate"><span class="pre">eval_ik</span></code> 是从已有 body 状态重建关节数值，不是给末端目标求机器人的规划器；目标 IK 留给 E2。</p>
+</section>
+<section id="frame">
+<h2>6. 读懂六维速度与力：顺序、frame、参考点<a class="headerlink" href="#frame" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>前三项 / 后三项</p></th>
+<th class="head"><p>表达方向与参考点</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">State.body_qd[b]</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(v_C\)</span> / <span class="math notranslate nohighlight">\(\omega\)</span></p></td>
+<td><p>都在 world 表达；线速度参考点是该 body COM</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">State.body_f[b]</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(f\)</span> / <span class="math notranslate nohighlight">\(\tau_C\)</span></p></td>
+<td><p>world 力与绕 COM 的力矩；外部输入缓冲，不是总接触反力</p></td>
+</tr>
+<tr class="row-even"><td><p>FREE/DISTANCE 的 <code class="docutils literal notranslate"><span class="pre">State.joint_qd</span></code></p></td>
+<td><p>相对线速度 / 相对角速度</p></td>
+<td><p>child COM 参考的关节速度，表达在 joint parent frame；父体运动由递推另行加入</p></td>
+</tr>
+<tr class="row-odd"><td><p>FREE/DISTANCE 的 <code class="docutils literal notranslate"><span class="pre">Control.joint_f</span></code></p></td>
+<td><p>力 / 力矩</p></td>
+<td><p>本版本 API 指定 world 表达、child COM 参考；不能因数组与 qd 等长就假定可直接点乘算功率</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>依据：<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/state.py#L119-L175">State 字段</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/articulation.py#L358-L386">关节递推实际换系</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/control.py#L32-L44">Control 的特殊约定</a>。Warp 的底层空间向量 helper 通常 angular-first；Newton 公共数组是 linear-first。应使用 Newton 对应转换 helper 的约定，或明确重排后再调用 Warp，不能直接把 <code class="docutils literal notranslate"><span class="pre">body_qd</span></code> 当作 Warp 的任意 twist 输入。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/math/spatial.py#L54-L134">布局适配实现</a></p>
+<p><strong>同一刚体上的换点。</strong> 所有量先表达在同一 world 方向，令 <span class="math notranslate nohighlight">\(r=p_{new}-p_{old}\)</span>，则：</p>
+<div class="math notranslate nohighlight">
+\[
+v_{new}=v_{old}+\omega\times r,\qquad
+\tau_{new}=\tau_{old}-r\times f.
+\]</div>
+<p>力矩负号来自同一力作用点 <span class="math notranslate nohighlight">\(P\)</span>：<span class="math notranslate nohighlight">\(\tau_O=(P-O)\times f\)</span>，把参考点从 old 换到 new，力臂就减去 <span class="math notranslate nohighlight">\(r\)</span>。因此从 COM 速度取 body 原点速度，令 <span class="math notranslate nohighlight">\(r=-R_{WB}c^B\)</span>；得到 <span class="math notranslate nohighlight">\(v_B=v_C-\omega\times R_{WB}c^B\)</span>。从作用点 P 的力写入 COM wrench 时，则 <span class="math notranslate nohighlight">\(\tau_C=\tau_P+(P-C)\times f\)</span>。</p>
+<p><strong>源码纠错记录。</strong> 固定版本 <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/conventions.rst#L19-L26">conventions primer</a> 对 <code class="docutils literal notranslate"><span class="pre">r=new-old</span></code> 打印了力矩加号，和上述参考点定义不一致；同文 <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/conventions.rst#L195-L210">body/spatial mapping</a> 的一条 twist 公式与前文定义也有符号冲突。本章不照抄这两条，而用明确的点定义推导，并对照 <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/kernels.py#L1020-L1035">XPBD joint force kernel</a> 的 <code class="docutils literal notranslate"><span class="pre">r_c=joint_point-COM</span></code> 及<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/kernels.py#L1106-L1110">实际 <code class="docutils literal notranslate"><span class="pre">r_c</span> <span class="pre">cross</span> <span class="pre">f</span></code> 累加</a>。<code class="docutils literal notranslate"><span class="pre">transform_wrench</span></code> 的 <code class="docutils literal notranslate"><span class="pre">+p</span> <span class="pre">cross</span> <span class="pre">f</span></code> 使用的是 source frame 原点在 destination frame 中的位置，是另一种变换定义，不与上面的换点负号矛盾。</p>
+<p>手算：COM 在原点，力 <span class="math notranslate nohighlight">\(f=(0,10,0)\)</span> N 作用于 <span class="math notranslate nohighlight">\(P=(0.2,0,0)\)</span> m，则绕 COM 的力矩为 <span class="math notranslate nohighlight">\((0,0,2)\)</span> N·m；把参考点移到 P 后力矩应为零。这比背诵一条未说明 r 方向的公式更可靠。</p>
+</section>
+<section id="solver">
+<h2>7. 时间步、子步和 Solver 迭代分清<a class="headerlink" href="#solver" title="Link to this heading">#</a></h2>
+<p>调用者维护时间，<code class="docutils literal notranslate"><span class="pre">dt</span></code> 的单位为秒。若一帧物理时长为 <span class="math notranslate nohighlight">\(H\)</span>，分为 <span class="math notranslate nohighlight">\(N\)</span> 个子步，则每次 <code class="docutils literal notranslate"><span class="pre">step</span></code> 传 <span class="math notranslate nohighlight">\(h=H/N\)</span>，一帧累计推进 <span class="math notranslate nohighlight">\(H\)</span>。渲染 FPS、控制更新周期、接触重算周期可以不同，必须分别记录。Solver 的 <code class="docutils literal notranslate"><span class="pre">iterations</span></code> 是一次 step 内部的约束迭代次数，<strong>不会让物理时间推进 iterations 倍</strong>。</p>
+<p>例如设渲染/控制帧 <span class="math notranslate nohighlight">\(H=1/60\)</span> s、<span class="math notranslate nohighlight">\(N=4\)</span>，则 <span class="math notranslate nohighlight">\(h=1/240\)</span> s；若控制命令整帧保持，是 60 Hz 零阶保持输入。将控制器放到每个子步会改变为 240 Hz 更新的离散系统，不能只称作“同一控制”。这些是教学参数，不复用为 DexLab 的实测配置。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/basic/example_basic_pendulum.py#L23-L30">官方 frame/substep 定义</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/basic/example_basic_pendulum.py#L105-L123">时间累计位置</a></p>
+<p>原生 XPBD 示例的顺序为：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>state_in(t) → clear_forces → 写入本子步外力/控制
+            → collide(state_in, contacts)
+            → solver.step(..., h) → state_out(t+h)
+            → 交换 Python 引用 → 更新调用者的时间
+</pre></div>
+</div>
+<p>注意 <code class="docutils literal notranslate"><span class="pre">clear_forces()</span></code> 只清 State 的 particle/body 外力缓冲，不清 Control 的目标/关节力，不清 solver 历史，不重置位置。持续外力应在每次清理之后重新写入；写完马上 clear 会把输入擦掉。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/state.py#L193-L205">实现</a></p>
+<p><strong>采样必须标注阶段。</strong> 步前 collide 得到的接触位置/法线属于输入位姿；步后 body pose 属于 <span class="math notranslate nohighlight">\(t+h\)</span>。把二者拼成一条观测而不标阶段会误判接触位置。需要步后几何时再次 collide；需要该次求解的接触冲量/力则走 solver 的观测接口，不能用重新生成的几何替代。本章只确定数据时序，接触 force/impulse 语义在 E3 完整展开。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py#L389-L407">XPBD step 输入契约</a></p>
+<section id="id6">
+<h3>双缓冲与引用不是数据复制<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">state_0,</span> <span class="pre">state_1</span> <span class="pre">=</span> <span class="pre">state_1,</span> <span class="pre">state_0</span></code> 交换的是 Python 名称。保存 <code class="docutils literal notranslate"><span class="pre">old_pose</span> <span class="pre">=</span> <span class="pre">state_0.body_q</span></code> 只得到同一设备数组的另一个引用；后续这个 buffer 被写入时，所谓历史也会变化。保存 pose 应 <code class="docutils literal notranslate"><span class="pre">wp.clone(state_0.body_q)</span></code>；保存全部已分配 State 数组可 <code class="docutils literal notranslate"><span class="pre">snapshot=model.state();</span> <span class="pre">snapshot.assign(state_0)</span></code>，前提是两者布局/扩展属性匹配。<code class="docutils literal notranslate"><span class="pre">State.assign</span></code> 会检查缺失数组，不拷贝 solver 或任意 Python 的控制器变量。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/state.py#L206-L255">assign</a></p>
+<p>CUDA graph 还捕获具体设备数组的使用关系；奇数子步的 Python 引用交换不能直接推广成 graph replay 的正确循环。该版本 <code class="docutils literal notranslate"><span class="pre">State.assign</span></code> 示例专门处理最后一步的复制。最小例子使用普通循环、不做 capture，graph 专题在 E5。</p>
+</section>
+</section>
+<section id="id7">
+<h2>8. 重置和快照：选择你要恢复的层次<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>需求</p></th>
+<th class="head"><p>要保存/恢复什么</p></th>
+<th class="head"><p>能作出的承诺</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>只回放几何</p></td>
+<td><p>body/particle pose 与时间标签</p></td>
+<td><p>能显示历史形状，不能从中恢复完整动力学</p></td>
+</tr>
+<tr class="row-odd"><td><p>恢复公开 State</p></td>
+<td><p>相同布局的全部 State 数组，必要时 FK/IK 同步</p></td>
+<td><p>公开物理状态恢复；不自动含控制器/RNG/后端历史</p></td>
+</tr>
+<tr class="row-even"><td><p>回到模型初始条件</p></td>
+<td><p>新 <code class="docutils literal notranslate"><span class="pre">model.state()</span></code>、初始 Control、调用者时钟、派生几何、所选 solver reset 逻辑</p></td>
+<td><p>是重新初始化；不等于任意时刻快照继续</p></td>
+</tr>
+<tr class="row-odd"><td><p>完全相同的续算</p></td>
+<td><p>上述状态 + 后端缓存/激活/历史 + 控制器/RNG/步数/调度/运行配置</p></td>
+<td><p>必须依 Solver 的序列化契约与未来验证证明；本章未作此承诺</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SolverBase.reset(state,</span> <span class="pre">...)</span></code> 默认只做 mask 规范处理、没有通用物理复位实现。SolverMuJoCo override 会把所选 joint state 设回 Model 默认并清理 warm-start、act、ctrl、外力等后端数组；因此“先恢复任意中途快照，再无条件调用 reset”可能把你恢复的关节状态覆盖掉。不要跨 Solver 发明统一 reset 语义。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py#L538-L570">base reset</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/mujoco/solver_mujoco.py#L4181-L4234">MuJoCo reset</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">body_q_prev</span></code> 已弃用，源码要求应用显式 clone 所需历史。Solver 内部自行管理前一姿态，公开 State 不能因此被当成所有内部历史的容器。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/state.py#L12-L17">弃用说明</a></p>
+<p>本章的 <a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/examples/e1_model_state.py">最小例子</a> 选择简单可审查的语义：构造一个偏心 primitive 自由体，保存 <strong>t=0 的 State</strong>，展示一帧普通双缓冲循环，随后恢复两个 buffer、重建 Control/Contacts 和 XPBD Solver 并归零时钟。它展示冷启动式复位，不展示中途快照的逐位一致续算；文件仅做语法检查，所有原生调用均未执行。</p>
+</section>
+<section id="id8">
+<h2>9. 原生例子与故障定位<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>例子只有一个自由体与地面，没有外部资产、窗口、训练或评分器。主形状半边长、密度与第 3 节手算一致，局部 shape 偏移让 <code class="docutils literal notranslate"><span class="pre">body_com</span></code> 与 body 原点不同。预期 q/qd 尺寸 7/6 来自 FREE joint 构造规则，不是一次运行输出。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>表面症状</p></th>
+<th class="head"><p>首先读哪些量</p></th>
+<th class="head"><p>典型错误与修改方向</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>模型尺寸差 1000 倍</p></td>
+<td><p>文件单位、scale、shape 半边长</p></td>
+<td><p>把 mm 当 m；避免同时修改文件和 importer scale 两次换算</p></td>
+</tr>
+<tr class="row-odd"><td><p>静止模型 COM 不在几何中心</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body_com</span></code>、shape xform、显式 inertial</p></td>
+<td><p>COM 本来就相对 body 原点；先检查质量分布，不强行归零</p></td>
+</tr>
+<tr class="row-even"><td><p>新加碰撞壳后质量增加</p></td>
+<td><p>density、<code class="docutils literal notranslate"><span class="pre">lock_inertia</span></code>、导入惯量路径</p></td>
+<td><p>手工质量与 shape 质量被叠加</p></td>
+</tr>
+<tr class="row-odd"><td><p>设置 q 后渲染没变化</p></td>
+<td><p>权威 q/body 字段、FK 调用及读取的 buffer</p></td>
+<td><p>改了 generalized q，但 maximal pose 未同步；或读取旧 buffer</p></td>
+</tr>
+<tr class="row-even"><td><p>q 和 qd 切片长度不同</p></td>
+<td><p>joint type、两套 start 表</p></td>
+<td><p>quaternion 冗余坐标；用同一下标切两套数组</p></td>
+</tr>
+<tr class="row-odd"><td><p>“保存的上一帧”跟着变化</p></td>
+<td><p>Python 引用、设备数组、clone</p></td>
+<td><p>别名不是快照</p></td>
+</tr>
+<tr class="row-even"><td><p>kinematic body 有速度却不移动</p></td>
+<td><p>body flag、用户轨迹更新位置</p></td>
+<td><p>用户指定运动分支只传递状态，需自己更新位姿和一致速度</p></td>
+</tr>
+<tr class="row-odd"><td><p>换 solver 后 reset 无效</p></td>
+<td><p>solver reset 实现、权威状态和缓存</p></td>
+<td><p>base reset 不是通用复位；不要只清 body pose</p></td>
+</tr>
+<tr class="row-even"><td><p>只加 iterations 后模拟变快</p></td>
+<td><p>调用者时钟与 dt 累加位置</p></td>
+<td><p>迭代次数被错误算作物理子步</p></td>
+</tr>
+<tr class="row-odd"><td><p>力矩方向相反</p></td>
+<td><p>r 的方向、参考点、frame、linear/angular 顺序</p></td>
+<td><p>区分换参考点与换坐标的 transform</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="b4">
+<h2>10. 从积分源码理解 B4 的起点<a class="headerlink" href="#b4" title="Link to this heading">#</a></h2>
+<p>先限定 <strong>无约束刚体预测阶段</strong>。公共 <code class="docutils literal notranslate"><span class="pre">integrate_rigid_body</span></code> 把速度视为 world COM 线速度与 world 角速度；对质量非零的动态体，先更新速度再更新 COM：</p>
+<div class="math notranslate nohighlight">
+\[
+v_{n+1}=v_n+h(m^{-1}f_n+g),\qquad c_{n+1}=c_n+h v_{n+1}.
+\]</div>
+<p>这是半隐式 Euler 的速度后位置顺序。转动在 body 系计算陀螺项：</p>
+<div class="math notranslate nohighlight">
+\[
+\omega_B=R^T\omega_W,\quad
+\widetilde\omega_W=R\left[\omega_B+hI_B^{-1}(R^T\tau_W-\omega_B\times I_B\omega_B)\right].
+\]</div>
+<p>随后用世界角速度左乘 quaternion 增量并归一化：</p>
+<div class="math notranslate nohighlight">
+\[
+q_{n+1}=\operatorname{normalize}\left(q_n+\tfrac h2(\widetilde\omega_W,0)\otimes q_n\right),\quad
+p_{B,n+1}=c_{n+1}-R(q_{n+1})c^B.
+\]</div>
+<p>源码在计算新 quaternion <strong>之后</strong> 对输出角速度乘 <code class="docutils literal notranslate"><span class="pre">1-angular_damping*h</span></code>；所以上式中的 <span class="math notranslate nohighlight">\(\widetilde\omega\)</span> 是阻尼前中间量。示例显式设 <code class="docutils literal notranslate"><span class="pre">angular_damping=0</span></code>，避免把该差别隐藏在默认值中。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py#L65-L111">逐行实现</a></p>
+<p>XPBD 会在这个预测后进行约束修正，并进一步更新速度；<strong>不能因其预测器是半隐式 Euler 就把整个 XPBD 算法等同于无约束 Euler，也不能把 XPBD 类说明中的 implicit 当作通用 Backward Euler/Newton 法实现证据</strong>。完整约束和恢复系数路径在 E3 展开。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py#L507-L560">预测调用</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py#L50-L100">类与支持限制</a></p>
+<p>单位检查有助于发现错误：<span class="math notranslate nohighlight">\(hf/m\)</span> 为 m/s，<span class="math notranslate nohighlight">\(hI^{-1}\tau\)</span> 为 rad/s。时间步减小、迭代增多和浮点精度提高处理不同误差；没有“只增迭代就必然稳定准确”的结论。离散误差、约束残差、碰撞采样误差、接触模型差距需在 E3 分开讨论。本阶段没有进行时间步或求解器对照实验。</p>
+</section>
+<section id="id9">
+<h2>11. 阅读练习与参考答案<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>一个 FREE 根和两个 REVOLUTE 关节，不计 padding，q/qd 各多少元素？为何不可逐项相加积分？</p></li>
+<li><p>第 3 节的 box 全部长度乘 2，若仍按密度生成惯量，质量和 <span class="math notranslate nohighlight">\(I_{xx}\)</span> 变多少？若走显式 URDF inertial 路径呢？</p></li>
+<li><p><span class="math notranslate nohighlight">\(c^B=(0.1,0,0)\)</span>、姿态单位、<span class="math notranslate nohighlight">\(v_C=0\)</span>、<span class="math notranslate nohighlight">\(\omega=(0,0,2)\)</span>，body 原点速度是什么？</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">saved=state_0</span></code> 后做双缓冲交换两次，为何 saved 不一定是历史？如何保存 State 的数组？</p></li>
+<li><p>为什么 XPBD 步后对 <code class="docutils literal notranslate"><span class="pre">state.joint_q</span></code> 的直接读取可能是旧值？<code class="docutils literal notranslate"><span class="pre">eval_ik</span></code> 在这里做什么？</p></li>
+<li><p>若一帧 0.02 s、5 个子步、每步 8 次迭代，一帧推进多久？外力在何时写？</p></li>
+<li><p>有一个 USD stage 声明厘米单位，本版本为什么不能仅依据 importer 返回成功就验收尺寸？</p></li>
+<li><p>想恢复 MuJoCo 后端中途快照，为什么不能无条件追加 <code class="docutils literal notranslate"><span class="pre">solver.reset(state)</span></code>？</p></li>
+</ol>
+<details>
+<summary>参考答案与源码定位</summary>
+<ol class="arabic simple">
+<li><p>q 为 <span class="math notranslate nohighlight">\(7+1+1=9\)</span>，qd 为 <span class="math notranslate nohighlight">\(6+1+1=8\)</span>；FREE quaternion 用 4 个数表示旋转，角速度只有 3 维，需相应姿态积分映射。看第 5 节。</p></li>
+<li><p>固定密度：质量 <span class="math notranslate nohighlight">\(8\)</span> kg，惯量乘 <span class="math notranslate nohighlight">\(32\)</span>，<span class="math notranslate nohighlight">\(I_{xx}\approx0.0333333\)</span> kg·m²；显式 inertial 路径的质量仍 1 kg，惯量乘 <span class="math notranslate nohighlight">\(4\)</span>，<span class="math notranslate nohighlight">\(I_{xx}\approx0.00416667\)</span> kg·m²。两者对应不同缩放假设，不是导入器同一结果。</p></li>
+<li><p><span class="math notranslate nohighlight">\(v_B=v_C-\omega\times c^B=(0,-0.2,0)\)</span> m/s。质心线速度为零不代表 body 原点静止。</p></li>
+<li><p>saved 是同一个 State 对象；旧 buffer 会再成为输出并被覆盖。先分配同布局 State，再 <code class="docutils literal notranslate"><span class="pre">snapshot.assign(state_0)</span></code>；这仍不含 solver/private/controller 状态。</p></li>
+<li><p>XPBD 推进 maximal body 数据，不自动保证 generalized 数组刷新；<code class="docutils literal notranslate"><span class="pre">eval_ik</span></code> 从 body pose/twist 重建 joint q/qd，不求给定末端目标的控制动作。</p></li>
+<li><p>每步 <span class="math notranslate nohighlight">\(h=0.004\)</span> s，5 步合计 0.02 s；8 次迭代不增加物理时间。外力在每个子步 clear_forces 之后、step 之前写入。</p></li>
+<li><p>legacy 刚体路径会警告非单位 stage metadata，粒子路径与刚体路径不同；必须检查已转换的资产数据、metadata、最终 shape/质量字段及警告，不能把成功返回当作正确 SI 单位的证据。</p></li>
+<li><p>override 会把所选 joint state 置回 Model 初值并清 warm-start/act/ctrl 等后端数据；这会破坏任意中途状态的继续语义。先确定是初始化复位还是精确续算，并按具体后端的完整契约实现。</p></li>
+</ol>
+</details>
+</section>
+<section id="id10">
+<h2>12. 本章验收与下一步<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="e1-validation.html"><span class="std std-doc">验证记录</span></a>列出源码身份、链接锚点、原创 Python 文件和 Markdown 片段的语法检查。静态审查涵盖 A1/A2 的建模/资产、状态/时间契约，B0/B4 只交付本章声明的基础子集；未把任何物理或性能性质标成运行验收。</p>
+<p>接下来 E2 从这些状态与布局进入 <code class="docutils literal notranslate"><span class="pre">Control</span></code>、原生驱动、机器人 FK/目标 IK 和任务时序；E3 延续空间量及积分基础，展开接触/约束/求解器/力观测。实验案例最终复用 <a class="reference internal" href="../../../index.html"><span class="std std-doc">DexLab</span></a>，总入口见 <a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas</a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/modeling-state-time.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/26aae62858685706eaa427163e75e551/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="guide.html"><small>Previous</small>Newton 从 ModelBuilder 到 Solver</a>
+        
+        
+        <a class="next" href="control-robotics-tasks.html"><small>Next</small>E2 · 从控制输入到机器人与任务 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E1 · 模型、坐标、状态与时间</a><ul>
+<li><a class="reference internal" href="#id1">1. 先决定谁描述结构、谁保存状态</a><ul>
+<li><a class="reference internal" href="#bodyshapejoint-articulation">body、shape、joint 与 articulation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">2. 坐标与姿态：先写定义，再代数计算</a></li>
+<li><a class="reference internal" href="#model">3. 质量和惯量如何进入 Model</a></li>
+<li><a class="reference internal" href="#id3">4. 导入资产不是照搬文件名</a><ul>
+<li><a class="reference internal" href="#id4">缩放必须和质量假设一起说</a></li>
+<li><a class="reference internal" href="#usd">USD 的版本限制必须保留</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">5. 配置维度不等于速度维度</a></li>
+<li><a class="reference internal" href="#frame">6. 读懂六维速度与力：顺序、frame、参考点</a></li>
+<li><a class="reference internal" href="#solver">7. 时间步、子步和 Solver 迭代分清</a><ul>
+<li><a class="reference internal" href="#id6">双缓冲与引用不是数据复制</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id7">8. 重置和快照：选择你要恢复的层次</a></li>
+<li><a class="reference internal" href="#id8">9. 原生例子与故障定位</a></li>
+<li><a class="reference internal" href="#b4">10. 从积分源码理解 B4 的起点</a></li>
+<li><a class="reference internal" href="#id9">11. 阅读练习与参考答案</a></li>
+<li><a class="reference internal" href="#id10">12. 本章验收与下一步</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

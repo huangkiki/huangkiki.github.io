@@ -1,0 +1,319 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real2Worlds2Real：先验收碰撞几何，再扩大训练世界 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'real2worlds2real-collision-geometry';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="real2worlds2real-collision-geometry">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/real2worlds2real-collision-geometry.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-11-27">2026-11-27</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="real2worlds2real">
+<h1>Real2Worlds2Real：先验收碰撞几何，再扩大训练世界<a class="headerlink" href="#real2worlds2real" title="链接到此标题。">#</a></h1>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>速览</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>工作</p></td>
+<td><p>Real2Worlds2Real，UC Berkeley、NVIDIA、UIUC、CMU，arXiv:2611.31098v1</p></td>
+</tr>
+<tr class="row-odd"><td><p>输入 → 输出</p></td>
+<td><p>RGB 图像或视频、任务描述与可用的标定和交互证据 → 可执行数字孪生、通过检查的场景变体、候选策略和交接记录</p></td>
+</tr>
+<tr class="row-even"><td><p>公开状态</p></td>
+<td><p>MIT 通用工具、重建场景示例和硬件演示。论文专用任务实现、训练工件和真机 worker 的公开复现仍有缺口</p></td>
+</tr>
+<tr class="row-odd"><td><p>建议</p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">pilot</span></code></strong>。先问现有场景的碰撞验收能否识别“画面没变，物体却放不进去”</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://arxiv.org/html/2611.31098v1">论文 v1</a> · <a class="reference external" href="https://real2worlds2real.github.io/">项目页</a> · <a class="reference external" href="https://github.com/real2worlds2real/real2worlds2real/tree/576cbd561ad1853ee90b9a4c331d3029ee499687">固定源码 576cbd5</a></p>
+<section id="id1">
+<h2>给它一段视频，它实际生成什么？<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>从“把蓝杯叠到白杯上”开始。系统需要的不只是杯子的颜色和位置。蓝杯的外壁、白杯的内壁、开口的尺寸、桌面和抓取空间都会影响能否叠进去。Agent 把所见场景建成可编辑、可执行的<strong>数字孪生</strong>。它也可以换杯形、布置或背景，得到一批<strong>数字表亲</strong>。每个变体有自己的可行性检查。背景的像素变化和杯口的碰撞形状影响的是不同问题。</p>
+<p><img alt="论文图 1，真实观测依次进入建场、训练和真机评测" src="https://arxiv.org/html/2611.31098v1/astra_teaser.png" /></p>
+<p><em>图 1。建世界和做策略都能根据反馈修正。真实机器人结果来自最后的硬件评测。</em> <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S0.F1">论文图 1</a></p>
+<section id="id2">
+<h3>怎么建世界<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>把可操作物体和背景拆开。</strong> Agent 用 Blender 脚本建资产。条件允许时，用多相机轮廓、深度、已知尺寸和外参约束比例与放置。背景可用网格、Gaussian splats 或混合表示。桌面要有碰撞面，操作物体要从静态 splat 背景里移出，再作为单独可动物体加入。</p></li>
+<li><p><strong>保留决定动作能否执行的结构。</strong> 改物体和摆放时，保留可动部件或软体的附着关系、稳定支撑、任务关系和操作空间。刚体与铰接物使用 PhysX，布、绳和软体按表示及兼容性走 PhysX 或 Newton，视觉表面由物理变形带动。到这一步能否成功，还要看渲染、支持面、关节运动和任务探针。</p></li>
+<li><p><strong>让证据回到对应资产版本。</strong> 用参考相机图找尺度和几何异常，用执行结果找接触或关节问题。Agent 可以回改上游再验证。有效程序留成带触发条件、步骤和证据的 skill，供下一次任务选择。公开实现把观测和资产哈希写入交接，策略端重新核对依赖。 <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S3">论文 §3.1–3.2</a> · <a class="reference external" href="https://github.com/real2worlds2real/real2worlds2real/blob/576cbd561ad1853ee90b9a4c331d3029ee499687/real2sim/src/real2sim_harness/delivery.py">场景交付代码</a></p></li>
+</ol>
+<p>真实交互视频让物理参数有机会从运动中反推。Agent 先选该段运动能约束的参数范围，再在相同初态和匹配控制下重置仿真，写入并读回候选值，比较对齐后的运动。下面是对论文流程的记法。v1 没有给出统一的损失函数或优化器。</p>
+<div class="math notranslate nohighlight">
+\[
+\widehat{\theta}\in\operatorname*{arg\,min}_{\theta\in\Theta}
+D(\operatorname{Align}(\tau_{\mathrm{sim}}(x_0,u;\theta)),\tau_{\mathrm{obs}})
+\]</div>
+<p><span class="math notranslate nohighlight">\(\theta\)</span> 是物理参数，<span class="math notranslate nohighlight">\(\Theta\)</span> 是候选范围，<span class="math notranslate nohighlight">\(x_0\)</span> 和 <span class="math notranslate nohighlight">\(u\)</span> 是初态和控制，<span class="math notranslate nohighlight">\(\tau_{\mathrm{sim}}\)</span>、<span class="math notranslate nohighlight">\(\tau_{\mathrm{obs}}\)</span> 是两条轨迹，<span class="math notranslate nohighlight">\(D\)</span> 衡量差异。一段滑动能约束部分摩擦行为。若摩擦和接触形状的误差碰巧抵消，还需要另一种激励或独立试次来区分。 <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S3.SS2.SSS4">论文 §3.2.4</a></p>
+</section>
+<section id="id3">
+<h3>怎么做策略<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h3>
+<p>Agent 按任务选择 BODex 式抓取和 cuRobo 规划程序、MPC，或用仿真状态与任务奖励训练的 RL。它们可以执行任务，也可以生产示范给 ACT 或 Diffusion Policy。若专家能在当前策略访问的状态纠正它，就用 DAgger 补那些动作。也可以冻结基础策略，用 RL decorator 学残差动作。失败反馈决定该补示范、改控制，还是回头查世界。公开交接将冻结的评测、模型与归一化绑定在一起，通用包仍标记 <code class="docutils literal notranslate"><span class="pre">real_validation:</span> <span class="pre">pending</span></code>，由人另行验证。 <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S3.SS3">论文 §3.3</a> · <a class="reference external" href="https://github.com/real2worlds2real/real2worlds2real/blob/576cbd561ad1853ee90b9a4c331d3029ee499687/end_to_end/docs/delivery_package.md">策略交接规范</a></p>
+</section>
+</section>
+<section id="id4">
+<h2>论文实际测了什么？<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>对照</p></th>
+<th class="head"><p>同条件里看到什么</p></th>
+<th class="head"><p>能支持哪一步</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>表 1a，换世界</p></td>
+<td><p>真机齿轮插入，本文 <strong>28/30</strong>，PolaRiS <strong>18/30</strong>，SimFoundry <strong>12/30</strong>，真机细化 <strong>26/30</strong>。插销为 <strong>30/30、25/30、22/30、26/30</strong></p></td>
+<td><p>共同的 60 条真机示范初始化 ACT、等量细化。三个 Real2Sim 世界用同一视频且只用孪生。条件约束很强，整个建场方案仍一起变化</p></td>
+</tr>
+<tr class="row-odd"><td><p>表 1b，换策略开发</p></td>
+<td><p>真机拧螺母，本文 <strong>22/30</strong>、ASPIRE <strong>19/30</strong>、ENPIRE <strong>16/30</strong>。真机叠杯 <strong>30/30</strong> 对 <strong>24/30、24/30</strong></p></td>
+<td><p>共用一套仿真世界，各方法能用同一批 60 条真实示范，差异涉及各自的策略开发方案</p></td>
+</tr>
+<tr class="row-even"><td><p>表 2，世界消融</p></td>
+<td><p>完整法、固定流水线、无自适应细化的可见面 F-score&#64;1 cm 为 <strong>0.108、0.002、0.012</strong>。稳定性为 <strong>0.63、0.10、0.24</strong>，支撑召回为 <strong>0.58、0.47、0.23</strong></p></td>
+<td><p>视觉、稳定性、穿透和支撑是不同指标。固定流水线在支撑召回反而超过无细化。消融无法给单个部件单独归因</p></td>
+</tr>
+<tr class="row-odd"><td><p>表 3，单 RGB 视频校准</p></td>
+<td><p>七项摩擦、恢复系数及摆长任务，参数误差 <strong>4.2%</strong>、留出运动预测误差 <strong>2.6%</strong>、边界违反 <strong>0.0%</strong>。2D 追踪加解析方法报 <strong>24.4% / 13.1%</strong></p></td>
+<td><p>指定任务范围内的作者结果，基线覆盖不同，指标细节在主文所指的补充材料</p></td>
+</tr>
+<tr class="row-even"><td><p>图 5，技能复用</p></td>
+<td><p>同一柠檬建模留出任务 <strong>28.1M → 13.9M token</strong>，SSIM <strong>0.925 → 0.929</strong>。LIBERO-Pro Long：20 任务 × 50 初态，技能 0 → 136，作者报告总体 <strong>52.9% → 82.2%</strong>，全部候选均值 <strong>44.1% → 69.1%</strong></p></td>
+<td><p>减少重复试错与改善程序输出分别在限定任务上成立</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>真机平台是 Dexmate、Sharpa 手和 Orbbec RGB-D，表 1 每格 30 次。表 2 的稳定性和穿透来自 PyBullet。论文主文未提供逐试次失败轨迹与所有指标定义，补充材料未找到公开链接。 <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S4.SS1">表 1 与 §4.1</a> · <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S4.T2">表 2</a> · <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S4.SS3">表 3、图 5</a></p>
+<p><img alt="论文图 4，固定世界数加示范与固定示范数加世界的两组试验" src="https://arxiv.org/html/2611.31098v1/cup_scaling_row.svg" /></p>
+<p><em>图 4。固定 Diffusion Policy。左图在固定世界集中增加示范，平台期后加入 DAgger 纠正。右图固定 1,000 条示范、训练世界 10 → 1,000，100 个未见仿真场景中的叠杯成功率从 17% 到 71%。物体、布局和背景变体共同变化。</em> <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S4.SS2">论文 §4.2</a></p>
+</section>
+<section id="id5">
+<h2>两个真机反例把第一失效层指到哪里？<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p><strong>SimFoundry 齿轮插入。</strong> 从相同视频建世界后，任务资产缺轮齿且轴间距偏差。仿真里影响对中与限位的接触边界随之改变，学到的残差动作上机时无法得到同样反馈。作者报告 12/30，完整方法为 28/30。最早证据落在资产几何，两种偏差各贡献多少没有拆开。直觉像试装两块积木时把卡扣磨平了，但类比只能说明接触路径变化。要判因，应固定动作与初态，独立修轮齿和轴距，再比较接触起点、插入深度及载荷。</p></li>
+<li><p><strong>ASPIRE、ENPIRE 拧螺母。</strong> 固定螺柱下，螺母初始放置有变化。基线使用预写旋转动作，论文把它对放置的敏感性归到控制策略层。两者 19/30、16/30，结合闭环的完整方法 22/30。公开证据不能确定哪一转脱啮、打滑或偏位。下一判因需锁住初始偏差、动作预算与目标五圈，做反馈开关对照，并在首处分歧对读六维位姿、轴向行程、扭矩和累计转数。 <a class="reference external" href="https://arxiv.org/html/2611.31098v1#S4.SS1">作者反例 §4.1</a></p></li>
+</ul>
+</section>
+<section id="dexlab">
+<h2>DexLab 先借哪一环？<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<p>现有 <a class="reference internal" href="libero-workflow.html"><span class="std std-doc">LIBERO 原生任务记录</span></a> 固定 Panda、控制器、原始资产与原生成功判据，能读取动作及原生接触。下一块值得借的是<strong>给任务关键几何设一项可独立核对的检查，并绑定资产版本</strong>。例如 basket 的开口净空决定 cream cheese 能否沿已有路径放进去。漂亮截图和历史成功只能对应它们各自使用的资产。</p>
+<p>最小切片使用一条原有开发记录作为对照，在离线副本中只改开口的一处碰撞面，渲染网格保持相同。固定单位、坐标系、轨迹、篮子位姿与评分定义，先预注册一个会改变净空判定的偏移，再检查经过开口的保存位姿和碰撞几何。验收要求同一检查接受原资产、识别负对照，记录首次受影响的样本、对象对和净空，并拒绝把旧资产的通过回执用于新哈希。静态结果只说明探针能辨别这项几何变化。若数据不够恢复实际碰撞形状，保留未知并停在静态层。只有后续独立的原生对照能回答任务有无退化。</p>
+<p>本轮核查了 v1 主文、源码、示例与作者证据。公开仓库给出通用流水线及交接，论文专用任务实现和真机 worker 不随发布提供。文章中的实验数字均来自作者，DexLab 只把离线切片登记为候选。 <a class="reference external" href="https://github.com/real2worlds2real/real2worlds2real/blob/576cbd561ad1853ee90b9a4c331d3029ee499687/README.md#scope-and-limits">上游公开范围</a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="roboagentlab-episode-evidence.html"><small>上一篇</small>RoboAgentLab：怎样让机器人 Agent 的动作和结果对得上？</a>
+        
+        
+        <a class="next" href="robosimstudio-real2sim.html"><small>下一篇</small>RoboSimStudio：让场景改动和接触结果对得上 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">Real2Worlds2Real：先验收碰撞几何，再扩大训练世界</a><ul>
+<li><a class="reference internal" href="#id1">给它一段视频，它实际生成什么？</a><ul>
+<li><a class="reference internal" href="#id2">怎么建世界</a></li>
+<li><a class="reference internal" href="#id3">怎么做策略</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">论文实际测了什么？</a></li>
+<li><a class="reference internal" href="#id5">两个真机反例把第一失效层指到哪里？</a></li>
+<li><a class="reference internal" href="#dexlab">DexLab 先借哪一环？</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

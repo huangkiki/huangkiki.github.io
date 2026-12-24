@@ -1,0 +1,418 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uranus：生成式环境后端（候选） · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'uranus-backend';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="uranus-backend">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/uranus-backend.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="uranus">
+<h1>Uranus：生成式环境后端（候选）<a class="headerlink" href="#uranus" title="链接到此标题。">#</a></h1>
+<p>同类环境与策略训练路线见<a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/robot-world-models.html">机器人世界模型调研</a>及<a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/robot-world-model-catalogue.html">固定来源目录</a>。这里继续只记录 Uranus 的接口、候选接入与验证状态。</p>
+<p><a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/uranus-backend.html">English</a> | <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/uranus-backend.html">简体中文</a></p>
+<blockquote>
+<div><p><strong>状态：文档化候选后端，尚未实现 DexLab runner，也未进入任何正式 cohort。</strong> 本页定义接口、评测方法和证据边界；文中论文结果不是 DexLab 复现结果。</p>
+</div></blockquote>
+<section id="id1">
+<h2>原始工作<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p><strong>Uranus: Building the Next-Generation Simulation Infrastructure for Embodied AI</strong></p>
+<p>Wenkang Qin, Yukun Zhou, Noah Shen, Jisong Cai, Dongxiao Mao, Baicheng Li, Yue Zhang, Wei Sui<br>
+D-Robotics · Peking University · Shanghai Jiao Tong University · arXiv 2026</p>
+<p><a class="reference external" href="https://arxiv.org/abs/2609.24815">论文</a> · <a class="reference external" href="https://d-robotics-ai-lab.github.io/large-model-team/blog/uranus/">项目页</a> · <a class="reference external" href="https://github.com/D-Robotics-AI-Lab/Uranus-OSS">推理代码</a> · <a class="reference external" href="https://github.com/D-Robotics-AI-Lab/Uranus-SDK">SDK</a> · <a class="reference external" href="https://huggingface.co/collections/D-Robotics/uranus">模型权重</a> · <a class="reference external" href="https://huggingface.co/datasets/D-Robotics/Uranus-Demo-Data">演示数据</a></p>
+<p>Uranus 是一个约 1.3B 参数的机器人视频世界模型，从参考图像、历史 latent、未来关节位置轨迹（<code class="docutils literal notranslate"><span class="pre">qpos</span></code>）、机器人描述和相机标定生成同步多视角观测。它的价值在 DexLab 中不是替代接触求解器，而是提供一种<strong>可学习的 observation backend</strong>。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>reference / generated history
+        + future qpos
+        + camera intrinsics &amp; extrinsics
+        + MJCF / URDF
+        + optional text
+                ↓
+      causal autoregressive DiT
+                ↓
+       multi-view latent frame
+                ↓
+       streaming VAE decoder
+                ↓
+   four RGB frames per camera / step
+</pre></div>
+</div>
+</section>
+<section id="dexlab">
+<h2>在 DexLab 中的位置<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>职责</p></th>
+<th class="head"><p>Uranus 的位置</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>任务与协议</p></td>
+<td><p>场景、初始状态、seeds、预算、验收</p></td>
+<td><p>不提供；由 DexLab 定义</p></td>
+</tr>
+<tr class="row-odd"><td><p>被测对象</p></td>
+<td><p>RoboAPI、VLA、WAM、policy</p></td>
+<td><p>不提供；Uranus 只生成观测</p></td>
+</tr>
+<tr class="row-even"><td><p>环境后端</p></td>
+<td><p>推进任务并返回观测</p></td>
+<td><p><strong>候选生成式后端</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>动作执行</p></td>
+<td><p>API 动作到控制器/关节目标</p></td>
+<td><p>需要外部 IK/controller</p></td>
+</tr>
+<tr class="row-even"><td><p>证据与评分</p></td>
+<td><p>成功率、接触、失败归因、cohort</p></td>
+<td><p>不提供；由任务 scorer 独立计算</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>因此 Uranus 不是“另一个 DexLab”，也不能直接替代 MuJoCo、Newton、SuperDex 或 Genesis。正确关系是：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DexLab task / protocol
+        ↓
+RoboAPI / VLA / policy
+        ↓ (T, 8) end-effector targets
+IK / controller / session adapter
+        ↓ future qpos
+Uranus observation backend
+        ↓ generated RGB
+task-specific observation + success evaluator
+        ↓
+DexLab score / evidence / cohort
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h2>接口语义<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>Uranus 的条件变量是<strong>未来关节位置轨迹</strong>，不是力矩、速度、末端位姿或原始 torque action。以当前 Poke RoboAPI 的 8 维绝对末端目标为例，集成时必须增加一步动作转换：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>RoboAPI output (T, 8)
+    [x, y, z, qx, qy, qz, qw, gripper]
+                    ↓ IK / OSC / controller
+Uranus input qpos[t:t+4]
+</pre></div>
+</div>
+<p>每一轮还需维护：</p>
+<ul class="simple">
+<li><p>与输出四帧对齐的四个 qpos；</p></li>
+<li><p>每帧相机内外参；</p></li>
+<li><p>reference RGB、MJCF/URDF 和文本任务描述；</p></li>
+<li><p>RoboAPI session、turn 和 tool feedback；</p></li>
+<li><p>API 侧 8 维状态。该状态应从实际控制目标、qpos 和前向运动学构造，不能假装 Uranus 从 RGB 中可靠恢复了物体状态；</p></li>
+<li><p>任务专用 <code class="docutils literal notranslate"><span class="pre">done</span></code> 与 <code class="docutils literal notranslate"><span class="pre">success</span></code> predicate。Uranus 本身不输出二者。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>首批建议任务<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>这些是 pilot 候选，不代表已经对 Uranus 开放或完成基准资格。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层级</p></th>
+<th class="head"><p>任务</p></th>
+<th class="head"><p>主要检查</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>接口冒烟</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reach_cube</span></code>、<code class="docutils literal notranslate"><span class="pre">move_above_object</span></code></p></td>
+<td><p>动作转换、四帧时间对齐、会话状态</p></td>
+</tr>
+<tr class="row-odd"><td><p>基础刚体</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pick_cube_to_basket</span></code>、<code class="docutils literal notranslate"><span class="pre">lift_pot</span></code></p></td>
+<td><p>抓取、抬升、物体状态</p></td>
+</tr>
+<tr class="row-even"><td><p>接触与位移</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">move_can_to_pot</span></code>、<code class="docutils literal notranslate"><span class="pre">push_box_to_target</span></code></p></td>
+<td><p>推动方向、滑移、停止时机</p></td>
+</tr>
+<tr class="row-odd"><td><p>目标放置</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">put_bottles_dustbin</span></code>、<code class="docutils literal notranslate"><span class="pre">place_object_basket</span></code></p></td>
+<td><p>目标区域、释放后稳定性</p></td>
+</tr>
+<tr class="row-even"><td><p>精细操作</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">hanging_mug</span></code>、开抽屉</p></td>
+<td><p>对位、铰接物体、持续接触</p></td>
+</tr>
+<tr class="row-odd"><td><p>压力测试</p></td>
+<td><p>海绵擦拭、布料夹取</p></td>
+<td><p>形变与接触；只作诊断，不先做主榜</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>不建议第一版直接用切割、流体或高精度插接来证明 Uranus 是通用物理仿真器。论文已明确承认接触、物体状态转移和长时误差仍是主要缺口。</p>
+</section>
+<section id="api">
+<h2>怎样评一个 API<a class="headerlink" href="#api" title="链接到此标题。">#</a></h2>
+<p>每个任务固定场景、初始状态、机器人配置、相机、seeds、动作频率和回合预算，同时运行：</p>
+<ol class="arabic simple">
+<li><p><strong>原生参考后端</strong>：MuJoCo / SuperDex / Newton / Genesis 等已合格配置；</p></li>
+<li><p><strong>Uranus 候选后端</strong>：相同初始观测、instruction 和策略接口，动作经 IK 转成 qpos；</p></li>
+<li><p><strong>独立 scorer</strong>：使用任务状态或经校准的视觉判据，不允许被测模型读取 scorer 状态；</p></li>
+<li><p><strong>完整尝试保留</strong>：接口错误、超时、无效动作和物理/视觉无效运行分别归因。</p></li>
+</ol>
+<p>若只有一个 API，不做跨模型 Pearson/MMRV。应报告：</p>
+<ul class="simple">
+<li><p>每个任务的 <code class="docutils literal notranslate"><span class="pre">success_native</span></code>、<code class="docutils literal notranslate"><span class="pre">success_uranus</span></code> 和 Wilson 区间；</p></li>
+<li><p>配对 episode 的 outcome accuracy；</p></li>
+<li><p>false-success / false-failure 数量与案例；</p></li>
+<li><p>平均成功率的差值和 bootstrap 区间；</p></li>
+<li><p>失败是否集中在抓取、保持、滑移、目标放置、视觉漂移或接口错误。</p></li>
+</ul>
+<p>若对比多个 API，再报告成功率相关性与排序一致性，并保留逐任务矩阵。Uranus 的视觉质量指标只能作为辅助，不能替代任务结果。</p>
+</section>
+<section id="id4">
+<h2>论文已经报告什么<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p>GE-Sim 2.0 对照中，在 100 个 AgiBot G1 样本上，140–160 秒 head view 约 <code class="docutils literal notranslate"><span class="pre">12.3</span> <span class="pre">PSNR</span> <span class="pre">/</span> <span class="pre">0.45</span> <span class="pre">SSIM</span></code>，对照为 <code class="docutils literal notranslate"><span class="pre">7.1</span> <span class="pre">/</span> <span class="pre">0.20</span></code>；</p></li>
+<li><p>WorldOlympiad robotics 取得 Overall <code class="docutils literal notranslate"><span class="pre">0.722</span></code>、Interaction <code class="docutils literal notranslate"><span class="pre">0.730</span></code>，但 3D Consistency 为 <code class="docutils literal notranslate"><span class="pre">0.511</span></code>；</p></li>
+<li><p>RoboTwin 五任务、九个策略的闭环成功率与原生环境达到 Pearson <code class="docutils literal notranslate"><span class="pre">0.98</span></code>、MMRV <code class="docutils literal notranslate"><span class="pre">0.01</span></code>；</p></li>
+<li><p>真实测试集人工一致性为 <code class="docutils literal notranslate"><span class="pre">58%</span></code>，说明视觉连续性仍可能掩盖错误交互结果。</p></li>
+</ul>
+<p>这些结果支持“Uranus 值得作为视觉环境后端研究”，不支持“它已经能提供原生物理真值”。RoboTwin 实验还使用了针对该域的 fine-tuning 和 7,891 条失败轨迹。</p>
+</section>
+<section id="id5">
+<h2>当前限制<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p>公开仓库提供 inference 和 SDK；完整训练、数据及 serving 控制面没有同步开放；</p></li>
+<li><p>单会话示例约 <code class="docutils literal notranslate"><span class="pre">535</span> <span class="pre">ms/latent</span></code>，四帧一次；主页所称 <code class="docutils literal notranslate"><span class="pre">24</span> <span class="pre">FPS</span></code> 没有在正文中给出明确口径；</p></li>
+<li><p>模型不积分力矩或速度，不显式求解接触、摩擦和任务状态；</p></li>
+<li><p>多视角同步与视觉稳定性不等于物理状态正确；</p></li>
+<li><p>没有内置 reward、termination、success 或 contact readback；</p></li>
+<li><p>当前没有 DexLab 的 Uranus adapter、runner、容器、cohort 或正式成绩。</p></li>
+</ul>
+</section>
+<section id="id6">
+<h2>从文档到可执行后端还缺什么<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p>定义稳定的 observation/reset/step/close 适配器；</p></li>
+<li><p>为至少一个 UR5/Robotiq 风格任务提供 8D EE action 到 qpos 的独立转换；</p></li>
+<li><p>为原生参考和 Uranus 后端冻结同一初始状态与任务协议；</p></li>
+<li><p>实现并校准任务 success predicate；</p></li>
+<li><p>完成一组 pilot 后，才能把状态从 <code class="docutils literal notranslate"><span class="pre">documented</span> <span class="pre">candidate</span></code> 升级为 <code class="docutils literal notranslate"><span class="pre">local</span> <span class="pre">/</span> <span class="pre">unverified</span></code>。</p></li>
+</ol>
+<p>在此之前，README 和榜单不得把 Uranus 写成已验证 backend，也不得把论文分数转写成 DexLab 分数。</p>
+</section>
+<section id="id7">
+<h2>上游入口<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h2>
+<p>Uranus 的独立推理可参考官方仓库；当前需要单独下载约 17.5 GB 权重，不属于 DexLab 文档环境的安装依赖。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/D-Robotics-AI-Lab/Uranus-OSS.git
+<span class="nb">cd</span><span class="w"> </span>Uranus-OSS
+uv<span class="w"> </span>sync
+uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>main.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--weights-dir<span class="w"> </span>/path/to/uranus-weights<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--sample-dir<span class="w"> </span>/path/to/sample<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>/path/to/output
+</pre></div>
+</div>
+<p>这一步验证上游推理入口，不是 DexLab 后端集成。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="complementarity-contact-models.html"><small>上一篇</small>接触求解收敛了，滑块为什么还会离开桌面？</a>
+        
+        
+        <a class="next" href="distillation.html"><small>下一篇</small>蒸馏 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">Uranus：生成式环境后端（候选）</a><ul>
+<li><a class="reference internal" href="#id1">原始工作</a></li>
+<li><a class="reference internal" href="#dexlab">在 DexLab 中的位置</a></li>
+<li><a class="reference internal" href="#id2">接口语义</a></li>
+<li><a class="reference internal" href="#id3">首批建议任务</a></li>
+<li><a class="reference internal" href="#api">怎样评一个 API</a></li>
+<li><a class="reference internal" href="#id4">论文已经报告什么</a></li>
+<li><a class="reference internal" href="#id5">当前限制</a></li>
+<li><a class="reference internal" href="#id6">从文档到可执行后端还缺什么</a></li>
+<li><a class="reference internal" href="#id7">上游入口</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

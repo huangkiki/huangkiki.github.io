@@ -1,0 +1,297 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从异常到改进方向 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'diagnosis';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="diagnosis">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/diagnosis.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>从异常到改进方向<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p>研究入口是一个明确的物理问题。例如“方块穿透偏大”需要说明接触尺度、载荷、几何、柔顺性和可接受误差；“夹持失败”需要看承载、滑移和释放全过程。仅凭画面或一次运行无法区分参数、接入和求解机制。</p>
+<section id="id2">
+<h2>一条可复用的诊断顺序<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>确定物理预期。</strong> 静态支撑检查力与力矩平衡；粘着检查 <code class="docutils literal notranslate"><span class="pre">|f|</span> <span class="pre">≤</span> <span class="pre">μₛN</span></code>；在刚体、恒定库仑摩擦、持续接触且不旋转等假设下，斜面滑动参照为 <code class="docutils literal notranslate"><span class="pre">a=g(sinθ−μₖcosθ)</span></code>。碰撞另需声明恢复系数、外冲量与转动。复杂多点接触不假定唯一解析解；经验公式注明来源、单位、条件和不确定度。</p></li>
+<li><p><strong>确认观测可信。</strong> 核对几何、质量／惯量、坐标、控制时刻、原生有效参数、接触容量和读回地址。保存源资产、中间模型及转换来源。缺少读回就是缺少证据，不能填默认值或零。</p></li>
+<li><p><strong>进行受控参数实验。</strong> 固定场景、目标、评分和预算，从已有经验选候选，记录假设、预期变化及来源。AI 提出下一项试验；执行器保留完整尝试，独立评分判断物理约束是否同时通过。额外迭代、步数和观测开销进入成本。</p></li>
+<li><p><strong>定位剩余差异。</strong> 用原生读回、源码及消融证据研究接触生成、摩擦表示、约束求解、停止条件、积分和精度。有限搜索失败只说明已试范围尚未成功。</p></li>
+</ol>
+</section>
+<section id="id3">
+<h2>三个已有案例<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>异常与参照</p></th>
+<th class="head"><p>已验证改变</p></th>
+<th class="head"><p>仍解释不了什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>合成法向响应偏硬，参照冻结的 20 kN/m 目标</p></td>
+<td><p>MuJoCo 参数校准改善固定质量的响应；预声明质量转换改善两档质量验证。</p></td>
+<td><p>不能推广为任意接触几何或真实材料精度。<a class="reference internal" href="experience.html#normal-response"><span class="std std-ref">经验与原记录</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>PhysX 禁碰撞负例质量不符，参照模型质量／惯量</p></td>
+<td><p>在禁碰撞前调用质量／惯量初始化，修正接入顺序。</p></td>
+<td><p>原生 TGS 的状态／冲量残差仍需 #163 的独立归因。<a class="reference internal" href="experience.html#physx-observation"><span class="std std-ref">案例</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>原生／框架轨迹不同，参照相同物理输入与时间</p></td>
+<td><p>对齐四项 GPU 字段；修正 CPU 接触越界读回，将不可观测标为缺失。</p></td>
+<td><p>支撑轨迹差异仍在；没有唯一框架根因。<a class="reference internal" href="experience.html#framework-path"><span class="std std-ref">案例</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>输出明确分成：<strong>已验证的配置改善、已定位的接入修正、有证据的算法改进方向、未解决问题</strong>。本轮自动修改范围为参数及有依据的接入修正；solver 源码改进先交付研究依据。</p>
+</section>
+<section id="id4">
+<h2>落地几何与原生接触力的核对<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p><img src="_static/landing/replays/policy-repeat-1/preview.gif" width="768" alt="G1 原生几何完整原速回放与记录的力曲线"></p>
+<p>全部 572 个状态边界覆盖 11.44 秒，包括末端点；GIF 以 8 fps 作展示预览。画面使用保存姿态和原生模型几何，每只脚为四个半径 5 mm 的接触球，不重新积分；力曲线保留原始 50 Hz 记录。<a href="_static/landing/replays/policy-repeat-1/preview.gif">完整 GIF 1</a> · <a href="_static/landing/replays/policy-repeat-2/preview.gif">GIF 2</a> · <a href="_static/landing/replays/policy-repeat-3/preview.gif">GIF 3</a> · <a href="_static/landing/replays/policy-repeat-1/curves.svg">力曲线</a>。</p>
+<img src="_static/landing/replays/policy-repeat-1/preview.gif" alt="G1 第一次完整复跑及同步原生接触力曲线" width="100%" loading="lazy">
+<p><a href="_static/landing/native-v1.zip">完整记录与模型（17.75 MB ZIP）</a> · <a href="_static/landing/native-summary.json">批次报告</a> · <a href="_static/landing/native-bundle.json">归档验收</a> · <a href="_static/landing/asset-lineage.json">资产来源</a>。解压后核验全部 99 个清单条目，三份独立几何审计均精确复现。上游固定 URDF 与固定官方 Unitree 文件不同，仿真设置不代表已核实的硬件限值。归档保留原始许可和评测参考样本，不含权重及原始动作 NPZ。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/landing-contact/README.zh-CN.md">G1 落地审计</a>已在 RTX 4090 上通过固定参考栈资格：原始支撑检查与三次独立进程策略复跑均通过。每次包含 571 个控制步、2284 个物理子步及末尾 5 秒保持；末尾两秒漂移为 1.21–1.42 mm，独立步前／步后几何重建均未发现非脚部穿透或承载。</p>
+<p>新记录还显示了时序差异：共享相同接触对集合的 6,428 个子步中，6,427 个的记录距离更接近步前几何。步前误差低于 2.38e-7 m，步后误差达到 0.0202 m。这些是三份相同种子记录中的相关子步，不是独立可靠性试验。</p>
+<p>历史公开记录仍单独保留：29 个关节的位置完全对齐，但第 119 帧标记了几何上的非脚部接触，记录中却没有相应承载接触对。该包缺少原始模型和完整接触流；新批次没有复现此差异，不能确定其原因。保留作者首次失败及另一次通过的复评，缺失信号不当作零值。未修改的上游环境有 7 项依赖声明冲突，转换及本轮原生路径实际运行成功，其他包的调用路径仍未验证。</p>
+<p>每次记录中有 74 个关节力样本恰好达到声明的 CPU 模型限值，没有超出。GPU 限幅分支、求解收敛残差／状态及整机质心动量仍不可观测；达到限值或任务通过都不能证明这些字段。</p>
+</section>
+<section id="ai">
+<h2>AI 受控试参入口<a class="headerlink" href="#ai" title="链接到此标题。">#</a></h2>
+<p>第一条接入现有流程的路径是原生 MuJoCo／SuperDex 的 <code class="docutils literal notranslate"><span class="pre">normal-load</span></code> 开发实验。它复用 <code class="docutils literal notranslate"><span class="pre">contact_indent_run</span></code>、独立 <code class="docutils literal notranslate"><span class="pre">--verify</span></code> 和 <code class="docutils literal notranslate"><span class="pre">MigrationBudget</span></code>；不新增模型服务或调度器。PhysX 原生斜面、框架和夹持仍使用各自现有冻结协议与执行入口，不能用此入口假装完成了那些任务的参数准入。</p>
+<p><code class="docutils literal notranslate"><span class="pre">benchmarks/contact-trials-example-v1.json</span></code> 复用历史初始／校准配置，演示记录流程。它是已知结果的开发示例，不是新算法发现或未见留出。清单显式冻结运行版本 profile 和完整场景、全部候选参数、假设、预期效果、物理参照、证据 SHA-256、原评分和工作包。AI 在执行前填写这些内容，依据结果提出下一包；改变代码或候选需新清单并继承旧账本。</p>
+<p>在已准入的环境、仓库根目录中，设置 <code class="docutils literal notranslate"><span class="pre">OUT</span></code>、<code class="docutils literal notranslate"><span class="pre">DATA_DIR</span></code>、<code class="docutils literal notranslate"><span class="pre">IO_DEVICE</span></code> 为自己的新输出目录、数据盘和块设备：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>dexlab.contact_trials<span class="w"> </span>init<span class="w"> </span>benchmarks/contact-trials-example-v1.json<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+python<span class="w"> </span>scripts/bounded_run.py<span class="w"> </span>--profile<span class="w"> </span>adaptive<span class="w"> </span>--cpu-cores<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--resource-plan<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/resource-plan.json"</span><span class="w"> </span>--data-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$DATA_DIR</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--io-device<span class="w"> </span><span class="s2">"</span><span class="nv">$IO_DEVICE</span><span class="s2">"</span><span class="w"> </span>--timeout<span class="w"> </span><span class="m">900</span><span class="w"> </span>--receipt<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/resources-initial.json"</span><span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>scripts/research_guard.py<span class="w"> </span>run<span class="w"> </span>--lock<span class="w"> </span><span class="s2">"</span><span class="nv">$DATA_DIR</span><span class="s2">/research.lock"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--kind<span class="w"> </span>qualification<span class="w"> </span>--receipt<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">/window-initial.json"</span><span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>python<span class="w"> </span>-m<span class="w"> </span>dexlab.contact_trials<span class="w"> </span>run<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span><span class="w"> </span>initial-mujoco<span class="w"> </span>--timeout<span class="w"> </span><span class="m">840</span>
+python<span class="w"> </span>-m<span class="w"> </span>dexlab.contact_trials<span class="w"> </span>status<span class="w"> </span><span class="s2">"</span><span class="nv">$OUT</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>每个候选使用新的资源／窗口收据；批内复用冻结资源计划。再执行 <code class="docutils literal notranslate"><span class="pre">validation-mujoco-reference</span></code> 时使用同一个账本。命令返回 1 可以表示物理失败，必须检查 <code class="docutils literal notranslate"><span class="pre">attempts/*/result.json</span></code>，不能当作基础设施错误无限重试。</p>
+<p>结果保存提出／解析／有效参数及差异、完整运行日志、独立评分、原生步进与观测成本、文件哈希和终态。进程超时仍保留尝试；遇到强杀后先确认记录的进程已结束，再运行 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">dexlab.contact_trials</span> <span class="pre">recover</span> <span class="pre">&quot;$OUT&quot;</span></code>。恢复按整个预留时长计费，不重置预算。成功记录的物理失败禁止重试；基础设施失败最多一次带理由恢复，仍受原预算约束。原有账本继承字段 <code class="docutils literal notranslate"><span class="pre">prior_budget</span></code> 与新证据工作包规则保持不变。</p>
+<p>该开发入口不能替代留出。新的迁移或引擎比较必须事前冻结独立条件、相同调优预算、负例和验收协议；不要用已经看过的质量／尺寸记录调参后再称它们为未见验证。</p>
+</section>
+<section id="id5">
+<h2>本轮按证据缺口推进<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p>优先复用 PhysX 旧轨迹做 <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/physx-precision-diagnostics.zh-CN.md">FP32 离线诊断</a>。<a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/163">#163</a> 继续负责精度归因和新协议留出；<a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/152">#152</a> 负责剩余状态／接触路径差异；<a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/145">#145</a> 负责惯量与坐标语义。已有固定模型实验不依赖惯量随机化准入。</p>
+<p>六引擎、594 回合夹持及后续任务继续保留。资源限制不变，单执行者，定时开发保持暂停。有新证据及具体假设才追加工作包；不因等待一个引擎而阻塞独立研究。</p>
+<p>已执行的集成检查保留两次运行版本准入失败，修正显式 profile 后继承原账本，完成 MuJoCo 3.15.0 的两个 1600 步案例：初始配置物理失败、历史校准配置通过；有效参数与独立评分均保存。这是已知候选的流程验证，不是新留出。<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/contact-trials-integration-v1.json">结果、成本与归档</a>。恢复还检查受限 cgroup 已结束，覆盖子进程 PID 尚未来得及写入的中断窗口。</p>
+</section>
+<section id="sdf">
+<h2>SDF 查询资格<a class="headerlink" href="#sdf" title="链接到此标题。">#</a></h2>
+<p>SDF 表示资格另有<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/sdf-near-surface-protocol.zh-CN.md">前瞻查询协议</a>：固定 5,130 个解析盒体查询、保留未支持点，并声明三个请求空间层级。当前保守 actor-AABB 规则使表面和外部中心指标仍不可计算。离线检查及采集顺序函数不构成原生资格；<a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/178">#178</a> 继续保留查询域、几何/接触和完整任务工作。</p>
+</section>
+<section id="libero">
+<h2>LIBERO 原生工作流案例<a class="headerlink" href="#libero" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="libero-workflow.html"><span class="std std-doc">从完整原任务定位接触与观测问题</span></a>：一行观测刷新修正有源码与读回证据；缩小步长的候选未通过迁移筛查。分别保存动作执行、物理诊断及策略验证边界。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="libuipc-fem-convergence.html"><small>上一篇</small>libuipc FEM 网格收敛：载荷没有收敛</a>
+        
+        
+        <a class="next" href="failure-root-cause-atlas.html"><small>下一篇</small>当我们在讨论仿真 Sim-to-Real Gap 问题时，我们在讨论什么？ <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">从异常到改进方向</a><ul>
+<li><a class="reference internal" href="#id2">一条可复用的诊断顺序</a></li>
+<li><a class="reference internal" href="#id3">三个已有案例</a></li>
+<li><a class="reference internal" href="#id4">落地几何与原生接触力的核对</a></li>
+<li><a class="reference internal" href="#ai">AI 受控试参入口</a></li>
+<li><a class="reference internal" href="#id5">本轮按证据缺口推进</a></li>
+<li><a class="reference internal" href="#sdf">SDF 查询资格</a></li>
+<li><a class="reference internal" href="#libero">LIBERO 原生工作流案例</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

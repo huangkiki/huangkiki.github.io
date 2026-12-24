@@ -1,0 +1,31 @@
+# 接触法向
+
+<p class="concept-page-summary">接触法向规定法向力与分离速度在几何上的正方向。</p>
+<p class="concept-page-meta">接触与约束 · 核心 · 别名：法线</p>
+
+法向翻转会改变力的符号、摩擦平面和力矩方向。
+
+## 看一个具体差别
+
+两个引擎都报告正力，若法向约定相反，它们可能仍在互相靠近。
+
+## 容易混淆
+
+- 同名 normal_force 不等于相同方向约定。
+
+## 概念关系
+
+- **依赖** · [坐标系](coordinate-frame.md)
+- **相关** · [摩擦](friction.md)
+- **相关** · [坐标系](coordinate-frame.md)
+- **相关** · [接触](contact.md)
+- **相关** · [接触深度](contact-depth.md)
+- **相关** · [力](force.md)
+- **相关** · [接触力](contact-force.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab 六引擎斜面](https://huangkiki.github.io/Dexlab/zh-cn/latest/visual-comparisons.html#incline)
+
+[← 返回概念星图](index.md)

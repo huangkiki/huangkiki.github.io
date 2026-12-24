@@ -1,0 +1,350 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DexRetargetBench: when the robot hand tracks, does the object follow? · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'dexretargetbench';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="dexretargetbench">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/dexretargetbench.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">Last updated <time datetime="2026-12-07">2026-12-07</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="dexretargetbench-when-the-robot-hand-tracks-does-the-object-follow">
+<h1>DexRetargetBench: when the robot hand tracks, does the object follow?<a class="headerlink" href="#dexretargetbench-when-the-robot-hand-tracks-does-the-object-follow" title="Link to this heading">#</a></h1>
+<p>DexRetargetBench asks a stricter question than whether a robot hand looks like a human hand. Given a human hand-object demonstration, can a method drive a simulated robot hand in closed-loop physics so that the object follows the demonstrated position, orientation and articulation? The project fixes 50 tasks, two Sharpa Wave hands, MuJoCo/MJWarp physics and a common scorer; only the method is left to the entrant. <a class="reference external" href="https://dexretargetbench.github.io/">Project page</a> · <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/tree/68d7f7687cba3c991c87719b8cd7aae156b4f362">Pinned code</a> · <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/suites/v0.4/release.json">Suite v0.4</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Human reference</p></th>
+<th class="head"><p>Closed-loop robot rollout</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/DexRetargetBench/DexRetargetBench.github.io/blob/8943bb3ace94bbbfe91f75ac0c249ebc7a323f96/assets/media/compare/human/oakink2/scene_03__A004++seq__30dbe27df1594aeb88dc__2023-04-26-19-57-17__st07.jpg"><img alt="A human manipulating two marker objects in one task" src="_images/human-oakink2-scene03-st07.jpg" /></a></p></td>
+<td><p><a class="reference external" href="https://github.com/DexRetargetBench/DexRetargetBench.github.io/blob/8943bb3ace94bbbfe91f75ac0c249ebc7a323f96/assets/media/compare/robot/oakink2/scene_03__A004++seq__30dbe27df1594aeb88dc__2023-04-26-19-57-17__st07.jpg"><img alt="Sharpa Wave robot rollouts on the same task and clock" src="_images/robot-oakink2-scene03-st07.jpg" /></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Images from the DexRetargetBench project page, shown as published. Open the <a class="reference external" href="https://dexretargetbench.github.io/#compare">original synchronized comparison</a> to play both videos and scrub the shared clock. The website example explains the input/output pair; it does not name a method or report a leaderboard result.</em></p>
+<section id="what-the-benchmark-actually-fixes">
+<h2>What the benchmark actually fixes<a class="headerlink" href="#what-the-benchmark-actually-fixes" title="Link to this heading">#</a></h2>
+<p>Earlier physical-retargeting papers often choose their own demonstration clips, object mass and friction, robot hand, physics engine and success threshold. The project’s setup table lists work running in PhysX, Genesis or MuJoCo, with Inspire, XHand, LEAP, WUJI or Sharpa Wave hands and with criteria ranging from a pose-error score to scripted task events. Placing those numbers side by side compares algorithms together with hardware, contact parameters and scoring rules.</p>
+<p>DexRetargetBench separates four sealed objects:</p>
+<ol class="arabic simple">
+<li><p><strong>Demo.</strong> Five public data sources are converted to a common 30 Hz hand, object and static-scene reference. Object surface samples, mass, inertia and scene contact parameters belong to the task.</p></li>
+<li><p><strong>Robot.</strong> The current suite contains <code class="docutils literal notranslate"><span class="pre">vw_free_sharpa_wave</span></code>. Each hand has a free wrist pose and 22 finger joints, with each robot link gravity-compensated.</p></li>
+<li><p><strong>Task.</strong> A demo and robot become one MJCF model. The object starts at reference frame 0 with zero velocity; there is no warm-up and scoring begins at frame 0.</p></li>
+<li><p><strong>Controller.</strong> A method keeps its own repository and environment for IK, training or planning. It receives observations and returns joint targets over a Unix socket. It cannot reset the world, apply external forces, set object state or terminate early.</p></li>
+</ol>
+<p>The bench advances the physics clock. A method chooses its control period, which must be an integer multiple of the physics step, while every method is recorded on a common 30 Hz grid. Different inference rates are allowed without changing the physical world or scoring clock.</p>
+<p>The suite contains ten tasks from each of five sources, totalling 11.8 minutes:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head text-right"><p>Duration</p></th>
+<th class="head"><p>Interaction</p></th>
+<th class="head"><p>Physicalization boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ARCTIC</p></td>
+<td class="text-right"><p>21.2–29.6 s</p></td>
+<td><p>Two-handed articulated-object use</p></td>
+<td><p>Table, hinge friction and some object physics are benchmark choices</p></td>
+</tr>
+<tr class="row-odd"><td><p>OakInk2</p></td>
+<td class="text-right"><p>5.5–27.4 s</p></td>
+<td><p>Two objects used together; some in-hand reorientation</p></td>
+<td><p>Pouring, liquids, threads and deformation are not fully simulated</p></td>
+</tr>
+<tr class="row-even"><td><p>TACO</p></td>
+<td class="text-right"><p>2.8–6.6 s</p></td>
+<td><p>A tool in one hand acts on an object in the other</p></td>
+<td><p>Only rigid tool/target motion is reproduced, not the original material response</p></td>
+</tr>
+<tr class="row-odd"><td><p>HOT3D</p></td>
+<td class="text-right"><p>3.5–13.7 s</p></td>
+<td><p>A single rigid object handled with both hands</p></td>
+<td><p>Mass, centre of mass and inertia are not HOT3D measurements</p></td>
+</tr>
+<tr class="row-even"><td><p>DexterHand</p></td>
+<td class="text-right"><p>20.0 s</p></td>
+<td><p>One hand reorients a rigid shape in its fingers</p></td>
+<td><p>Hand and object are already in contact at frame 0; meshes and inertia are nominal</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The project page’s accessibility tree reports <strong>39 bimanual, 19 multi-object, 11 articulated-object and 13 in-hand tasks</strong>. This is not a general dexterous-agent suite: tasks come from selected human trajectories and objects, with no held-out task, zero-shot or hardware test.</p>
+</section>
+<section id="how-tracking-is-scored">
+<h2>How tracking is scored<a class="headerlink" href="#how-tracking-is-scored" title="Link to this heading">#</a></h2>
+<p>The primary metric starts from object geometry. For object <span class="math notranslate nohighlight">\(o\)</span> with surface samples <span class="math notranslate nohighlight">\(x_{o,k}\)</span>, simulated pose <span class="math notranslate nohighlight">\(T_{o,t}\)</span> and reference pose <span class="math notranslate nohighlight">\(T^{ref}_{o,t}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+d_{o,t}
+=
+\frac{1}{|X_o|}
+\sum_{x_{o,k}\in X_o}
+\left\|
+T_{o,t}x_{o,k}
+-
+T^{ref}_{o,t}x_{o,k}
+\right\|_2 .
+\]</div>
+<p>This is the mean displacement of corresponding surface points, not the displacement of two body origins. For every frame, each object must remain within <strong>5 cm</strong>, every part within <strong>30°</strong> in orientation, and every hinge within <strong>30°</strong> in angle. SR is one only when the complete rollout passes every frame.</p>
+<div class="math notranslate nohighlight">
+\[
+\mathrm{AUC}_{10}
+=
+\frac{1}{T}
+\sum_{t=1}^{T}
+\max\left(1-\frac{d_t}{0.10\ \mathrm{m}},0\right).
+\]</div>
+<p>Here <span class="math notranslate nohighlight">\(d_t\)</span> pools surface distance over all scored parts. Failed or missing frames score zero. <code class="docutils literal notranslate"><span class="pre">AUC10-All</span></code> uses every declared trajectory; <code class="docutils literal notranslate"><span class="pre">AUC10-SR</span></code> uses only successful ones. Neither replaces SR: AUC rewards trajectories that are often close, while SR requires the whole task to stay inside the gates.</p>
+<p>The bench also records wrist and finger acceleration, jerk, contact coverage, brief touches/dropouts within a 200 ms window and contact-force fluctuation. Processing efficiency is build wall time divided by human-clip duration. Tracking, action quality and efficiency remain three independent evidence groups rather than one composite score.</p>
+</section>
+<section id="what-protects-comparability">
+<h2>What protects comparability<a class="headerlink" href="#what-protects-comparability" title="Link to this heading">#</a></h2>
+<p>The controller does not own the world. It reads bench observations and sends only joint targets. The bench advances physics, produces contacts and perturbations, records the rollout and scores its own physical state.</p>
+<p>Every evaluation declares methods, cases, seeds and conditions before execution. Missing trajectories, crashes, timeouts and initial collisions remain in the denominator. Methods in one comparison group declare the same cases and seeds. A changed physics step, backend, initialization or perturbation creates a different condition. A method may import a rollout from its own simulator as <code class="docutils literal notranslate"><span class="pre">method-sim</span></code>; the bench applies the common metrics, but labels the entry self-reported and excludes it from the leaderboard.</p>
+<p>The most informative public negative result is the quickstart in the repository. The example controller only holds the hands above the table and never touches the object. The authors report <strong>SR = 0%</strong> but <code class="docutils literal notranslate"><span class="pre">AUC10-All</span></code> around <strong>60%</strong>, because the untouched object starts close to its reference. The two metrics answer different questions, and AUC alone cannot establish task success.</p>
+</section>
+<section id="what-the-evidence-establishes-now">
+<h2>What the evidence establishes now<a class="headerlink" href="#what-the-evidence-establishes-now" title="Link to this heading">#</a></h2>
+<p>On <strong>2026-12-07</strong>, the project-page leaderboard still says <em>No entries yet</em>. It publishes no baseline scores, training-seed comparison or hardware result. The current evidence establishes that the package formats, shared tasks, controller boundary and scoring code form a runnable benchmark. It does not yet establish that 5 cm/30° and AUC10 rank genuinely different method capabilities, or that the top method’s generated robot data improves downstream policy learning.</p>
+<p>Important boundaries include:</p>
+<ul class="simple">
+<li><p><strong>This is not a generalization test.</strong> Methods receive each task in advance and may train on that demonstration. Fitting the clip is the objective.</p></li>
+<li><p><strong>Physical values are not measurements from the source data.</strong> Object mass, inertia, friction, tables and hinges are common benchmark assumptions. They make a shared world, not a calibrated reconstruction of each real object.</p></li>
+<li><p><strong>The suite has one robot.</strong> Two Sharpa Wave hands on free virtual wrists, with gravity compensation and no wrist force/torque limit, do not establish arm performance, actuator-limited hardware or another hand.</p></li>
+<li><p><strong>The primary metric does not directly test whether the demonstrated grasp is preserved.</strong> The project explicitly lists this omission. Contact metrics provide context but do not identify which contacts carry the task.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">sim-dr</span></code> is not automatically a fair robustness ranking.</strong> Methods differ in their own training-time domain randomization, and state-gated force pulses can reach different methods with different schedules.</p></li>
+<li><p><strong>Data utility is outside the benchmark.</strong> It scores retargeted trajectories, not policy training, transfer or robot deployment.</p></li>
+</ul>
+</section>
+<section id="what-dexlab-should-borrow">
+<h2>What DexLab should borrow<a class="headerlink" href="#what-dexlab-should-borrow" title="Link to this heading">#</a></h2>
+<p><strong>Verdict: pilot the evaluation contract, not the full 50-task leaderboard.</strong> The strongest idea is the separation between a method process, the physical world, the authoritative rollout and the scorer. The distinction between SR and AUC10 is also useful while DexLab audits the meaning of Wuji task success.</p>
+<p>A first offline check should use one existing successful Wuji hold record, one point-contact failure and one idle/no-contact negative. Recompute surface tracking, first violation and contact coverage without a new physics run. The negative must be rejected. If the successful record fails, determine whether the reference, surface samples, time grid or task definition is incompatible before treating it as a method failure.</p>
+<p>Do not start by downloading all 50 tasks or training a Sharpa Wave policy. The offline audit costs no new rollout and answers whether these metrics close a known semantic gap in DexLab’s current scorer. Only after the positive, negative and time windows align should the controller socket, predeclared evaluation set and isolated <code class="docutils literal notranslate"><span class="pre">method-sim</span></code> reporting be ported to a new DexLab task.</p>
+<p>Leave out the assumption that 5 cm/30° is a universal DexLab threshold, that free-wrist Sharpa results transfer to WUJI or OpenArm, or that an empty leaderboard demonstrates method effectiveness. Use AUC10 together with SR, never as a replacement.</p>
+</section>
+<section id="checkable-sources">
+<h2>Checkable sources<a class="headerlink" href="#checkable-sources" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Project page: <a class="reference external" href="https://dexretargetbench.github.io/">DexRetargetBench</a></p></li>
+<li><p>Pinned website: <a class="reference external" href="https://github.com/DexRetargetBench/DexRetargetBench.github.io/tree/8943bb3ace94bbbfe91f75ac0c249ebc7a323f96"><code class="docutils literal notranslate"><span class="pre">8943bb3</span></code></a></p></li>
+<li><p>Pinned benchmark code: <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/tree/68d7f7687cba3c991c87719b8cd7aae156b4f362"><code class="docutils literal notranslate"><span class="pre">68d7f76</span></code></a></p></li>
+<li><p>Suite v0.4: <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/suites/v0.4/release.json">release record</a> · <a class="reference external" href="https://github.com/DexRetargetBench/DexRetargetBench.github.io/blob/8943bb3ace94bbbfe91f75ac0c249ebc7a323f96/assets/js/tasks.js">task data</a></p></li>
+<li><p>Evaluation: <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/docs/evaluation/protocol.md">protocol</a> · <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/docs/evaluation/metrics.md">metrics</a></p></li>
+<li><p>Implementation: <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/src/h2r_bench/evaluation/server.py">server</a> · <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/src/h2r_bench/evaluation/metrics.py">scoring</a> · <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/conf/evaluation/dr/shared.yaml">DR</a></p></li>
+<li><p>Data access: <a class="reference external" href="https://github.com/DexRetargetBench/h2r-bench/blob/68d7f7687cba3c991c87719b8cd7aae156b4f362/docs/datasets/download.md">download guide</a></p></li>
+</ul>
+<p><strong>Scope · 2026-12-07.</strong> This review checked the project page, pinned site data, pinned code, suite release, protocol, metrics, randomization configuration and dataset documentation. It did not download the full 50-task data, install the benchmark, rerun the quickstart or validate any method or hardware result. The quickstart numbers are the authors’ report.</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="embodiverse-evaluation.html"><small>Previous</small>Can an EmbodiVerse agent finish the job in a new body?</a>
+        
+        
+        <a class="next" href="dat-geometric-safety.html"><small>Next</small>DAT: if nothing penetrates, why is the cloth still stuck? <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">DexRetargetBench: when the robot hand tracks, does the object follow?</a><ul>
+<li><a class="reference internal" href="#what-the-benchmark-actually-fixes">What the benchmark actually fixes</a></li>
+<li><a class="reference internal" href="#how-tracking-is-scored">How tracking is scored</a></li>
+<li><a class="reference internal" href="#what-protects-comparability">What protects comparability</a></li>
+<li><a class="reference internal" href="#what-the-evidence-establishes-now">What the evidence establishes now</a></li>
+<li><a class="reference internal" href="#what-dexlab-should-borrow">What DexLab should borrow</a></li>
+<li><a class="reference internal" href="#checkable-sources">Checkable sources</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# hydroelastic
+
+<p class="concept-page-summary">Hydroelastic contact maps geometric intrusion into volumetric or pressure-distributed response.</p>
+<p class="concept-page-meta">Solver and numerical options · Advanced · Also: hydroelastic</p>
+
+This concept treats `hydroelastic` as an independent token. It is currently registered in Drake (Contact model); shared naming does not imply shared semantics, implementation, precision or computational budget.
+
+## Registered contexts
+
+- **Drake** · Contact model
+
+## A concrete distinction
+
+Read the full profile, actual runtime path and role before claiming that `hydroelastic` executed or that two occurrences are equivalent.
+
+## Common confusion
+
+- Equal token names do not guarantee equal semantics, and an engine registration does not define the token by itself.
+
+## Relations
+
+- **Related** · [Contact](contact.md)
+
+## Sources and further reading
+
+- [DexLab Drake record](https://github.com/huangkiki/Dexlab/blob/main/docs/drake-contact-paths-results.md)
+- [DexLab Drake record](https://github.com/huangkiki/Dexlab/blob/main/docs/drake-incline-results.md)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

@@ -1,0 +1,558 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mujoco-atlas 固定版本源码入口 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/source-map';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/source-map">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/mujoco/docs/source-map.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="mujoco-atlas">
+<h1>mujoco-atlas 固定版本源码入口<a class="headerlink" href="#mujoco-atlas" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo 目录</span></a></p>
+<p>阅读基线：<code class="docutils literal notranslate"><span class="pre">9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5</span></code>。以下入口已核对官方 Git 树与文件内容身份；不是全仓审查或运行验收记录。</p>
+<p>本阶段先理解引擎架构、建模、步进、控制、接触/求解、传感器/渲染、性能与扩展。独立实验、基准、训练和评分暂不开展，后续复用 DexLab。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjmodel.h">include/mujoco/mjmodel.h</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjdata.h">include/mujoco/mjdata.h</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c">src/engine/engine_forward.c</a></p></td>
+<td><p>追踪构建、步进、数据更新与生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c">src/engine/engine_solver.c</a></p></td>
+<td><p>识别算法、输入状态、配置与限制</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_driver.c">src/engine/engine_collision_driver.c</a></p></td>
+<td><p>区分接触几何、接触律与数值近似</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_constraint.c">src/engine/engine_core_constraint.c</a></p></td>
+<td><p>识别算法、输入状态、配置与限制</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/simulation.rst">doc/programming/simulation.rst</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/modeledit.rst">doc/programming/modeledit.rst</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/modeling.rst">doc/modeling.rst</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/computation/index.rst">doc/computation/index.rst</a></p></td>
+<td><p>核对对象职责、数据布局、参数与版本约定</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/renderer.py">python/mujoco/renderer.py</a></p></td>
+<td><p>E4：旧路径仅兼容转发；实际 classic 实现在下方新模块</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst">doc/XMLreference.rst</a></p></td>
+<td><p>E1：编译选项、局部坐标、inertial、freejoint align、mesh/URDF 与资产语义</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/python.rst">doc/python.rst</a></p></td>
+<td><p>E1：原生绑定的内存视图、命名访问、GIL、nstep 与重编译生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjtype.h">include/mujoco/mjtype.h</a></p></td>
+<td><p>E1：mjtState 的 3.15.0 准确枚举与 history/integration 组合</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mujoco.h">include/mujoco/mujoco.h</a></p></td>
+<td><p>E1：state API 与 objectVelocity rot:lin 的公开契约</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_support.c">src/engine/engine_support.c</a></p></td>
+<td><p>E1：state mask 复制、配置积分/差分与四元数处理</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_smooth.c">src/engine/engine_core_smooth.c</a></p></td>
+<td><p>E1：父子 pose、FK、free/ball 速度轴与空间运动基</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_util.c">src/engine/engine_core_util.c</a></p></td>
+<td><p>E1：BODY/XBODY 的速度参考点、局部/世界轴变换</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_io.c">src/engine/engine_io.c</a></p></td>
+<td><p>E1：reset、keyframe、history 与四元数中性 ctrl</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_util_spatial.c">src/engine/engine_util_spatial.c</a></p></td>
+<td><p>E1：右乘局部旋转增量的四元数积分</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>E1 的结论、行锚、文档冲突与静态验收见<a class="reference internal" href="validation/e1.html"><span class="std std-doc">验证记录</span></a>。文件身份核对与专题逐段阅读分开记录，未读部分不据此宣称已掌握。</p>
+<section id="e2">
+<h2>E2 驱动、机器人与任务接口<a class="headerlink" href="#e2" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_api.cc">src/user/user_api.cc</a></p></td>
+<td><p>E2：motor/position/velocity/PID/orientation shortcut 写入的 gain/bias/dynamics 参数</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_objects.cc">src/user/user_objects.cc</a></p></td>
+<td><p>E2：joint 限位、SO3/PID 兼容性、输入宽度与逐输入控制范围编译</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/xml/xml_native_reader.cc">src/xml/xml_native_reader.cc</a></p></td>
+<td><p>E2：XML actuator 类型到原生 mjs_setTo* 的解析路径</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_callback.c">src/engine/engine_callback.c</a></p></td>
+<td><p>E2：进程级全局 mjcb_control 的所有权与重置</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_inverse.c">src/engine/engine_inverse.c</a></p></td>
+<td><p>E2：逆动力学所需总外加广义力，区分 IK 与控制分配</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>E2 同时深入读取既有 <code class="docutils literal notranslate"><span class="pre">engine_forward.c</span></code> 的 actuation、<code class="docutils literal notranslate"><span class="pre">engine_core_smooth.c</span></code> 的 transmission、<code class="docutils literal notranslate"><span class="pre">engine_core_util.c</span></code> 的 Jacobian 与 <code class="docutils literal notranslate"><span class="pre">XMLreference.rst</span></code> 的原生契约，详见<a class="reference internal" href="validation/e2.html"><span class="std std-doc">验证记录</span></a>。</p>
+</section>
+<section id="e3">
+<h2>E3 动力学、接触、求解与力观测<a class="headerlink" href="#e3" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_init.c">src/engine/engine_init.c</a></p></td>
+<td><p>E3：默认 option/solref/solimp 与报告运行配置的区别</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_passive.c">src/engine/engine_passive.c</a></p></td>
+<td><p>E3：geom adhesion 的被动力与净接触力账本</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_sensor.c">src/engine/engine_sensor.c</a></p></td>
+<td><p>E3：touch 正法向/区域条件与 force/torque 的 site 变换；完整传感接口已在 E4 展开</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative.c">src/engine/engine_derivative.c</a></p></td>
+<td><p>E3：discrete 有效 metric、stiffness shift、coupling 限制与独立 free-body 陀螺项</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative_fd.c">src/engine/engine_derivative_fd.c</a></p></td>
+<td><p>E3：有限差分状态维度、恢复与 RK4/history/sleep 限制</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_island.c">src/engine/engine_island.c</a></p></td>
+<td><p>E3：树/约束及 discrete tendon/flex metric 耦合的岛建图</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>E3 同时逐段核对既有 forward/collision/constraint/solver/core_smooth/core_util 与数据头文件，覆盖 CRB/RNE、几何与材料混合、primal/dual、停止条件、warmstart、积分与 contactForce。来源冲突、实际检查和扩展范围见<a class="reference internal" href="validation/e3.html"><span class="std std-doc">验证记录</span></a>。</p>
+</section>
+<section id="e4">
+<h2>E4 传感、相机、查询与渲染<a class="headerlink" href="#e4" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/visualization.rst">doc/programming/visualization.rst</a></p></td>
+<td><p>E4：mjv/mjr 分层、相机、scene、OpenGL context 和 GPU 资源契约</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/__init__.py">python/mujoco/<strong>init</strong>.py</a></p></td>
+<td><p>E4：公开 Renderer 的实际导入以及 ImportError 边界</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/classic/renderer.py">python/mujoco/rendering/classic/renderer.py</a></p></td>
+<td><p>E4：真实 classic RGB/depth/segmentation shape、深度反变换、资源生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/classic/gl_context.py">python/mujoco/rendering/classic/gl_context.py</a></p></td>
+<td><p>E4：导入时 MUJOCO_GL 选择器；headless 与 context 禁用的区别</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/filament/renderer.py">python/mujoco/rendering/filament/renderer.py</a></p></td>
+<td><p>E4：独立 Context/scene/target/view、CPU buffer、同步读回契约</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/viewer.py">python/mujoco/viewer.py</a></p></td>
+<td><p>E4：launch/passive、macOS 主线程、handle 的 sync/lock/upload/close</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/simulate/simulate.cc">simulate/simulate.cc</a></p></td>
+<td><p>E4：passive sync 的显示副本、INTEGRATION+forward 和 GUI 输入回传</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ray.c">src/engine/engine_ray.c</a></p></td>
+<td><p>E4：射线过滤、非单位方向参数、mesh/primitive/SDF 分派</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_util_misc.c">src/engine/engine_util_misc.c</a></p></td>
+<td><p>E4：像素中心/正交射线、history 边界钳位与插值</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_vis_init.c">src/engine/engine_vis_init.c</a></p></td>
+<td><p>E4：可视化 scene 的容量与资源分配/释放</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_vis_visualize.c">src/engine/engine_vis_visualize.c</a></p></td>
+<td><p>E4：camera frustum、scene maxgeom 溢出、updateScene 只消费派生缓存</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/render/classic/render_gl3.c">src/render/classic/render_gl3.c</a></p></td>
+<td><p>E4：classic 视口宽高比与透视/正交投影</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_sdf.c">src/engine/engine_collision_sdf.c</a></p></td>
+<td><p>E4：tactile 依赖的形状距离分派及不支持类型</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>E4 同时深入读取既有 engine_sensor 的内置/用户/plugin 分派、contact/tactile 和 history，user_api/user_objects 的维度/阶段/内参编译，以及 support/forward 的查询和历史读写。文档/实现差异与真实静态验收见<a class="reference internal" href="validation/e4.html"><span class="std std-doc">验证记录</span></a>。只下载但未作为结论依据的文件没有冒充已完成专题。</p>
+</section>
+<section id="e5">
+<h2>E5 批量、学习与数据<a class="headerlink" href="#e5" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/mjx.rst">doc/mjx.rst</a></p></td>
+<td><p>E5：MJX结构字段、批量/设备布局与Warp图模式；按实现限定支持范围</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/dataclasses.py">mjx/mujoco/mjx/_src/dataclasses.py</a></p></td>
+<td><p>E5：pytree leaves/metadata与冻结replace语义</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/forward.py">mjx/mujoco/mjx/_src/forward.py</a></p></td>
+<td><p>E5：真实后端/积分器分派、actuation与history推进边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/io.py">mjx/mujoco/mjx/_src/io.py</a></p></td>
+<td><p>E5：默认backend、模型兼容检查、上传/读回、容量和state打包</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/sensor.py">mjx/mujoco/mjx/_src/sensor.py</a></p></td>
+<td><p>E5：JAX传感执行与CPU history/delay/interval语义区别</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/types.py">mjx/mujoco/mjx/_src/types.py</a></p></td>
+<td><p>E5：静态/动态字段、枚举与Data.where广播规则</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/forward.py">mjx/mujoco/mjx/third_party/mujoco_warp/_src/forward.py</a></p></td>
+<td><p>E5：按world ID循环选取批量模型参数</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/io.py">mjx/mujoco/mjx/third_party/mujoco_warp/_src/io.py</a></p></td>
+<td><p>E5：模型batch_sizes以及总池/每世界容量分配</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/set_const.py">mjx/mujoco/mjx/third_party/mujoco_warp/_src/set_const.py</a></p></td>
+<td><p>E5：Warp特定派生常量更新和restore范围</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/pyproject.toml">mjx/mujoco/mjx/third_party/mujoco_warp/pyproject.toml</a></p></td>
+<td><p>E5：vendored元数据3.14.0与外部发布包身份的区别</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/warp/__init__.py">mjx/mujoco/mjx/warp/<strong>init</strong>.py</a></p></td>
+<td><p>E5：Warp runtime与树内vendored模块的实际导入</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/warp/ffi.py">mjx/mujoco/mjx/warp/ffi.py</a></p></td>
+<td><p>E5：custom-vmap参数形状、batch合并与FFI传递</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/warp/forward.py">mjx/mujoco/mjx/warp/forward.py</a></p></td>
+<td><p>E5：Warp step的custom-vmap与marshal入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/warp/types.py">mjx/mujoco/mjx/warp/types.py</a></p></td>
+<td><p>E5：不参与普通vmap的共享contact池字段</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/pyproject.toml">mjx/pyproject.toml</a></p></td>
+<td><p>E5：MJX包身份、未锁JAX/JAXlib与Warp extra的实际版本约束</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rollout.cc">python/mujoco/rollout.cc</a></p></td>
+<td><p>E5：每worker工作区、逐轨迹初始化、ctrl=None、warning填充与采样顺序</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rollout.py">python/mujoco/rollout.py</a></p></td>
+<td><p>E5：CPU批量shape/连续化/广播、四项兼容性检查、线程池生命周期</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_setconst.c">src/engine/engine_setconst.c</a></p></td>
+<td><p>E5：原生参数重算及对scratch Data的qpos修改</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>E5也复读既有state枚举、copyData/reset、Python GIL与模型修改契约，区分mask数组、完整同进程复制及外部状态。另有独立<a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/external-sources.json">JAX来源清单</a>：JAX0.7.2固定提交<code class="docutils literal notranslate"><span class="pre">94233144f5469af28c065aa4263a6849338eeaa1</span></code>，阅读api.py（jit/vmap/传输/等待）、random.py（key/split/fold_in）及三份官方JIT/随机数/dtype文档。该选择是语言/API阅读基线，不是经验证的MJX依赖锁；没有复制第三方实现进本仓。详情见<a class="reference internal" href="validation/e5.html"><span class="std std-doc">E5验收</span></a>。</p>
+</section>
+<section id="e6">
+<h2>E6 扩展、特色机制与能力边界<a class="headerlink" href="#e6" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>源码文件</p></th>
+<th class="head"><p>阅读目的</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/computation/fluid.rst">doc/computation/fluid.rst</a></p></td>
+<td><p>E6：惯性盒/ellipsoid力的假设、量纲与参数；实际added-mass分支另核代码</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/extension.rst">doc/programming/extension.rst</a></p></td>
+<td><p>E6：定义/实例/状态的概念契约，旧插件/资源描述按当前实现限定</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjplugin.h">include/mujoco/mjplugin.h</a></p></td>
+<td><p>E6：四种能力、生命周期回调、当前decoder/resource接口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjspec.h">include/mujoco/mjspec.h</a></p></td>
+<td><p>E6：elastic3d的mjSpec-only身份</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/__init__.py">mjx/mujoco/mjx/<strong>init</strong>.py</a></p></td>
+<td><p>E6：公开step/forward直接导出，AD追踪的入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/collision_driver.py">mjx/mujoco/mjx/_src/collision_driver.py</a></p></td>
+<td><p>E6：静态候选分组与每组top_k接触筛选</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/constraint.py">mjx/mujoco/mjx/_src/constraint.py</a></p></td>
+<td><p>E6：mask行、efc数组与CPU动态约束数量的区别</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/solver.py">mjx/mujoco/mjx/_src/solver.py</a></p></td>
+<td><p>E6：CG/Newton、Hessian、局部scan与外层while_loop</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/history.py">mjx/mujoco/mjx/third_party/mujoco_warp/_src/history.py</a></p></td>
+<td><p>E6：真实delay/interval、缓存插入与reset时序</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/sensor.py">mjx/mujoco/mjx/third_party/mujoco_warp/_src/sensor.py</a></p></td>
+<td><p>E6：POS/VEL/ACC对history处理的实际接入</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/solver.py">mjx/mujoco/mjx/third_party/mujoco_warp/_src/solver.py</a></p></td>
+<td><p>E6：逐世界context、CG归约、增量Newton与条件图循环</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/types.py">mjx/mujoco/mjx/third_party/mujoco_warp/_src/types.py</a></p></td>
+<td><p>E6：后端solver/integrator/flags支持列表，与CPU枚举分开</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/plugin/actuator/pid.cc">plugin/actuator/pid.cc</a></p></td>
+<td><p>E6：act积分/slew状态、advance为空及单输入索引适用范围</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/plugin/elasticity/cable.cc">plugin/elasticity/cable.cc</a></p></td>
+<td><p>E6：刚体链曲率力与实际生命周期</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/plugin/elasticity/register.cc">plugin/elasticity/register.cc</a></p></td>
+<td><p>E6：当前只注册Cable，不能沿用旧Solid/Membrane可用性描述</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/callbacks.cc">python/mujoco/callbacks.cc</a></p></td>
+<td><p>E6：Python注册对象、GIL/mutex与trampoline，不等于线程局部控制器</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_continuous.c">src/engine/engine_collision_continuous.c</a></p></td>
+<td><p>E6：IPC支持几何/过滤、swept候选与保守推进边界</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_flex.c">src/engine/engine_collision_flex.c</a></p></td>
+<td><p>E6：flex几何与顶点/元素碰撞结构</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ipc.c">src/engine/engine_ipc.c</a></p></td>
+<td><p>E6：barrier-free AL、单次内层CG、CCD、部分推进与sensor重算</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_plugin.cc">src/engine/engine_plugin.cc</a></p></td>
+<td><p>E6：全局注册身份、属性复制和注册验证范围</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_util_errmem.c">src/engine/engine_util_errmem.c</a></p></td>
+<td><p>E6：mju_warning日志与Data warning计数的区别</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_flexcomp.cc">src/user/user_flexcomp.cc</a></p></td>
+<td><p>E6：full点body/质量/关节、pin到父body的建模展开</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_mesh.cc">src/user/user_mesh.cc</a></p></td>
+<td><p>E6：StVK/SNH系数、插值壳弯曲、材料限制与SDF编译调用</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/xml/generated/mjcf_read_table.inc">src/xml/generated/mjcf_read_table.inc</a></p></td>
+<td><p>E6：当前elasticity XML字段；无elastic3d同名属性</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>E6同时深入复读既有engine_io的plugin init/reset/copy/destroy、forward提交/组合检查、passive的弹性/流体与力账本、core_smooth的flex运动映射、derivative的PSD切线和FD状态空间；MJX包装及vendored Warp的history初始化与FFI传递分别核对。来源不一致时以同一固定树的实际调用链限定结论。</p>
+<p>外部JAX仍为0.7.2固定提交：新增<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/jax/_src/lax/control_flow/loops.py#L1606-L1645">jax/_src/lax/control_flow/loops.py</a>，只核对while_loop的变换规则；与公开MJX step→forward→solver链合看，不把语言规则外推全部后端。清单见<a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/external-sources.json">external-sources.json</a>，实际静态检查和未运行边界见<a class="reference internal" href="validation/e6.html"><span class="std std-doc">E6验收</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/source-map.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="guide.html"><small>上一篇</small>MuJoCo 从对象到源码</a>
+        
+        
+        <a class="next" href="modeling-and-frames.html"><small>下一篇</small>E1 · 从 MJCF 到模型、坐标与惯量 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">mujoco-atlas 固定版本源码入口</a><ul>
+<li><a class="reference internal" href="#e2">E2 驱动、机器人与任务接口</a></li>
+<li><a class="reference internal" href="#e3">E3 动力学、接触、求解与力观测</a></li>
+<li><a class="reference internal" href="#e4">E4 传感、相机、查询与渲染</a></li>
+<li><a class="reference internal" href="#e5">E5 批量、学习与数据</a></li>
+<li><a class="reference internal" href="#e6">E6 扩展、特色机制与能力边界</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

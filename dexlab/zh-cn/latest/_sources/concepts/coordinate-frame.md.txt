@@ -1,0 +1,27 @@
+# 坐标系
+
+<p class="concept-page-summary">坐标系规定位置、方向、速度和力相对谁表达。</p>
+<p class="concept-page-meta">运动与时间 · 核心 · 别名：世界系 / 物体系</p>
+
+同一个量换坐标系后符号和分量可能变化，物理结论不应因此改变。
+
+## 看一个具体差别
+
+自由关节角速度必须按 MuJoCo 约定从物体系转到世界系，才能正确计算角动量。
+
+## 容易混淆
+
+- 数值相同不代表坐标系相同；先核对 frame，再比较向量。
+
+## 概念关系
+
+- **相关** · [状态](model-state.md)
+- **相关** · [原生读回](readback.md)
+- **相关** · [接触法向](contact-normal.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,26 @@
+# 恢复系数
+
+<p class="concept-page-summary">恢复系数描述碰撞后法向分离速度相对碰撞前接近速度的比例。</p>
+<p class="concept-page-meta">动力学与守恒 · 进阶 · 别名：回弹系数</p>
+
+软接触的有限持续过程不总能用一个瞬时恢复系数完全描述。
+
+## 看一个具体差别
+
+弹性碰撞评测把恢复系数作为解析参照，同时另报穿透和能量误差。
+
+## 容易混淆
+
+- 材料 restitution 不是接触弹簧阻尼比。
+
+## 概念关系
+
+- **相关** · [阻尼](damping.md)
+- **相关** · [动能](kinetic-energy.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

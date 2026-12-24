@@ -1,0 +1,461 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code as Policy: from model-written programs to verified robot skills · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'code-as-policy';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="code-as-policy">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/code-as-policy.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">Last updated <time datetime="2026-11-18">2026-11-18</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="code-as-policy-from-model-written-programs-to-verified-robot-skills">
+<h1>Code as Policy: from model-written programs to verified robot skills<a class="headerlink" href="#code-as-policy-from-model-written-programs-to-verified-robot-skills" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><p><strong>At a Glance</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Details</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Works Covered</strong></p></td>
+<td><p>1. <a class="reference external" href="https://arxiv.org/abs/2209.07753">Code as Policies (arXiv:2209.07753)</a> (origin)<br>2. <a class="reference external" href="https://arxiv.org/abs/2603.22435v2">CaP-X (arXiv:2603.22435v2)</a> · <a class="reference external" href="https://arxiv.org/abs/2610.12369v1">COAP (arXiv:2610.12369v1)</a> · <a class="reference external" href="https://arxiv.org/abs/2607.00272v2">ASPIRE (arXiv:2607.00272v2)</a><br>3. <a class="reference external" href="https://research.nvidia.com/labs/gear/gr00t-2">GR00T 2 Whitepaper (2026-11)</a> + local-contact counterexample <a class="reference external" href="https://github.com/emoPointer/supermimic_manipulation">SuperMimic-manipulation</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Pinned Sources</strong></p></td>
+<td><p><a class="reference external" href="https://github.com/capgym/cap-x/tree/53e9966d7a8e2fa7494676772bccc35280f5c0ed"><code class="docutils literal notranslate"><span class="pre">capgym/cap-x&#64;53e9966d</span></code></a> (MIT) · <a class="reference external" href="https://github.com/NVlabs/ASPIRE/tree/fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"><code class="docutils literal notranslate"><span class="pre">NVlabs/ASPIRE&#64;fa00f0ef</span></code></a> (Apache-2.0) · <code class="docutils literal notranslate"><span class="pre">Isaac-GR00T</span></code> non-default branch <code class="docutils literal notranslate"><span class="pre">codex/n2-action-expert&#64;7e492ad1</span></code> (eval license) · <a class="reference external" href="https://github.com/emoPointer/supermimic_manipulation/tree/eda7da480c6d92a68cc41c9628b7efdae08cae23"><code class="docutils literal notranslate"><span class="pre">supermimic_manipulation&#64;eda7da48</span></code></a> · COAP: no public repo found</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Core Problem</strong></p></td>
+<td><p>End-to-end VLAs obscure task-level logic, recovery, and root-cause attribution; yet when policies are written as code, model capability, API scaffolding, execution feedback, skill admission, and low-level contact control are routinely confounded.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Core Approach</strong></p></td>
+<td><p>Represents task semantics, state, feedback, and recovery as inspectable programs or skill cards: CaP-X isolates abstraction and feedback axes; COAP freezes deterministic stateful code online while editing offline; ASPIRE pairs per-primitive traces with fresh-verifier skill promotion; GR00T 2 splits System-2 Agent, CaP recovery, and 2B WAM contact control under a single control worker.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Open-Source Status</strong></p></td>
+<td><p>CaP-X and ASPIRE are open-source; COAP has no public repo; GR00T 2 default repo remains N1.7 (public N2 branch is evaluation-licensed with a private base checkpoint).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DexLab Verdict</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">experiment</span></code> (adopt feedback-view ablation, single-owner recovery contracts, and fresh-verifier skill cards; never replace physics engines or scorers with code agents)</strong> — prove fine-grained traces improve failure attribution before expanding skill libraries or agent loops.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></blockquote>
+<hr class="docutils" />
+<section id="what-this-paradigm-four-representative-works-actually-do">
+<h2>1. What This Paradigm &amp; Four Representative Works Actually Do<a class="headerlink" href="#what-this-paradigm-four-representative-works-actually-do" title="Link to this heading">#</a></h2>
+<p><strong>Code as Policy (CaP) is not “another VLA”—it is an explicit control representation that expresses task phases, sensing checks, action order, and failure recovery as inspectable programs.</strong> (Terminology note: here <code class="docutils literal notranslate"><span class="pre">CaP</span> <span class="pre">=</span> <span class="pre">Code-as-Policy</span></code>, distinct from <code class="docutils literal notranslate"><span class="pre">CAP</span> <span class="pre">=</span> <span class="pre">Contact-Anchored</span> <span class="pre">Policy</span></code> in <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/309">Discussion #309</a>.)</p>
+<section id="problem-setup-i-o-and-four-layer-execution-stack">
+<h3>Problem Setup, I/O, and Four-Layer Execution Stack<a class="headerlink" href="#problem-setup-i-o-and-four-layer-execution-stack" title="Link to this heading">#</a></h3>
+<p>Consider picking up a bread slice, lifting it, and placing it onto a plate via <code class="docutils literal notranslate"><span class="pre">localize_object</span></code> → <code class="docutils literal notranslate"><span class="pre">select_grasp</span></code> → <code class="docutils literal notranslate"><span class="pre">move_to_pose</span></code> → <code class="docutils literal notranslate"><span class="pre">close_gripper</span></code> → <code class="docutils literal notranslate"><span class="pre">verify_hold</span></code> → <code class="docutils literal notranslate"><span class="pre">open_gripper</span></code>. Inputs are <strong>language goals + structured perception/state APIs + execution traces</strong>, and outputs are <strong>executable task programs, skill cards, or allowlisted tool calls</strong>. Reliability breaks cleanly into four layers with distinct ownership:</p>
+<div class="pst-scrollable-table-container"><table class="table" id="execution-stack">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Question Answered</p></th>
+<th class="head"><p>Typical Artifacts</p></th>
+<th class="head"><p>Timescale &amp; Non-Conflation Boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Task layer (System 2)</strong></p></td>
+<td><p>What to do next, when to retry or stop</p></td>
+<td><p>Language goal, stage state, completion checks, recovery selection</p></td>
+<td><p>Outer-loop seconds (CaP-X turn <code class="docutils literal notranslate"><span class="pre">6.8–23.8</span> <span class="pre">s</span></code>; GR00T 2 Agent median <code class="docutils literal notranslate"><span class="pre">7.5</span> <span class="pre">s</span></code>); not a high-rate contact controller</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Program layer (CaP)</strong></p></td>
+<td><p>How sensing, branching, and recovery compose</p></td>
+<td><p>Python state machines, conditionals, allowlisted primitive calls</p></td>
+<td><p>COAP frozen code runs in <code class="docutils literal notranslate"><span class="pre">0.3</span> <span class="pre">ms</span></code> median CPU; returning <code class="docutils literal notranslate"><span class="pre">True</span></code> does not certify physical hold</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Skill / policy layer</strong></p></td>
+<td><p>How localization, motion, or contact is executed</p></td>
+<td><p>Grasp generators, IK/planners, VLA/WAM action chunks (<code class="docutils literal notranslate"><span class="pre">73–167</span> <span class="pre">ms</span></code>), local controllers</p></td>
+<td><p>Do not conflate executable task programs with natural-language task skills</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Execution &amp; scoring layer</strong></p></td>
+<td><p>How commands produce physics and who scores success</p></td>
+<td><p>Simulator/robot controller, native contact readback, independent scorer</p></td>
+<td><p>Programs and agents must never read rewards or mutate success predicates</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="taxonomy-deep-breakdown-of-the-four-representative-works">
+<h3>Taxonomy &amp; Deep Breakdown of the Four Representative Works<a class="headerlink" href="#taxonomy-deep-breakdown-of-the-four-representative-works" title="Link to this heading">#</a></h3>
+<p>Recent systems span four distinct architectures that should not be lumped together:</p>
+<div class="pst-scrollable-table-container"><table class="table" id="policy-map">
+<thead>
+<tr class="row-odd"><th class="head"><p>Work</p></th>
+<th class="head"><p>Online Task Decision Maker</p></th>
+<th class="head"><p>Core Artifact &amp; Mechanism</p></th>
+<th class="head"><p>Bottleneck Addressed</p></th>
+<th class="head"><p>Key Evidence Boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><a class="reference external" href="https://arxiv.org/abs/2603.22435v2">CaP-X</a></strong></p></td>
+<td><p>Coding model (single/multi-turn code gen)</p></td>
+<td><p>Benchmark + abstraction, feedback, and test-time compute controls</p></td>
+<td><p>Separates model reasoning from hand-built API scaffolding</p></td>
+<td><p>Paper v2 lists 187 tasks vs. 39 in repo README; skill compilation filters successful trials without a fresh verifier</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><a class="reference external" href="https://arxiv.org/abs/2610.12369v1">COAP</a></strong></p></td>
+<td><p><strong>No online model</strong> (frozen stateful code); offline coding agent</p></td>
+<td><p>3-part explicit state + 5-layer library + worktree diff change gate</p></td>
+<td><p>Auditable state, deterministic runtime, regression-gated code evolution</p></td>
+<td><p>All results in RoboDojo sim with benchmark constants; no public repo located</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><a class="reference external" href="https://arxiv.org/abs/2607.00272v2">ASPIRE</a></strong></p></td>
+<td><p>Coding agent debugging &amp; repairing online</p></td>
+<td><p>Per-primitive trace engine + fresh-verifier skill promotion + K-way evolutionary search</p></td>
+<td><p>Stops one-off lucky fixes from polluting shared skill memory</p></td>
+<td><p>Fixed allowlisted APIs cap expressiveness; verification proves transferability, not generalization; high compute cost</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><a class="reference external" href="https://research.nvidia.com/labs/gear/gr00t-2">GR00T 2</a></strong></p></td>
+<td><p>System-2 Agent plans; CaP recovers; 2B WAM handles contact</p></td>
+<td><p>MCP tool server + single control worker + joint video-action DiT</p></td>
+<td><p>Decouples long-horizon recovery from fine contact-rich control</p></td>
+<td><p>97%–98% reflects DAgger + RL + recovery skills combined; default repo still N1.7, N2 branch is eval-licensed</p></td>
+</tr>
+<tr class="row-even"><td><p><em><a class="reference external" href="https://arxiv.org/abs/2610.23479">HexaShell</a> / <a class="reference external" href="https://arxiv.org/abs/2611.01112">Auriga</a></em></p></td>
+<td><p>Generalist VLM writing short cells/tool calls in a harness</p></td>
+<td><p>Generic tools, sandbox, readback + ~39–61 line Markdown <strong>task skills</strong></p></td>
+<td><p>Cuts per-robot/per-task code adaptation</p></td>
+<td><p>Harness contributes substantially to success; task skills are text guides, not frozen programs</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Breaking down the concrete mechanisms of the four core works:</p>
+<ol class="arabic simple">
+<li><p><strong>CaP-X — Turning abstraction and feedback into controlled variables (§3, <code class="docutils literal notranslate"><span class="pre">cap-x&#64;53e9966d</span></code>)</strong>: Systematically varies (1) <strong>abstraction tier</strong> (high-level macros vs. low-level localization/grasp/IK primitives), (2) <strong>temporal interaction</strong> (one-shot vs. multi-turn debug), (3) <strong>perceptual grounding</strong> (text logs vs. interleaved raw RGB vs. <strong>structured visual-diff text</strong> summarizing object motion and gripper contact), and (4) <strong>test-time compute</strong> (multi-turn, skill synthesis, 9-way single-model or 3×3 multi-model sampling). Counterintuitively, <strong>interleaving raw RGB often underperforms plain text logs, whereas translating before/after images into structured visual diffs yields large gains</strong>—showing feedback must match the decision interface.</p></li>
+</ol>
+<p><img alt="CaP-X high-level vs low-level abstraction comparison" src="https://arxiv.org/html/2603.22435v1/high_vs_low.png" /></p>
+<p><em>Figure 1 (from <a class="reference external" href="https://arxiv.org/html/2603.22435v1#S3.F2">CaP-X Figure 2</a>): Removing high-level hand-engineered macros exposes large performance gaps across models, proving API abstraction level must be logged alongside any success score.</em></p>
+<ol class="arabic simple" start="2">
+<li><p><strong>COAP — Frozen explicit state machine online, coding agent offline (§3, <code class="docutils literal notranslate"><span class="pre">2610.12369v1</span></code>)</strong>: Explicitly contrasts itself with online VLM harnesses. Online execution consumes 3-view RGB, language, joints, end-effector pose, and gripper echo with zero model calls, updating <strong>environment state</strong> (object poses/sizes/relations with uncertainty, source, and timestamp), <strong>robot state</strong>, and <strong>task state</strong> across a 5-layer stack (<code class="docutils literal notranslate"><span class="pre">motion</span> <span class="pre">→</span> <span class="pre">perception</span> <span class="pre">→</span> <span class="pre">manipulation</span> <span class="pre">→</span> <span class="pre">object</span> <span class="pre">family</span> <span class="pre">→</span> <span class="pre">task</span> <span class="pre">program</span></code>). Offline, a coding agent inspects failure logs, edits in an isolated worktree behind default-off guards, and merges only diffs that clear validation-layout noise margins.</p></li>
+<li><p><strong>ASPIRE — Per-primitive traces and fresh-verifier promotion (§3, <code class="docutils literal notranslate"><span class="pre">ASPIRE&#64;fa00f0ef</span></code>)</strong>: Captures per-call inputs/outputs, keyframes, mask overlays, grasp candidates, and planner status while restricting generated code to allowlisted tools (no access to rewards, success predicates, or privileged simulator state). New skill proposals live outside the shared library until a <strong>fresh verifier</strong>—blind to the proposer’s code—solves <strong>≥4/5 development seeds within 2 attempts</strong>; downstream runs tag skills <code class="docutils literal notranslate"><span class="pre">useful</span> <span class="pre">/</span> <span class="pre">misleading</span> <span class="pre">/</span> <span class="pre">wrong</span> <span class="pre">/</span> <span class="pre">not-applicable</span></code>. K-candidate evolutionary search activates only when single-trace debugging plateaus, evaluated strictly on frozen held-out seeds.</p></li>
+</ol>
+<p><img alt="ASPIRE execution engine, skill promotion, and evolutionary search architecture" src="https://arxiv.org/html/2607.00272v1/system_design.png" /></p>
+<p><em>Figure 2 (from <a class="reference external" href="https://arxiv.org/html/2607.00272v1#S2.F1">ASPIRE Figure 1</a>): ASPIRE connects per-primitive execution tracing, fresh-verifier skill admission, and multi-candidate evolutionary search while strictly separating dev and held-out seeds.</em></p>
+<ol class="arabic simple" start="4">
+<li><p><strong>GR00T 2 — Agent + CaP + WAM layering and the SuperMimic local-contact counterexample</strong>: GR00T 2 pairs a frozen Wan VAE, frozen Cosmos-Reason1, and a 2B Cosmos-Predict2.5 DiT jointly denoising multi-view future video and 48-step action chunks (supporting joint or action-only disjoint inference) for contact-rich steps, while a System-2 Agent calls MCP tools (<code class="docutils literal notranslate"><span class="pre">wam_act</span></code>, <code class="docutils literal notranslate"><span class="pre">stop_wam</span></code>, SAM 3 <code class="docutils literal notranslate"><span class="pre">localize_object</span></code>, cuRobo <code class="docutils literal notranslate"><span class="pre">move_to_pose</span></code>) serialized by <strong>one control worker</strong> so control sources never collide. Crucially, the independent community port <strong><a class="reference external" href="https://github.com/emoPointer/supermimic_manipulation">SuperMimic-manipulation</a></strong> serves as a sharp counterexample: in fixed-table, full-state mjlab simulation, a per-task differentiable world-model controller reaches <code class="docutils literal notranslate"><span class="pre">95.0%</span></code> on square-nut insertion and <code class="docutils literal notranslate"><span class="pre">90.2%</span></code> on drawer closing (256 held-out ARX5 resets each)—proving WAM’s unique value lies in <strong>open vision, language, multi-tasking, and cross-embodiment</strong>, not exclusive mastery of local contact.</p></li>
+</ol>
+</section>
+<section id="main-experiments-results-and-built-in-counterexamples">
+<h3>Main Experiments, Results, and Built-in Counterexamples<a class="headerlink" href="#main-experiments-results-and-built-in-counterexamples" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Work &amp; Benchmark</p></th>
+<th class="head"><p>Protocol &amp; Denominator</p></th>
+<th class="head"><p>Key Results (Author-Reported)</p></th>
+<th class="head"><p>What This Proves / Counterexample</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>CaP-X</strong> (7 core tasks, 12 models)</p></td>
+<td><p>100 trials/tier across abstraction, turns, visual diff, 9-way sampling</p></td>
+<td><p>Removing high-level macros drops SR sharply; multi-turn + structured visual diff + parallel compute recover much of it</p></td>
+<td><p><strong>API scaffolding and feedback format dominate scores</strong>; raw model SR cannot be read without interface conditions</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>COAP</strong> (RoboDojo 42 bimanual tasks)</p></td>
+<td><p>Sim RGB + proprioception + language, zero online LLM calls</p></td>
+<td><p>COAP <strong><code class="docutils literal notranslate"><span class="pre">70.24%</span></code></strong> vs. best WAM <code class="docutils literal notranslate"><span class="pre">29.64%</span></code> / VLA <code class="docutils literal notranslate"><span class="pre">27.96%</span></code>; Memory <strong><code class="docutils literal notranslate"><span class="pre">90%</span></code></strong> vs. Harness <code class="docutils literal notranslate"><span class="pre">47%</span></code>; median CPU <strong><code class="docutils literal notranslate"><span class="pre">0.3</span> <span class="pre">ms</span></code></strong></p></td>
+<td><p>Explicit state and pixel measurement excel in sim; yet 62% of remaining failures are still perception/contact</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ASPIRE</strong> (LIBERO-Pro, Opus 4.6)</p></td>
+<td><p>Zero-shot → trace engine + skill loop → + evolutionary search</p></td>
+<td><p>Mean success <strong><code class="docutils literal notranslate"><span class="pre">14%</span> <span class="pre">→</span> <span class="pre">62%</span> <span class="pre">→</span> <span class="pre">72%</span></code></strong> (up to 99% under full budget/config)</p></td>
+<td><p><strong>Largest gain comes from per-primitive trace + skill loop (+48 pp)</strong>; evolutionary search adds +10 pp at high cost</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GR00T 2 Agent+CaP</strong> (Real assembly &amp; insertion)</p></td>
+<td><p>3 dumped-part assemblies (100 trials each); 5-in-a-row insertions (20 each)</p></td>
+<td><p>Assembly SFT+DAgger <code class="docutils literal notranslate"><span class="pre">84/71/78</span></code> → +Agent+CaP <strong><code class="docutils literal notranslate"><span class="pre">98/97/97</span></code></strong>; insertions SFT+RL+Agent <strong><code class="docutils literal notranslate"><span class="pre">19/20</span></code> (cable), <code class="docutils literal notranslate"><span class="pre">20/20</span></code> (charger)</strong></p></td>
+<td><p>Clear system-level reliability boost; <strong>counterexample: S2 intervention without RL succeeds only <code class="docutils literal notranslate"><span class="pre">24%</span></code> (RoboDojo 188/773) and <code class="docutils literal notranslate"><span class="pre">56%</span></code> (RoboCasa 553/988)</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>SuperMimic-manipulation</strong> (ARX5 mjlab)</p></td>
+<td><p>256 held-out resets, per-task training (3.4–10.5 h on A100)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">square</span></code> <strong><code class="docutils literal notranslate"><span class="pre">95.0%</span></code></strong>, <code class="docutils literal notranslate"><span class="pre">drawer</span></code> <strong><code class="docutils literal notranslate"><span class="pre">90.2%</span></code></strong>; second <code class="docutils literal notranslate"><span class="pre">drawer</span></code> seed <code class="docutils literal notranslate"><span class="pre">75.9%</span></code> (checkpoint swing <code class="docutils literal notranslate"><span class="pre">24–90%</span></code>)</p></td>
+<td><p>Task-specific state controllers can cover local contact in known sim; lacks vision, language, cross-embodiment, and hardware validation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="counterexamples-hidden-switches-and-evidence-boundaries">
+<h2>2. Counterexamples, Hidden Switches, and Evidence Boundaries<a class="headerlink" href="#counterexamples-hidden-switches-and-evidence-boundaries" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">S2</span> <span class="pre">intervenes</span> <span class="pre">≠</span> <span class="pre">S2</span> <span class="pre">rescues</span></code>, and visual checks still miss physical failure</strong>: In 300 real GR00T 2 Agent assemblies, 3 of 8 failures were <strong>partially driven screws marked complete by both GR00T 2 and the Agent</strong>; in sim, 38%–39% of SFT+Agent failures needed finer manipulation than S2 motion planners could provide, 24%–38% hit unrecoverable states or timeouts, and robots spent 38% of YAM table-clearing time waiting on the Agent (median 7.5 s/turn).</p></li>
+<li><p><strong>Abstraction leakage and skill contamination</strong>: High-level <code class="docutils literal notranslate"><span class="pre">pick()</span></code> calls hide shallow grasps and slip; CaP-X (<code class="docutils literal notranslate"><span class="pre">53e9966d</span></code>) compiles skills strictly from successful trials without a fresh verifier, risking freezing scorer exploits; and even ASPIRE’s 5-seed admission explicitly verifies <em>knowledge transferability</em>, not cross-task generalization or ongoing re-validation.</p></li>
+<li><p><strong>Cross-paper headline scores are not comparable</strong>: COAP’s <code class="docutils literal notranslate"><span class="pre">70.24%</span></code> (42 RoboDojo tasks), HexaShell’s <code class="docutils literal notranslate"><span class="pre">85.0%</span></code>, and GR00T 2’s <code class="docutils literal notranslate"><span class="pre">75.8%</span></code> (RoboDojo layout bank 0) differ in layout banks, privileged constants, retry budgets, and default-executor selection.</p></li>
+</ol>
+<section id="minimum-7-item-evaluation-checklist-for-code-as-policy">
+<span id="cap-evaluation"></span><h3>Minimum 7-Item Evaluation Checklist for Code as Policy<a class="headerlink" href="#minimum-7-item-evaluation-checklist-for-code-as-policy" title="Link to this heading">#</a></h3>
+<p>Any credible comparison must log: (1) primitive abstraction tier and whether usage examples are supplied; (2) turn count, feedback modality, and token/call budget; (3) whether tool returns report actual arrival, contact, error codes, and keyframes; (4) separation of dev, unseen-check, and frozen held-out seeds; (5) pinned versions of program, model, harness, controller, simulator, and scorer; (6) inclusion of invalid runs, timeouts, API errors, and physics failures in the same denominator; and (7) confirmation that tested code/agents cannot read rewards, success predicates, or privileged/future state.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="what-dexlab-should-borrow-first-minimal-validation-slice">
+<h2>3. What DexLab Should Borrow &amp; First Minimal Validation Slice<a class="headerlink" href="#what-dexlab-should-borrow-first-minimal-validation-slice" title="Link to this heading">#</a></h2>
+<p id="dexlab-policy">For DexLab, Code as Policy is best used as <strong>an auditable representation for failure attribution, command ownership, and verified diagnostic memory</strong>—never as a substitute for physics engines or independent scorers.</p>
+<ul class="simple">
+<li><p><strong>Adopt directly</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Four-layer ownership + single-commander contract</strong>: Separate task logic, allowlisted primitives, execution readback, and independent scoring; stop any active controller before handoff and log <code class="docutils literal notranslate"><span class="pre">command_owner</span></code>, <code class="docutils literal notranslate"><span class="pre">recovery_attempted</span></code>, <code class="docutils literal notranslate"><span class="pre">recovery_succeeded</span></code>, <code class="docutils literal notranslate"><span class="pre">stage_resumed</span></code>, and <code class="docutils literal notranslate"><span class="pre">full_task_succeeded</span></code> separately, blocking agent access to reward/success.</p></li>
+<li><p><strong>Run feedback ablations before building agent loops</strong>: Test which observation packet actually disambiguates competing physical hypotheses on existing failures.</p></li>
+<li><p><strong>Promote root-cause knowledge via gated skill cards</strong>: Structure cards as <code class="docutils literal notranslate"><span class="pre">failure</span> <span class="pre">signature</span> <span class="pre">→</span> <span class="pre">trigger</span> <span class="pre">preconditions</span> <span class="pre">→</span> <span class="pre">repair</span> <span class="pre">action</span> <span class="pre">→</span> <span class="pre">scope</span> <span class="pre">boundary</span> <span class="pre">→</span> <span class="pre">supporting</span> <span class="pre">evidence</span> <span class="pre">→</span> <span class="pre">counterexamples</span></code>, distinguishing <code class="docutils literal notranslate"><span class="pre">verified_once</span></code>, <code class="docutils literal notranslate"><span class="pre">transferred</span></code>, and <code class="docutils literal notranslate"><span class="pre">refuted</span></code>.</p></li>
+</ol>
+</li>
+<li><p><strong>Validate after adaptation</strong>:</p>
+<ul>
+<li><p>On one known full-state contact task in simulation, benchmark task-specific SuperMimic-style differentiable world-model control against same-state PPO, scripted control, and generalist WAM post-training under <strong>identical observations and one independent scorer</strong>.</p></li>
+</ul>
+</li>
+<li><p><strong>Defer or reject</strong>:</p>
+<ul>
+<li><p>Do not build a multi-agent coordinator platform, automatic curriculum, or default 9-way/evolutionary search;</p></li>
+<li><p>Do not overload “skill” across natural-language <code class="docutils literal notranslate"><span class="pre">task</span> <span class="pre">skills</span></code> and executable <code class="docutils literal notranslate"><span class="pre">task</span> <span class="pre">programs</span></code>;</p></li>
+<li><p>Do not treat RoboDojo / LIBERO-Pro / real-world composite scores as default DexLab targets.</p></li>
+</ul>
+</li>
+</ul>
+<section id="first-minimal-falsifiable-slice">
+<h3>First Minimal Falsifiable Slice<a class="headerlink" href="#first-minimal-falsifiable-slice" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Question</strong>: On DexLab’s existing <a class="reference internal" href="robodojo-bread-slip.html"><span class="std std-doc">bread-slip failure record</span></a>, with physics and independent scoring frozen, do structured per-primitive/contact traces and a single-owner recovery contract improve <strong>first-failure-layer attribution</strong> and reproducibility?</p></li>
+<li><p><strong>Controlled comparison</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Feedback ablation (CaP-X / COAP)</strong>: Present the same frozen failure trajectories under View <code class="docutils literal notranslate"><span class="pre">A</span></code> (stage, success predicate, before/after images or structured visual diff) vs. View <code class="docutils literal notranslate"><span class="pre">B</span></code> (<code class="docutils literal notranslate"><span class="pre">A</span></code> plus per-primitive commands/arrivals, contact onset/loss, normal impulse, and first slip timestamp) to independent diagnosticians;</p></li>
+<li><p><strong>Single-owner contract &amp; skill-card gate (GR00T 2 / ASPIRE)</strong>: Compare a fixed scripted baseline against a restricted Agent reading only structured state and invoking allowlisted recovery primitives (no reward/success access); promote any resulting repair only if a code-blind fresh verifier passes on 5 dev seeds (≤2 attempts) and reports held-out seeds separately.</p></li>
+</ol>
+</li>
+<li><p><strong>Pass / stop criteria</strong>: Require accurate first-failure localization supported by actual measurements, separation of competing hypotheses, and unchanged failure/timeout denominators. Stop before expanding agents or skill libraries if finer traces do not improve attribution or if fixed scripts match Agent recovery.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="verifiable-sources-inspection-scope">
+<h2>4. Verifiable Sources &amp; Inspection Scope<a class="headerlink" href="#verifiable-sources-inspection-scope" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Papers &amp; whitepapers: <a class="reference external" href="https://arxiv.org/abs/2209.07753">Code as Policies (arXiv:2209.07753)</a> · <a class="reference external" href="https://arxiv.org/abs/2603.22435v2">CaP-X (arXiv:2603.22435v2)</a> · <a class="reference external" href="https://arxiv.org/abs/2610.12369v1">COAP (arXiv:2610.12369v1)</a> · <a class="reference external" href="https://arxiv.org/abs/2607.00272v2">ASPIRE (arXiv:2607.00272v2)</a> · <a class="reference external" href="https://arxiv.org/abs/2610.23479">HexaShell (arXiv:2610.23479)</a> · <a class="reference external" href="https://arxiv.org/abs/2611.01112">Auriga (arXiv:2611.01112)</a> · <a class="reference external" href="https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf">GR00T 2 Whitepaper</a></p></li>
+<li><p>Pinned repos: <a class="reference external" href="https://github.com/capgym/cap-x/tree/53e9966d7a8e2fa7494676772bccc35280f5c0ed"><code class="docutils literal notranslate"><span class="pre">capgym/cap-x&#64;53e9966d</span></code></a> · <a class="reference external" href="https://github.com/NVlabs/ASPIRE/tree/fa00f0ef2bc1d91d594b9aa502c22133c9f538f7"><code class="docutils literal notranslate"><span class="pre">NVlabs/ASPIRE&#64;fa00f0ef</span></code></a> · <code class="docutils literal notranslate"><span class="pre">Isaac-GR00T</span></code> <code class="docutils literal notranslate"><span class="pre">codex/n2-action-expert&#64;7e492ad1</span></code> · <a class="reference external" href="https://github.com/emoPointer/supermimic_manipulation/tree/eda7da480c6d92a68cc41c9628b7efdae08cae23"><code class="docutils literal notranslate"><span class="pre">emoPointer/supermimic_manipulation&#64;eda7da48</span></code></a></p></li>
+<li><p>Related discussions &amp; DexLab pages: <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/335">COAP #335</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/341">CaP-X #341</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/342">ASPIRE #342</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/419">GR00T 2 #419</a> · <a class="reference internal" href="robodojo-bread-slip.html"><span class="std std-doc">Bread-slip evidence</span></a> · <a class="reference internal" href="model-evaluation.html"><span class="std std-doc">Model evaluation</span></a> · <a class="reference internal" href="dexterous-hand-simulation.html"><span class="std std-doc">Dexterous simulation guide</span></a></p></li>
+<li><p><strong>Inspection scope (2026-11-26)</strong>: Synthesized from papers/whitepapers and static inspection of pinned commits. All success rates, latencies, and rescue counts are author-reported; no public COAP repo was found, and GR00T 2 official release code is listed for 2026-12 (the non-default N2 branch carries an evaluation license and private base checkpoint). No external agents, external benchmarks, or new DexLab physics experiments were run.</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="physcapbench.html"><small>Previous</small>Physical captions in DexLab: measure reference coverage before claiming video truth</a>
+        
+        
+        <a class="next" href="donic-bimanual-tracking.html"><small>Next</small>Can a DONIC tracking score tell whether a handoff succeeded? <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Code as Policy: from model-written programs to verified robot skills</a><ul>
+<li><a class="reference internal" href="#what-this-paradigm-four-representative-works-actually-do">1. What This Paradigm &amp; Four Representative Works Actually Do</a><ul>
+<li><a class="reference internal" href="#problem-setup-i-o-and-four-layer-execution-stack">Problem Setup, I/O, and Four-Layer Execution Stack</a></li>
+<li><a class="reference internal" href="#taxonomy-deep-breakdown-of-the-four-representative-works">Taxonomy &amp; Deep Breakdown of the Four Representative Works</a></li>
+<li><a class="reference internal" href="#main-experiments-results-and-built-in-counterexamples">Main Experiments, Results, and Built-in Counterexamples</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#counterexamples-hidden-switches-and-evidence-boundaries">2. Counterexamples, Hidden Switches, and Evidence Boundaries</a><ul>
+<li><a class="reference internal" href="#minimum-7-item-evaluation-checklist-for-code-as-policy">Minimum 7-Item Evaluation Checklist for Code as Policy</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-dexlab-should-borrow-first-minimal-validation-slice">3. What DexLab Should Borrow &amp; First Minimal Validation Slice</a><ul>
+<li><a class="reference internal" href="#first-minimal-falsifiable-slice">First Minimal Falsifiable Slice</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#verifiable-sources-inspection-scope">4. Verifiable Sources &amp; Inspection Scope</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

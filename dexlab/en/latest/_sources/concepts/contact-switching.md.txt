@@ -1,0 +1,27 @@
+# Contact switching
+
+<p class="concept-page-summary">Contact switching is the make, break or replacement of contact pairs, normals or active constraints in time.</p>
+<p class="concept-page-meta">Contact and constraints · Advanced · Also: contact make/break</p>
+
+Contact switching is a discrete event; local gradients, energy and force ledgers may be discontinuous across it.
+
+## A concrete distinction
+
+When bread rolls out of a shallow grasp, changing contact identity locates the first failure better than the terminal pose.
+
+## Common confusion
+
+- A smooth contact model does not remove switches in the contact set.
+
+## Relations
+
+- **Related** · [Active set](active-set.md)
+- **Related** · [Contact](contact.md)
+- **Related** · [PhysicsNeMo: does accurate position prediction get contact events right?](../physicsnemo-contact-surrogates.md)
+
+## Sources and further reading
+
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

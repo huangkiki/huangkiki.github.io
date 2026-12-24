@@ -1,0 +1,32 @@
+# Equality constraint
+
+<p class="concept-page-summary">An equality constraint asks a geometric or transmission relation to remain close to its target after solving.</p>
+<p class="concept-page-meta">Contact and constraints · Advanced · Also: closure constraint</p>
+
+A soft equality may retain residual error; constraint force shows the solver is restoring the relation.
+
+## A concrete distinction
+
+An inconsistent pushrod-loop reset makes the equality constraint pull the linkage back to its rod length.
+
+## Common confusion
+
+- A constraint does not imply the initial state already satisfies it.
+
+## Relations
+
+- **Related** · [Joint limit](joint-limit.md)
+- **Related** · [Reset](reset.md)
+- **Related** · [Newton](solver-newton.md)
+- **Related** · [CG](solver-cg.md)
+- **Related** · [PGS](solver-pgs.md)
+- **Related** · [rigid coupling](solver-rigid-coupling.md)
+- **Related** · [TGS](solver-tgs.md)
+- **Related** · [SAP](solver-sap.md)
+
+## Sources and further reading
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

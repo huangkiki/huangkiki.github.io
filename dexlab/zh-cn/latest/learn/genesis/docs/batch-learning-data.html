@@ -1,0 +1,671 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E5 批量、学习接口与数据 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/genesis/docs/batch-learning-data';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/genesis/docs/batch-learning-data">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/genesis/docs/batch-learning-data.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e5">
+<h1>E5 批量、学习接口与数据<a class="headerlink" href="#e5" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Genesis 目录</span></a></p>
+<p>本章覆盖 A8、A9、B6，基线为 Genesis <strong>1.4.3</strong>、官方提交 <code class="docutils literal notranslate"><span class="pre">216a708e06124595521a9d36a51fae5393fd4ff8</span></code>。这是源码阅读与原创 API 片段的静态交付：没有导入原生引擎、构建模型、推进物理、渲染、训练或性能测量。先读 <a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1 状态与时间</span></a>、<a class="reference internal" href="control-robotics-tasks.html"><span class="std std-doc">E2 控制与任务</span></a>和 <a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">E4 观测</span></a>。需要理解张量维度、刚体 q/v、离散时间和基本条件概率；不要求先实现 PPO。</p>
+<p>应用路线可按 1–6、8–10 节阅读；源码路线再追 7、11 节的存储分类、线程与执行边界。学习目标是能回答：某一行属于哪个环境、哪个 episode、哪一时刻，谁拥有它的内存，以及重新加载它能恢复什么。</p>
+<section id="id1">
+<h2>1. 批量场景：独立状态，共同的推进调用<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L894-L944">Scene._parallelize</a> 设置 <code class="docutils literal notranslate"><span class="pre">n_envs</span></code>，内部容量 <code class="docutils literal notranslate"><span class="pre">B=max(1,n_envs)</span></code>；公开 API 的 batch 轴由是否 <code class="docutils literal notranslate"><span class="pre">n_envs&gt;0</span></code> 决定。<code class="docutils literal notranslate"><span class="pre">n_envs=0</span></code> 时 qpos 通常为 <code class="docutils literal notranslate"><span class="pre">(n_qs,)</span></code>，<code class="docutils literal notranslate"><span class="pre">n_envs=1</span></code> 时为 <code class="docutils literal notranslate"><span class="pre">(1,n_qs)</span></code>。四元数使自由基座的 <code class="docutils literal notranslate"><span class="pre">n_qs</span></code> 与 <code class="docutils literal notranslate"><span class="pre">n_dofs</span></code> 不同，不能用速度长度裁剪配置数组。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层次</p></th>
+<th class="head"><p>原生含义</p></th>
+<th class="head"><p>隔离边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>状态行</p></td>
+<td><p>刚体 q/v、控制输入按环境保存</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">envs_idx</span></code> 选择写哪些行；同一环境里的机器人仍会相互接触</p></td>
+</tr>
+<tr class="row-odd"><td><p>时间推进</p></td>
+<td><p>一次 <code class="docutils literal notranslate"><span class="pre">Scene.step()</span></code> 调用所有子步</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Simulator.step</span></code> 对全部环境的 steps 加一；没有这里可用的逐环境 masked step</p></td>
+</tr>
+<tr class="row-even"><td><p>模型参数</p></td>
+<td><p>links/dofs INFO 可共享或按环境展开</p></td>
+<td><p>必须检查 <code class="docutils literal notranslate"><span class="pre">batch_links_info</span></code> / <code class="docutils literal notranslate"><span class="pre">batch_dofs_info</span></code>，不能由 qpos 有 batch 轴推断参数也有</p></td>
+</tr>
+<tr class="row-odd"><td><p>场景结构</p></td>
+<td><p>构建时确定 solver、实体、容量和拓扑</p></td>
+<td><p>不是每一行各持一个 Python Scene；不能在 step 中随意改关节数</p></td>
+</tr>
+<tr class="row-even"><td><p>显示布局</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">env_spacing</span></code> 产生可视偏移</p></td>
+<td><p>不加到物理 qpos、相机标定或学习目标中</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>执行证据是 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/simulator.py#L345-L376">Simulator.step</a>：全批推进、结束时清理外力并更新 sensor manager。图像是否只渲染第 0 环境是另一个选择；见 E4，不改变其他环境的物理推进。刚体各环境的碰撞空间独立，不靠把几何摆到很远来隔离；记录器线程、全局随机数发生器、梯度游标和部分缓存则不具有逐环境独立的生命周期。</p>
+<section id="batch">
+<h3>索引是选择集合，不是另一种 batch 轴<a class="headerlink" href="#batch" title="链接到此标题。">#</a></h3>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L1825-L1850">Scene 的索引入口</a>在非批量 <code class="docutils literal notranslate"><span class="pre">n_envs=0</span></code> 下拒绝显式环境索引。批量下 <code class="docutils literal notranslate"><span class="pre">envs_idx=2</span></code> 仍保留长度为 1 的选择；布尔张量/数组应有 <code class="docutils literal notranslate"><span class="pre">(B,)</span></code>，推荐把整数索引规范化为唯一的 <code class="docutils literal notranslate"><span class="pre">[0,B)</span></code> 索引；原生也接受 <code class="docutils literal notranslate"><span class="pre">[-B,-1]</span></code> 并回绕。不要把 Python <code class="docutils literal notranslate"><span class="pre">[True,</span> <span class="pre">False]</span></code> 当 mask：<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/misc.py#L938-L1005"><code class="docutils literal notranslate"><span class="pre">sanitize_index</span></code></a> 的布尔识别只覆盖 Torch/NumPy 的 bool，普通列表会走整数转换。也不要依赖越界索引总会在 Python 层报出友好错误，该辅助函数中面向容器的通用范围检查被注释掉，而 Scene 的标量 int 路径仍显式检查范围。</p>
+<p>对选中的 K 个环境、D 个 DOF，控制目标显式组织成 <code class="docutils literal notranslate"><span class="pre">(K,D)</span></code> 最容易审查。广播规则见 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/misc.py#L1023-L1109">sanitize_indexed_tensor</a>；若维度恰巧相等，形状可广播不代表语义正确。DOF 索引使用实体本地地址；环境×DOF 子集是矩形选择，不能想当然地当成配对索引。原生示例沿用 E2 的名字映射，不再创建一层跨引擎接口。</p>
+</section>
+<section id="id2">
+<h3>异构环境不是任意模型列表<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">Scene.add_entity(morph=[...])</span></code> 的 docstring 仍写“rigid only, single-link”，但本固定版本的 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/description.py#L326-L360">description.resolve</a> 和 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/description.py#L409-L475">_load_heterogeneous_morphs</a> 已包含多 link 的 URDF/MJCF 分支。实际检查的是：所有 morph 都属于支持的 Primitive/Mesh/URDF/MJCF 类型，不能混用“机器人”与“基本几何”两组；不能多根；机器人变体要有相同 link 数、逐 link joint 数、joint 名、类型和 DOF 数。它不是任意拓扑打包机制，检查通过也不替代关节轴、父子结构和惯量的语义审查。</p>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L136-L190">实体装配</a>把变体几何挂到共享 link 结构；<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L1011-L1064">RigidSolver 分派</a>把每环境几何范围和变体惯量写入对应行，使用平衡映射分配变体。这个构建期分配不等于每 episode 自动重抽资产，也不等于让所有变体几何同时参与每个环境的碰撞。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L320-L332">异构实体的 attach</a> 明确被拒绝。读源码时应同时记录这些检查和过时注释，不能只摘支持口号。</p>
+</section>
+</section>
+<section id="reset">
+<h2>2. reset 要分三层，时间也有三种<a class="headerlink" href="#reset" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L947-L994">Scene.reset</a> 调用 solver 状态恢复，重启梯度/耦合/传感器相关状态并重置可视缓存。它不认识用户自己建立的 episode buffer。反过来，<code class="docutils literal notranslate"><span class="pre">robot.set_qpos(...,</span> <span class="pre">zero_velocity=True)</span></code> 只处理实体状态，没有调用 Scene.reset 的整个生命周期。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层次</p></th>
+<th class="head"><p>应明确保存/重置的内容</p></th>
+<th class="head"><p>固定实现提示</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>物理层</p></td>
+<td><p>q/v、接触缓存、外力、控制模式、随机参数</p></td>
+<td><p>刚体 <code class="docutils literal notranslate"><span class="pre">set_state</span></code> 恢复摩擦比例，清外加力/控制力并将模式置 FORCE；唤醒所选环境中的休眠体</p></td>
+</tr>
+<tr class="row-odd"><td><p>任务层</p></td>
+<td><p>episode ID/长度、目标、累计奖励、动作历史、控制器积分量、RNN hidden state</p></td>
+<td><p>Genesis Scene 不会替外部任务/策略重置这些数组</p></td>
+</tr>
+<tr class="row-even"><td><p>观测层</p></td>
+<td><p>当前观测、延迟环、图像缓存、终止观测</p></td>
+<td><p>普通 sensor reset 与 RGB lazy cache 的差别见 E4；新增 sensor 后不能照搬一个无 sensor 的任务 reset</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L1765-L1934">刚体 get_state/set_state</a>并不把模型 INFO、所有控制历史和所有求解器缓存组成一个完整检查点。<code class="docutils literal notranslate"><span class="pre">SimState</span></code> 恢复与完整 <code class="docutils literal notranslate"><span class="pre">.gstraj</span></code> checkpoint 的用途见第 7 节。多物理 <code class="docutils literal notranslate"><span class="pre">set_state</span></code> 的字段与 <code class="docutils literal notranslate"><span class="pre">envs_idx</span></code> 消费差异已在 E1 逐项列出；MPM/SPH/PBD/FEM/SF/Tool 的批量布局或局部恢复不能由刚体路径推断。Scene 的 emitter 重置和梯度重启还有全局影响，因此本章没有宣称“任意多物理场景局部 reset 完全隔离”。</p>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/simulator.py#L246-L267">Simulator.reset/_restart</a>揭示三个时钟：</p>
+<ol class="arabic simple">
+<li><p><strong>采集序号</strong>：由调用者拥有，每生成一条记录递增。用于文件中的唯一顺序，不从 Genesis 游标推导。</p></li>
+<li><p><strong>每环境时间</strong>：<code class="docutils literal notranslate"><span class="pre">scene.sim.steps</span></code> 与 <code class="docutils literal notranslate"><span class="pre">scene.get_time(envs_idx=...)</span></code>。Scene.reset 只把选中环境的 steps 清零，时间单位为秒。</p></li>
+<li><p><strong>全局 tape 游标</strong>：<code class="docutils literal notranslate"><span class="pre">scene.sim.cur_step_global</span></code> 从 <code class="docutils literal notranslate"><span class="pre">_cur_substep_global</span></code> 推导；任何 Scene.reset 都会重置这个游标，不能当跨 episode 的单调时间戳。</p></li>
+</ol>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/simulator.py#L524-L604"><code class="docutils literal notranslate"><span class="pre">steps</span></code> 属性</a>直接返回内部张量，不应原地改写；需要留存就 clone。<code class="docutils literal notranslate"><span class="pre">get_time</span></code> 用每环境 steps 乘以外步 <code class="docutils literal notranslate"><span class="pre">dt</span></code>。在一个全部用 Scene.reset 开始的 episode 内，</p>
+<div class="math notranslate nohighlight">
+\[
+t_e = n_e\,\Delta t.
+\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(e\)</span> 是环境，<span class="math notranslate nohighlight">\(n_e\)</span> 是该环境自 Scene.reset 后推进的次数，<span class="math notranslate nohighlight">\(\Delta t\)</span> 单位 s。如果任务用 <code class="docutils literal notranslate"><span class="pre">robot.set_qpos</span></code> 开始新 episode，<span class="math notranslate nohighlight">\(n_e\)</span> 不归零，任务时间应另用 episode 计数。Go2 正是后一种情况。</p>
+<p>安全的任务时序是：发命令 → step → 读取终止前的状态/观测 → 算奖励及两类结束标记 → 复制 transition → 重置选中环境及任务缓冲 → 构造下轮 reset 观测。这个顺序是数据契约，不是本章新增的训练循环。普通 recorder 自动采样处于 step <strong>之前</strong>，无法自动代替“step 后、reset 前”的终止记录。</p>
+</section>
+<section id="cpugputorch">
+<h2>3. CPU、GPU、Torch：设备相同不等于没有拷贝<a class="headerlink" href="#cpugputorch" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/__init__.py#L57-L289"><code class="docutils literal notranslate"><span class="pre">gs.init</span></code></a>设置进程级 backend、device、precision。<code class="docutils literal notranslate"><span class="pre">precision</span></code> 是 <code class="docutils literal notranslate"><span class="pre">&quot;32&quot;</span></code> / <code class="docutils literal notranslate"><span class="pre">&quot;64&quot;</span></code>，与学习网络使用的 dtype 分别记录；Metal 不接受 64 位配置。<code class="docutils literal notranslate"><span class="pre">backend=gs.gpu</span></code> 会按可用后端选择并可能退回 CPU，不能从请求字符串认定实际用上 GPU。<code class="docutils literal notranslate"><span class="pre">get_device</span></code> 选择一个 Torch 设备；这不是自动分布到多张 GPU 的训练调度器。</p>
+<p><code class="docutils literal notranslate"><span class="pre">GS_TORCH_FORCE_CPU_DEVICE</span></code> 可以改变 Torch 侧设备安排，零拷贝是否可用还取决于 native backend、Torch device、数组模式及平台。<code class="docutils literal notranslate"><span class="pre">performance_mode</span></code> 改变内部数组/编译相关选择，不是跨工作负载的提速保证。<code class="docutils literal notranslate"><span class="pre">Scene.build</span></code> 还会为了编译执行一次 Simulator.step 再 reset；因此“只 build 看看 shape”也不属于本章的静态验证。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L831-L892">初始化与构建实现</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>接口/操作</p></th>
+<th class="head"><p>本版本实际行为</p></th>
+<th class="head"><p>保存数据时的处理</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">robot.get_qpos()</span></code> / <code class="docutils literal notranslate"><span class="pre">get_dofs_velocity()</span></code></p></td>
+<td><p>继承 getter 经 <code class="docutils literal notranslate"><span class="pre">qd_to_torch(...,</span> <span class="pre">transpose=True,</span> <span class="pre">copy=True)</span></code></p></td>
+<td><p>得到复制读数；shape 按 batch 模式，不能当内部状态写入口</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scene.sim.steps</span></code></p></td>
+<td><p>内部 Torch 张量直接暴露</p></td>
+<td><p>禁止原地用作用户计数器；保存时 clone</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qd_to_torch(copy=False)</span></code></p></td>
+<td><p>内部辅助；支持时返回共享存储视图，无法满足零拷贝会拒绝</p></td>
+<td><p>不是所有后端都成立的公开无成本状态 API</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tensor.detach()</span></code></p></td>
+<td><p>切断自动微分关系，未承诺独立存储</p></td>
+<td><p>若下游会覆盖原张量，仍需复制</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tensor.detach().cpu()</span></code></p></td>
+<td><p>GPU→CPU 需要传输；已有 CPU tensor 可继续共享</p></td>
+<td><p>交给异步记录者前再 <code class="docutils literal notranslate"><span class="pre">.numpy().copy()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data_to_array</span></code></p></td>
+<td><p>递归转换 Torch；已有 NumPy 数组直接返回</p></td>
+<td><p>它不是深拷贝/所有权转移保证</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>固定证据：<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/kinematic_solver.py#L1388-L1398">公共 getter</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/misc.py#L765-L826">qd_to_torch</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/misc.py#L434-L460">CPU/NumPy 转换</a>。内部布局可能是 <code class="docutils literal notranslate"><span class="pre">(D,B)</span></code>，API 转置为 <code class="docutils literal notranslate"><span class="pre">(B,D)</span></code>；转置、非连续 stride、索引选择和 <code class="docutils literal notranslate"><span class="pre">.contiguous()</span></code> 分别会影响复制，不能仅由 tensor.device 判断。强制CPU读回、<code class="docutils literal notranslate"><span class="pre">.item()</span></code>/<code class="docutils literal notranslate"><span class="pre">.tolist()</span></code>、文件保存等会把设备计算与主机消费连接起来；一个 Python 后台 writer 并不消除此前的设备传输。</p>
+<p>本章的原创 <a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/87b7da902a18663fb24993f0148f765efc3a643d/examples/batch_data_api.py">batch_data_api.py</a>把交给记录器的数据显式转换为独立 CPU 数组。它提供“step 后、reset 前复制 transition”和“build 前注册状态日志”两个入口，没有 init/build/step 主程序，也没有学习 wrapper。前者的 reward、obs、flags 由任务提供，不能假装 Scene 原生返回这些值。</p>
+</section>
+<section id="go2">
+<h2>4. 官方 Go2 学习例子：任务代码与引擎边界<a class="headerlink" href="#go2" title="链接到此标题。">#</a></h2>
+<p>这里审读的是同一固定 Genesis 提交里的 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_env.py#L1-L277">go2_env.py</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_train.py#L1-L61">go2_train.py</a>和 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_eval.py#L1-L52">go2_eval.py</a>，不是一次已经运行成功的训练。训练器来自外部 <code class="docutils literal notranslate"><span class="pre">rsl-rl-lib</span></code>；脚本检查 major 至少为 5，并给出 <code class="docutils literal notranslate"><span class="pre">&gt;=5.0.0</span></code> 安装要求，<strong>没有固定外部实现的精确版本/提交</strong>。本章只追踪 Genesis 侧调用，不推断 PPO、timeout bootstrap、网络 checkpoint 内部或外部库兼容性已经验证。<code class="docutils literal notranslate"><span class="pre">TensorDict</span></code> 同样是外部类型，不是 Genesis 的 Scene 状态类。</p>
+<section id="step">
+<h3>一次 step 的真实顺序<a class="headerlink" href="#step" title="链接到此标题。">#</a></h3>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_env.py#L155-L207">Go2.step</a>按以下顺序运行：</p>
+<ol class="arabic simple">
+<li><p>clip 当前动作，选择上一轮动作作为实际命令，将关节目标交给 PD 驱动，然后 <code class="docutils literal notranslate"><span class="pre">scene.step()</span></code>。</p></li>
+<li><p>episode 长度加一，读 base pose、base 系线/角速度、投影重力、关节位置/速度。</p></li>
+<li><p>使用这些状态计算奖励，再按周期重采样命令。</p></li>
+<li><p>计算 reset mask：超时、俯仰/横滚越界或 solver error；填 <code class="docutils literal notranslate"><span class="pre">extras[&quot;time_outs&quot;]</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_reset_idx(reset_buf)</span></code>，然后拼接观测、更新动作历史，返回 <strong>四个值</strong> <code class="docutils literal notranslate"><span class="pre">(observations,</span> <span class="pre">reward,</span> <span class="pre">reset_buf,</span> <span class="pre">extras)</span></code>。</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">observations</span></code> 是 <code class="docutils literal notranslate"><span class="pre">TensorDict({&quot;policy&quot;:</span> <span class="pre">obs_buf},</span> <span class="pre">batch_size=[B])</span></code>。这不是核心 Scene 的返回契约，也不是五返回值的 Gymnasium Env。已经结束的环境返回的是 reset 后的观测，源码没有在这里单独保留 <code class="docutils literal notranslate"><span class="pre">final_observation</span></code>。奖励却来自 reset 前，因此直接把返回观测当作同一 episode 的 <span class="math notranslate nohighlight">\(o_{t+1}\)</span> 会错误连接两个 episode。</p>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_env.py#L207-L277">观测拼接</a>为 45 维：base 角速度 3、投影重力 3、命令 3、相对默认关节角 12、关节速度 12、当前动作 12。各组有自己的 scale；关节角为 rad、角速度 rad/s，运动命令中的线速度 m/s、偏航角速度 rad/s。base 线速度用于奖励但不直接出现在这份 actor 观测里。所谓“状态全部可见”不能由能调用 getter 推出，策略只看到选入输入的字段。</p>
+</section>
+<section id="id3">
+<h3>几处特别容易沿注释读错<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>固定实现</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulate_action_latency=True</span></code> 在构造函数中硬编码</p></td>
+<td><p>train 配置虽有同名字段，Go2Env 没消费它；“一拍真实机器人延迟”是此示例的假设</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dt=0.02</span></code>，<code class="docutils literal notranslate"><span class="pre">substeps=2</span></code></p></td>
+<td><p>策略命令以外步更新，子步不会自动增加策略调用次数</p></td>
+</tr>
+<tr class="row-even"><td><p>motor joint 的 <code class="docutils literal notranslate"><span class="pre">dof_start</span></code> 直接作为 getter/setter 索引</p></td>
+<td><p>这里用到了全局地址；平面无 DOF、机器人前无其他 DOF 的布局使其可与实体本地地址重合</p></td>
+</tr>
+<tr class="row-odd"><td><p>控制调用固定 <code class="docutils literal notranslate"><span class="pre">slice(6,18)</span></code>，动作再按索引排序</p></td>
+<td><p>假定自由基座 + 12 个关节，不能直接复用给另一机器人或变更实体顺序</p></td>
+</tr>
+<tr class="row-even"><td><p>clip 限额配置为 100，action_scale 为 0.25</p></td>
+<td><p>动作不是自动归一化到 <code class="docutils literal notranslate"><span class="pre">[-1,1]</span></code>；角度目标与力限额仍是两层</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">episode_length</span> <span class="pre">&gt;</span> <span class="pre">max_episode_length</span></code></p></td>
+<td><p>20 s / 0.02 s 得到 1000，但第 <strong>1001</strong> 步才超时</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">reward_scales</span></code> 引用传入 dict 并原地乘 dt</p></td>
+<td><p>重复用同一配置 dict 构造环境会再次缩放；每实例应持有独立配置深副本，保存原始配置身份，不能把变异后的数值当原输入</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">_reset_idx</span></code> 只重设 robot qpos 与任务缓冲</p></td>
+<td><p>没有 Scene.reset；scene 时间继续前进，也没有自动执行新增 sensor 的完整 reset</p></td>
+</tr>
+<tr class="row-even"><td><p>episode reward 报告除以配置中的 episode_length_s</p></td>
+<td><p>提前终止的 episode 并非按实际存活秒数归一化</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>证据：<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_env.py#L15-L146">初始化、关节地址与奖励缩放</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_train.py#L64-L139">训练配置</a>及<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_env.py#L207-L277">重置代码</a>。命令重抽时先为全 batch 抽样再 where 选择，随机数消耗不只发生在结束行。<code class="docutils literal notranslate"><span class="pre">HoverEnv</span></code> 的奖励/重置顺序又不同：它先做自动 reset 再计算奖励，且当前动作执行分支没有消费保存的 latency 开关；不能把一个 demo 的时序概括为引擎统一 RL API。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/drone/hover_env.py#L15-L206">另一任务实现</a></p>
+<p>训练入口会创建/清理自己的日志目录、序列化配置并交给 <code class="docutils literal notranslate"><span class="pre">OnPolicyRunner.learn</span></code>；评估入口加载外部模型、以 CPU 配置建场景并调用推理策略。它们是学习集成的阅读入口，本仓没有运行这些脚本或安装外部训练器。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_train.py#L142-L172">train main</a> / <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/locomotion/go2_eval.py#L1-L52">eval main</a></p>
+</section>
+</section>
+<section id="episode">
+<h2>5. 终止、截断与 episode 数据完整性<a class="headerlink" href="#episode" title="链接到此标题。">#</a></h2>
+<p>设任务隐藏状态 <span class="math notranslate nohighlight">\(s_t\)</span>，观测 <span class="math notranslate nohighlight">\(o_t=h(s_t)\)</span>，策略动作 <span class="math notranslate nohighlight">\(a_t\)</span>，实际施加命令 <span class="math notranslate nohighlight">\(u_t\)</span>。如果有一拍动作延迟，<span class="math notranslate nohighlight">\(u_t=g(a_{t-1})\)</span>；只保存 <span class="math notranslate nohighlight">\(a_t\)</span> 无法解释本步力的来源。PD 内部实际输出还受状态、限幅和接触影响，参见 E2/E3。</p>
+<p>在继续型任务被人为时间上限切断、且允许 value bootstrap 的假设下，一步目标可以写成</p>
+<div class="math notranslate nohighlight">
+\[
+y_t=r_t+\gamma(1-d_t)V(o_{t+1}^{\mathrm{final}}),
+\]</div>
+<p>其中 <span class="math notranslate nohighlight">\(d_t\)</span> 只表示任务意义上的 terminated，<span class="math notranslate nohighlight">\(\gamma\)</span> 为无量纲折扣，<span class="math notranslate nohighlight">\(r_t\)</span> 为此 transition 的奖励；truncated 单独保存，不自动把该因子置零。真正终止则不 bootstrap。有限时域任务若把期限本身定义成终止，要把剩余时间/终止定义纳入状态与任务规范。这是学习数据的概念约定，<strong>不是对未固定 RSL-RL 内部实现的声明</strong>。</p>
+<p>Go2 的 <code class="docutils literal notranslate"><span class="pre">reset_buf</span></code> 合并多种原因，<code class="docutils literal notranslate"><span class="pre">time_outs</span></code> 只是“超时条件为真”，可能同时跌倒和超时；solver error 更需要单独记录 invalid/failure 原因，不能无条件视为合法终点奖励。重建两类标记时要保留原始条件，不能只用 <code class="docutils literal notranslate"><span class="pre">terminated</span> <span class="pre">=</span> <span class="pre">done</span> <span class="pre">&amp;</span> <span class="pre">~timeout</span></code> 抹掉同时发生的失败。</p>
+<p>一条可解释的 transition 至少需要：episode ID、环境 ID、episode 内步号、采集序号、命令发出与实际生效时点、<span class="math notranslate nohighlight">\(o_t\)</span>、动作 <span class="math notranslate nohighlight">\(a_t\)</span>、实际命令 <span class="math notranslate nohighlight">\(u_t\)</span>、奖励、terminal 前的 <span class="math notranslate nohighlight">\(o_{t+1}\)</span>、terminated、truncated、错误原因和 reset 后的下一轮初始观测。外部 RNN hidden state 在结束行复位，其他行保留。Go2 的 <code class="docutils literal notranslate"><span class="pre">rew_buf</span></code>、<code class="docutils literal notranslate"><span class="pre">extras</span></code> 是会被后续调用修改的对象，不能把它们的引用直接 append 成历史。所有存入 replay/文件的数组需有明确所有权；引用同一可变 buffer 多次 append 不是多份历史。</p>
+</section>
+<section id="id4">
+<h2>6. 随机化：区分初始状态、模型参数与观测模型<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>随机化可以改变初始 q/v、命令、惯量/摩擦/驱动参数、视觉与传感误差。这些入口的单位、存储位置和 reset 语义不同。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/examples/rigid/domain_randomization.py#L1-L98">官方 domain_randomization 示例</a>只提供 API 使用线索，不是已经标定的真实机器人参数分布。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数</p></th>
+<th class="head"><p>原生路径</p></th>
+<th class="head"><p>单位、存储及恢复边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>初始配置/速度</p></td>
+<td><p>entity <code class="docutils literal notranslate"><span class="pre">set_qpos</span></code> / <code class="docutils literal notranslate"><span class="pre">set_dofs_velocity</span></code></p></td>
+<td><p>m/rad、m/s/rad/s；自由基座姿态仍按 E1；只改变对应状态</p></td>
+</tr>
+<tr class="row-odd"><td><p>link 质量</p></td>
+<td><p>solver <code class="docutils literal notranslate"><span class="pre">set_links_mass(...,</span> <span class="pre">scale_inertia=False)</span></code></p></td>
+<td><p>kg；INFO。默认不同比例缩放惯量；正有限性是调用者前提</p></td>
+</tr>
+<tr class="row-even"><td><p>link COM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">set_links_COM</span></code></p></td>
+<td><p>link 局部坐标偏移，m；INFO。不可把世界坐标直接写入</p></td>
+</tr>
+<tr class="row-odd"><td><p>link 惯量</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">set_links_inertia</span></code></p></td>
+<td><p>局部惯性系，kg·m²；要求对称正定，源码没有替调用者完整验证物理合法性</p></td>
+</tr>
+<tr class="row-even"><td><p>geom 摩擦倍率</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">robot.set_friction_ratio</span></code> → <code class="docutils literal notranslate"><span class="pre">set_geoms_friction_ratio</span></code></p></td>
+<td><p>无量纲乘子；按 link 展开到 geom；属于动态 STATE，被 RigidSolverState 捕获/恢复</p></td>
+</tr>
+<tr class="row-odd"><td><p>PD/限额/阻尼</p></td>
+<td><p>entity/solver 的 DOF setter</p></td>
+<td><p>增益与 E2 力/位移量纲对应；逐 env 参数需 <code class="docutils literal notranslate"><span class="pre">batch_dofs_info=True</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>观测误差</p></td>
+<td><p>原生 sensor 选项/读数流水线</p></td>
+<td><p>噪声、延迟、采样率及坐标区别见 E4；不是修改物理真值</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>证据：<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L2273-L2431">link INFO setter</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L2433-L2452">惯量/摩擦 setter</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/entities/rigid_entity/rigid_entity.py#L3267-L3291">entity 摩擦展开</a>、<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/solvers/rigid/rigid_solver.py#L2599-L2700">DOF INFO 分支</a>。<code class="docutils literal notranslate"><span class="pre">batch_links_info=False</span></code> 时 link setter 拒绝带 envs_idx；DOF setter 的 zero-copy 分支在未 batch 时只用 DOF mask，因此不要指望传 envs_idx 就自动获得逐环境增益。先配置批量 INFO，再读回确认其 shape 与选择语义。</p>
+<p>运行时改 COM/惯量还受到对齐约束：构建时锚定 COM/主惯性轴的实体不能任意改变这些量；源码为文件 morph 指向 <code class="docutils literal notranslate"><span class="pre">align=False</span></code> 的路径。不要绕过 setter 直接改内部数组，setter 还会刷新反质量/惯量等派生量。质量改变与几何尺度改变也不同：均匀密度、各向同性尺度 <span class="math notranslate nohighlight">\(s&gt;0\)</span> 的实体满足</p>
+<div class="math notranslate nohighlight">
+\[
+m'=s^3m,\qquad I'=s^5I.
+\]</div>
+<p>这是相似几何与密度不变的假设；单独增加质量、独立乱改三个主惯量不满足它。实物惯量还应满足主惯量三角不等式，不只是矩阵可逆。采样后的 mass/COM/inertia/摩擦、相关性与单位都要随 episode 保存；一个 seed 不能代替实际参数记录。</p>
+<p>模型 INFO 的质量等不会随普通 SimState reset 自动恢复，摩擦比例 STATE 则会恢复为所用 state 的值。这意味着“先随机化再 reset”可能保留质量却覆盖摩擦倍率。先确定基准恢复顺序，再在其后设置该 episode 参数；完整 checkpoint 恢复 INFO 是另一条路径。</p>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/__init__.py#L239-L289"><code class="docutils literal notranslate"><span class="pre">gs.init(seed=...)</span></code></a>经<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/misc.py#L162-L169">随机种子辅助函数</a>播种 Python、NumPy、Torch，并把 seed 传给 Quadrants 初始化。它不是给每个环境建立互不影响的 RNG 流。Go2 的全 batch 抽样加 mask、环境数变化、重置顺序和新增随机调用都会改变后续样本。<code class="docutils literal notranslate"><span class="pre">use_deterministic_algorithms</span></code> 与 <code class="docutils literal notranslate"><span class="pre">debug</span></code> 也是不同入口：前者影响 Genesis 选择，后者还设置 Torch 的确定性选项；不能据此宣称跨 CPU/GPU、精度、依赖版本的逐位一致性。复现元数据应同时保留输入 seed、随机状态/参数样本、后端与依赖身份。</p>
+</section>
+<section id="id5">
+<h2>7. 状态导出、检查点、轨迹与视频分别恢复什么<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L1538-L1634">Scene 导出检查</a>拒绝没有 description 的实体、emitters 和 force fields；camera、sensor、pre-step callback 等对象会被告知省略。IPC coupler 还在 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/simulator.py#L269-L308">Simulator.data / 序列化</a>入口拒绝该存储路径。不要把“支持 RigidEntity 的恢复”推广成所有多物理对象通用的存档。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>产物</p></th>
+<th class="head"><p>保存内容与读回入口</p></th>
+<th class="head"><p>不应推断的能力</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scene.get_state()</span></code> / <code class="docutils literal notranslate"><span class="pre">scene.reset(state=...)</span></code></p></td>
+<td><p>solver 专用 SimState；E1 列明字段和逐环境限制</p></td>
+<td><p>完整控制器、随机数、传感器或求解器所有缓存</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scene.export(...)</span></code> / <code class="docutils literal notranslate"><span class="pre">Scene.load(...)</span></code></p></td>
+<td><p>description、配置与打包资源；load 得到未 build 的 Scene</p></td>
+<td><p>当前动态状态/外部任务 episode 的恢复</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scene.save_checkpoint(...)</span></code> / <code class="docutils literal notranslate"><span class="pre">Scene.load_checkpoint(...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.gstraj</span></code> 单个末状态；加载/构建后恢复</p></td>
+<td><p>外部策略、优化器、任务缓冲及所有被省略对象</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scene.start_recording(...)</span></code> / <code class="docutils literal notranslate"><span class="pre">Scene.load_trajectory(...)</span></code></p></td>
+<td><p>description + 一组有时钟的状态帧；seek/play</p></td>
+<td><p>从动作重新积分得到相同轨迹的实验结论</p></td>
+</tr>
+<tr class="row-even"><td><p>CSV/NPZ</p></td>
+<td><p>自定义 data_func 选中的数值</p></td>
+<td><p>足够继续物理推进的完整内存</p></td>
+</tr>
+<tr class="row-odd"><td><p>camera 视频 / VideoFile</p></td>
+<td><p>图像及编码时间尺度</p></td>
+<td><p>接触状态、控制输入、世界真值或真实 sensor 时钟</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L1694-L1777">Scene API</a>会在 load checkpoint/trajectory 内部重建场景；重建涉及 build，因此本章连这个“读取示例”也没有执行。<code class="docutils literal notranslate"><span class="pre">Scene.__setstate__</span></code> 校验 layout、description 和 solver/数组结构，再恢复 simulator、重启关联生命周期。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L1788-L1823">恢复检查</a></p>
+<section id="exact">
+<h3>exact 是存储策略，不能省略其前提<a class="headerlink" href="#exact" title="链接到此标题。">#</a></h3>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/array_class.py#L120-L145">DataKind</a> 区分 CONFIG、CONSTANT、INFO、STATE、WARMSTART、DERIVED、SCRATCH；<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/trajectory.py#L53-L155">轨迹字段集合</a>具体是：</p>
+<ul class="simple">
+<li><p>普通 compressed 帧：INFO + STATE；其他内容需要重算。</p></li>
+<li><p>普通 exact 帧：INFO + STATE + WARMSTART + DERIVED；并不是所有 SCRATCH 都在每帧中保存。</p></li>
+<li><p>末尾 checkpoint frame：除 CONFIG/CONSTANT 外的种类，包含 SCRATCH，附加 steps 和前向更新标记。</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/trajectory.py#L210-L355">TrajectoryFileWriter.build</a> 在 <code class="docutils literal notranslate"><span class="pre">exact=None</span></code> 时按 <code class="docutils literal notranslate"><span class="pre">sim.n_envs&lt;=1</span></code> 选择 exact；<code class="docutils literal notranslate"><span class="pre">n_envs=1</span></code> 虽有 batch 轴，仍走 exact，不能只套用 options docstring 的“batched=compressed”。帧按字段顺序打包成字节，XOR 差分和分块压缩；完整 chunk 有校验，末尾不完整 chunk 不算完整帧。写入线程最多与当前 chunk 并行，等待前一块写完的背压机制不同于普通 CSV/NPZ 的队列丢旧策略。</p>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/trajectory.py#L474-L567">Trajectory.frame/time/seek/play</a>返回解码字段、每环境 steps×dt；普通帧数组可为缓存字节块的视图，需修改或独立持有时 copy。<code class="docutils literal notranslate"><span class="pre">seek</span></code> 按 exact/compressed 所选字段恢复，末帧虽然提供额外 scratch 供读取，seek 仍按所选集合恢复。<code class="docutils literal notranslate"><span class="pre">play</span></code> 是连续 seek 并按需要刷新 viewer/节拍等待，<strong>不是重新提交历史动作并调用物理积分</strong>。</p>
+<p>文件头记录 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/trajectory.py#L157-L185">version/source_digest/backend/precision/dt/layout</a>，但 <code class="docutils literal notranslate"><span class="pre">source_digest</span></code> 是包内 Python 文件内容的截短摘要；<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/serialization.py#L326-L341">实现</a>不是 Git SHA，也不覆盖所有 native 二进制、驱动或外部资产环境。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/serialization.py#L608-L674">加载器</a>对来源差异会警告，不意味着拒绝所有不同版本，也不意味着跨版本运行一致。固定 backend、依赖、资产和外部任务状态之后，仍需未来运行验证才能声明可重复续跑；本轮只验证实现和身份链。</p>
+</section>
+</section>
+<section id="id6">
+<h2>8. 记录器：采样时点、拷贝、线程和结束落盘<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L618-L663">Scene.add_recorder/start_recording</a>在 build 前注册，build 后由 manager 启动。原生 options 使用 <code class="docutils literal notranslate"><span class="pre">gs.options.recorders.CSVFile/NPZFile/TrajectoryFile</span></code>；<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/__init__.py#L1-L6">recorders namespace</a>也重导出这些 options。普通 data_func 在步进线程采样，经 <code class="docutils literal notranslate"><span class="pre">data_to_array</span></code> 变成主机对象，然后才交给后台 process。readback 的时间不因后台写文件而消失。</p>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L1060-L1104">Scene.step/stop_recording</a> 的顺序为：pre-step callback → recorder → physics/sensors → visualizer → camera recording。停止时还强制记录最后状态，不受采样频率筛选；全场景 reset 前也会记录终点，局部 reset 则不自动添加这样一个全场景终点。最终步和 reset 周围可能存在相同时间戳的不同采样阶段，不能仅用 timestamp 去重。</p>
+<p>普通记录器的频率由 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/base_recorder.py#L25-L49">Recorder.<strong>init</strong>/step</a> 量化为</p>
+<div class="math notranslate nohighlight">
+\[
+k=\max\left(1,\operatorname{round}\frac{1}{f_{\mathrm{requested}}\Delta t}\right),\qquad
+f_{\mathrm{actual}}=\frac{1}{k\Delta t}.
+\]</div>
+<p>这里频率单位 Hz，<span class="math notranslate nohighlight">\(\Delta t\)</span> 是外步长，<code class="docutils literal notranslate"><span class="pre">hz=None</span></code> 表示每步。<code class="docutils literal notranslate"><span class="pre">global_step</span> <span class="pre">%</span> <span class="pre">k</span> <span class="pre">==</span> <span class="pre">0</span></code> 决定采样；生成的 timestamp 是 tape 游标×dt，可能随着 Scene.reset 回退。它不是每个环境自 episode 开始的时间，也不是壁钟或硬件同步时间。日志应另存 capture ID、每环境时间、episode ID 和阶段标签。</p>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/base_recorder.py#L219-L267">普通队列</a>在满时等待 <code class="docutils literal notranslate"><span class="pre">buffer_full_wait_time</span></code>，仍满就丢弃最旧采样；<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/recorders.py#L21-L40">默认选项</a> <code class="docutils literal notranslate"><span class="pre">buffer_size=0</span></code> 是无界队列。没有“后台线程保证不丢帧且内存不涨”的机制。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/base_recorder.py#L81-L100">reset</a>主要等待已有任务处理，并不会让 CSV/NPZ 自动按 episode 换文件；<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/recorder_manager.py#L94-L152">manager.reset</a>也没有自动创建新文件名。</p>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/file_writers.py#L89-L180">CSVFileWriter</a>把数组展平成一行；没有额外 schema 就丢失 B×D 的形状解释。NPZ 保留每个 key 的序列，直到 cleanup 才 <code class="docutils literal notranslate"><span class="pre">np.savez_compressed</span></code>，内存随总数据量增加；即使队列很小也不限制 <code class="docutils literal notranslate"><span class="pre">all_data</span></code> 的增长。不同帧 shape 变化还可能退到 object 数组。它按引用存储传入数组，CPU tensor 转 NumPy 未复制时仍可能被调用者覆盖。使用原创例子的显式 CPU copy；对长期日志应先制定分块/文件生命周期，不能把短教学例子当采集系统。</p>
+<p>调用方在结束路径执行 <code class="docutils literal notranslate"><span class="pre">scene.stop_recording()</span></code>，等待处理和 flush，并处理在 step/sync/stop 才冒出的后台错误。<code class="docutils literal notranslate"><span class="pre">.gstraj</span></code> 自己分块且有 max_size 机制；越过限额会封存已有记录并在后续推进报告错误，不能把“文件存在”当成计划帧全部保存。第 7 节的身份、帧数和时间序列检查仍然需要。</p>
+</section>
+<section id="id7">
+<h2>9. 原生最小例子与数据契约<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/87b7da902a18663fb24993f0148f765efc3a643d/examples/batch_data_api.py">batch_data_api.py</a>是原创、未执行的函数式教学片段，只做语法检查：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">copy_transition_before_reset</span></code> 供已有任务在 <strong>step 后、任何自动 reset 之前</strong>调用，接收调用者的 obs/action/reward/next_obs/flags，连同 native qpos/v 和每环境时间做独立 CPU 副本。它不自动发现终止，也不能补回 Go2Env.step 已经丢掉的终止观测。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">register_state_log_before_build</span></code> 给已有 Scene 注册 NPZ 状态记录器，闭包里的 capture index 单调递增，记录 per-env time/qpos/v。它故意只是状态日志，没有把自动 pre-step 采样伪装成 RL transition。调用者仍需提供场景/关节 schema、episode 信息和结束落盘。</p></li>
+</ul>
+<p>对固定 B、固定机器人，建议把文件 schema 写成下表；不同机器人/任务另存 schema，不靠列序猜测。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>元数据</p></th>
+<th class="head"><p>必须解释的内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>来源身份</p></td>
+<td><p>Genesis 版本/固定 Git SHA、native/binding/依赖版本、backend/device、precision、资产内容摘要/许可、导入选项</p></td>
+</tr>
+<tr class="row-odd"><td><p>数值配置</p></td>
+<td><p>dt/substeps、solver/integrator/contact/friction 配置、容差/限额实际值；不能只保存配置类名</p></td>
+</tr>
+<tr class="row-even"><td><p>数组 schema</p></td>
+<td><p>B、q/DOF/joint/link 名字与本地索引、dtype、每列单位、坐标系、四元数顺序</p></td>
+</tr>
+<tr class="row-odd"><td><p>时间与 episode</p></td>
+<td><p>单调 capture index、env ID、episode ID、episode step、per-env time、采样阶段、壁钟来源及偏差</p></td>
+</tr>
+<tr class="row-even"><td><p>输入与观测</p></td>
+<td><p>请求动作/实际延迟动作/原生目标/实际驱动力的区别；传感器校准、曝光/采样/延迟模型</p></td>
+</tr>
+<tr class="row-odd"><td><p>结束与恢复</p></td>
+<td><p>terminated/truncated/错误条件原值、terminal obs/reset obs、采用的 reset 和恢复范围</p></td>
+</tr>
+<tr class="row-even"><td><p>随机性</p></td>
+<td><p>seed、实际参数样本、RNG/外部控制器状态是否保存；未保存就明确缺项</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>原始数据、渲染视频、策略 checkpoint 和物理 checkpoint 分别链接，避免把其中一个文件当成其他三个的证明。本轮没有产出这些运行数据。</p>
+</section>
+<section id="sim-to-real">
+<h2>10. sim-to-real：原生可配置与实物已标定是两件事<a class="headerlink" href="#sim-to-real" title="链接到此标题。">#</a></h2>
+<p>一拍延迟、摩擦范围、质量扰动、图像噪声都是模型假设。真实系统还包括 actuator 动态/饱和/迟滞、网络抖动、传感曝光与时间同步、柔性和装配偏差。E2 的目标与实际驱动力区分、E3 的材料组合律、E4 的测量 frame/延迟边界要进入同一数据 schema：例如逐 link 摩擦倍率不是直接测到的一对表面摩擦系数，触觉估计也不是校准后的硬件力读数。</p>
+<p>随机化分布应来自后续辨识或测量，并记录相关性：质量与惯量、相机内参与分辨率、延迟与控制周期不能任意拆散。训练分布更宽不构成稳健性证明；相同数值 seed 也不证明实机对应。这里仅提供接口和失配分析，外部硬件标定、训练效果和 sim-to-real 性能均未验收。后续实验复用 <a class="reference internal" href="../../../index.html"><span class="std std-doc">DexLab</span></a> 的原版本/工况/配置，不用本章默认值补其历史实验，也不新增评分体系。</p>
+</section>
+<section id="id8">
+<h2>11. 性能与扩展：先明确边界，再解释数字<a class="headerlink" href="#id8" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L1872-L1888">Scene.timings</a> 和 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/utils/tools.py#L191-L302">FPSTracker</a>按主机 <code class="docutils literal notranslate"><span class="pre">perf_counter</span></code> 记录分阶段墙钟。<code class="docutils literal notranslate"><span class="pre">ProfilingOptions.timings_window</span></code> 指定最近窗口；每个 phase 只对实际运行过该 phase 的步骤取平均，暂停/被 veto 的步骤不等同正常 physics step。<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/options/profiling.py#L1-L25">ProfilingOptions</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>阶段</p></th>
+<th class="head"><p>会包含什么</p></th>
+<th class="head"><p>常见错误读法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>初始化/build</p></td>
+<td><p>资产处理、分配、JIT/试步与 reset、renderer 初始化</p></td>
+<td><p>用一次冷启动总时长当稳态每步成本</p></td>
+</tr>
+<tr class="row-odd"><td><p>physics</p></td>
+<td><p>native solver 的外步/子步调用</p></td>
+<td><p>GPU 上主机发起 kernel 的时间当成独占设备执行时间</p></td>
+</tr>
+<tr class="row-even"><td><p>sensors/rendering/video</p></td>
+<td><p>sensor 更新、viewer、camera 编码各自路径</p></td>
+<td><p>关闭 viewer 就当所有渲染/图像传输都消失</p></td>
+</tr>
+<tr class="row-odd"><td><p>recorders</p></td>
+<td><p>步进线程采样与设备读回/排队</p></td>
+<td><p>后台文件 IO 不在该计时内就当没有开销</p></td>
+</tr>
+<tr class="row-even"><td><p>policy/任务代码</p></td>
+<td><p>通常在 Scene.step 之外</p></td>
+<td><p>Scene.timings.total 代表完整训练一轮</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>CPU 阶段计时可按执行位置解释；GPU kernels 异步完成，tracker 没用设备事件替每个阶段同步测量。发生 readback 的 total 包含相应等待，但不能因此把每个 phase 当GPU kernel profile。嵌套 phase（例如 sensors 与某一 sensor 类）不能全部相加。任何性能结论都需未来明确同步点、计时范围、冷/热阶段、B、模型/接触密度和图像输出；这里没有性能数字。</p>
+<p>若一次批量外步墙钟为 <span class="math notranslate nohighlight">\(T_{\mathrm{wall}}\)</span> 秒，可区分</p>
+<div class="math notranslate nohighlight">
+\[
+\mathrm{throughput}=\frac{B}{T_{\mathrm{wall}}}\ \text{environment-steps/s},\qquad
+\mathrm{RTF}_{\mathrm{per\ env}}=\frac{\Delta t}{T_{\mathrm{wall}}}.
+\]</div>
+<p>总环境步吞吐不能当成单环境实时倍速。内存则至少随 batch 状态与容量增长；简单状态 float 数组 N 个元素、B 个环境、每元素 w 字节需要 NBw 字节，尚未计接触/约束容量、梯度缓存、图像、Torch副本和日志。这是量纲估计，不是显存测量。</p>
+<p><a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L894-L944">CPU/GPU 并行选择</a>在 CPU 默认 <code class="docutils literal notranslate"><span class="pre">PARA_LEVEL.NEVER</span></code>，GPU 小 batch/大 batch 选择不同级别，可受环境变量覆盖；它表达 native 调度选择，不是 Python 多线程、进程或多 GPU 扩展自动完成。场景独立进程仍需明确全局 init、设备分配与数据同步，不能让多个线程无约束写同一 Scene。</p>
+<p>已有扩展点应直接使用：<a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/engine/scene.py#L1053-L1091">pre-step callback</a>在步进线程执行，可返回 True veto 本次推进，viewer 仍能刷新；适合明确的控制/交互生命周期，不是并行物理线程。自定义记录器可用 <a class="reference external" href="https://github.com/Genesis-Embodied-AI/genesis-world/blob/216a708e06124595521a9d36a51fae5393fd4ff8/genesis/recorders/recorder_manager.py#L94-L152">register_recording</a> 关联 options 类型和 Recorder，分别实现采样/处理/cleanup；后台 process 只处理已交付的主机数据，不跨线程查询/修改 GPU 仿真。添加新 solver、耦合器、可微算子是更深的内部扩展，需要单独证明状态与梯度契约，留 E6，不能由一个回调推出“任意模块可插拔”。</p>
+<p>学习也分两条：外部策略优化通过 task step 收集数据，不要求可微物理；通过 Genesis tape 对动力学反传则受 E3 的材料/约束与 E4 的 sensor/rendering 边界限制。导出为 NumPy、离散 reset/终止选择、uint8 图像都不能直接当成保持端到端梯度的算子。B6 在此完成执行、数据、性能解释及现有扩展入口；多物理/可微内部推导仍待 E6。</p>
+</section>
+<section id="id9">
+<h2>12. 阅读练习与答案<a class="headerlink" href="#id9" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>B=1 可以去掉所有 batch 轴吗？</strong> 不可以；<code class="docutils literal notranslate"><span class="pre">n_envs=1</span></code> 是 <code class="docutils literal notranslate"><span class="pre">(1,...)</span></code>，只有 <code class="docutils literal notranslate"><span class="pre">n_envs=0</span></code> 的公开读数才按非批量返回。</p></li>
+<li><p><strong>只 reset 第 3 个环境，其他环境是否“完全没变”？</strong> 刚体选定状态行/每环境 steps 可局部恢复，但全局 tape 游标、可视缓存及梯度生命周期有变化；任务 buffer 是否局部处理另查代码。</p></li>
+<li><p><strong>用 <code class="docutils literal notranslate"><span class="pre">[True,</span> <span class="pre">False]</span></code> 选第一个环境可以吗？</strong> 不作为布尔 mask 使用；改为形状 B 的 Torch/NumPy bool 或明确整数索引。</p></li>
+<li><p><strong>Go2 中 20 s 的 episode 到哪步超时？</strong> max_episode_length=1000，严格大于在第1001步为真；同时失败不能被 timeout 原因覆盖。</p></li>
+<li><p><strong>Go2 返回 done=True 时，返回 obs 是否就是撞地瞬间？</strong> 不是，它先 reset 再构造 obs；需在自动 reset 之前另存 terminal obs。</p></li>
+<li><p><strong>把 latency 配置改 False 就关闭 Go2 延迟吗？</strong> 这个固定版本不行；构造函数硬编码 True。Hover 的同名开关也不证明实际执行分支用它。</p></li>
+<li><p><strong>为什么保存动作和 seed 仍不足以复现？</strong> 还缺初始/模型状态、动作延迟、控制器/任务/RNG状态、版本/资产/数值配置；同 seed 的抽样调用顺序也会改变。</p></li>
+<li><p><strong>CPU tensor.detach().cpu().numpy() 可直接交异步 NPZ 吗？</strong> 仍可能共享存储，原地更新会污染历史；应交独立 copy，并控制总缓冲规模。</p></li>
+<li><p><strong>Scene.reset 后 mass 和 friction_ratio 都回默认吗？</strong> 普通 SimState 不恢复质量 INFO，而刚体 state 包含 friction_ratio；恢复的是所选 state 的值，不必是默认值。</p></li>
+<li><p><strong>质量乘 2 后惯量自动乘 2 吗？</strong> <code class="docutils literal notranslate"><span class="pre">set_links_mass</span></code> 默认 scale_inertia=False；即使显式同比例缩放，也要说明几何不变、质量分布同比例的假设。</p></li>
+<li><p><strong>exact 轨迹每帧都包含全部 SCRATCH 吗？</strong> 普通 exact 帧没有，末 checkpoint 包括；seek 仍按其 exact/compressed 集合恢复，外部策略/任务状态也不在其中。</p></li>
+<li><p><strong>play 回放一致证明重新积分一致吗？</strong> 不证明；play 连续 seek 已记录状态，没有用控制输入重跑求解器。</p></li>
+<li><p><strong>dt=.02 s、要求 30 Hz，普通 recorder 实际频率是多少？</strong> round(1/(30×.02))=2，每2步采样，25 Hz；停止附加末帧可能不在该周期上。</p></li>
+<li><p><strong>队列容量 10 能把 NPZ 总内存限制成 10 帧吗？</strong> 不能；NPZ.all_data 仍累计到 cleanup；满队列还可能丢旧帧。</p></li>
+<li><p><strong>所有 Scene.timings 相加是否得到训练耗时？</strong> 不能，phase 可嵌套、GPU异步，外部策略/任务代码在 step 之外。</p></li>
+<li><p><strong>异构 morph 支持不同 DOF 数的机器人吗？</strong> 不支持该用法；固定 description 检查同 link/joint/DOF结构并拒绝多根，变体几何和惯量不是任意拓扑替换。</p></li>
+</ol>
+<p>对应 <a class="reference external" href="https://github.com/huangkiki/genesis-atlas/issues/6">Issue #6</a>，检查与剩余边界见 <a class="reference internal" href="e5-acceptance.html"><span class="std std-doc">E5 验收记录</span></a>。来源身份统一收录 <a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/87b7da902a18663fb24993f0148f765efc3a643d/docs/sources.json">sources.json</a> 与<a class="reference internal" href="source-map.html"><span class="std std-doc">源码地图</span></a>；E6 继续多物理、可微与特色子系统，E7 再审校完整课程及 DexLab 复用入口。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/87b7da902a18663fb24993f0148f765efc3a643d/docs/batch-learning-data.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2f5337fefb82299f68750049e7f89a6f/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="sensors-rendering.html"><small>上一篇</small>E4：传感器、渲染与可视化</a>
+        
+        
+        <a class="next" href="extensions-boundaries.html"><small>下一篇</small>E6 多物理、可微与扩展边界 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E5 批量、学习接口与数据</a><ul>
+<li><a class="reference internal" href="#id1">1. 批量场景：独立状态，共同的推进调用</a><ul>
+<li><a class="reference internal" href="#batch">索引是选择集合，不是另一种 batch 轴</a></li>
+<li><a class="reference internal" href="#id2">异构环境不是任意模型列表</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reset">2. reset 要分三层，时间也有三种</a></li>
+<li><a class="reference internal" href="#cpugputorch">3. CPU、GPU、Torch：设备相同不等于没有拷贝</a></li>
+<li><a class="reference internal" href="#go2">4. 官方 Go2 学习例子：任务代码与引擎边界</a><ul>
+<li><a class="reference internal" href="#step">一次 step 的真实顺序</a></li>
+<li><a class="reference internal" href="#id3">几处特别容易沿注释读错</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#episode">5. 终止、截断与 episode 数据完整性</a></li>
+<li><a class="reference internal" href="#id4">6. 随机化：区分初始状态、模型参数与观测模型</a></li>
+<li><a class="reference internal" href="#id5">7. 状态导出、检查点、轨迹与视频分别恢复什么</a><ul>
+<li><a class="reference internal" href="#exact">exact 是存储策略，不能省略其前提</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">8. 记录器：采样时点、拷贝、线程和结束落盘</a></li>
+<li><a class="reference internal" href="#id7">9. 原生最小例子与数据契约</a></li>
+<li><a class="reference internal" href="#sim-to-real">10. sim-to-real：原生可配置与实物已标定是两件事</a></li>
+<li><a class="reference internal" href="#id8">11. 性能与扩展：先明确边界，再解释数字</a></li>
+<li><a class="reference internal" href="#id9">12. 阅读练习与答案</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

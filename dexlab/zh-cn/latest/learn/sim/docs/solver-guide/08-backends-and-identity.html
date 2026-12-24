@@ -1,0 +1,323 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8. 后端、精度和实际执行身份 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/sim/docs/solver-guide/08-backends-and-identity';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../../_static/site-search.css">
+<script src="../../../../_static/language_data.js"></script>
+<script src="../../../../_static/searchtools.js"></script>
+<script src="../../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/sim/docs/solver-guide/08-backends-and-identity">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../../concepts/index.html">概念</a>
+  <a href="../../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../../en/latest/learn/sim/docs/solver-guide/08-backends-and-identity.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>8. 后端、精度和实际执行身份<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="../../README.html"><span class="std std-doc">Sim Learning 目录</span></a></p>
+<p><a class="reference internal" href="README.html"><span class="std std-doc">教程目录</span></a> · <a class="reference internal" href="07-representations.html"><span class="std std-doc">上一章：对象与实现</span></a> · <a class="reference internal" href="09-engine-configurations.html"><span class="std std-doc">下一章：六引擎逐行解读</span></a></p>
+<p>配置保存了 <code class="docutils literal notranslate"><span class="pre">Newton</span> <span class="pre">/</span> <span class="pre">CUDA_GMRES</span> <span class="pre">/</span> <span class="pre">FP64</span></code>，机器也有 GPU。这仍不能证明这次接触求解用了 GPU 双精度。需要追踪请求、分派、实际调用与观测。本章承接外层/内层知识，帮助你读 CPU、CUDA、并行、AUTO 和资格状态。</p>
+<section id="id2">
+<h2>用四层证据回答不同问题<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>证据</p></th>
+<th class="head"><p>可以回答</p></th>
+<th class="head"><p>不能直接回答</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>枚举/参数存在</p></td>
+<td><p>可以写下什么请求</p></td>
+<td><p>当前构建是否支持</p></td>
+</tr>
+<tr class="row-odd"><td><p>构建、依赖与准入检查</p></td>
+<td><p>当前二进制接受什么</p></td>
+<td><p>本次实际走哪个分支</p></td>
+</tr>
+<tr class="row-even"><td><p>有效配置与执行读回</p></td>
+<td><p>本次执行了什么、在哪个设备</p></td>
+<td><p>对目标任务是否准确</p></td>
+</tr>
+<tr class="row-odd"><td><p>有效观测与固定协议</p></td>
+<td><p>在限定条件下是否满足验收</p></td>
+<td><p>所有任务或真实材料都可靠</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>API 读回 <code class="docutils literal notranslate"><span class="pre">AUTO</span></code> 只读到了选择规则的名称。若没有分支遥测或可核实的调用路径，不能把它登记为某个具体算法已执行。</p>
+</section>
+<section id="superdex">
+<h2>SuperDex 的线性选项逐项定位<a class="headerlink" href="#superdex" title="链接到此标题。">#</a></h2>
+<p>完整原生参数、源码和 wheel 边界见<a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">固定 SuperDex 导读</a>。以下按角色帮助阅读，不提供未经测量的性能排名。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>登记名称</p></th>
+<th class="head"><p>阅读重点</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CG</p></td>
+<td><p>线性迭代问题与矩阵假设，区别于 MuJoCo/Genesis 非线性 CG</p></td>
+</tr>
+<tr class="row-odd"><td><p>GMRES / MINRES</p></td>
+<td><p>一般系统与对称系统的方法背景；实际实现、重启和预条件限制</p></td>
+</tr>
+<tr class="row-even"><td><p>LDLT / LU</p></td>
+<td><p>直接分解路径；pivot、对称性及存储支持不能从名称补全</p></td>
+</tr>
+<tr class="row-odd"><td><p>ASYNC_CG</p></td>
+<td><p>追踪异步实现和调度，不能仅凭名称宣称后台并行已经发生</p></td>
+</tr>
+<tr class="row-even"><td><p>PARALLEL_CG</p></td>
+<td><p>追踪并行实现、线程与调用者；并行不等于 CUDA</p></td>
+</tr>
+<tr class="row-odd"><td><p>AUGMENTED_CG</p></td>
+<td><p>查固定实现中增广的含义和状态；不是只增加普通 CG 的轮数</p></td>
+</tr>
+<tr class="row-even"><td><p>CUDA_CG / CUDA_GMRES</p></td>
+<td><p>CUDA 实现请求；确认 wheel、精度和构建准入</p></td>
+</tr>
+<tr class="row-odd"><td><p>EXPERIMENTAL_CUDA_SPARSE_CHOLESKY</p></td>
+<td><p>实验性 CUDA 稀疏 Cholesky 选项；确认矩阵与构建条件</p></td>
+</tr>
+<tr class="row-even"><td><p>EXPERIMENTAL_CUDA_SPARSE_LDLT / EXPERIMENTAL_CUDA_SPARSE_LU</p></td>
+<td><p>对应实验性 CUDA 稀疏分解选项；名字不是可用性证明</p></td>
+</tr>
+<tr class="row-odd"><td><p>AUTO</p></td>
+<td><p>固定源码按 island 规模分派，不能当第十四种线性算法</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>冻结 SuperDex 源码的 AUTO 在 island 自由度不超过 50 时选 LDLT，否则选 CG；它不因为机器有 GPU 就自动选 CUDA。冻结报告还记录特定 1.0.0 FP64 wheel 对五种 CUDA 选项的步进前拒绝。这是特定构建的证据，既不能写成“这些选项已在 GPU 成功运行”，也不能外推到所有将来构建。<a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">来源和边界</a></p>
+</section>
+<section id="fp64">
+<h2>FP64 改变什么，不能改变什么<a class="headerlink" href="#fp64" title="链接到此标题。">#</a></h2>
+<p>浮点精度影响可表示数字、舍入和线性代数误差。在 IEEE 754 binary32 的常用舍入下，<span class="math notranslate nohighlight">\(2^{24}+1\)</span> 无法表示为独立于 <span class="math notranslate nohighlight">\(2^{24}\)</span> 的相邻整数；binary64 能精确表示它。这是数值表示例子，不是物理引擎的测量。</p>
+<p>更高精度可能帮助数值敏感问题，但不能修复错误的质量、单位、碰撞几何或材料假设。还需确认状态、矩阵、接触生成、设备 kernel 和输出是否使用相同标量类型；一个包名或输出数组 dtype 不证明所有中间步骤都为 FP64。</p>
+<details><summary>进阶：为什么舍入误差会被放大？</summary>
+<p>在线性问题满足相应小扰动条件时，相对解误差的估计与矩阵条件数及输入/运算扰动有关。病态矩阵可能放大很小的扰动；这并不意味着每个实际误差都达到该上界。缩放、预条件、模型/约束结构与精度是不同工具，不能只把所有问题归咎于浮点位数。</p>
+</details>
+</section>
+<section id="id3">
+<h2>包装层与历史未知身份<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">SolverMuJoCo</span></code> 可以指向包装或后端连接路径，不能仅凭名称认定具体原生 core、CPU/MJWarp 或求解选项。Newton Physics 的 Kamino、DVI、PADMM 也需要分别记系统与动力学后端，详见<a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton 导读</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">algorithm</span> <span class="pre">unqualified</span></code>、<code class="docutils literal notranslate"><span class="pre">pending</span> <span class="pre">qualification</span></code>、<code class="docutils literal notranslate"><span class="pre">historical</span> <span class="pre">readback</span> <span class="pre">incomplete</span> <span class="pre">(#126)</span></code> 与 <code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">qualified</span></code> 是证据状态。未知不是默认值；未资格也不等于从未运行。比如冻结 Drake 斜面报告保留通过与失败，但仍未达到 coverage-v1 资格。<a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/fbbe13644896862b4d6516b0ee8085292ec6159f/docs/solver-reading-guide.md">Drake 证据解释</a></p>
+</section>
+<section id="id4">
+<h2>复现卡与练习<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>复现卡记录：源码 commit、包和 core/binding 身份、构建选项、设备、实际标量类型、请求配置、有效配置、执行分支、物理协议与观测文件。缺项明确写未知，不以当前版本默认值回填旧批次。</p>
+<ol class="arabic simple">
+<li><p><strong>GPU 可见且参数返回 CUDA_CG，足以证明执行了吗？</strong> 不足；还需构建支持、准入结果和实际执行证据。</p></li>
+<li><p><strong>AUTO 读回成功能把本次登记为 LDLT 吗？</strong> 不能单凭读回；核对该版本分派输入与实际分支，并标清证据来自源码推断还是运行遥测。</p></li>
+<li><p><strong>相同场景切 FP64 后任务通过，能证明 FP32 不适合该引擎吗？</strong> 不能泛化；保留受控条件、有效观测、复现和误差原因，再界定结论范围。</p></li>
+</ol>
+</section>
+<section id="english-summary">
+<h2>English summary<a class="headerlink" href="#english-summary" title="链接到此标题。">#</a></h2>
+<p>Requested labels, build support, executed branches and task qualification are separate evidence layers. All registered SuperDex linear options have distinct reading targets; AUTO is a dispatch rule. FP64 changes numerical representation, not material correctness. Preserve unknown historical identities and distinguish source inference from runtime telemetry. This lesson performs no device or engine execution.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-learning/blob/3946909f95067b95756ae53f364c372aaa44639e/docs/solver-guide/08-backends-and-identity.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../../_downloads/bb5273d40b61249994e896896bed46b6/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="07-representations.html"><small>上一篇</small>7. 刚体、布料与软体为什么有不同实现路径</a>
+        
+        
+        <a class="next" href="09-engine-configurations.html"><small>下一篇</small>9. 把六引擎配置表逐行读成问题 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">8. 后端、精度和实际执行身份</a><ul>
+<li><a class="reference internal" href="#id2">用四层证据回答不同问题</a></li>
+<li><a class="reference internal" href="#superdex">SuperDex 的线性选项逐项定位</a></li>
+<li><a class="reference internal" href="#fp64">FP64 改变什么，不能改变什么</a></li>
+<li><a class="reference internal" href="#id3">包装层与历史未知身份</a></li>
+<li><a class="reference internal" href="#id4">复现卡与练习</a></li>
+<li><a class="reference internal" href="#english-summary">English summary</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../../index.html#experiments">实验结论</a>
+        <a href="../../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

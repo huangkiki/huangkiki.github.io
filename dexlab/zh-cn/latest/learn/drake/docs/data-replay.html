@@ -1,0 +1,437 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E5：日志采样、数据所有权与回放 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/data-replay';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/data-replay">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/drake/docs/data-replay.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e5">
+<h1>E5：日志采样、数据所有权与回放<a class="headerlink" href="#e5" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake 目录</span></a></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · <a class="reference internal" href="batch-lifecycle.html"><span class="std std-doc">多环境与重置</span></a> · <a class="reference internal" href="randomness-learning.html"><span class="std std-doc">随机化与学习接口</span></a></p>
+<p>阅读基线：Drake 1.57.0，固定官方提交 <code class="docutils literal notranslate"><span class="pre">1e1466ba466e7ce8fa9fcca4e086ce1383e5427d</span></code>。先修 E3 力观测和 E4 capture/available/consume 时间。本篇完成 A9 的采样、存储、回放与模型差距解释，补充 B6 数据拷贝及外部记录接口。没有生成数据集、运行引擎或新建实验评分器。</p>
+<section id="vectorlogsink">
+<h2>1. 原生 VectorLogSink 的位置<a class="headerlink" href="#vectorlogsink" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">VectorLogSink</span></code> 是接收数值向量的无状态 sink；记录的数据由每份 Context 的独立 cache 持有，不是控制反馈状态。<code class="docutils literal notranslate"><span class="pre">LogVectorOutput(port,</span> <span class="pre">builder,</span> <span class="pre">...)</span></code> 是添加 sink 并连接端口的便利函数；不能把它连接到 Image/ContactResults 等 abstract 端口，并期待自动得到表格。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log_sink.h#L21-L45">logger 合同</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log_sink.h#L140-L184">原生接线 helper</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>需求</p></th>
+<th class="head"><p>原生 API / 数据形状</p></th>
+<th class="head"><p>关键限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>记录 n 维向量</p></td>
+<td><p>VectorLogSink(n, ...)；LogVectorOutput</p></td>
+<td><p>n 由输出端口决定；各行单位/顺序由应用另外声明</p></td>
+</tr>
+<tr class="row-odd"><td><p>从根 Context 找记录</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logger.FindLog(root_context)</span></code></p></td>
+<td><p>根 Context 必须属于包含 logger 的系统；不是任意同形 Context</p></td>
+</tr>
+<tr class="row-even"><td><p>已有 logger 子 Context</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">logger.GetLog(logger_context)</span></code></p></td>
+<td><p>不要把根 Context 直接交给 GetLog</p></td>
+</tr>
+<tr class="row-odd"><td><p>可变日志</p></td>
+<td><p>FindMutableLog / GetMutableLog</p></td>
+<td><p>Clear / Reserve 操作日志，不重置物理状态</p></td>
+</tr>
+<tr class="row-even"><td><p>时间列</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sample_times()</span></code>，长度 M</p></td>
+<td><p>记录 publish 时的 Context time，不是所有输入的真实采集时刻</p></td>
+</tr>
+<tr class="row-odd"><td><p>数据矩阵</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data()</span></code>，形状 <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">M)</span></code></p></td>
+<td><p>每列一个样本；常见机器学习 <code class="docutils literal notranslate"><span class="pre">(M,n)</span></code> 约定需显式转置</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>对应<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log_sink.h#L102-L137">Find/Get API</a>及<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log.h#L16-L79">VectorLog 形状和容量</a>。对 n 维 double、M 帧，仅数值和时间的主体存储约为 <span class="math notranslate nohighlight">\(8M(n+1)\)</span> bytes，不包括容量余量、Python 对象和元数据；实际内存不能仅由文件压缩大小估计。</p>
+</section>
+<section id="per-stepperiodic-forced">
+<h2>2. per-step、periodic 与 forced 是不同采样合同<a class="headerlink" href="#per-stepperiodic-forced" title="链接到此标题。">#</a></h2>
+<p>默认 <code class="docutils literal notranslate"><span class="pre">publish_period=0</span></code> 启用 <strong>per-step + forced</strong>。它通常从 Initialize 发布开始，随后受 Simulator 内部步/事件分割影响；不是策略循环频率，也不是固定均匀时间栅格。</p>
+<p><code class="docutils literal notranslate"><span class="pre">publish_period&gt;0</span></code> 的简便构造启用 <strong>periodic + forced</strong>。周期发布 offset=0，但另一次 ForcedPublish 仍会增加样本；比如 DrakeGymEnv 的 human render 可能触发它。因此“传了 0.01 s”不等于“数据中只有严格 100 Hz、且绝无重复时间戳”。要仅周期日志，可显式指定 <code class="docutils literal notranslate"><span class="pre">{TriggerType.kPeriodic}</span></code> 和正周期；如果去掉 forced，人工 ForcedPublish 就不再是该 logger 的抓帧操作。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log_sink.h#L64-L96">默认与显式 trigger 集合</a>及<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log_sink.cc#L15-L70">事件声明</a>。</p>
+<p>对选定的 periodic-only logger，名义采样时刻为：</p>
+<div class="math notranslate nohighlight">
+\[
+t_k = kT_{\mathrm{log}},\qquad T_{\mathrm{log}}&gt;0.
+\]</div>
+<p>此式描述已执行发布事件的时标，不保证预定最终时刻已经处理完所有事件，也不保证 log 输入对应同一物理采样时刻。E3 sampled force 可能对应前一个 Plant 更新，E4 Async image 可能更早捕获；同一 logger 的同列只是<strong>本次发布读到的值</strong>。需要在数值端口里同时提供 source timestamp，或者独立记录各模态时标再按约定关联。</p>
+<p><code class="docutils literal notranslate"><span class="pre">WriteToLog</span></code> 实际执行 <code class="docutils literal notranslate"><span class="pre">AddData(context.get_time(),</span> <span class="pre">input.Eval(context))</span></code>，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log_sink.cc#L112-L115">写入路径</a>。VectorLog 不检查时间单调、重复或有限值，也不校验数值合理性，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log.h#L16-L22">容器合同</a>。它是内存记录器，不是已经清洗的 episode 数据集。</p>
+</section>
+<section id="state-reset">
+<h2>3. 日志不属于 State，reset 要单独管理<a class="headerlink" href="#state-reset" title="链接到此标题。">#</a></h2>
+<p>源码为日志声明一个 <code class="docutils literal notranslate"><span class="pre">nothing_ticket()</span></code> 依赖的 cache entry，计算回调为空，publish 直接修改其中的容器，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log_sink.cc#L32-L40">日志缓存声明</a>。所以 SetDefaultContext/SetRandomContext 只重设 state/parameters 时，不会自动清掉历史记录。若把时间从 5 s 改回 0 再初始化，旧日志和新回合可以拼在同一个容器中，出现时间回退。</p>
+<p>若需要空的新回合，可创建新的 Context；若复用 Context，在保存需要的数据后明确 <code class="docutils literal notranslate"><span class="pre">FindMutableLog(root_context).Clear()</span></code>。Clear 只把样本数量置零，保留容量；Reserve 提前申请容量、追加超容量会扩容，不会形成环形缓冲或自动落盘。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log.h#L34-L79">Clear/Reserve 合同</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/vector_log.cc#L16-L40">追加与扩容实现</a>。长回合必须有明确的记录策略和内存预算，不能假定 VectorLogSink 会截断历史。</p>
+<p>Context.Clone 复制缓存，logger 历史随之复制；“给每个 clone 清物理状态”不会把这些前缀日志变成独立新轨迹的空记录。日志 cache 应只用于观测，不从这里反读数据驱动物理，否则缓存的观察用途与状态的动力学职责混淆。</p>
+</section>
+<section id="python">
+<h2>4. Python 返回的是副本还是借用<a class="headerlink" href="#python" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>具体读取</p></th>
+<th class="head"><p>固定绑定语义</p></th>
+<th class="head"><p>保存到长期记录的做法</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OutputPort.Eval(context)</span></code>，vector</p></td>
+<td><p>先创建 Eigen 向量副本，再转 Python</p></td>
+<td><p>已与原 Context 向量值分离；仍需定义时间/单位</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OutputPort.Eval(context)</span></code>，abstract</p></td>
+<td><p>解包 AbstractValue，可能引用 Context 内对象并保持其寿命</p></td>
+<td><p>按具体类型做明确副本/序列化，不能假定深复制</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OutputPort.EvalBasicVector</span></code></p></td>
+<td><p>返回内部 BasicVector 引用</p></td>
+<td><p>若要长期保存数值，取值后 copy；不要写原生输出缓存</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VectorLog.data()</span></code> / sample_times，double</p></td>
+<td><p>绑定允许引用；data 显式构造 Eigen Map</p></td>
+<td><p>在 Clear、追加扩容、Context 销毁/替换前 <code class="docutils literal notranslate"><span class="pre">.copy()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>AutoDiff/Expression 日志</p></td>
+<td><p>标量绑定转为复制，object dtype</p></td>
+<td><p>不是默认数值训练数组，更不是 GPU tensor/完整梯度图</p></td>
+</tr>
+<tr class="row-odd"><td><p>Image.data、Gym rgb_array 切片</p></td>
+<td><p>可能共享图像内存</p></td>
+<td><p>如需独立帧，显式 copy，并保存捕获 pose/time</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>源码见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/framework_py_semantics.cc#L49-L70">Eval 与 abstract 所有权</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/framework_py_semantics.cc#L855-L866">EvalBasicVector</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/primitives_py.cc#L603-L632">日志 Python 绑定</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/common/default_scalars_pybind.h#L34-L73">double 引用与其他标量复制策略</a>。图像的 HWC、uint8/uint16/float32 与单位详见<a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">E4 图像合同</span></a>。借用生命周期有效与“内容永远不变”是两个问题：保持 owner 存活也无法使后续写入成为独立快照。</p>
+<p>最小阅读片段（未执行；logger 属于 diagram，root_context 是该 diagram 的根 Context）：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">copy_log</span><span class="p">(</span><span class="n">logger</span><span class="p">,</span> <span class="n">root_context</span><span class="p">):</span>
+    <span class="n">log</span> <span class="o">=</span> <span class="n">logger</span><span class="o">.</span><span class="n">FindLog</span><span class="p">(</span><span class="n">root_context</span><span class="p">)</span>
+    <span class="n">time_s</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">sample_times</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">data</span><span class="p">()</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>  <span class="c1"># rows are fields; columns are samples</span>
+    <span class="k">return</span> <span class="n">time_s</span><span class="p">,</span> <span class="n">values</span>
+</pre></div>
+</div>
+<p>先明确拿到独立 CPU 数值副本，再由应用决定 NumPy 文件、列式表、图像文件或学习框架 tensor 的格式、dtype、转置和 GPU 拷贝。Drake 的内存日志 API 没有替应用承诺某种文件 schema、压缩策略、原子落盘或跨设备零拷贝。</p>
+</section>
+<section id="id1">
+<h2>5. 一条可解释记录的最小元数据<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>以下是本课程建议的数据合同，不是 Drake 内建输出格式；后续沿 DexLab 原协议使用，不另建评分器。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段组</p></th>
+<th class="head"><p>应保存的具体内容</p></th>
+<th class="head"><p>少了它会混淆什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>身份</p></td>
+<td><p>episode/env id；engine/core/binding 源码与二进制版本；模型/资产 hash</p></td>
+<td><p>不同拓扑、构建配置与原生默认值</p></td>
+</tr>
+<tr class="row-odd"><td><p>配置</p></td>
+<td><p>Plant 步长、接触近似/solver、积分器/容差、控制/传感/日志周期与 trigger</p></td>
+<td><p>策略步、物理更新、观测保持和数值误差</p></td>
+</tr>
+<tr class="row-even"><td><p>状态/动作</p></td>
+<td><p>q/v 映射、关节/actuator 名、动作定义与单位、是否限幅、保持区间</p></td>
+<td><p>状态设置、驱动命令、目标值与实际反馈</p></td>
+</tr>
+<tr class="row-odd"><td><p>模态时间</p></td>
+<td><p>capture、available、consume/log 时间；source sequence 与有效标志</p></td>
+<td><p>延迟、丢帧、旧输出、初始化零值及事件边界</p></td>
+</tr>
+<tr class="row-even"><td><p>坐标与量纲</p></td>
+<td><p>frame、参考点、受力侧、RGB/depth/label 格式及无效值</p></td>
+<td><p>wrench 方向、深度单位、body/world 混用</p></td>
+</tr>
+<tr class="row-odd"><td><p>随机性</p></td>
+<td><p>种子/流策略、回合实际参数、拓扑/资产选择、外部 RNG 身份</p></td>
+<td><p>同种子不同消费顺序、未记录的 domain randomization</p></td>
+</tr>
+<tr class="row-even"><td><p>结束/故障</p></td>
+<td><p>terminated/truncated 原因、目标/实际时间、异常及有效样本范围</p></td>
+<td><p>正常结束、时间上限、数值失败与部分轨迹</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>例如某图像 capture=0.060 s，available=0.080 s，在 0.090 s 记录，消费时图像 age=0.030 s；log 时间不能反写成曝光时间。力观测如果是步平均力 N，不能当作瞬时冲量 N·s；有 wrench 时还要保留作用点，见 E3。理想状态和带延迟/噪声的 sensor output 应分别命名，不用“observation”一个词抹掉来源。</p>
+</section>
+<section id="id2">
+<h2>6. 回放首先选择要重放哪一层<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p><strong>信号回放</strong>：把已记录向量随时间送进原生端口。<code class="docutils literal notranslate"><span class="pre">TrajectorySource</span></code> 保存 trajectory 的克隆并在当前 Context 时间求值，输出维度由行数及导数阶数决定；它不会自动理解这些数值是 N、rad 还是 m。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/trajectory_source.h#L17-L62">TrajectorySource 合同</a>及<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/trajectory_source.cc#L149-L180">求值路径</a>。</p>
+<p><strong>运动学/视觉回放</strong>：按记录设置 q 或 frame pose 再发布显示，可以审查动作/几何轨迹；它绕开真实动力学推进，不能验证接触、力矩、能量或控制稳定性。显示同一运动不是独立物理复现，采样时 pose 与图像的关联仍要正确。</p>
+<p><strong>动力学重放</strong>：使用同一模型、初态、参数和动作保持时序重新推进。需要保存求解/积分配置、事件安排、随机流和外部输入等；仅 q/v 起点相同不保证长时逐位相同。RNG snapshot 或 Context clone 也没有完整复制 Simulator 和外部设备。当前课程不承诺跨平台 bitwise 相等，未来应使用 DexLab 的实际协议和误差标准验证。</p>
+<p>对信号插值，先审记录时间是否严格递增、是否有重复和缺失，再选择原生 trajectory：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>原生 trajectory</p></th>
+<th class="head"><p>定义域和插值</p></th>
+<th class="head"><p>数据使用限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DiscreteTimeTrajectory</span></code></p></td>
+<td><p>只在采样时间容差内定义值；不是阶梯保持</p></td>
+<td><p>若连续积分器在任意中间时刻请求值，可能抛异常；不能直接当连续控制源</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DiscreteTimeTrajectory.ToZeroOrderHold()</span></code> / <code class="docutils literal notranslate"><span class="pre">PiecewisePolynomial.ZeroOrderHold</span></code></p></td>
+<td><p>区间内使用左侧样本，显式建立保持</p></td>
+<td><p>N 个 break 只构造 N−1 个区间；最后样本值被忽略，只保留它的 break time；保持最后动作需要另给后一时间边界及对应数据</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PiecewisePolynomial.FirstOrderHold</span></code></p></td>
+<td><p>相邻样本之间线性插值</p></td>
+<td><p>改变了动作波形，不能用它冒充原先的零阶保持动作或四元数球面插值</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/common/trajectories/discrete_time_trajectory.h#L14-L53">离散 trajectory 与 ZOH 区别</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/common/trajectories/discrete_time_trajectory.h#L66-L110">时间/维度/容差合同</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/common/trajectories/piecewise_polynomial.h#L207-L256">ZOH/FOH 工厂</a>。DiscreteTimeTrajectory 的合法时间需严格递增、间隔大于时间容差；日志容器本身没有这类检查，二者不能无条件直接衔接。</p>
+<p>ZOH 的末样本处理要按实现理解：<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/common/trajectories/piecewise_polynomial.cc#L762-L785">构造循环</a> 只访问 samples[0] 到 samples[N−2]。例如 break=[0,0.1] s、samples=[2,4]，只构造保持 2 的一个区间，末样本 4 不会得到独立的保持段。若要在 [0.1,0.2) s 保持 4，必须明确补上 0.2 s 边界和一列对应数据，例如 break=[0,0.1,0.2]、samples=[2,4,4]；最后一列仍只为满足样本/时间列数合同，其值不参与生成区间。</p>
+<p><code class="docutils literal notranslate"><span class="pre">TrajectorySource</span></code> 调用 trajectory 的 <code class="docutils literal notranslate"><span class="pre">value(time)</span></code>；对 PiecewisePolynomial，这条<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/common/trajectories/piecewise_polynomial.h#L811-L815">虚函数路径</a> 进入 <a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/common/trajectories/piecewise_polynomial.cc#L209-L223">DoEvalDerivative</a>，将域外时间 clamp 到 start_time/end_time，再求值，而非继续多项式外推。上述两 break 的 ZOH 在 t=0.2 s 仍会返回 2，不会改用被忽略的 4。<strong>能返回一个端点值不代表原记录在该时刻有效</strong>；回放程序仍需显式限定有效时间范围。这里核对的是 <code class="docutils literal notranslate"><span class="pre">value</span></code> 路径，不概括所有 trajectory 类型或其他求值入口。TrajectorySource 的 zero_derivatives_beyond_limits 则控制附加导数块的域外归零，与主 value 的类型相关边界行为分开。</p>
+<p>对于向量信号，若 <span class="math notranslate nohighlight">\(t\in[t_k,t_{k+1})\)</span>，零阶保持为 <span class="math notranslate nohighlight">\(u(t)=u_k\)</span>；一阶保持为：</p>
+<div class="math notranslate nohighlight">
+\[
+u(t) = (1-\alpha)u_k + \alpha u_{k+1},\qquad
+\alpha = \frac{t-t_k}{t_{k+1}-t_k}.
+\]</div>
+<p>这里假设 <span class="math notranslate nohighlight">\(t_{k+1}&gt;t_k\)</span> 且信号可在线性空间插值；四元数、离散 label、接触模式不满足直接套用此公式的语义。不要线性插值跨故障或跨回合的动作，更不能只对显示轨迹插值就说物理轨迹已复现。</p>
+<p><code class="docutils literal notranslate"><span class="pre">TrajectorySource.UpdateTrajectory</span></code> 修改的是 <strong>System 成员</strong>，没有 Context 参数；多个 Context 共享该 System 时，不是仅替某个环境换轨迹。它还涉及缓存依赖与线程并发，不能靠修改成员就假设已有 Context 立即以安全方式刷新全部依赖。源码见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/trajectory_source.h#L60-L79">trajectory 成员</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/primitives/trajectory_source.cc#L95-L115">UpdateTrajectory 实现</a>。每环境不同命令可用独立 System 或已声明的 Context 状态/输入合同设计，不能无说明地并行改共享源。</p>
+</section>
+<section id="sim-to-real">
+<h2>7. 易错点与 sim-to-real 边界<a class="headerlink" href="#sim-to-real" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">LogVectorOutput(...,</span> <span class="pre">publish_period)</span></code> 默认仍含 forced trigger；截图/显示可能产生额外日志，不能把样本数量直接当策略步数。</p></li>
+<li><p>清 State 不清日志缓存；Clone 不创建空日志；Clear 保留容量且不会撤销旧 NumPy 借用带来的共享关系。</p></li>
+<li><p>logger 的每列是发布时读到的各值，时间戳不自动代表各传感器 capture time。</p></li>
+<li><p>原生日志不会自动保存模型、单位、坐标、随机抽样和异常信息；这些必须显式进入协议。</p></li>
+<li><p>domain randomization 改变模拟分布，不等于已证明真实传感延迟、摩擦、执行器动态和资产尺度被覆盖；真实标定与差异验证仍是未来独立证据。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>8. 阅读练习与答案<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>log.data 形状 (6,1000) 表示什么？</strong> 答：六个数值字段、1000 个样本列；不自动说明六维是 wrench，字段的单位/表达坐标/参考点须另存。</p></li>
+<li><p><strong>10 ms periodic 默认 logger 在 5 ms ForcedPublish 会怎样？</strong> 答：默认包含 forced，可能新增 5 ms 样本；严格周期用途应显式只选 kPeriodic，并核对初始化/边界事件。</p></li>
+<li><p><strong>同一 Context reset 到 t=0 后 SetDefaultContext，为何旧帧还在？</strong> 答：日志是独立 cache，不是 State；需要保存后 Clear，或建立新 Context。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">saved</span> <span class="pre">=</span> <span class="pre">log.data()</span></code> 后 Clear 再追加可以当上回合独立数据吗？</strong> 答：double 绑定可能借用底层存储，写入/扩容会改变或失效；应在容器变动前显式 copy。</p></li>
+<li><p><strong>60 ms 捕获、80 ms 可用、90 ms 记录的图像 age 是多少？</strong> 答：30 ms；10 ms 只是在可用后等待的部分，记录时间不是捕获时间。</p></li>
+<li><p><strong>DiscreteTimeTrajectory 样本在 0、0.1 s，可直接供 0.03 s 的控制求值吗？</strong> 答：一般不能；它仅在样本时刻容差内有定义。需要明确转 ZOH/其他插值，并知道这改变了什么信号合同。</p></li>
+<li><p><strong>播放保存 q 得到相同动画，能证明接触力与原运行一致吗？</strong> 答：不能；运动学播放绕过动力学和求解。要比较动力学必须按模型/配置/动作/随机与事件合同重放并独立验证。</p></li>
+</ol>
+<p><a class="reference internal" href="evidence/e5-validation.html"><span class="std std-doc">静态验证与未执行范围</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/data-replay.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="randomness-learning.html"><small>上一篇</small>E5：随机化、MonteCarlo 与原生学习接口</a>
+        
+        
+        <a class="next" href="contact-solvers.html"><small>下一篇</small>E3 · 从动力学装配到 SAP 终止 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E5：日志采样、数据所有权与回放</a><ul>
+<li><a class="reference internal" href="#vectorlogsink">1. 原生 VectorLogSink 的位置</a></li>
+<li><a class="reference internal" href="#per-stepperiodic-forced">2. per-step、periodic 与 forced 是不同采样合同</a></li>
+<li><a class="reference internal" href="#state-reset">3. 日志不属于 State，reset 要单独管理</a></li>
+<li><a class="reference internal" href="#python">4. Python 返回的是副本还是借用</a></li>
+<li><a class="reference internal" href="#id1">5. 一条可解释记录的最小元数据</a></li>
+<li><a class="reference internal" href="#id2">6. 回放首先选择要重放哪一层</a></li>
+<li><a class="reference internal" href="#sim-to-real">7. 易错点与 sim-to-real 边界</a></li>
+<li><a class="reference internal" href="#id3">8. 阅读练习与答案</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

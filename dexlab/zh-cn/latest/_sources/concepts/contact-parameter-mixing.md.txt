@@ -1,0 +1,26 @@
+# 接触参数合成（priority / solmix）
+
+<p class="concept-page-summary">改了某个 geom 的参数却没效果时，先检查两侧最终合成出的接触参数。</p>
+<p class="concept-page-meta">接触与约束 · 进阶 · 别名：priority / solmix / 接触优先级 / 接触参数混合</p>
+
+对自动生成的 geom 接触，较高 `priority` 的一侧决定 `condim`、`friction`、`solref` 和 `solimp`。同优先级时，`condim` 取较大值，摩擦逐项取较大值，`solref` 和 `solimp` 按 `solmix` 加权。任一侧的 `solref` 使用直接格式时，`solref` 逐项取较小值。
+
+## 看一个具体差别
+
+同优先级时，地板滑动摩擦为 1，把箱子从 0.6 改到 0.2，实际滑动系数仍是 1。修改前后读 `contact.friction`。若只想调整这对几何，检查或显式定义 `contact/pair`，再测相同法向载荷下的滑移。
+
+## 容易混淆
+
+- MuJoCo 3.9 起，普通自动配对的 `margin`、`gap` 各自按两侧相加，独立于优先级与混合权重。显式 pair 使用 pair 自己的参数。
+
+## 概念关系
+
+- **相关** · [condim](condim.md)
+- **相关** · [软约束](soft-constraint.md)
+- **相关** · [摩擦](friction.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 4.0 接触参数组合规则](https://mujoco.readthedocs.io/en/4.0.0/modeling.html#contact-parameters)
+
+[← 返回概念星图](index.md)

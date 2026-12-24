@@ -1,0 +1,406 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual goal masks in DexLab: prove the progress signal before training GCRL · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'mask-conditioned-gcrl';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="mask-conditioned-gcrl">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/mask-conditioned-gcrl.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">Last updated <time datetime="2026-11-18">2026-11-18</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="visual-goal-masks-in-dexlab-prove-the-progress-signal-before-training-gcrl">
+<h1>Visual goal masks in DexLab: prove the progress signal before training GCRL<a class="headerlink" href="#visual-goal-masks-in-dexlab-prove-the-progress-signal-before-training-gcrl" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><p><strong>At a Glance</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Details</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Work Covered</strong></p></td>
+<td><p><em>Dynamic Object Masks as Goal Representations for Visual Goal-Conditioned Reinforcement Learning</em> (University of Alberta, Amii, McGill, Vector Institute, et al., RLC 2026, <a class="reference external" href="https://arxiv.org/abs/2510.06277v2">arXiv:2510.06277v2</a>, 2026-08)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Pinned Sources</strong></p></td>
+<td><p><a class="reference external" href="https://github.com/fahimfss/GCRL/tree/771cf5567ef656f941f0ace0e2881d38988fd94b"><code class="docutils literal notranslate"><span class="pre">fahimfss/GCRL&#64;771cf55</span></code></a> (MIT License)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Core Problem</strong></p></td>
+<td><p>Visual goal-conditioned RL (GCRL) usually relies on privileged 3D coordinates, one-hot IDs, CLIP text, or pre-captured goal images—requiring pose estimation or lacking spatial grounding—while plain 3D distance rewards pull the end-effector near the object without aligning the gripper fingers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Core Approach</strong></p></td>
+<td><p>Appends a <strong>per-step dynamic binary target mask</strong> channel to RGB (stacked over 3 frames) as the policy’s goal input, and converts the <strong>mask pixel fraction (full-image or gripper ROI)</strong> through a sigmoid into a dense approach reward.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Open-Source Status</strong></p></td>
+<td><p>Training and real-robot scripts are open-source (MIT); <strong>no pretrained policy checkpoints are released</strong>, and simulation requires external RoboHive object assets.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DexLab Verdict</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">pilot</span></code> (adopt visual progress monotonicity and detector-error audits first; do not add a visual GCRL training stack)</strong> — DexLab’s completed offline LIBERO audit (<a class="reference external" href="https://github.com/huangkiki/Dexlab/pull/411">PR #411</a>) already confirmed false boxes and occlusion can spoof ROI progress.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></blockquote>
+<hr class="docutils" />
+<section id="what-this-work-actually-does">
+<h2>1. What This Work Actually Does<a class="headerlink" href="#what-this-work-actually-does" title="Link to this heading">#</a></h2>
+<p>When a visual robot has no reliable 3D object pose estimator, its policy still needs to know both <em>which object in the image is the target</em> and <em>how close it is to being graspable</em>. Dynamic Object Masks unifies both by <strong>recomputing a binary target mask every step and feeding it into both the observation and the dense approach reward</strong>.</p>
+<section id="problem-setup-i-o">
+<h3>Problem Setup &amp; I/O<a class="headerlink" href="#problem-setup-i-o" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Bottleneck</strong>: In tabletop reaching/grasping (UR10e, Franka) or mobile search (Create3), one-hot or CLIP text embeddings omit spatial location, while a pure 3D center-to-center distance reward allows a gripper to hover beside an apple without placing it between the fingers.</p></li>
+<li><p><strong>Inputs</strong>:</p>
+<ul>
+<li><p><strong>Visual observation</strong>: Concatenates RGB with the current binary target mask <span class="math notranslate nohighlight">\(m_t\)</span> into a 4-channel frame <span class="math notranslate nohighlight">\(I_t' = [I_t^{\mathrm{cam}}, m_t]_C\)</span>, then stacks the 3 most recent frames into a <code class="docutils literal notranslate"><span class="pre">90</span> <span class="pre">×</span> <span class="pre">160</span> <span class="pre">×</span> <span class="pre">12</span></code> tensor <span class="math notranslate nohighlight">\(I_t = [I_t', I_{t-1}', I_{t-2}']_C\)</span> so the policy observes target location, scale, and motion direction;</p></li>
+<li><p><strong>Proprioception</strong>: Joint positions and previous action (plus binary two-finger contact flags for pick-up).</p></li>
+</ul>
+</li>
+<li><p><strong>Outputs</strong>: A 4-layer CNN + LayerNorm + tanh encoder feeds actor/critic networks outputting low-level joint velocities (arms) or base velocities (Create3). From-scratch sim and real learning use <strong>5-Q ensemble SAC</strong> (with random shift and weight clipping); UR10e zero-shot sim-to-real uses <strong>PPO</strong>.</p></li>
+</ul>
+</section>
+<section id="system-pipeline-three-core-modules">
+<h3>System Pipeline &amp; Three Core Modules<a class="headerlink" href="#system-pipeline-three-core-modules" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Dynamic Target-Mask Generator (<code class="docutils literal notranslate"><span class="pre">env_v1.py</span></code>, <code class="docutils literal notranslate"><span class="pre">franka_dense_env.py</span></code>)</strong>: In simulation, masks are <strong>not</strong> learned segmentations—they are rectangles projected from privileged object centers using hand-coded per-object width/height scales and offsets. On real robots, the same channel is filled by color thresholding, Detic (fixed vocabulary, confidence <code class="docutils literal notranslate"><span class="pre">0.5</span></code>), or Grounding DINO (open-vocabulary text prompt).</p></li>
+<li><p><strong>Mask-Size Reward &amp; Gripper ROI Stage Switch (<code class="docutils literal notranslate"><span class="pre">env_v2.py</span></code>)</strong>: Reaching rewards the full-image mask fraction. Pick-up restricts the sum to a <strong>fixed ROI between the gripper fingers</strong>, so approach reward only grows as the target enters the graspable zone; once both fingers make contact, the mask is cleared and reward switches to contact, lifting, and completion.</p></li>
+<li><p><strong>Real-World Visual Domain Adaptation (UR10e sim-to-real)</strong>: PPO training applies joint/pose/color/blur randomization and linearly mixes <strong>80% simulated images with 20% random real backgrounds</strong>; deployment runs Grounding DINO (~120 ms/step) over a 500 Hz <code class="docutils literal notranslate"><span class="pre">servoJ</span></code> controller.</p></li>
+</ol>
+<p><img alt="Figure 4: Gripper ROI mask guiding tabletop pick-up" src="https://arxiv.org/html/2510.06277v2/plots_and_images/pick.jpg" /></p>
+<p><em>Figure 1 (from <a class="reference external" href="https://arxiv.org/html/2510.06277v2#S4.F4">Paper Figure 4</a>): During pick-up, mask area is counted only inside the inter-finger ROI (green box shown for illustration only, not fed to the policy); once both fingers touch the apple, the mask clears and contact/lift rewards take over.</em></p>
+</section>
+<section id="core-mechanism-load-bearing-equations">
+<h3>Core Mechanism &amp; Load-Bearing Equations<a class="headerlink" href="#core-mechanism-load-bearing-equations" title="Link to this heading">#</a></h3>
+<p>Both visual goal progress and multi-stage grasping hinge on these reward definitions (§3–4, Eqs. 3–5):</p>
+<div class="math notranslate nohighlight">
+\[
+R' = \frac{1}{H \times W}\sum_{i=1}^{H}\sum_{j=1}^{W}\mathbf{1}\!\left\{m_t^{ij} &gt; 0\right\},
+\qquad
+R^{\mathrm{mask}} = \frac{2}{1 + e^{-10 R'}} - 1 \in [0, 1]
+\]</div>
+<p>For UR10e pick-up, the ROI mask reward is embedded inside a composite staged reward:</p>
+<div class="math notranslate nohighlight">
+\[
+R^{\mathrm{pick}} = -1.1 + R^{\mathrm{reach}} + R^{\mathrm{contact}} + R^{\mathrm{lift}} + R^{\mathrm{goal}}
+\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(H, W\)</span>: height and width of the full frame or gripper ROI; <span class="math notranslate nohighlight">\(R'\)</span> is the fraction of active mask pixels;</p></li>
+<li><p>Constant <span class="math notranslate nohighlight">\(10\)</span>: sigmoid slope amplifying small area increases when the target is still distant;</p></li>
+<li><p><span class="math notranslate nohighlight">\(R^{\mathrm{contact}}\)</span> (<code class="docutils literal notranslate"><span class="pre">+10</span></code> first two-finger contact, <code class="docutils literal notranslate"><span class="pre">+0.1</span></code>/step sustained), <span class="math notranslate nohighlight">\(R^{\mathrm{lift}} = 1 - 3.3 D\)</span> (height progress after contact), and <span class="math notranslate nohighlight">\(R^{\mathrm{goal}}\)</span> (<code class="docutils literal notranslate"><span class="pre">+10</span></code> completion);</p></li>
+<li><p><strong>Intuition</strong>: Under an egocentric wrist camera, moving closer grows the object’s projected area, and restricting <span class="math notranslate nohighlight">\(R'\)</span> to the gripper ROI couples approach to finger alignment—provided camera geometry is egocentric and the detector does not hallucinate boxes.</p></li>
+</ul>
+</section>
+<section id="main-experiments-results-and-built-in-counterexamples">
+<h3>Main Experiments, Results, and Built-in Counterexamples<a class="headerlink" href="#main-experiments-results-and-built-in-counterexamples" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Experiment / Task</p></th>
+<th class="head"><p>Setup &amp; Budget</p></th>
+<th class="head"><p>Key Metrics (Author-Reported)</p></th>
+<th class="head"><p>What This Proves / Counterexample</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Sim Visual Reaching</strong> (Franka / UR10e-MuJoCo)</p></td>
+<td><p>20 RoboHive objects (15 train / 5 held-out), SAC 300k steps, 11 seeds × 25 trials/obj</p></td>
+<td><p>Mask train/held-out accuracy <strong><code class="docutils literal notranslate"><span class="pre">99.9%</span></code></strong> vs. 3D position <code class="docutils literal notranslate"><span class="pre">98.9%</span> <span class="pre">/</span> <span class="pre">98.8%</span></code>; faster convergence than one-hot/CLIP/goal-image</p></td>
+<td><p>Confirms dynamic mask is a strong visual interface; a <code class="docutils literal notranslate"><span class="pre">1.0</span> <span class="pre">pp</span></code> margin alone does not prove superiority over privileged coordinates</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Sim Tabletop Pick-up</strong> (UR10e-MuJoCo)</p></td>
+<td><p>From-scratch SAC 1M steps, 11 seeds × 6 object classes × 50 trials</p></td>
+<td><p>Mask GC+reward: <strong>9/11 seeds</strong> &gt; <code class="docutils literal notranslate"><span class="pre">90%</span></code> success vs. <strong>2/11 seeds</strong> for 3D position+distance</p></td>
+<td><p>Strongest mechanistic result: ROI mask fixes 3D distance’s lack of finger-alignment guidance (still paired with contact/lift rewards)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Mobile Visual Navigation</strong> (Create3-Isaac Sim)</p></td>
+<td><p>Square arena with colored wall stickers, color-threshold masks</p></td>
+<td><p>Mask learns faster, <strong>counterexample: final median falls below privileged 3D position</strong></p></td>
+<td><p>When targets leave the field of view, mask policies must search first and lose spatial advantage</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>UR10e Zero-Shot Sim-to-Real</strong> (Table 1)</p></td>
+<td><p>Best of 10 PPO seeds, Grounding DINO, 25 trials/set, 15 cm threshold</p></td>
+<td><p>In-dist <strong><code class="docutils literal notranslate"><span class="pre">96%</span></code></strong> (0.076 m); OOD-1 <strong><code class="docutils literal notranslate"><span class="pre">92%</span></code></strong> (0.13 m); OOD-2 <strong><code class="docutils literal notranslate"><span class="pre">92%</span></code></strong> (0.092 m)</p></td>
+<td><p>Shows interface transferability, but selects best-of-10 seeds with pre-measured target poses</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Franka Real From-Scratch</strong> (Figure 3c)</p></td>
+<td><p>Wrist camera 100k steps (100 steps/ep), RTX 3090, Detic (157 ms) vs. Grounding DINO (168 ms)</p></td>
+<td><p>Detic learns reaching in ~60k steps; <strong>counterexample: Grounding DINO fails because RL exploits false-positive boxes</strong></p></td>
+<td><p>Exposes the true first failure layer: <code class="docutils literal notranslate"><span class="pre">false</span> <span class="pre">box</span> <span class="pre">→</span> <span class="pre">inflated</span> <span class="pre">mask</span> <span class="pre">area</span> <span class="pre">→</span> <span class="pre">fake</span> <span class="pre">reward</span> <span class="pre">→</span> <span class="pre">policy</span> <span class="pre">exploits</span> <span class="pre">detector</span> <span class="pre">errors</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="Figure 3c: Real-world Franka from-scratch learning with Detic vs Grounding DINO" src="https://arxiv.org/html/2510.06277v2/plots_and_images/rw_scratch_franka.png" /></p>
+<p><em>Figure 2 (from <a class="reference external" href="https://arxiv.org/html/2510.06277v2#S4.F3">Paper Figure 3</a>): Real Franka learning curves. Detic succeeds, whereas Grounding DINO false positives corrupt the mask-size reward and derail training.</em></p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="counterexamples-hidden-switches-and-evidence-boundaries">
+<h2>2. Counterexamples, Hidden Switches, and Evidence Boundaries<a class="headerlink" href="#counterexamples-hidden-switches-and-evidence-boundaries" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>“Object-agnostic” is narrower in code than in the title</strong>: Static review of <code class="docutils literal notranslate"><span class="pre">env_v1.py</span></code> confirms simulation masks are projected rectangles parameterized by <strong>hand-coded per-object scale and offset constants</strong> across 20 known objects (15 train / 5 held-out). The authors note this yields object-agnostic <em>reaching</em>, not part-level manipulation (e.g., mug handles or scissors).</p></li>
+<li><p><strong>No 3D coordinates in the actor ≠ no privileged localization in the experiment</strong>: Real-robot code (<code class="docutils literal notranslate"><span class="pre">franka_dense_env.py</span></code>) keeps <code class="docutils literal notranslate"><span class="pre">target_pos</span></code> out of the actor, yet still uses pre-recorded <code class="docutils literal notranslate"><span class="pre">target_pos</span></code> to terminate episodes at <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.13</span> <span class="pre">m</span></code>. Policy inputs and termination/acceptance ground truth must be audited separately.</p></li>
+<li><p><strong>Monotonicity breaks under fixed cameras, occlusion, and detector noise</strong>: The paper includes no controlled ablation over missed detections, flicker, partial occlusion, or area jitter. In the Grounding DINO failure, the first failure layer is visual signal generation and reward semantics, not SAC or physics.</p></li>
+<li><p><strong>Grasping still depends on physical contact stages</strong>: Because the mask clears immediately on two-finger contact, hold stability and lifting remain governed by contact mechanics, geometry, and staged contact rewards.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="what-dexlab-should-borrow-next-validation-slice">
+<h2>3. What DexLab Should Borrow &amp; Next Validation Slice<a class="headerlink" href="#what-dexlab-should-borrow-next-validation-slice" title="Link to this heading">#</a></h2>
+<p>In DexLab, feeding an unverified visual signal into rewards or stage predicates turns detector bugs into apparent physics or policy failures. <strong>DexLab already executed the first offline audit inspired by this paper on 2026-11-18 using recorded fixed-camera LIBERO <code class="docutils literal notranslate"><span class="pre">demo_0</span></code> frames (<a class="reference external" href="https://github.com/huangkiki/Dexlab/pull/411">PR #411</a> / <a class="reference internal" href="libero-workflow-report.html#mask-progress-signal-audit"><span class="std std-ref">LIBERO audit section</span></a>)</strong> across 28 stage checkpoints and 4 controlled perturbations:</p>
+<ul class="simple">
+<li><p>Baseline target-mask ROI overlap rose across stages (pre-contact median <code class="docutils literal notranslate"><span class="pre">0</span></code> → contact-to-lift <code class="docutils literal notranslate"><span class="pre">0.535</span></code> → lift-to-success <code class="docutils literal notranslate"><span class="pre">0.877</span></code>, pre/post-contact AUC <code class="docutils literal notranslate"><span class="pre">0.861</span></code>), yet both post-success frames lost the target mask—proving mask loss cannot double as task failure or completion;</p></li>
+<li><p><strong>7 missed detections</strong> dropped AUC to <code class="docutils literal notranslate"><span class="pre">0.738</span></code>; <strong>3-frame delay</strong> shifted contact stage alignment; <strong>a spurious ROI box</strong> pushed pre-contact overlap to <code class="docutils literal notranslate"><span class="pre">0.780</span></code> (showing high scores can reflect fake progress); and <strong>occlusion</strong> shrank the overlap denominator, paradoxically raising overlap in some cases.</p></li>
+</ul>
+<p>DexLab’s concrete stance:</p>
+<ul class="simple">
+<li><p><strong>Adopt directly</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Visual progress monotonicity &amp; perturbation contract</strong>: Before any visual mask enters a reward or policy, log mask presence, area, center error, ROI overlap, true distance, and native contact events together under occlusion, missed detection, false box, and delay tests.</p></li>
+<li><p><strong>Separate privilege boundaries</strong>: Explicitly distinguish actor inputs, reward signals, termination criteria, and final acceptance ground truth.</p></li>
+<li><p><strong>Isolate detector failure as its own root-cause layer</strong>: Never collapse <code class="docutils literal notranslate"><span class="pre">detector</span> <span class="pre">failure</span> <span class="pre">→</span> <span class="pre">bad</span> <span class="pre">reward</span> <span class="pre">→</span> <span class="pre">policy</span> <span class="pre">failure</span></code> into “training instability.”</p></li>
+</ol>
+</li>
+<li><p><strong>Validate after adaptation</strong>:</p>
+<ul>
+<li><p>Only after an egocentric wrist-camera + real-detector audit passes monotonicity and false-box guards should DexLab compare mask conditioning against goal images or privileged coordinates.</p></li>
+</ul>
+</li>
+<li><p><strong>Defer or reject</strong>:</p>
+<ul>
+<li><p>Do not treat mask-size reward as contact or grasp success;</p></li>
+<li><p>Do not add a general detector/segmentation stack or visual GCRL framework from a single pick-up benchmark;</p></li>
+<li><p>Do not extrapolate <code class="docutils literal notranslate"><span class="pre">99.9%</span></code> reaching to arbitrary unseen geometries or fixed third-person cameras.</p></li>
+</ul>
+</li>
+</ul>
+<section id="next-minimal-falsifiable-slice">
+<h3>Next Minimal Falsifiable Slice<a class="headerlink" href="#next-minimal-falsifiable-slice" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Question</strong>: Building on the completed fixed-camera LIBERO audit (PR #411), when the same 4-perturbation test is applied to <strong>egocentric wrist-camera streams with live open-vocabulary detector outputs</strong>, can temporal consistency and confidence gating separate true stage progress from false boxes and occlusion?</p></li>
+<li><p><strong>Controlled comparison</strong>: Freeze recorded trajectories with native contact readbacks (no policy training, no physics changes) and compare raw ROI overlap vs. gated ROI signals on stage-ranking AUC and pre-contact false-progress rate under the 4 perturbations.</p></li>
+<li><p><strong>Pass / stop criteria</strong>: Stop before any visual GCRL training if false boxes or occlusion still rank uncontacted/failed stages ahead of valid contact and lift stages.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="verifiable-sources-inspection-scope">
+<h2>4. Verifiable Sources &amp; Inspection Scope<a class="headerlink" href="#verifiable-sources-inspection-scope" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Paper: <a class="reference external" href="https://arxiv.org/abs/2510.06277v2">Dynamic Object Masks as Goal Representations for Visual GCRL (arXiv:2510.06277v2)</a> (full review of 5 figures, 1 table, and 5 equations)</p></li>
+<li><p>Pinned code: <a class="reference external" href="https://github.com/fahimfss/GCRL/tree/771cf5567ef656f941f0ace0e2881d38988fd94b"><code class="docutils literal notranslate"><span class="pre">fahimfss/GCRL&#64;771cf55</span></code></a> (static inspection of <code class="docutils literal notranslate"><span class="pre">env_v1.py</span></code>, <code class="docutils literal notranslate"><span class="pre">env_v2.py</span></code>, <code class="docutils literal notranslate"><span class="pre">rl_chemist/env.py</span></code>, <code class="docutils literal notranslate"><span class="pre">franka_dense_env.py</span></code>, <code class="docutils literal notranslate"><span class="pre">detic.py</span></code>)</p></li>
+<li><p>DexLab tracking: <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/405">Discussion #405</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/406">Research intake #406</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/pull/411">LIBERO offline audit PR #411</a> · <a class="reference internal" href="model-evaluation.html"><span class="std std-doc">Model evaluation boundaries</span></a></p></li>
+<li><p><strong>Inspection scope (2026-11-26)</strong>: Paper and pinned repo reviewed statically; all paper success rates, hardware runtimes, and transfer numbers are author-reported (no RoboHive, MuJoCo, Isaac Sim, SAC/PPO, Detic, or Grounding DINO runs executed here). DexLab audit metrics are read back from merged <a class="reference external" href="https://github.com/huangkiki/Dexlab/pull/411">PR #411</a>.</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="neural-actuator.html"><small>Previous</small>NeuralActuator: model actuator error separately; keep contact in physics</a>
+        
+        
+        <a class="next" href="physcapbench.html"><small>Next</small>Physical captions in DexLab: measure reference coverage before claiming video truth <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Visual goal masks in DexLab: prove the progress signal before training GCRL</a><ul>
+<li><a class="reference internal" href="#what-this-work-actually-does">1. What This Work Actually Does</a><ul>
+<li><a class="reference internal" href="#problem-setup-i-o">Problem Setup &amp; I/O</a></li>
+<li><a class="reference internal" href="#system-pipeline-three-core-modules">System Pipeline &amp; Three Core Modules</a></li>
+<li><a class="reference internal" href="#core-mechanism-load-bearing-equations">Core Mechanism &amp; Load-Bearing Equations</a></li>
+<li><a class="reference internal" href="#main-experiments-results-and-built-in-counterexamples">Main Experiments, Results, and Built-in Counterexamples</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#counterexamples-hidden-switches-and-evidence-boundaries">2. Counterexamples, Hidden Switches, and Evidence Boundaries</a></li>
+<li><a class="reference internal" href="#what-dexlab-should-borrow-next-validation-slice">3. What DexLab Should Borrow &amp; Next Validation Slice</a><ul>
+<li><a class="reference internal" href="#next-minimal-falsifiable-slice">Next Minimal Falsifiable Slice</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#verifiable-sources-inspection-scope">4. Verifiable Sources &amp; Inspection Scope</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

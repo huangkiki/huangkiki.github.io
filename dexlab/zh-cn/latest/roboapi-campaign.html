@@ -1,0 +1,1021 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poke RoboAPI 闭环评测实验报告（10,867 次实测调用） · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'roboapi-campaign';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="roboapi-campaign">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/roboapi-campaign.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="poke-roboapi-10-867">
+<h1>Poke RoboAPI 闭环评测实验报告（10,867 次实测调用）<a class="headerlink" href="#poke-roboapi-10-867" title="链接到此标题。">#</a></h1>
+<p><a class="reference external" href="https://huangkiki.github.io/Dexlab/en/latest/roboapi-campaign.html">English</a> · <a class="reference internal" href="model-evaluation.html"><span class="std std-doc">模型评测协议</span></a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/roboapi-poke.zh-CN.md">Poke RoboAPI 适配文档</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/roboapi-campaign/summary.json">机器可读汇总 JSON</a></p>
+<p><strong>证据等级：<code class="docutils literal notranslate"><span class="pre">local</span> <span class="pre">/</span> <span class="pre">unverified</span></code> 无头仿真批次（<code class="docutils literal notranslate"><span class="pre">0</span></code> 次真机实验）。</strong> 本轮评测在无头 MuJoCo（<code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> 与 <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code>）中持续调用实时远程 Poke RoboAPI 端点（<code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code>、<code class="docutils literal notranslate"><span class="pre">poke-aurora-preview</span></code>、<code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>），直至账号配额清零至 <code class="docutils literal notranslate"><span class="pre">Cr.</span> <span class="pre">0.000000</span></code>（HTTP 403 <code class="docutils literal notranslate"><span class="pre">insufficient_user_quota</span></code>）。本报告<strong>不是</strong> DexLab 官方榜单成绩，<strong>不构成</strong>真机标定或 sim-to-real 结论，也<strong>不是</strong>通用模型或求解器排名。</p>
+<section id="id1">
+<h2>核心结论<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>在 <strong>10,867 次已记录实时推理调用</strong>中（<code class="docutils literal notranslate"><span class="pre">1</span></code> 次初始连通性探测、<code class="docutils literal notranslate"><span class="pre">70</span></code> 次 Track 0 标定调用覆盖 <code class="docutils literal notranslate"><span class="pre">9</span></code> 个回合、<code class="docutils literal notranslate"><span class="pre">10,796</span></code> 次主批次调用覆盖 <code class="docutils literal notranslate"><span class="pre">1,054</span></code> 条台账记录并产出 <strong><code class="docutils literal notranslate"><span class="pre">1,043</span></code> 个可评回合</strong>：<code class="docutils literal notranslate"><span class="pre">781</span></code> 个单臂 mono + <code class="docutils literal notranslate"><span class="pre">262</span></code> 个双臂 YAM），固定远程 VLA 并每次只扰动单一仿真维度，得到六条有定量证据边界的结论：</p>
+<ol class="arabic simple">
+<li><p><strong>鱼眼畸变与相机外参主导零样本视觉可达性（<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00040</span></code> / <code class="docutils literal notranslate"><span class="pre">0.00015</span></code>）。</strong> 固定 <code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code> 与 <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">20</span></code> 个配对种子，经标定的 <code class="docutils literal notranslate"><span class="pre">142°</span></code> 等距鱼眼腕部相机取得 <strong>55.0% 双指接触（11/20）</strong> 与 <strong>45.0% 物理抬离 ≥ 10 mm（9/20，95% Wilson CI [25.8%, 65.8%]）</strong>；换为 <code class="docutils literal notranslate"><span class="pre">95°</span></code> 宽角透视或 <code class="docutils literal notranslate"><span class="pre">58°</span></code> 窄角透视（D435 类）后，抬离率均骤降至 <strong>5.0%（各 1/20；合并 2/40 对 9/20，精确 Fisher <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00040</span></code>）</strong>。仅施加 <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">mm</span></code> XY 外参偏移或中心遮挡，双指接触直接跌至 <strong>0/20（<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00015</span></code>）</strong>。</p></li>
+<li><p><strong>即便锁定同一真实模型，接触摩擦、控制时延、刚度与重规划周期仍会显著改写结果。</strong> 高/基线摩擦（<span class="math notranslate nohighlight">\(\mu \ge 0.8\)</span>）实现 ≥ 40 mm 明显抬升的比例为 <strong>42.5%（17/40）</strong>，而 <span class="math notranslate nohighlight">\(\mu \le 0.4\)</span> 仅为 <strong>12.5%（5/40，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00518</span></code>）</strong>；在已建立双指夹持的条件下，低摩擦（<span class="math notranslate nohighlight">\(\mu = 0.20/0.25\)</span>）使 ≥ 40 mm 保持率从 <strong>68.0%（17/25）</strong> 降至 <strong>25.0%（2/8，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.04734</span></code>）</strong>。引入 <code class="docutils literal notranslate"><span class="pre">2</span></code> 步（<code class="docutils literal notranslate"><span class="pre">67</span> <span class="pre">ms</span></code>）动作时延或高刚度位置 PD（<code class="docutils literal notranslate"><span class="pre">kp</span> <span class="pre">=</span> <span class="pre">2000/2500</span></code>）后，≥ 40 mm 抬升从 <strong>45.0%（9/20）</strong> 跌至 <strong>0/20（<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00123</span></code>）</strong>。过密重规划（<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">10</span></code>，<code class="docutils literal notranslate"><span class="pre">0.33</span> <span class="pre">s</span></code>）引发扩散采样犹豫（<strong>5.0% 抬离</strong>，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00836</span></code>），而 <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">20</span></code>（<code class="docutils literal notranslate"><span class="pre">45.0%</span></code>）与全块执行 <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">40</span></code>（<code class="docutils literal notranslate"><span class="pre">30.0%</span></code>，API 成本减半）能更果断完成抓取。</p></li>
+<li><p><strong>独立四层评分能拦住 <code class="docutils literal notranslate"><span class="pre">completed=true</span></code> 与仅看抬升高度时会漏放的假阳性。</strong> 放松接触刚度（<code class="docutils literal notranslate"><span class="pre">solref</span> <span class="pre">=</span> <span class="pre">[0.025,</span> <span class="pre">0.8]</span></code>）在 <strong>45.0%（9/20 对基线 0/20，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00123</span></code>）</strong> 的回合中触发 <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code>（穿透 &gt; <code class="docutils literal notranslate"><span class="pre">2.5</span> <span class="pre">mm</span></code>），其中 <code class="docutils literal notranslate"><span class="pre">counterexample_soft_penetration/seed-013</span></code> 将方块抬高 <strong>175.0 mm</strong> 并稳定保持 <strong>1.23 s</strong>（漂移 <code class="docutils literal notranslate"><span class="pre">10.8</span> <span class="pre">mm</span></code>），但指垫嵌入方块深达 <strong>7.421 mm</strong>。全部 <code class="docutils literal notranslate"><span class="pre">781</span></code> 个单臂回合中，<strong><code class="docutils literal notranslate"><span class="pre">10</span></code></strong> 个通过全部严格保持与物理门禁，<strong><code class="docutils literal notranslate"><span class="pre">16</span></code></strong> 个未通过 <code class="docutils literal notranslate"><span class="pre">physics_valid</span></code>（<code class="docutils literal notranslate"><span class="pre">15</span></code> 个主失效层为 <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code>，另 <code class="docutils literal notranslate"><span class="pre">1</span></code> 个同时存在 <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> 与 <code class="docutils literal notranslate"><span class="pre">2.621</span> <span class="pre">mm</span></code> 穿透）。</p></li>
+<li><p><strong>远程 VLA 固有随机性与跨版本渲染差异会混杂小样本无条件物理对照。</strong> 在逐像素完全一致的首轮腕部图像（seed 0 的 <code class="docutils literal notranslate"><span class="pre">SHA-256</span> <span class="pre">=</span> <span class="pre">177153dae8...</span></code>；seed 1 的 <code class="docutils literal notranslate"><span class="pre">b851eb25bc...</span></code>）及相同状态、指令下，<code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code> 仍采样出差异显著的首轮动作块（约 <code class="docutils literal notranslate"><span class="pre">20–35%</span></code> 首轮犹豫 <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">5</span> <span class="pre">mm</span></code>，整回合停滞 <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1%</span></code>）。同一 MJCF 从 MuJoCo <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> 切到 <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> 后，首轮腕部图像有 <strong>19.37% 的像素亮度变化超过 5/255</strong>（平均绝对差 <code class="docutils literal notranslate"><span class="pre">2.64/255</span></code>，最大 <code class="docutils literal notranslate"><span class="pre">38/255</span></code>），≥ 40 mm 抬升由 <strong>9/20 降至 2/20（<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.03095</span></code>）</strong>——这是渲染器、物理版本与策略随机性的耦合差异，不能归因于单纯物理求解器优劣。</p></li>
+<li><p><strong>简洁中文指令不逊于英文，负对照指令证实了真实语言接地。</strong> 简洁中文指令（<code class="docutils literal notranslate"><span class="pre">拿起红色方块并保持在空中</span></code>）达到 <strong>60.0% 双指接触（15/25）</strong> 与 <strong>48.0% ≥ 40 mm 抬升（12/25，最高 294.9 mm）</strong>；不存在物体负对照（<code class="docutils literal notranslate"><span class="pre">&quot;Pick</span> <span class="pre">up</span> <span class="pre">the</span> <span class="pre">blue</span> <span class="pre">banana&quot;</span></code>）产生 <strong>0/20 接触与 0/20 抬升（<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00033</span></code>）</strong>；四分句冗长英文指令则使抬离跌至 <strong>5.0%（1/20，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00223</span></code>）</strong>。</p></li>
+<li><p><strong>双臂 YAM（<code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>）同时暴露冷启动切片跳变风险与极简本体域差。</strong> 在 Track 3 的 <code class="docutils literal notranslate"><span class="pre">250</span></code> 个回合（<code class="docutils literal notranslate"><span class="pre">2,878</span></code> 次调用）中，双手协同抓取仍为 <strong>0%</strong>：双臂悬停在桌面以上 <code class="docutils literal notranslate"><span class="pre">105–233</span> <span class="pre">mm</span></code>，左臂向外侧漂移（<code class="docutils literal notranslate"><span class="pre">+Y</span> <span class="pre">=</span> <span class="pre">0.27–0.46</span> <span class="pre">m</span></code>），仅在抬箱任务出现 <code class="docutils literal notranslate"><span class="pre">8/110</span></code> 例单右臂接触（峰值 <code class="docutils literal notranslate"><span class="pre">41.2</span> <span class="pre">N</span></code>，箱体位移 <code class="docutils literal notranslate"><span class="pre">110</span> <span class="pre">mm</span></code>，最高 <code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">119.1</span> <span class="pre">mm</span></code>）。在静止初始位直接跳至第 <code class="docutils literal notranslate"><span class="pre">10</span></code> 步切片（<code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code>）触发 <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> 的比例高达 <strong>42.9%（30/70）</strong>，而 <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">25</span></code> 从 0 起步为 <strong>0%（0/75，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">&lt;</span> <span class="pre">10⁻¹¹</span></code>）</strong>，主要源于首步旋转跳变（<code class="docutils literal notranslate"><span class="pre">0.75–1.11</span> <span class="pre">rad</span> <span class="pre">&gt;</span> <span class="pre">0.60</span> <span class="pre">rad</span></code>）。</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>调用台账、协议与评分审计<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>全部实时调用、重试、上游断连与配额截断均保留在 <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/roboapi-campaign/summary.json">summary.json</a>，不改动历史分母：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>阶段 / 轨道</p></th>
+<th class="head text-right"><p>台账行数</p></th>
+<th class="head text-right"><p>可评回合数</p></th>
+<th class="head text-right"><p>实时 API 调用</p></th>
+<th class="head"><p>说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>初始连通性探测</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code> 首次在线握手验证</p></td>
+</tr>
+<tr class="row-odd"><td><p>Track 0 · 标定门禁（<code class="docutils literal notranslate"><span class="pre">v1</span></code>–<code class="docutils literal notranslate"><span class="pre">v3</span></code>）</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>70</p></td>
+<td><p>修复重力补偿、<code class="docutils literal notranslate"><span class="pre">163</span> <span class="pre">mm</span></code> 法兰偏置、精确 <code class="docutils literal notranslate"><span class="pre">dt</span> <span class="pre">=</span> <span class="pre">1/600</span> <span class="pre">s</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Track 1 · 视觉与相机消融</p></td>
+<td class="text-right"><p>220</p></td>
+<td class="text-right"><p>220</p></td>
+<td class="text-right"><p>2,180</p></td>
+<td><p>11 组条件 × 20 配对种子（<code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code>，MuJoCo 3.11.0）</p></td>
+</tr>
+<tr class="row-odd"><td><p>Track 2 · 接触、控制与跨引擎消融</p></td>
+<td class="text-right"><p>360</p></td>
+<td class="text-right"><p>360</p></td>
+<td class="text-right"><p>3,601</p></td>
+<td><p>18 组条件 × 20 配对种子（含 MuJoCo 3.17.0 与 <code class="docutils literal notranslate"><span class="pre">preview</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p>Track 3 · 双臂 YAM 套件</p></td>
+<td class="text-right"><p>250</p></td>
+<td class="text-right"><p>250</p></td>
+<td class="text-right"><p>2,878</p></td>
+<td><p>11 组条件 × 20–25 种子（<code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>，3 相机，20D <code class="docutils literal notranslate"><span class="pre">rot6d</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p>Track 4 · 指令、<code class="docutils literal notranslate"><span class="pre">preview</span></code> 与反例</p></td>
+<td class="text-right"><p>170</p></td>
+<td class="text-right"><p>165</p></td>
+<td class="text-right"><p>1,650</p></td>
+<td><p>8 组条件；<code class="docutils literal notranslate"><span class="pre">preview_wide_pinhole</span></code> s007–s011 遇到 4 次 <code class="docutils literal notranslate"><span class="pre">RemoteDisconnected</span></code> + 1 次 <code class="docutils literal notranslate"><span class="pre">SSL</span> <span class="pre">EOF</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Track 4 Tail · 配额清零续跑</p></td>
+<td class="text-right"><p>54</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>487</p></td>
+<td><p>种子 <code class="docutils literal notranslate"><span class="pre">20–26</span></code> 覆盖 8 组关键对照；末尾 6 回合在 <code class="docutils literal notranslate"><span class="pre">Cr.</span> <span class="pre">0.000000</span></code> 收到 HTTP 403 截断</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>总计</strong></p></td>
+<td class="text-right"><p><strong>1,064</strong></p></td>
+<td class="text-right"><p><strong>1,043</strong>（主批次）</p></td>
+<td class="text-right"><p><strong>10,867</strong></p></td>
+<td><p>已实测确认 <code class="docutils literal notranslate"><span class="pre">insufficient_user_quota</span></code>（剩余 <code class="docutils literal notranslate"><span class="pre">Cr.</span> <span class="pre">0.000000</span></code>）</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id3">
+<h3>离线复算审计与场景缺陷保留<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>预热倾斜方块离桌判定修正（保留原始与修正双记录）：</strong> 最早 4 个预热回合（<code class="docutils literal notranslate"><span class="pre">track1/cam_fisheye_wood/seed-000..003</span></code>）运行于 <code class="docutils literal notranslate"><span class="pre">score_closed_loop_episode</span></code> 将固定 <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">mm</span></code> 离桌掩码改为外接球几何清障阈值 <code class="docutils literal notranslate"><span class="pre">clear_of_table_margin_m</span> <span class="pre">=</span> <span class="pre">(sqrt(hx²+hy²+hz²)</span> <span class="pre">-</span> <span class="pre">hz)</span> <span class="pre">+</span> <span class="pre">5</span> <span class="pre">mm</span></code>（40 mm 方块约 <code class="docutils literal notranslate"><span class="pre">19.64</span> <span class="pre">mm</span></code>）之前。<code class="docutils literal notranslate"><span class="pre">seed-002</span></code> 中方块斜立桌棱导致质心自然升高 <code class="docutils literal notranslate"><span class="pre">6.09</span> <span class="pre">mm</span></code>，旧规则误计 <code class="docutils literal notranslate"><span class="pre">hidden_support_steps</span> <span class="pre">=</span> <span class="pre">3</span></code>。基于原始 <code class="docutils literal notranslate"><span class="pre">trace.npz</span></code> 离线零物理步统一复算后，<code class="docutils literal notranslate"><span class="pre">seed-002</span></code> 归正为 <code class="docutils literal notranslate"><span class="pre">physics_valid</span> <span class="pre">=</span> <span class="pre">True,</span> <span class="pre">task_failure</span></code>，全部 <code class="docutils literal notranslate"><span class="pre">10</span></code> 例严格通过与 <code class="docutils literal notranslate"><span class="pre">16</span></code> 例穿透超限均无变化（<code class="docutils literal notranslate"><span class="pre">15</span></code> 例主失效层为 <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code>，另 <code class="docutils literal notranslate"><span class="pre">1</span></code> 例 <code class="docutils literal notranslate"><span class="pre">engine_mujoco_317/seed-016</span></code> 主失效层为 <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> 且伴随 <code class="docutils literal notranslate"><span class="pre">2.621</span> <span class="pre">mm</span></code> 穿透）。<code class="docutils literal notranslate"><span class="pre">summary.json</span></code> 同时保留原始与统一复算结果。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span></code> 干扰块初始重叠被物理门禁自动拦截：</strong> 在 <code class="docutils literal notranslate"><span class="pre">track1/move_next_to_green/seed-004</span></code> 与 <code class="docutils literal notranslate"><span class="pre">track4/prompt_zh_move_green/seed-004</span></code> 中，随机采样的红块（<code class="docutils literal notranslate"><span class="pre">+49.2</span> <span class="pre">mm,</span> <span class="pre">-54.9</span> <span class="pre">mm</span></code>）与固定绿块（<code class="docutils literal notranslate"><span class="pre">+94.0</span> <span class="pre">mm,</span> <span class="pre">-19.1</span> <span class="pre">mm</span></code>）在 <strong>第 0 步即发生 <code class="docutils literal notranslate"><span class="pre">3.167</span> <span class="pre">mm</span></code> 边角重叠</strong>。独立四层评分自动拦截并将两例标为 <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code>（<code class="docutils literal notranslate"><span class="pre">penetration_within_limit</span> <span class="pre">=</span> <span class="pre">False</span></code>）。历史批次原样保留；本轮已在 <code class="docutils literal notranslate"><span class="pre">src/dexlab/roboapi_closed_loop.py</span></code> 补充最小 XY 生成间距约束，并在 <code class="docutils literal notranslate"><span class="pre">tests/test_roboapi_closed_loop.py</span></code> 加入 <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">4</span></code> 回归测试供后续批次使用。</p></li>
+<li><p><strong>OVRTX 视频证据边界：</strong> 下方图像均为直接从已保存 <code class="docutils literal notranslate"><span class="pre">trace.npz</span></code> 与观测记录生成的 <strong>静态 MuJoCo EGL 帧与同步原生曲线</strong>（0 新物理步）。本批 1,063 条轨迹尚未经过 OVRTX 路径追踪渲染为 <code class="docutils literal notranslate"><span class="pre">&lt;video&gt;</span></code> 回放，因此不标作 OVRTX 回放或完整多引擎视频对照。</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>闭环观测近景与原生读回联动证据<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p><img alt="闭环腕部与头部相机观测及其同步离桌高度、接触力与穿透原生曲线" src="_images/case-studies-contact-strips.png" /></p>
+<p><em>图 1（静态 MuJoCo EGL 观测帧 · 非 OVRTX）。A 行：严格通过样本 <code class="docutils literal notranslate"><span class="pre">track1/cam_fisheye_wood/seed-018</span></code>（最高离桌 <code class="docutils literal notranslate"><span class="pre">173.6</span> <span class="pre">mm</span></code>，持续保持 <code class="docutils literal notranslate"><span class="pre">1.33</span> <span class="pre">s</span></code>，峰值穿透 <code class="docutils literal notranslate"><span class="pre">1.21</span> <span class="pre">mm</span></code>）。B 行：软接触假阳性反例 <code class="docutils literal notranslate"><span class="pre">track4/counterexample_soft_penetration/seed-013</span></code>（最高离桌 <code class="docutils literal notranslate"><span class="pre">175.0</span> <span class="pre">mm</span></code>，持续保持 <code class="docutils literal notranslate"><span class="pre">1.23</span> <span class="pre">s</span></code>，峰值穿透高达 <strong>7.42 mm</strong>，第 9 轮腕部画面可见指垫深度切入红块）。C 行：配对 Seed 18 同初态对比——基线 <code class="docutils literal notranslate"><span class="pre">μ=0.8</span></code> 稳态抬升 <code class="docutils literal notranslate"><span class="pre">173.6</span> <span class="pre">mm</span></code>；低摩擦 <code class="docutils literal notranslate"><span class="pre">μ=0.20</span></code> 虽双指夹持 64 步（最高 <code class="docutils literal notranslate"><span class="pre">26.9</span> <span class="pre">N</span></code>）却在 <code class="docutils literal notranslate"><span class="pre">9.4</span> <span class="pre">mm</span></code> 处滑脱；<code class="docutils literal notranslate"><span class="pre">67</span> <span class="pre">ms</span></code> 两步时延以 <code class="docutils literal notranslate"><span class="pre">30.3</span> <span class="pre">N</span></code> 单指撞击偏离（最高 <code class="docutils literal notranslate"><span class="pre">2.9</span> <span class="pre">mm</span></code>）。D 行：YAM 双臂 <code class="docutils literal notranslate"><span class="pre">dual_box_lift_slice10_42/seed-012</span></code> 头相机与右腕画面，可见右臂触箱（<code class="docutils literal notranslate"><span class="pre">41.2</span> <span class="pre">N</span></code>，最高 <code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">119.1</span> <span class="pre">mm</span></code>）而左臂向 <code class="docutils literal notranslate"><span class="pre">+Y</span></code> 外漂。</em></p>
+</section>
+<hr class="docutils" />
+<section id="track-1-sim-to-model">
+<h2>Track 1 · 视觉与相机 Sim-to-Model 消融<a class="headerlink" href="#track-1-sim-to-model" title="链接到此标题。">#</a></h2>
+<p><img alt="Track 1 视觉与相机 11 组条件在 20 配对种子下的对照结果" src="_images/track1-visual-ablation.png" /></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>条件（<code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code>，MJ 3.11，<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">20</span></code>）</p></th>
+<th class="head text-right"><p>双指接触</p></th>
+<th class="head text-right"><p>物理抬离 ≥ 10 mm（95% Wilson CI）</p></th>
+<th class="head text-right"><p>明显抬升 ≥ 40 mm</p></th>
+<th class="head text-right"><p>严格通过</p></th>
+<th class="head text-right"><p>中位最小 XY 偏差</p></th>
+<th class="head text-right"><p>平均峰值离桌</p></th>
+<th class="head text-right"><p>对基线 Fisher <code class="docutils literal notranslate"><span class="pre">p</span></code>（≥ 10 mm）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_fisheye_wood</span></code>（142° 鱼眼，基线）</p></td>
+<td class="text-right"><p>11/20 (55%)</p></td>
+<td class="text-right"><p><strong>9/20 (45%, [25.8, 65.8])</strong></p></td>
+<td class="text-right"><p>9/20 (45%)</p></td>
+<td class="text-right"><p>1/20 (5%)</p></td>
+<td class="text-right"><p>13.4 mm</p></td>
+<td class="text-right"><p>58.3 mm</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_flat_gray</span></code>（142° 鱼眼，纯灰桌）</p></td>
+<td class="text-right"><p>10/20 (50%)</p></td>
+<td class="text-right"><p>6/20 (30%, [14.5, 51.9])</p></td>
+<td class="text-right"><p>5/20 (25%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>10.1 mm</p></td>
+<td class="text-right"><p>46.1 mm</p></td>
+<td class="text-right"><p>0.5145</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_wide_pinhole</span></code>（95° 宽角透视）</p></td>
+<td class="text-right"><p>3/20 (15%)</p></td>
+<td class="text-right"><p><strong>1/20 (5%, [0.9, 23.6])</strong></p></td>
+<td class="text-right"><p>1/20 (5%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>20.5 mm</p></td>
+<td class="text-right"><p>9.5 mm</p></td>
+<td class="text-right"><p><strong>0.0084</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_narrow_pinhole</span></code>（58° 窄角，D435 类）</p></td>
+<td class="text-right"><p>2/20 (10%)</p></td>
+<td class="text-right"><p><strong>1/20 (5%, [0.9, 23.6])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>25.6 mm</p></td>
+<td class="text-right"><p>1.2 mm</p></td>
+<td class="text-right"><p><strong>0.0084</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">light_bright</span></code>（1.65× 高亮）</p></td>
+<td class="text-right"><p>6/20 (30%)</p></td>
+<td class="text-right"><p>1/20 (5%, [0.9, 23.6])</p></td>
+<td class="text-right"><p>1/20 (5%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>19.9 mm</p></td>
+<td class="text-right"><p>13.5 mm</p></td>
+<td class="text-right"><p>0.0084</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">light_dim</span></code>（0.45× 暗光）</p></td>
+<td class="text-right"><p>5/20 (25%)</p></td>
+<td class="text-right"><p><strong>0/20 (0%, [0.0, 16.1])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>23.9 mm</p></td>
+<td class="text-right"><p>0.6 mm</p></td>
+<td class="text-right"><p><strong>0.0012</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">table_dark_slate</span></code>（深色桌面）</p></td>
+<td class="text-right"><p>3/20 (15%)</p></td>
+<td class="text-right"><p><strong>0/20 (0%, [0.0, 16.1])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>16.8 mm</p></td>
+<td class="text-right"><p>0.5 mm</p></td>
+<td class="text-right"><p><strong>0.0012</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ext_tilt_plus10</span></code>（+10° 相机俯仰偏）</p></td>
+<td class="text-right"><p>3/20 (15%)</p></td>
+<td class="text-right"><p><strong>0/20 (0%, [0.0, 16.1])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>25.6 mm</p></td>
+<td class="text-right"><p>0.8 mm</p></td>
+<td class="text-right"><p><strong>0.0012</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ext_offset_15mm</span></code>（+15 mm XY 外参偏）</p></td>
+<td class="text-right"><p><strong>0/20 (0%)</strong></p></td>
+<td class="text-right"><p><strong>0/20 (0%, [0.0, 16.1])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>36.5 mm</p></td>
+<td class="text-right"><p>0.4 mm</p></td>
+<td class="text-right"><p><strong>0.0012</strong>（双指接触 <code class="docutils literal notranslate"><span class="pre">0.00015</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">occlusion_patch</span></code>（中心遮挡）</p></td>
+<td class="text-right"><p><strong>0/20 (0%)</strong></p></td>
+<td class="text-right"><p><strong>0/20 (0%, [0.0, 16.1])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>32.5 mm</p></td>
+<td class="text-right"><p>0.3 mm</p></td>
+<td class="text-right"><p><strong>0.0012</strong>（双指接触 <code class="docutils literal notranslate"><span class="pre">0.00015</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">move_next_to_green</span></code>（双块英文移放）</p></td>
+<td class="text-right"><p>4/20 (20%)</p></td>
+<td class="text-right"><p>1/20 (5%, [0.9, 23.6])</p></td>
+<td class="text-right"><p>1/20 (5%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>31.6 mm</p></td>
+<td class="text-right"><p>2.7 mm</p></td>
+<td class="text-right"><p>0.0084</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这组对照直接定量验证了 <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/roboapi-poke.zh-CN.md#%E6%8E%A8%E8%8D%90%E7%A1%AC%E4%BB%B6%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%AE%89%E5%85%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">Poke RoboAPI 硬件配置说明</a>：<strong>把普通透视相机拉宽到 <code class="docutils literal notranslate"><span class="pre">95°</span></code> 无法替代鱼眼投影（<code class="docutils literal notranslate"><span class="pre">1/20</span></code> 对 <code class="docutils literal notranslate"><span class="pre">9/20</span></code>，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.0084</span></code>）</strong>，仅 <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">mm</span></code> 相机位移或 <code class="docutils literal notranslate"><span class="pre">+10°</span></code> 倾角就足以使抬离归零（<code class="docutils literal notranslate"><span class="pre">0/20</span></code>），而保留鱼眼仅更换纯灰桌面（<code class="docutils literal notranslate"><span class="pre">6/20</span></code>）仍保留大部分抓取能力。</p>
+</section>
+<hr class="docutils" />
+<section id="track-2">
+<h2>Track 2 · 接触物理、控制、重规划与跨引擎对照<a class="headerlink" href="#track-2" title="链接到此标题。">#</a></h2>
+<p><img alt="Track 2 接触物理、控制器、重规划周期与跨引擎对照结果" src="_images/track2-physics-engine-ablation.png" /></p>
+<p>鉴于 <code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code> 在完全一致的首轮图像上存在随机采样，Track 2 同时报告<strong>无条件比率（<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">20</span></code>）<strong>与</strong>条件后接触保持率 <code class="docutils literal notranslate"><span class="pre">P(抬离</span> <span class="pre">≥</span> <span class="pre">10</span> <span class="pre">mm</span> <span class="pre">|</span> <span class="pre">双指接触)</span></code></strong>，把接触前扩散采样涨落与接触后物理机制分开：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>条件（<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">20</span></code> 配对种子）</p></th>
+<th class="head"><p>模型 / 引擎</p></th>
+<th class="head text-right"><p>任一指触碰</p></th>
+<th class="head text-right"><p>双指接触</p></th>
+<th class="head text-right"><p>抬离 ≥ 10 mm</p></th>
+<th class="head text-right"><p>抬升 ≥ 40 mm</p></th>
+<th class="head text-right"><p>严格通过</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">P(≥10</span> <span class="pre">mm</span> <span class="pre">|</span> <span class="pre">2f)</span></code></p></th>
+<th class="head text-right"><p>碰飞未抓</p></th>
+<th class="head text-right"><p>平均峰值离桌</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_fisheye_wood</span></code>（Track 1 基线）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>14</p></td>
+<td class="text-right"><p>11 (55%)</p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p><strong>81.8%</strong></p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>58.3 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">friction_high_12</span></code>（<span class="math notranslate nohighlight">\(\mu=1.2/1.5\)</span>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p><strong>14 (70%)</strong></p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>8 (40%)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>64.3%</p></td>
+<td class="text-right"><p><strong>0</strong></p></td>
+<td class="text-right"><p><strong>79.3 mm</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">friction_mid_04</span></code>（<span class="math notranslate nohighlight">\(\mu=0.4/0.5\)</span>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>60.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>18.1 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">friction_low_02</span></code>（<span class="math notranslate nohighlight">\(\mu=0.2/0.25\)</span>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>11</p></td>
+<td class="text-right"><p>8 (40%)</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p><strong>37.5%</strong></p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>23.0 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contact_point_condim3</span></code>（点接触）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p><strong>2</strong></p></td>
+<td class="text-right"><p>55.6%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>40.8 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contact_pyramidal</span></code>（金字塔锥）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>9.2 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contact_rolling_condim6</span></code>（抗滚+抗扭）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>8.0 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ctrl_compliant_pd</span></code>（低刚度柔顺 PD）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>20.5 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ctrl_stiff_pos</span></code>（高刚度位置 PD）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p><strong>0.0%</strong></p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>0.9 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delay_2steps</span></code>（67 ms 动作时延）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>6 (30%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p><strong>16.7%</strong></p></td>
+<td class="text-right"><p><strong>5</strong></p></td>
+<td class="text-right"><p>2.8 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">horizon_k10</span></code>（0.33 s 重规划，300 调用）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>3.4 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">horizon_k40_openloop</span></code>（1.33 s，120 调用）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>6 (30%)</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>66.7%</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>43.8 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mass_heavy_250g</span></code>（250 g，3.9× 质量）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>75.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>16.2 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shape_cylinder</span></code>（圆柱 Ø40×40 mm）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>40.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>20.1 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shape_sphere</span></code>（球体 Ø40 mm）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p><strong>4</strong></p></td>
+<td class="text-right"><p>5.1 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shape_thin_block</span></code>（16 mm 薄块）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>33.3%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1.9 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">engine_mujoco_317</span></code>（<code class="docutils literal notranslate"><span class="pre">condim=4</span></code>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / <strong>MJ 3.17</strong></p></td>
+<td class="text-right"><p>11</p></td>
+<td class="text-right"><p>8 (40%)</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p><strong>2 (10%)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>23.4 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">engine_mujoco_317_condim3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / <strong>MJ 3.17</strong></p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>40.0%</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>6.9 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_preview_baseline</span></code></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">preview</span></code></strong> / MJ 3.11</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>8 (40%)</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>32.8 mm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>关于 <code class="docutils literal notranslate"><span class="pre">contact_pyramidal</span></code> 与 <code class="docutils literal notranslate"><span class="pre">contact_rolling_condim6</span></code> 的归因纪律：</strong> 在 <code class="docutils literal notranslate"><span class="pre">contact_pyramidal</span></code> 中，法兰在<strong>任何手指接触方块之前</strong>仅在 <code class="docutils literal notranslate"><span class="pre">6/20</span></code> 个回合中下探到 <code class="docutils literal notranslate"><span class="pre">0.22</span> <span class="pre">m</span></code> 以下（基线为 <code class="docutils literal notranslate"><span class="pre">13/20</span></code>），而金字塔摩擦锥在自由空间并不会改变机械臂运动或腕部画面。因此不能把 <code class="docutils literal notranslate"><span class="pre">contact_pyramidal</span></code> 的低无条件接触率（<code class="docutils literal notranslate"><span class="pre">2/20</span></code>）直接归因于摩擦锥，它明显受到接触前 VLA 采样涨落的混杂。相反，<code class="docutils literal notranslate"><span class="pre">contact_rolling_condim6</span></code> 在 <code class="docutils literal notranslate"><span class="pre">15/20</span></code> 回合中正常下探、在 <code class="docutils literal notranslate"><span class="pre">8/20</span></code> 触碰到方块，却仅将 <code class="docutils literal notranslate"><span class="pre">2/8</span></code>（<code class="docutils literal notranslate"><span class="pre">25%</span></code>）转化为双指同时接触；<code class="docutils literal notranslate"><span class="pre">delay_2steps</span></code> 在 <code class="docutils literal notranslate"><span class="pre">6</span></code> 次双指接触中仅 <code class="docutils literal notranslate"><span class="pre">1/6</span></code>（<code class="docutils literal notranslate"><span class="pre">16.7%</span></code>）实现 ≥ 10 mm 抬离并出现 <code class="docutils literal notranslate"><span class="pre">5</span></code> 次碰飞；<code class="docutils literal notranslate"><span class="pre">friction_low_02</span></code> 在 <code class="docutils literal notranslate"><span class="pre">8</span></code> 次双指接触中仅 <code class="docutils literal notranslate"><span class="pre">2/8</span></code>（<code class="docutils literal notranslate"><span class="pre">25.0%</span></code>）达成 ≥ 40 mm 抬升。</p>
+</section>
+<hr class="docutils" />
+<section id="track-3-yam-poke-aurora-dual">
+<h2>Track 3 · 双臂 YAM 套件（<code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>）<a class="headerlink" href="#track-3-yam-poke-aurora-dual" title="链接到此标题。">#</a></h2>
+<p><img alt="Track 3 双臂 YAM 步跳安全告警、物体接触与悬停高度读回" src="_images/track3-dual-yam.png" /></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>条件（<code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>，MJ 3.11）</p></th>
+<th class="head text-right"><p>可评回合</p></th>
+<th class="head text-right"><p>API 调用</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code></p></th>
+<th class="head text-right"><p>任一臂接触</p></th>
+<th class="head text-right"><p>双臂接触</p></th>
+<th class="head text-right"><p>左/右臂中位最低 Z</p></th>
+<th class="head text-right"><p>最大位移 / 最高 Z</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_box_lift_k25</span></code>（从 0 起步）</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>2/25 (8%，仅右臂)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>208.6 / 203.1 mm</p></td>
+<td class="text-right"><p>24.5 / 53.4 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_box_lift_slice10_42</span></code>（<code class="docutils literal notranslate"><span class="pre">[10,42)</span></code> 切片）</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>277</p></td>
+<td class="text-right"><p><strong>6/25 (24%)</strong></p></td>
+<td class="text-right"><p><strong>5/25 (20%，仅右臂)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>162.4 / 130.1 mm</p></td>
+<td class="text-right"><p><strong>110.0 / 119.1 mm</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_box_lift_low_fric</span></code>（<span class="math notranslate nohighlight">\(\mu=0.25\)</span>）</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>240</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>224.6 / 221.8 mm</p></td>
+<td class="text-right"><p>0.0 / 45.0 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_box_lift_condim3</span></code></p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>240</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>1/20 (5%，仅右臂)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>223.9 / 184.2 mm</p></td>
+<td class="text-right"><p>0.2 / 47.2 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_head_cam_wide</span></code>（76° 广角头相机）</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>239</p></td>
+<td class="text-right"><p>1/20 (5%)</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>224.3 / 233.3 mm</p></td>
+<td class="text-right"><p>0.0 / 45.0 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_k25</span></code>（英文折布）</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>192.1 / 166.3 mm</p></td>
+<td class="text-right"><p>0.0 / 4.0 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_slice10_42</span></code>（<code class="docutils literal notranslate"><span class="pre">[10,42)</span></code>）</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>250</p></td>
+<td class="text-right"><p><strong>15/25 (60%)</strong></p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>128.7 / 105.8 mm</p></td>
+<td class="text-right"><p>0.0 / 4.0 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_zh</span></code>（中文折布）</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>240</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>206.6 / 177.7 mm</p></td>
+<td class="text-right"><p>0.0 / 4.0 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_handoff_k25</span></code>（双手交接）</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>201.5 / 167.8 mm</p></td>
+<td class="text-right"><p>0.0 / 22.0 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_handoff_slice10_42</span></code>（<code class="docutils literal notranslate"><span class="pre">[10,42)</span></code>）</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>192</p></td>
+<td class="text-right"><p><strong>9/20 (45%)</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>174.8 / 141.6 mm</p></td>
+<td class="text-right"><p>0.0 / 22.0 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_two_block_sort</span></code>（双块分拣）</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>215.4 / 190.8 mm</p></td>
+<td class="text-right"><p>0.0 / 20.0 mm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>全部 <code class="docutils literal notranslate"><span class="pre">262</span></code> 个双臂可评回合（Track 3 的 <code class="docutils literal notranslate"><span class="pre">250</span></code> + Tail 的 <code class="docutils literal notranslate"><span class="pre">12</span></code>）均达到 <strong>零协议警告（<code class="docutils literal notranslate"><span class="pre">warnings</span> <span class="pre">=</span> <span class="pre">[]</span></code>）</strong> 与 <strong>零物理违规</strong>，说明 20D <code class="docutils literal notranslate"><span class="pre">rot6d</span></code> 与三相机协议已打通，同时清晰暴露两处工程瓶颈：（1）从静止初态直接跳至 <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code> 切片使 <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> 升至 <strong>30/70（42.9%）</strong>，而 <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">=</span> <span class="pre">0</span></code> 为 <strong>0/75（0%，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">&lt;</span> <span class="pre">10⁻¹¹</span></code>）</strong>；（2）极简悬浮方块 YAM 代理与真实双臂视觉构图及臂系坐标耦合仍有较大域差，导致左臂向 <code class="docutils literal notranslate"><span class="pre">+Y</span></code> 外漂而未下探。</p>
+</section>
+<hr class="docutils" />
+<section id="track-4-preview">
+<h2>Track 4 · 语言接地、<code class="docutils literal notranslate"><span class="pre">preview</span></code> 迁移与物理门禁反例<a class="headerlink" href="#track-4-preview" title="链接到此标题。">#</a></h2>
+<p><img alt="Track 4 语言接地、preview 迁移与全部 781 个单臂回合的物理穿透门禁散点" src="_images/track4-prompt-counterexamples.png" /></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>条件（Track 4 + Tail 汇总）</p></th>
+<th class="head"><p>模型</p></th>
+<th class="head text-right"><p>可评 / 台账</p></th>
+<th class="head text-right"><p>API 调用</p></th>
+<th class="head text-right"><p>双指接触</p></th>
+<th class="head text-right"><p>抬离 ≥ 10 mm</p></th>
+<th class="head text-right"><p>抬升 ≥ 40 mm</p></th>
+<th class="head text-right"><p>严格通过</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">physics_valid</span> <span class="pre">=</span> <span class="pre">False</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_zh_grasp</span></code>（<code class="docutils literal notranslate"><span class="pre">拿起红色方块并保持在空中</span></code>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>25/25</p></td>
+<td class="text-right"><p>243</p></td>
+<td class="text-right"><p><strong>15 (60%)</strong></p></td>
+<td class="text-right"><p><strong>12 (48%)</strong></p></td>
+<td class="text-right"><p><strong>12 (48%)</strong></p></td>
+<td class="text-right"><p>1 (4%)</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_hold_explicit</span></code>（英文显式保持，12 轮）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>25/25</p></td>
+<td class="text-right"><p>298</p></td>
+<td class="text-right"><p>11 (44%)</p></td>
+<td class="text-right"><p>8 (32%)</p></td>
+<td class="text-right"><p>6 (24%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_zh_move_green</span></code>（<code class="docutils literal notranslate"><span class="pre">把红色方块放到绿色方块旁边</span></code>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>20/20</p></td>
+<td class="text-right"><p>200</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>1（<code class="docutils literal notranslate"><span class="pre">seed-004</span></code> 重叠）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_verbose_stepwise</span></code>（四分句冗长英文）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>20/20</p></td>
+<td class="text-right"><p>200</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_absent_object</span></code>（<code class="docutils literal notranslate"><span class="pre">&quot;Pick</span> <span class="pre">up</span> <span class="pre">the</span> <span class="pre">blue</span> <span class="pre">banana&quot;</span></code>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>20/20</p></td>
+<td class="text-right"><p>151</p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">preview_low_friction</span></code>（<span class="math notranslate nohighlight">\(\mu=0.20/0.25\)</span>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">preview</span></code></p></td>
+<td class="text-right"><p>20/20</p></td>
+<td class="text-right"><p>200</p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p><strong>2 (10%)</strong></p></td>
+<td class="text-right"><p>2（<code class="docutils literal notranslate"><span class="pre">2.52–2.86</span> <span class="pre">mm</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">preview_wide_pinhole</span></code>（<code class="docutils literal notranslate"><span class="pre">95°</span></code> 宽角透视）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">preview</span></code></p></td>
+<td class="text-right"><p>15/20</p></td>
+<td class="text-right"><p>158</p></td>
+<td class="text-right"><p>3 (20%)</p></td>
+<td class="text-right"><p>2 (13%)</p></td>
+<td class="text-right"><p>1 (7%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>1（<code class="docutils literal notranslate"><span class="pre">s005:</span> <span class="pre">2.69</span> <span class="pre">mm</span></code>）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">counterexample_soft_penetration</span></code>（软接触 <code class="docutils literal notranslate"><span class="pre">solref</span> <span class="pre">0.025</span></code>）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>20/20</p></td>
+<td class="text-right"><p>200</p></td>
+<td class="text-right"><p>7 (35%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p><strong>9（45%，最高 8.06 mm）</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">track4_tail</span></code>（种子 20–25 覆盖 6 单臂 + 2 双臂）</p></td>
+<td><p>混合</p></td>
+<td class="text-right"><p>48/54</p></td>
+<td class="text-right"><p>487</p></td>
+<td class="text-right"><p>5/36 单臂</p></td>
+<td class="text-right"><p>1/36 单臂</p></td>
+<td class="text-right"><p>1/36 单臂</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="id5">
+<h2>同深度逐例失效归因<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p>下列七类代表性失败全部按同一六项深度框架诊断（最早失效层、时间顺序演化、主因/放大因素/未决机制、决定性测量、证据边界、下一区分检查）：</p>
+<section id="track1-cam-narrow-pinhole-seed-018-cam-wide-pinhole-seed-018">
+<h3>1. 透视投影域差（<code class="docutils literal notranslate"><span class="pre">track1/cam_narrow_pinhole/seed-018</span></code> 与 <code class="docutils literal notranslate"><span class="pre">cam_wide_pinhole/seed-018</span></code>）<a class="headerlink" href="#track1-cam-narrow-pinhole-seed-018-cam-wide-pinhole-seed-018" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>最早失效层：</strong> <code class="docutils literal notranslate"><span class="pre">task_failure</span></code>（首轮视觉接近即偏离；<code class="docutils literal notranslate"><span class="pre">environment_qualified</span> <span class="pre">=</span> <span class="pre">True</span></code>，<code class="docutils literal notranslate"><span class="pre">execution_valid</span> <span class="pre">=</span> <span class="pre">True</span></code>，<code class="docutils literal notranslate"><span class="pre">physics_valid</span> <span class="pre">=</span> <span class="pre">True</span></code>）。</p></li>
+<li><p><strong>时间顺序演化：</strong> 面对同一初始红块 <code class="docutils literal notranslate"><span class="pre">(-12.1</span> <span class="pre">mm,</span> <span class="pre">-35.4</span> <span class="pre">mm,</span> <span class="pre">20.0</span> <span class="pre">mm)</span></code>，<code class="docutils literal notranslate"><span class="pre">cam_fisheye_wood/seed-018</span></code> 在 <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">2.70</span> <span class="pre">s</span></code> 对准夹住并抬高至 <code class="docutils literal notranslate"><span class="pre">173.6</span> <span class="pre">mm</span></code>（<code class="docutils literal notranslate"><span class="pre">minXY</span> <span class="pre">=</span> <span class="pre">1.2</span> <span class="pre">mm</span></code>）；而 <code class="docutils literal notranslate"><span class="pre">cam_narrow_pinhole/seed-018</span></code> 全程 200 步偏离 <code class="docutils literal notranslate"><span class="pre">29.9</span> <span class="pre">mm</span></code>（<code class="docutils literal notranslate"><span class="pre">0</span></code> 接触，<code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">mm</span></code> 位移）；<code class="docutils literal notranslate"><span class="pre">cam_wide_pinhole/seed-018</span></code> 接近至 <code class="docutils literal notranslate"><span class="pre">15.7</span> <span class="pre">mm</span></code>，在 <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">3.47</span> <span class="pre">s</span></code> 仅左指单侧擦碰（<code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">6.62</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">0.00</span> <span class="pre">N</span></code>）并将方块推离 <code class="docutils literal notranslate"><span class="pre">56.7</span> <span class="pre">mm</span></code>。</p></li>
+<li><p><strong>主因、放大因素与未决机制：</strong> 主因是直线透视像素分布与模型训练期等距鱼眼分布的几何错配（改变物体径向像素位置与夹爪掌部构图）。窄视场（<code class="docutils literal notranslate"><span class="pre">58°</span></code>）在下探时进一步裁掉桌面与夹爪上下文（触发 <code class="docutils literal notranslate"><span class="pre">4/20</span></code> 例 <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code>）。模型视觉编码器对径向畸变与视场裁切各自的权重拆分，在无模型内部探针前仍属未决机制。</p></li>
+<li><p><strong>决定性测量：</strong> ≥ 10 mm 物理抬离率由 <code class="docutils literal notranslate"><span class="pre">9/20</span></code>（<code class="docutils literal notranslate"><span class="pre">45%</span></code>）在 <code class="docutils literal notranslate"><span class="pre">wide_pinhole</span></code> 与 <code class="docutils literal notranslate"><span class="pre">narrow_pinhole</span></code> 均跌至 <code class="docutils literal notranslate"><span class="pre">1/20</span></code>（<code class="docutils literal notranslate"><span class="pre">5%</span></code>，合并 <code class="docutils literal notranslate"><span class="pre">2/40</span></code>，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00040</span></code>）；中位最小 XY 偏差由 <code class="docutils literal notranslate"><span class="pre">13.4</span> <span class="pre">mm</span></code> 恶化至 <code class="docutils literal notranslate"><span class="pre">20.5–25.6</span> <span class="pre">mm</span></code>。</p></li>
+<li><p><strong>证据边界：</strong> 仿真等距鱼眼查表映射对 MuJoCo 针孔相机，非真实标定镜头实拍对照。</p></li>
+<li><p><strong>下一区分检查：</strong> 固定边缘视场角，连续扫描径向畸变系数，分离畸变几何与视场裁切。</p></li>
+</ul>
+</section>
+<section id="track2-friction-low-02-seed-018">
+<h3>2. 低摩擦夹持抬升滑脱（<code class="docutils literal notranslate"><span class="pre">track2/friction_low_02/seed-018</span></code>）<a class="headerlink" href="#track2-friction-low-02-seed-018" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>最早失效层：</strong> <code class="docutils literal notranslate"><span class="pre">task_failure</span></code>（接触后竖直滑脱；<code class="docutils literal notranslate"><span class="pre">physics_valid</span> <span class="pre">=</span> <span class="pre">True</span></code>，<code class="docutils literal notranslate"><span class="pre">peak_penetration</span> <span class="pre">=</span> <span class="pre">1.601</span> <span class="pre">mm</span></code>）。</p></li>
+<li><p><strong>时间顺序演化：</strong> 同样在 Seed 18 上，法兰成功下探对准（<code class="docutils literal notranslate"><span class="pre">minXY</span> <span class="pre">=</span> <span class="pre">9.8</span> <span class="pre">mm</span></code>），在 <code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">100</span></code>（<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">3.37</span> <span class="pre">s</span></code>）建立双指夹持（<code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">11.37</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">13.15</span> <span class="pre">N</span></code>），并持续 <strong>64 步</strong> 高法向力夹持（峰值 <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">18.04</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">26.85</span> <span class="pre">N</span></code>）。但在向上提拉阶段方块沿平行指垫向下滑出，最高离桌仅 <code class="docutils literal notranslate"><span class="pre">9.4</span> <span class="pre">mm</span></code>（<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">6.67</span> <span class="pre">s</span></code>，<code class="docutils literal notranslate"><span class="pre">disp</span> <span class="pre">=</span> <span class="pre">10.3</span> <span class="pre">mm</span></code>，<code class="docutils literal notranslate"><span class="pre">sustained_hold</span> <span class="pre">=</span> <span class="pre">0.0</span> <span class="pre">s</span></code>）。</p></li>
+<li><p><strong>主因、放大因素与未决机制：</strong> 主因是切向摩擦裕度不足（<span class="math notranslate nohighlight">\(\mu_{\text{cube}} = 0.20, \mu_{\text{pad}} = 0.25\)</span>）叠加提拉过程中的微小倾角与侧向剪切。刚体盒子指垫缺少真实橡胶弹性包覆，放大了滑脱倾向；<code class="docutils literal notranslate"><span class="pre">poke-aurora-preview</span></code> 在相同低摩擦下取得 <code class="docutils literal notranslate"><span class="pre">2/20</span></code> 严格通过（同时伴随 <code class="docutils literal notranslate"><span class="pre">2/20</span></code> 最高 <code class="docutils literal notranslate"><span class="pre">2.862</span> <span class="pre">mm</span></code> 穿透告警）的具体策略差异仍待力控轨迹对照。</p></li>
+<li><p><strong>决定性测量：</strong> 合并高/基线摩擦（<span class="math notranslate nohighlight">\(\mu \ge 0.8\)</span>）实现 ≥ 40 mm 抬升为 <code class="docutils literal notranslate"><span class="pre">17/40</span></code>（<code class="docutils literal notranslate"><span class="pre">42.5%</span></code>），低/中摩擦（<span class="math notranslate nohighlight">\(\mu \le 0.4\)</span>）为 <code class="docutils literal notranslate"><span class="pre">5/40</span></code>（<code class="docutils literal notranslate"><span class="pre">12.5%</span></code>，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00518</span></code>）；条件保持率 <code class="docutils literal notranslate"><span class="pre">P(≥</span> <span class="pre">40</span> <span class="pre">mm</span> <span class="pre">|</span> <span class="pre">2f)</span></code> 由 <code class="docutils literal notranslate"><span class="pre">17/25</span></code>（<code class="docutils literal notranslate"><span class="pre">68.0%</span></code>）降至 <code class="docutils literal notranslate"><span class="pre">2/8</span></code>（<code class="docutils literal notranslate"><span class="pre">25.0%</span></code>，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.04734</span></code>）。</p></li>
+<li><p><strong>证据边界：</strong> MuJoCo 椭圆摩擦锥（<code class="docutils literal notranslate"><span class="pre">condim</span> <span class="pre">=</span> <span class="pre">4</span></code>）与刚体指垫，合成 <span class="math notranslate nohighlight">\(\mu\)</span> 不代表真实材料测定值。</p></li>
+<li><p><strong>下一区分检查：</strong> 将已记录的 <code class="docutils literal notranslate"><span class="pre">seed-018</span></code> 动作轨迹在 <span class="math notranslate nohighlight">\(\mu \in \{0.2, 0.4, 0.8, 1.2\}\)</span> 下离线开环重放，彻底剥离 VLA 随机采样影响。</p></li>
+</ul>
+</section>
+<section id="ms-track2-delay-2steps-seed-018">
+<h3>3. 两步（<code class="docutils literal notranslate"><span class="pre">67</span> <span class="pre">ms</span></code>）动作时延撞飞（<code class="docutils literal notranslate"><span class="pre">track2/delay_2steps/seed-018</span></code>）<a class="headerlink" href="#ms-track2-delay-2steps-seed-018" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>最早失效层：</strong> <code class="docutils literal notranslate"><span class="pre">task_failure</span></code>（延迟接近引发单指撞击；<code class="docutils literal notranslate"><span class="pre">physics_valid</span> <span class="pre">=</span> <span class="pre">True</span></code>）。</p></li>
+<li><p><strong>时间顺序演化：</strong> 在动作目标与 PD 控制器间插入 2 个控制周期（<code class="docutils literal notranslate"><span class="pre">66.7</span> <span class="pre">ms</span></code>）FIFO 队列后，夹爪出现横向超调（<code class="docutils literal notranslate"><span class="pre">minXY</span> <span class="pre">=</span> <span class="pre">19.9</span> <span class="pre">mm</span></code>），于 <code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">162</span></code>（<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">5.43</span> <span class="pre">s</span></code>）由左指单侧重击方块（<strong><code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">30.31</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">0.00</span> <span class="pre">N</span></code></strong>，近两倍于基线夹持力），随后右指才闭合（37 步双指接触），最终最高离桌仅 <code class="docutils literal notranslate"><span class="pre">2.9</span> <span class="pre">mm</span></code>。</p></li>
+<li><p><strong>主因、放大因素与未决机制：</strong> 观测状态与执行器响应之间的相位滞后把闭环对准变成横向超调与非对称撞击。每 <code class="docutils literal notranslate"><span class="pre">20</span></code> 步未做时延预测补偿的重规划放大了块间衔接跳变；单臂模式下引入前移切片补偿是否可恢复性能尚未实测。</p></li>
+<li><p><strong>决定性测量：</strong> <code class="docutils literal notranslate"><span class="pre">delay_2steps</span></code> 出现全场最高的碰飞数（<code class="docutils literal notranslate"><span class="pre">5/20</span></code>），≥ 40 mm 抬升从 <code class="docutils literal notranslate"><span class="pre">9/20</span></code>（<code class="docutils literal notranslate"><span class="pre">45%</span></code>）跌至 <code class="docutils literal notranslate"><span class="pre">0/20</span></code>（<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00123</span></code>），<code class="docutils literal notranslate"><span class="pre">P(≥</span> <span class="pre">10</span> <span class="pre">mm</span> <span class="pre">|</span> <span class="pre">2f)</span></code> 从 <code class="docutils literal notranslate"><span class="pre">9/11</span></code>（<code class="docutils literal notranslate"><span class="pre">81.8%</span></code>）跌至 <code class="docutils literal notranslate"><span class="pre">1/6</span></code>（<code class="docutils literal notranslate"><span class="pre">16.7%</span></code>）。</p></li>
+<li><p><strong>证据边界：</strong> 固定 30 Hz 均匀 FIFO 时延，未模拟真实网络抖动。</p></li>
+<li><p><strong>下一区分检查：</strong> 在 <code class="docutils literal notranslate"><span class="pre">{0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">4}</span></code> 控制步时延下对比有无动作块前移补偿。</p></li>
+</ul>
+</section>
+<section id="track4-counterexample-soft-penetration-seed-013-preview-wide-pinhole-seed-005">
+<h3>4. 软接触穿透假阳性反例（<code class="docutils literal notranslate"><span class="pre">track4/counterexample_soft_penetration/seed-013</span></code> 与 <code class="docutils literal notranslate"><span class="pre">preview_wide_pinhole/seed-005</span></code>）<a class="headerlink" href="#track4-counterexample-soft-penetration-seed-013-preview-wide-pinhole-seed-005" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>最早失效层：</strong> <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code>（<code class="docutils literal notranslate"><span class="pre">penetration_within_limit</span> <span class="pre">=</span> <span class="pre">False</span></code>，峰值穿透超过 <code class="docutils literal notranslate"><span class="pre">2.5</span> <span class="pre">mm</span></code>）。</p></li>
+<li><p><strong>时间顺序演化：</strong> 放松接触约束（<code class="docutils literal notranslate"><span class="pre">solref</span> <span class="pre">=</span> <span class="pre">[0.025,</span> <span class="pre">0.8]</span></code>，<code class="docutils literal notranslate"><span class="pre">solimp</span> <span class="pre">=</span> <span class="pre">[0.70,</span> <span class="pre">0.90,</span> <span class="pre">0.005]</span></code>）后，<code class="docutils literal notranslate"><span class="pre">seed-013</span></code> 在 <code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">135</span></code>（<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.53</span> <span class="pre">s</span></code>）闭合夹住红块，紧接着一步后（<code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">136</span></code>，<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.57</span> <span class="pre">s</span></code>）穿透飙升至 <strong><code class="docutils literal notranslate"><span class="pre">7.421</span> <span class="pre">mm</span></code></strong>（<code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">11.1</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">9.9</span> <span class="pre">N</span></code>），随后将红块抬升至 <strong><code class="docutils literal notranslate"><span class="pre">175.0</span> <span class="pre">mm</span></code></strong>（<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">6.00</span> <span class="pre">s</span></code>）并稳定保持 <strong><code class="docutils literal notranslate"><span class="pre">1.233</span> <span class="pre">s</span></code></strong>（漂移 <code class="docutils literal notranslate"><span class="pre">10.8</span> <span class="pre">mm</span></code>），整个保持期间穿透仍停留在 <code class="docutils literal notranslate"><span class="pre">3.5</span> <span class="pre">mm</span></code> 以上（第 9 轮 <code class="docutils literal notranslate"><span class="pre">4.08</span> <span class="pre">mm</span></code>，图 1B 肉眼可见指垫切入红块）。另一例即便在正常刚度下也出现于 <code class="docutils literal notranslate"><span class="pre">track4/preview_wide_pinhole/seed-005</span></code>：抬升 <code class="docutils literal notranslate"><span class="pre">115.4</span> <span class="pre">mm</span></code>、保持 <code class="docutils literal notranslate"><span class="pre">1.367</span> <span class="pre">s</span></code>（漂移 <code class="docutils literal notranslate"><span class="pre">9.2</span> <span class="pre">mm</span></code>），因闭合瞬间 <code class="docutils literal notranslate"><span class="pre">peak_penetration</span> <span class="pre">=</span> <span class="pre">2.690</span> <span class="pre">mm</span> <span class="pre">&gt;</span> <span class="pre">2.500</span> <span class="pre">mm</span></code>（<code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">80</span></code>）被独立门禁拦截。</p></li>
+<li><p><strong>主因、放大因素与未决机制：</strong> 过软的接触约束让刚体指垫物理嵌入方块内部，形成非物理“卡槽”并在更低夹持法向力（中位 <code class="docutils literal notranslate"><span class="pre">6.0</span> <span class="pre">N</span></code> 对基线 <code class="docutils literal notranslate"><span class="pre">14.7</span> <span class="pre">N</span></code>）下维持稳态抬升。若仅看任务高度或 RoboAPI 返回的 <code class="docutils literal notranslate"><span class="pre">completed</span> <span class="pre">=</span> <span class="pre">true</span></code>，两例都会被误判为通过。</p></li>
+<li><p><strong>决定性测量：</strong> <code class="docutils literal notranslate"><span class="pre">counterexample_soft_penetration</span></code> 触发 <code class="docutils literal notranslate"><span class="pre">9/20</span></code>（<code class="docutils literal notranslate"><span class="pre">45%</span></code>）<code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code>（穿透 <code class="docutils literal notranslate"><span class="pre">3.087–8.056</span> <span class="pre">mm</span></code>），而统一复算基线为 <code class="docutils literal notranslate"><span class="pre">0/20</span></code>（<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00123</span></code>）。</p></li>
+<li><p><strong>证据边界：</strong> MuJoCo 软约束参数（<code class="docutils literal notranslate"><span class="pre">solref</span></code>/<code class="docutils literal notranslate"><span class="pre">solimp</span></code>）配固定 <code class="docutils literal notranslate"><span class="pre">2.5</span> <span class="pre">mm</span></code> 穿透上限，不代表真实橡胶形变。</p></li>
+<li><p><strong>下一区分检查：</strong> 将刚体软约束与真实可变形 FEM/IPC 指垫模型对照，使柔顺性由物理形变而非穿透承载。</p></li>
+</ul>
+</section>
+<section id="mujoco-3-11-0-3-17-0-track2-engine-mujoco-317">
+<h3>5. MuJoCo 3.11.0 与 3.17.0 跨版本分歧（<code class="docutils literal notranslate"><span class="pre">track2/engine_mujoco_317</span></code>）<a class="headerlink" href="#mujoco-3-11-0-3-17-0-track2-engine-mujoco-317" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>最早失效层：</strong> 主体为 <code class="docutils literal notranslate"><span class="pre">task_failure</span></code>（<code class="docutils literal notranslate"><span class="pre">18/20</span></code>），另有 <code class="docutils literal notranslate"><span class="pre">1</span></code> 例 <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code>（<code class="docutils literal notranslate"><span class="pre">seed-016</span></code>，同时伴随 <code class="docutils literal notranslate"><span class="pre">232.0</span> <span class="pre">mm</span></code> 抬升时的 <code class="docutils literal notranslate"><span class="pre">2.621</span> <span class="pre">mm</span></code> 穿透）。</p></li>
+<li><p><strong>时间顺序演化：</strong> 同一 MJCF 与 seed 0 初态下，MuJoCo <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> 渲染出的首轮腕部 JPEG 与 <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> 哈希不同（<code class="docutils literal notranslate"><span class="pre">4165fc0137...</span></code> 对 <code class="docutils literal notranslate"><span class="pre">177153dae8...</span></code>）：<strong>19.37% 的像素差值超过 5/255</strong>（平均 <code class="docutils literal notranslate"><span class="pre">2.64/255</span></code>，最大 <code class="docutils literal notranslate"><span class="pre">38/255</span></code>）。在 20 个配对种子中，<code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> 在 <code class="docutils literal notranslate"><span class="pre">9/20</span></code> 个种子上实现 ≥ 40 mm 抬升，<code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> 为 <code class="docutils literal notranslate"><span class="pre">2/20</span></code>（<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.03095</span></code>），但 <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> 在 <code class="docutils literal notranslate"><span class="pre">s03,</span> <span class="pre">s07,</span> <span class="pre">s16</span></code> 上成功接触/抬升而 <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> 脱靶。</p></li>
+<li><p><strong>主因、放大因素与未决机制：</strong> 实时闭环中存在三重耦合：（a）<code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> 与 <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> 的 EGL 渲染/光照输出在 step 0 即改变 VLA 视觉输入，（b）远程 VLA 扩散采样随机性（<code class="docutils literal notranslate"><span class="pre">20–35%</span></code> 首轮犹豫），（c）MuJoCo 接触求解器小版本差异。单凭实时随机闭环无法单独拆分三者各自贡献。</p></li>
+<li><p><strong>决定性测量：</strong> 首轮像素差异 <code class="docutils literal notranslate"><span class="pre">19.37%</span> <span class="pre">&gt;</span> <span class="pre">5/255</span></code>；≥ 40 mm 抬升 <code class="docutils literal notranslate"><span class="pre">9/20</span></code> 对 <code class="docutils literal notranslate"><span class="pre">2/20</span></code>（<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.03095</span></code>）；≥ 10 mm 抬离 <code class="docutils literal notranslate"><span class="pre">9/20</span></code> 对 <code class="docutils literal notranslate"><span class="pre">4/20</span></code>（<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.176</span></code>）。</p></li>
+<li><p><strong>证据边界：</strong> 固定 EGL 无头 MuJoCo <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> 与 <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> 接单一随机远程策略，不构成版本优劣排名。</p></li>
+<li><p><strong>下一区分检查：</strong> 将 <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> 已录制的动作轨迹零 API 调用地在 <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> 中开环重放，剥离渲染与策略随机性，单独度量物理步进差异。</p></li>
+</ul>
+</section>
+<section id="yam-10-42-track3-dual-box-lift-slice10-42-dual-cloth-fold-slice10-42">
+<h3>6. 双臂 YAM 悬停未下探与 <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code> 切片步跳告警（<code class="docutils literal notranslate"><span class="pre">track3/dual_box_lift_slice10_42</span></code> 与 <code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_slice10_42</span></code>）<a class="headerlink" href="#yam-10-42-track3-dual-box-lift-slice10-42-dual-cloth-fold-slice10-42" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>最早失效层：</strong> <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code> 切片组有 <code class="docutils literal notranslate"><span class="pre">30/70</span></code>（<code class="docutils literal notranslate"><span class="pre">42.9%</span></code>）在 <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> 即被拦截；其余 <code class="docutils literal notranslate"><span class="pre">231/262</span></code> 可评双臂回合均为 <code class="docutils literal notranslate"><span class="pre">task_failure</span></code>（<code class="docutils literal notranslate"><span class="pre">physics_valid</span> <span class="pre">=</span> <span class="pre">100%</span></code>）。</p></li>
+<li><p><strong>时间顺序演化：</strong> 在 <code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_slice10_42</span></code> 中，跳过前 10 步（<code class="docutils literal notranslate"><span class="pre">action_start_index</span> <span class="pre">=</span> <span class="pre">10</span></code>）导致切片首行（<code class="docutils literal notranslate"><span class="pre">raw_actions[10]</span></code>，距静止初态已前推 <code class="docutils literal notranslate"><span class="pre">333</span> <span class="pre">ms</span></code>）的姿态变化超过单步 <code class="docutils literal notranslate"><span class="pre">0.60</span> <span class="pre">rad</span></code> 安全上限（实测 <code class="docutils literal notranslate"><span class="pre">0.7478–1.1087</span> <span class="pre">rad</span></code>），在 0 执行步安全中止了 <code class="docutils literal notranslate"><span class="pre">15/25</span></code> 折布、<code class="docutils literal notranslate"><span class="pre">9/20</span></code> 交接与 <code class="docutils literal notranslate"><span class="pre">6/25</span></code> 抬箱回合。在完整运行的回合中，双臂平滑运动 <code class="docutils literal notranslate"><span class="pre">75–280</span> <span class="pre">mm</span></code>，但最低高度仍停留在 <code class="docutils literal notranslate"><span class="pre">105–233</span> <span class="pre">mm</span></code>（远高于 <code class="docutils literal notranslate"><span class="pre">4–45</span> <span class="pre">mm</span></code> 的物体）；仅 <code class="docutils literal notranslate"><span class="pre">8</span></code> 例抬箱出现单右臂接触（<code class="docutils literal notranslate"><span class="pre">dual_box_lift_slice10_42/seed-012</span></code> 右臂法向力 <code class="docutils literal notranslate"><span class="pre">41.24</span> <span class="pre">N</span></code>、箱体位移 <code class="docutils literal notranslate"><span class="pre">110</span> <span class="pre">mm</span></code>、最高 <code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">119.1</span> <span class="pre">mm</span></code>，但左臂外漂至 <code class="docutils literal notranslate"><span class="pre">+Y</span> <span class="pre">=</span> <span class="pre">0.369</span> <span class="pre">m</span></code>）。</p></li>
+<li><p><strong>主因、放大因素与未决机制：</strong> 存在两个独立原因：（a）静止冷启动下直接执行 <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code> 切片而不加插值过渡必然撞上单步安全门禁；（b）极简悬浮方块 YAM 代理缺少真实多连杆臂身视觉线索、标定头/腕相机内参及实机左右臂基系验证，导致视觉域差与左臂 <code class="docutils literal notranslate"><span class="pre">+Y</span></code> 外漂。</p></li>
+<li><p><strong>决定性测量：</strong> <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> 为 <code class="docutils literal notranslate"><span class="pre">30/70</span></code>（<code class="docutils literal notranslate"><span class="pre">42.9%</span></code>）对 <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">=</span> <span class="pre">0</span></code> 组 <code class="docutils literal notranslate"><span class="pre">0/75</span></code>（<code class="docutils literal notranslate"><span class="pre">0%</span></code>，<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">&lt;</span> <span class="pre">10⁻¹¹</span></code>）；左/右臂中位最低 <code class="docutils literal notranslate"><span class="pre">Z</span> <span class="pre">=</span> <span class="pre">128–225</span> <span class="pre">/</span> <span class="pre">105–233</span> <span class="pre">mm</span></code>；双臂同时接触 <code class="docutils literal notranslate"><span class="pre">0/262</span></code>。</p></li>
+<li><p><strong>证据边界：</strong> 悬浮 6-DOF 代理 YAM MJCF，非官方完整关节版 i2rt YAM URDF/USD 或真实标定相机。</p></li>
+<li><p><strong>下一区分检查：</strong> 替换为完整关节版 YAM URDF，并与官方 YAM 参考图逐项核对头/腕相机视角与臂基系/桌面系坐标，再开展下一批双臂实测。</p></li>
+</ul>
+</section>
+<section id="track1-move-next-to-green-seed-004-track4-prompt-zh-move-green-seed-004">
+<h3>7. 干扰绿块初始重叠（<code class="docutils literal notranslate"><span class="pre">track1/move_next_to_green/seed-004</span></code> 与 <code class="docutils literal notranslate"><span class="pre">track4/prompt_zh_move_green/seed-004</span></code>）<a class="headerlink" href="#track1-move-next-to-green-seed-004-track4-prompt-zh-move-green-seed-004" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>最早失效层：</strong> <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code>（<code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">=</span> <span class="pre">0</span></code>、<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0.033</span> <span class="pre">s</span></code> 即触发 <code class="docutils literal notranslate"><span class="pre">penetration_within_limit</span> <span class="pre">=</span> <span class="pre">False</span></code>）。</p></li>
+<li><p><strong>时间顺序演化：</strong> 在 <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">4</span></code> 下，随机采样将红块放在 <code class="docutils literal notranslate"><span class="pre">(49.2</span> <span class="pre">mm,</span> <span class="pre">-54.9</span> <span class="pre">mm)</span></code>，紧邻固定绿块 <code class="docutils literal notranslate"><span class="pre">(94.0</span> <span class="pre">mm,</span> <span class="pre">-19.1</span> <span class="pre">mm)</span></code>，机械臂尚未运动（<code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">0.0</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">0.0</span> <span class="pre">N</span></code>）即产生 <strong><code class="docutils literal notranslate"><span class="pre">3.167</span> <span class="pre">mm</span></code> 初始边角重叠</strong>。</p></li>
+<li><p><strong>主因、放大因素与未决机制：</strong> <code class="docutils literal notranslate"><span class="pre">MuJoCoGraspHoldEnv.__init__</span></code> 在 <code class="docutils literal notranslate"><span class="pre">distractor_green_cube</span> <span class="pre">=</span> <span class="pre">True</span></code> 时缺少最小 XY 间距校验。无放大因素，<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span></code> 确定性复现。</p></li>
+<li><p><strong>决定性测量：</strong> 中英文两组 <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">4</span></code> 的 <code class="docutils literal notranslate"><span class="pre">max_penetration_m[0]</span></code> 均为精确一致的 <code class="docutils literal notranslate"><span class="pre">0.003167</span> <span class="pre">m</span> <span class="pre">&gt;</span> <span class="pre">0.0025</span> <span class="pre">m</span></code>。</p></li>
+<li><p><strong>证据边界：</strong> 历史实跑代码版本（<code class="docutils literal notranslate"><span class="pre">fe8f8f2</span></code>）的场景初始化缺陷，已由独立四层物理门禁自动拦截而未混入有效成绩。</p></li>
+<li><p><strong>下一区分检查：</strong> 已在 <code class="docutils literal notranslate"><span class="pre">src/dexlab/roboapi_closed_loop.py</span></code> 修复并通过 <code class="docutils literal notranslate"><span class="pre">test_tilted_table_contact_not_hidden_support_and_distractor_clearance</span></code> 验证 <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">4</span></code> 初始穿透 <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.5</span> <span class="pre">mm</span></code>。</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h2>复现与离线复算<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p>汇总 JSON 与全部五张证据图均可基于已保存的离线记录零联网、零 API Key 复算生成：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/analyze_roboapi_campaign.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--campaign-root<span class="w"> </span>/path/to/campaign-root<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out-dir<span class="w"> </span>docs/evidence/roboapi-campaign
+</pre></div>
+</div>
+<p>如需使用自有凭据开展新一轮实时评测（密钥仅从环境变量读取，永不入库）：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">POKE_ROBOAPI_KEY</span><span class="o">=</span><span class="s2">"sk-..."</span>
+python<span class="w"> </span>scripts/run_roboapi_campaign.py<span class="w"> </span>--output-dir<span class="w"> </span>./roboapi-campaign-run<span class="w"> </span>--workers<span class="w"> </span><span class="m">4</span><span class="w"> </span>--max-calls<span class="w"> </span><span class="m">100</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h2>边界与后续工作<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p><strong>零真机实验：</strong> 全部指标仅属于无头 MuJoCo <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code>/<code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> 合成接触与仿真 EGL 相机环境。</p></li>
+<li><p><strong>非官方榜单成绩：</strong> 本次本地配额评测属于 <code class="docutils literal notranslate"><span class="pre">local</span> <span class="pre">/</span> <span class="pre">unverified</span></code>，不构成 DexLab 官方榜单条目。</p></li>
+<li><p><strong>远程随机性约束：</strong> 评测扩散/流匹配 VLA 时，必须配对种子、Wilson 置信区间、精确检验与开环重放对照，才能把纯物理差异与策略采样涨落分开。</p></li>
+<li><p><strong>离线数据集沉淀：</strong> 全部 <code class="docutils literal notranslate"><span class="pre">1,063</span></code> 个闭环回合的原始观测图、30 Hz 动作块、原生接触力与四层评分已完整离线落盘，后续无需继续消耗 API 配额即可直接用于跨引擎开环重放（MuJoCo / SuperDex / Newton / PhysX）与 OVRTX 渲染管线接入。</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="model-evaluation.html"><small>上一篇</small>仿真器与模型共同进化</a>
+        
+        
+        <a class="next" href="complementarity-contact-models.html"><small>下一篇</small>接触求解收敛了，滑块为什么还会离开桌面？ <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">Poke RoboAPI 闭环评测实验报告（10,867 次实测调用）</a><ul>
+<li><a class="reference internal" href="#id1">核心结论</a></li>
+<li><a class="reference internal" href="#id2">调用台账、协议与评分审计</a><ul>
+<li><a class="reference internal" href="#id3">离线复算审计与场景缺陷保留</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">闭环观测近景与原生读回联动证据</a></li>
+<li><a class="reference internal" href="#track-1-sim-to-model">Track 1 · 视觉与相机 Sim-to-Model 消融</a></li>
+<li><a class="reference internal" href="#track-2">Track 2 · 接触物理、控制、重规划与跨引擎对照</a></li>
+<li><a class="reference internal" href="#track-3-yam-poke-aurora-dual">Track 3 · 双臂 YAM 套件（<code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>）</a></li>
+<li><a class="reference internal" href="#track-4-preview">Track 4 · 语言接地、<code class="docutils literal notranslate"><span class="pre">preview</span></code> 迁移与物理门禁反例</a></li>
+<li><a class="reference internal" href="#id5">同深度逐例失效归因</a><ul>
+<li><a class="reference internal" href="#track1-cam-narrow-pinhole-seed-018-cam-wide-pinhole-seed-018">1. 透视投影域差（<code class="docutils literal notranslate"><span class="pre">track1/cam_narrow_pinhole/seed-018</span></code> 与 <code class="docutils literal notranslate"><span class="pre">cam_wide_pinhole/seed-018</span></code>）</a></li>
+<li><a class="reference internal" href="#track2-friction-low-02-seed-018">2. 低摩擦夹持抬升滑脱（<code class="docutils literal notranslate"><span class="pre">track2/friction_low_02/seed-018</span></code>）</a></li>
+<li><a class="reference internal" href="#ms-track2-delay-2steps-seed-018">3. 两步（<code class="docutils literal notranslate"><span class="pre">67</span> <span class="pre">ms</span></code>）动作时延撞飞（<code class="docutils literal notranslate"><span class="pre">track2/delay_2steps/seed-018</span></code>）</a></li>
+<li><a class="reference internal" href="#track4-counterexample-soft-penetration-seed-013-preview-wide-pinhole-seed-005">4. 软接触穿透假阳性反例（<code class="docutils literal notranslate"><span class="pre">track4/counterexample_soft_penetration/seed-013</span></code> 与 <code class="docutils literal notranslate"><span class="pre">preview_wide_pinhole/seed-005</span></code>）</a></li>
+<li><a class="reference internal" href="#mujoco-3-11-0-3-17-0-track2-engine-mujoco-317">5. MuJoCo 3.11.0 与 3.17.0 跨版本分歧（<code class="docutils literal notranslate"><span class="pre">track2/engine_mujoco_317</span></code>）</a></li>
+<li><a class="reference internal" href="#yam-10-42-track3-dual-box-lift-slice10-42-dual-cloth-fold-slice10-42">6. 双臂 YAM 悬停未下探与 <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code> 切片步跳告警（<code class="docutils literal notranslate"><span class="pre">track3/dual_box_lift_slice10_42</span></code> 与 <code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_slice10_42</span></code>）</a></li>
+<li><a class="reference internal" href="#track1-move-next-to-green-seed-004-track4-prompt-zh-move-green-seed-004">7. 干扰绿块初始重叠（<code class="docutils literal notranslate"><span class="pre">track1/move_next_to_green/seed-004</span></code> 与 <code class="docutils literal notranslate"><span class="pre">track4/prompt_zh_move_green/seed-004</span></code>）</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">复现与离线复算</a></li>
+<li><a class="reference internal" href="#id7">边界与后续工作</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

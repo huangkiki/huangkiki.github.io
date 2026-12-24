@@ -1,0 +1,297 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drake autodev 路线 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/roadmap';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/roadmap">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/drake/docs/roadmap.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="drake-autodev">
+<h1>Drake autodev 路线<a class="headerlink" href="#drake-autodev" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>一个阶段对应一个可恢复的 GitHub Issue；总看板统一管理六仓，仓库保留本引擎的原生设计。先查同题 Issue/PR 和实际合入状态，再继续工作。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>阶段</p></th>
+<th class="head"><p>交付切片</p></th>
+<th class="head"><p>依赖</p></th>
+<th class="head"><p>状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>E0</p></td>
+<td><p>双路线导航与固定版本源码导读</p></td>
+<td><p>无</p></td>
+<td><p>首批导读已交付</p></td>
+</tr>
+<tr class="row-odd"><td><p>E1</p></td>
+<td><p>建模、坐标、状态与时间专题</p></td>
+<td><p>E0</p></td>
+<td><p><a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">专题已交付</span></a>，<a class="reference internal" href="evidence/e1-validation.html"><span class="std std-doc">源码/静态验证</span></a>；未运行</p></td>
+</tr>
+<tr class="row-even"><td><p>E2</p></td>
+<td><p>驱动、机器人与任务接口专题</p></td>
+<td><p>E1</p></td>
+<td><p><a class="reference internal" href="control-robotics.html"><span class="std std-doc">专题已交付</span></a>，<a class="reference internal" href="evidence/e2-validation.html"><span class="std std-doc">静态证据</span></a>；未运行</p></td>
+</tr>
+<tr class="row-odd"><td><p>E3</p></td>
+<td><p>接触、求解器与力观测源码专题</p></td>
+<td><p>E1</p></td>
+<td><p><a class="reference internal" href="contact-models.html"><span class="std std-doc">三篇专题已交付</span></a>，<a class="reference internal" href="evidence/e3-validation.html"><span class="std std-doc">静态证据</span></a>；未运行</p></td>
+</tr>
+<tr class="row-even"><td><p>E4</p></td>
+<td><p>传感器、渲染与可视化专题</p></td>
+<td><p>E1</p></td>
+<td><p><a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">三篇专题已交付</span></a>，<a class="reference internal" href="evidence/e4-validation.html"><span class="std std-doc">静态证据</span></a>；未运行</p></td>
+</tr>
+<tr class="row-odd"><td><p>E5</p></td>
+<td><p>批量、学习接口与数据专题</p></td>
+<td><p>E2、E4</p></td>
+<td><p><a class="reference internal" href="batch-lifecycle.html"><span class="std std-doc">三篇专题已交付</span></a>，<a class="reference internal" href="evidence/e5-validation.html"><span class="std std-doc">静态证据</span></a>；未运行</p></td>
+</tr>
+<tr class="row-even"><td><p>E6</p></td>
+<td><p>引擎特色、扩展与能力边界专题</p></td>
+<td><p>E3</p></td>
+<td><p><a class="reference internal" href="systems-extensions.html"><span class="std std-doc">三篇专题已交付</span></a>，<a class="reference internal" href="evidence/e6-validation.html"><span class="std std-doc">静态证据</span></a>；未运行</p></td>
+</tr>
+<tr class="row-odd"><td><p>E7</p></td>
+<td><p>双路线课程审校与 DexLab 复用入口</p></td>
+<td><p>E2–E6</p></td>
+<td><p>待开发</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>E0 交付的是导读与导航，不是所有专题。E1–E6 逐个展开目录中的知识点，E7 按完整课程契约审校。依赖必须以实际文档或合入提交核实，不能仅凭 Issue 关闭。</p>
+<p>每个 Issue 记录目标、范围、先修、固定版本/来源、交付文件、易错点、验收命令和剩余问题。本轮验收为文档链接、源码/公式核对及最小片段的语法检查；明确区分未运行、源码核对和运行验收。无新实验、训练、性能基准、跨引擎框架或评分器。</p>
+<p>有可执行任务时按依赖推进；阻塞时记录原因和恢复条件。没有用户要求不创建定时任务。研究数据与实验最终引用 DexLab。</p>
+<section id="e1">
+<h2>E1 完成后的下一项判断<a class="headerlink" href="#e1" title="Link to this heading">#</a></h2>
+<p>E1 展开了 A1/A2 与 B0/B4 的建模/状态/时间基础；动态接触、完整动力学装配、稳定性和可微限制留给 E3。依赖图中 E2、E3、E4 将在 E1 合入默认分支后可执行。建议下一项 E2：已有模型/状态与事件语义可直接支撑驱动、机器人和任务接口，之后 E3 深入接触数值。该建议不是已领取或已完成；执行前重读远端 Issue/PR 与 base，避免重复任务。</p>
+</section>
+<section id="e2">
+<h2>E2 完成后的下一项判断<a class="headerlink" href="#e2" title="Link to this heading">#</a></h2>
+<p>E2 已把驱动输入、FK/Jacobian/IK 和任务事件串联，原生接触 force/slip 观测仍需 E3 的严格语义。建议下一项 E3，先解决接触/求解/力反馈，再让 E4 接传感与渲染。E5 仍依赖 E4，不能仅凭 E2 交付就开始批量/数据专题。执行前重查最新 main、Issue 和已有 PR；本记录不代表已经启动 E3。</p>
+</section>
+<section id="e3">
+<h2>E3 完成后的下一项判断<a class="headerlink" href="#e3" title="Link to this heading">#</a></h2>
+<p>E3 已明确几何/材料到接触近似、SAP 和观测的原生链，并纠正固定源码与部分旧注释的差异。建议下一项 E4，补齐传感器、渲染、可视化和观测采样，随后才能推进依赖 E4 的 E5。E6 在 E3 合入后也满足依赖；当前优先 E4 保持应用路线连贯。执行前重查 main、Issue/PR 与文档实际合入，本项未启动后续工作。</p>
+</section>
+<section id="e4">
+<h2>E4 完成后的下一项判断<a class="headerlink" href="#e4" title="Link to this heading">#</a></h2>
+<p>E4 已完成 A6 的原生传感、采样与显示语义；E2 与 E4 实际合入后，E5 的批量、学习接口和数据专题满足依赖，建议作为下一项。E6 也具备 E3 前置条件，保持独立任务范围。E5 应复用本课 capture/available/consume 时间、图像副本和 Context 所有权合同，不把多 Context 或渲染线程自动等同批量并行能力。当前未启动后续工作；执行前重新核对 main、Issue/PR 和实际文档。</p>
+</section>
+<section id="e5">
+<h2>E5 完成后的下一项判断<a class="headerlink" href="#e5" title="Link to this heading">#</a></h2>
+<p>E5 已完成环境隔离、并行/随机化、官方学习接口与数据回放的系统层合同；建议下一项 E6，集中处理引擎特色、具体扩展与能力边界。E6 的 E3 依赖已在当前基线上实际合入，但执行前仍需核对最新 main、Issue/PR 和已有工作；本阶段未启动 E6。E7 仍待 E6 后按双路线全文审校，并将实际实验链接回 DexLab，不补作独立运行资格。</p>
+</section>
+<section id="e6">
+<h2>E6 完成后的下一项判断<a class="headerlink" href="#e6" title="Link to this heading">#</a></h2>
+<p>E6 已把原生扩展、标量转换、方法能力与优化/FEM/多物理边界串起，完成 B6 具体专题和 B7 的综合源码链。建议下一项 E7，在 E2–E6 实际合入后，逐项审校 A/B 两条路线、补齐剩余 A0 环境/安装讲解并整理 DexLab 复用入口；不追加原生实验或追认 #117。当前未启动 E7；执行前重新核对 main、Issue/PR、文档实际合入和授权。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/roadmap.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="installation.html"><small>Previous</small>阅读与安装</a>
+        
+        
+        <a class="next" href="versions.html"><small>Next</small>版本与证据边界 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Drake autodev 路线</a><ul>
+<li><a class="reference internal" href="#e1">E1 完成后的下一项判断</a></li>
+<li><a class="reference internal" href="#e2">E2 完成后的下一项判断</a></li>
+<li><a class="reference internal" href="#e3">E3 完成后的下一项判断</a></li>
+<li><a class="reference internal" href="#e4">E4 完成后的下一项判断</a></li>
+<li><a class="reference internal" href="#e5">E5 完成后的下一项判断</a></li>
+<li><a class="reference internal" href="#e6">E6 完成后的下一项判断</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

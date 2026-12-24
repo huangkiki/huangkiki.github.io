@@ -1,0 +1,410 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuralActuator：执行器误差要单独建模，接触仍要交给物理 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'neural-actuator';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="neural-actuator">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/neural-actuator.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-11-19">2026-11-19</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="neuralactuator">
+<h1>NeuralActuator：执行器误差要单独建模，接触仍要交给物理<a class="headerlink" href="#neuralactuator" title="链接到此标题。">#</a></h1>
+<blockquote>
+<div><p><strong>一页速览</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>维度</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>涉及工作</strong></p></td>
+<td><p><em>NeuralActuator: Neural Actuation Modeling for Robot Dynamics and External Force Perception</em>（MIT CSAIL / CDFG &amp; Amazon Robotics，RSS 2026 Outstanding Systems Paper，<a class="reference external" href="https://arxiv.org/abs/2607.11734v2">arXiv:2607.11734v2</a>，2026-07-17）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>固定源码</strong></p></td>
+<td><p><a class="reference external" href="https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/541a93aac4368e73883e86a51f31a7add6bde059/NeuralActuator"><code class="docutils literal notranslate"><span class="pre">Frank-ZY-Dou/Dynamics-Modeling&#64;541a93a</span></code></a>（MIT） · <a class="reference external" href="https://people.csail.mit.edu/frankzydou/projects/NeuralActuator/index.html">项目主页</a></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>核心问题</strong></p></td>
+<td><p>低成本舵机的电流—力矩映射在减速器摩擦、背隙、饱和和温漂下严重非线性，且缺少关节力矩传感器；用理想 <span class="math notranslate nohighlight">\(\tau=K_tI\)</span> 或位置伺服做仿真时，执行器误差会污染动力学 rollout 与外力估计。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>核心做法</strong></p></td>
+<td><p>把过去 8 帧加当前帧的命令、状态与舵机 telemetry 送入轻量化 Transformer，输出广义 effort 经<strong>可微仿真</strong>按真实位姿轨迹反传训练（无需 torque 标签），并共享表示输出末端 3D 外力、接触门与电机状态。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>开源现状</strong></p></td>
+<td><p>代码（MIT）、11 个预训练 checkpoint、NAD 数据集（OMX / SO-101 / Franka，430 条轨迹）与 MJX / Newton / MuJoCo Warp / SuperDex 四套可微后端均已公开。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>对 DexLab 判决</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">pilot</span></code>（先过硬件 telemetry 数据合同，再仅在执行器层试点，绝不替代接触求解）</strong> — 官方训练明确关闭接触（<code class="docutils literal notranslate"><span class="pre">mjDSBL_CONTACT</span></code>），先确保数据能把执行器误差与接触载荷拆开。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></blockquote>
+<hr class="docutils" />
+<section id="id1">
+<h2>一、这篇工作具体做了什么？<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>NeuralActuator 要解决的核心痛点很具体：低成本机械臂（如约 $500–$3,000 级的 SO-101、OpenManipulator-X）没有昂贵的关节扭矩传感器，但舵机自身会回传位置、速度、电流/load register、电压与温度。论文把这些<strong>时变执行器响应</strong>封装成一个可移植的神经网络执行器层，并接入四个不同的可微物理引擎。</p>
+<section id="id2">
+<h3>1. 问题设定与输入 / 输出<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>场景与瓶颈</strong>：当低成本机械臂夹持 500 g 负载运动时，经典线性模型 <span class="math notranslate nohighlight">\(\tau = K_t I\)</span> 忽略了减速箱非线性摩擦、齿隙、电流饱和与温升，导致仿真里给同样位置命令时关节响应与真机严重偏离。如果把执行器、接触和物体一起塞进端到端黑盒世界模型，又会丢掉刚体动力学先验。</p></li>
+<li><p><strong>输入</strong>：长度为 9 帧（过去 8 帧 + 当前帧）的窗口张量 <span class="math notranslate nohighlight">\(\mathbf{X}_t\)</span>。以 OpenManipulator-X（4 臂关节 + 1 夹爪）为例，每帧 36 维：5 个命令位置、4 臂关节角与夹爪开度、5 路电流、5 路速度、5 路电压、5 路温度、目标开度与两类位置跟踪误差（在 SO-101 上电流换成带符号 load register，在 Franka 上换成命令扭矩）。</p></li>
+<li><p><strong>输出（4 个共享表示输出头）</strong>：</p>
+<ol class="arabic simple">
+<li><p>仿真广义控制输入（torque surrogate）<span class="math notranslate nohighlight">\(\boldsymbol{\tau}_t^{\mathrm{pred}} \in \mathbb{R}^{n_m}\)</span>；</p></li>
+<li><p>原始 3D 末端外力估计 <span class="math notranslate nohighlight">\(\hat{\mathbf{f}}_{\mathrm{raw}} \in \mathbb{R}^3\)</span>；</p></li>
+<li><p>接触概率门 <span class="math notranslate nohighlight">\(g \in [0,1]\)</span>（监督阈值为 <span class="math notranslate nohighlight">\(\|\mathbf{f}_{\mathrm{gt}}\|_2 &gt; 0.01\ \mathrm{N}\)</span>），最终外力 <span class="math notranslate nohighlight">\(\hat{\mathbf{f}} = g\hat{\mathbf{f}}_{\mathrm{raw}}\)</span>；</p></li>
+<li><p>逐电机健康/受限分数 <span class="math notranslate nohighlight">\(\mathbf{c} \in [0,1]^{n_m}\)</span>。</p></li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h3>2. 系统流水线与四个核心模块<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>轻量 Gated-Attention Transformer（固定源码 <code class="docutils literal notranslate"><span class="pre">models/transformer.py</span></code>）</strong>：输入投影至 192 维加可学习位置编码，经 4 层 pre-norm 编码器（4 头注意力、384 维 FFN、带 query 相关的逐元素门控 <span class="math notranslate nohighlight">\(\sigma(\mathbf{U}\mathbf{W}_g)\)</span>），总计 <strong>1.44M 参数、5.46M FLOPs、单步推理 0.25 ms（约 4,019 Hz）</strong>，满足高频控制与仿真调用需求。</p></li>
+<li><p><strong>无 Torque 标签的可微仿真训练（§III-B）</strong>：将 <span class="math notranslate nohighlight">\(\boldsymbol{\tau}_t^{\mathrm{pred}}\)</span> 直接输入可微物理仿真器推进到下一状态，对长达数百步的 rollout 轨迹用真实关节位姿（Huber 损失，夹爪开度乘 <span class="math notranslate nohighlight">\(\kappa_g=1000\)</span> 放大）做 BPTT 反传，绕过缺失真实关节扭矩标签的难题。</p></li>
+<li><p><strong>多引擎可移植执行器接口</strong>：在固定版本源码中保持网络、数据与损失完全不变，仅替换可微动力学引擎，实现了 <strong>MJX、Newton、MuJoCo Warp 与 SuperDex</strong>（独立可微 fork，通过 worker 进程每步求引擎 adjoint）四个后端，说明执行器层可以作为独立模块与物理引擎解耦。</p></li>
+<li><p><strong>NAD 数据集与多任务评测（§IV）</strong>：通过双臂 leader–follower 遥操作采集 430 条轨迹（OMX 主实验子集 94.52 min），涵盖自由运动（34.15 min）、已知砝码 100–500 g 与六轴 F/T 传感器标定交互（46.24 min）以及在 Joint 3 加橡皮筋制造的机械受限工况（14.13 min），并延伸至 SO-101 与 Franka Panda。</p></li>
+</ol>
+<p><img alt="Figure 3: NeuralActuator 系统流水线与四头 Transformer 结构" src="https://arxiv.org/html/2607.11734v2/Figs/fig_pipeline.png" /></p>
+<p><em>图 1（原论文 <a class="reference external" href="https://arxiv.org/html/2607.11734v2#S3.F3">Figure 3</a>）：9 帧命令与舵机 telemetry 进入 4 层门控 Transformer，并行输出 torque surrogate、原始末端力、接触门与电机状态；torque surrogate 驱动可微仿真推进状态并经真实位姿反传监督。</em></p>
+</section>
+<section id="id4">
+<h3>3. 核心机制与关键公式<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h3>
+<p>NeuralActuator 最关键的设计取舍体现在<strong>无力矩标签的 BPTT 监督</strong>与<strong>刚体动力学可辨识性</strong>的张力之间：</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{s}_{t+1} = F_t\!\left(\mathbf{s}_t, \boldsymbol{\tau}_t^{\mathrm{pred}}\right), \qquad
+\boldsymbol{\tau}_t^{\mathrm{pred}} = g_\theta(\mathbf{X}_t), \qquad
+\frac{d\mathbf{s}_{t+1}}{d\theta} = \frac{\partial F_t}{\partial \mathbf{s}_t}\frac{d\mathbf{s}_t}{d\theta} + \frac{\partial F_t}{\partial \boldsymbol{\tau}_t^{\mathrm{pred}}}\frac{d g_\theta(\mathbf{X}_t)}{d\theta}
+\]</div>
+<p>而在物理刚体动力学中，逆动力学广义力矩 <span class="math notranslate nohighlight">\(\boldsymbol{\tau}_{\mathrm{ID}}\)</span> 实际等于驱动力矩与外力广义项之和：</p>
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\tau}_{\mathrm{ID}} = M(q)\ddot{q} + C(q,\dot{q})\dot{q} + \mathbf{g}(q) = \boldsymbol{\tau}_{\mathrm{act}} + J_v(q)^{\top}\mathbf{f}^{\mathrm{ext}}
+\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(F_t(\cdot)\)</span>：单步可微物理推进器；<span class="math notranslate nohighlight">\(g_\theta(\mathbf{X}_t)\)</span>：直接预测 effort（论文表 XIV 证明 direct 预测优于基于 <span class="math notranslate nohighlight">\(K_tI\)</span> 的残差形式 <span class="math notranslate nohighlight">\(\tau_{\mathrm{base}}(u_t)+\Delta g_\theta\)</span>）；</p></li>
+<li><p><span class="math notranslate nohighlight">\(\boldsymbol{\tau}_{\mathrm{act}}\)</span> 与 <span class="math notranslate nohighlight">\(J_v(q)^{\top}\mathbf{f}^{\mathrm{ext}}\)</span>：真实的执行器输出力矩与末端外力经雅可比映射的广义力；</p></li>
+<li><p><strong>物理直觉与隐藏张力</strong>：由于默认 <strong>implicit coupling</strong> 下只把 <span class="math notranslate nohighlight">\(\boldsymbol{\tau}_t^{\mathrm{pred}}\)</span> 送进仿真、<strong>并不把预测外力 <span class="math notranslate nohighlight">\(\hat{\mathbf{f}}\)</span> 施加回动力学</strong>，网络只要吐出“能让仿真位姿贴合真实位姿”的等效广义 effort 就能把位姿损失压低——这意味着 <span class="math notranslate nohighlight">\(\boldsymbol{\tau}_t^{\mathrm{pred}}\)</span> 实质上是<strong>包含未建模外载的仿真等效 effort</strong>，而非可独立辨识的真实执行器力矩 <span class="math notranslate nohighlight">\(\boldsymbol{\tau}_{\mathrm{act}}\)</span>。</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>4. 主实验设置、结果汇总与自带反例<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>实验 / 来源（作者报告）</p></th>
+<th class="head"><p>测试条件与预算</p></th>
+<th class="head"><p>关键指标数值</p></th>
+<th class="head"><p>这组结果实际证明了什么 / 反例</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>OMX 负载外力 vs 模型基线</strong>（<a class="reference external" href="https://arxiv.org/html/2607.11734v2#S5.T7">Table VII</a>）</p></td>
+<td><p>100 步 rollout，7 组 200–500 g 任务；基线每步用 GT 状态，NeuralActuator 用自 rollout 状态</p></td>
+<td><p>Force MAE：ID-Linear <code class="docutils literal notranslate"><span class="pre">1.41</span> <span class="pre">N</span></code>、ID-Friction <code class="docutils literal notranslate"><span class="pre">1.23</span> <span class="pre">N</span></code>、GMO <code class="docutils literal notranslate"><span class="pre">0.66</span> <span class="pre">N</span></code> → NeuralActuator <strong><code class="docutils literal notranslate"><span class="pre">0.12</span> <span class="pre">N</span></code></strong></p></td>
+<td><p>在该低成本舵机与 telemetry 协议下，固定线性 <span class="math notranslate nohighlight">\(K_tI\)</span> 远不足以估计外载；不能泛化为“所有模型法都无效”</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>OMX 自由运动与 F/T 交互</strong>（Tables III–VI）</p></td>
+<td><p>500–600 步（约 10 s）长时 rollout，每任务 8 训 / 1 验 / 1 测轨迹</p></td>
+<td><p>无负载关节 MAE <code class="docutils literal notranslate"><span class="pre">2.8–3.2°</span></code>（夹爪 <code class="docutils literal notranslate"><span class="pre">0.2</span> <span class="pre">mm</span></code>）；6 向 F/T 交互 force MAE <code class="docutils literal notranslate"><span class="pre">0.23</span> <span class="pre">N</span></code>（无接触参考近 <code class="docutils literal notranslate"><span class="pre">0.00–0.01</span> <span class="pre">N</span></code>）；推力计 <code class="docutils literal notranslate"><span class="pre">0.08–0.10</span> <span class="pre">N</span></code></p></td>
+<td><p>长时 rollout 漂移受控，且 contact gate 能压住无接触参考段的零漂</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Direct vs Residual 与 Implicit vs Explicit 耦合</strong>（<a class="reference external" href="https://arxiv.org/html/2607.11734v2#S5.T14">Table XIV</a>）</p></td>
+<td><p>OMX 3 种子、SO-101 6 任务对比；explicit 把 <span class="math notranslate nohighlight">\(\hat{\mathbf{f}}\)</span> 经 <span class="math notranslate nohighlight">\(J_v^\top f\)</span> 注入动力学</p></td>
+<td><p>OMX 最差关节 MAE：Direct <code class="docutils literal notranslate"><span class="pre">0.39°</span></code> vs Residual <code class="docutils literal notranslate"><span class="pre">0.64°</span></code>；<strong>反例：Explicit 耦合在 OMX（<code class="docutils literal notranslate"><span class="pre">0.88°→1.33°</span></code>）与 SO-101（<code class="docutils literal notranslate"><span class="pre">2.50°→6.90°</span></code>）上均显著变差</strong></p></td>
+<td><p>强行闭环注入预测外力反而恶化长时 rollout；间接印证 implicit 的高精度依赖 torque head 吸收载荷</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>跨平台泛化</strong>（Tables IX–X）</p></td>
+<td><p>从零训练 SO-101（STS3215 舵机）与 Franka Panda（7-DoF）</p></td>
+<td><p>SO-101 500 步 force MAE <code class="docutils literal notranslate"><span class="pre">0.47–0.73</span> <span class="pre">N</span></code>，<strong>最大单关节 MAE 达 <code class="docutils literal notranslate"><span class="pre">9.77°</span></code></strong>；Franka 离线 future-state-conditioned force MAE <code class="docutils literal notranslate"><span class="pre">0.26–0.42</span> <span class="pre">N</span></code></p></td>
+<td><p>不同硬件精度落差明显；Franka 评测属离线条件基准，不等价于闭环动力学验证</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>电机机械受限检测</strong>（<a class="reference external" href="https://arxiv.org/html/2607.11734v2#S5.T11">Table XI</a>）</p></td>
+<td><p>Joint 3 套橡皮筋，4 条留出轨迹；手工基线用 64 步窗</p></td>
+<td><p>NeuralActuator Acc <strong><code class="docutils literal notranslate"><span class="pre">91.0%</span></code></strong> / Recall <strong><code class="docutils literal notranslate"><span class="pre">96.2%</span></code></strong> / AUC <strong><code class="docutils literal notranslate"><span class="pre">0.95</span></code></strong>（随机森林 <code class="docutils literal notranslate"><span class="pre">67.1%</span> <span class="pre">/</span> <span class="pre">52.4%</span> <span class="pre">/</span> <span class="pre">0.72</span></code>）</p></td>
+<td><p>独立证明 telemetry 历史蕴含非线性机械状态信息，但不等于寿命预测或通用故障诊断</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>在线适配与力感知 BC</strong>（Tables VIII, XIII）</p></td>
+<td><p>12 条新轨迹（7,810 帧、356 s 微调）；40 次真机 BC 试验</p></td>
+<td><p>曲线级跟踪误差降约 <code class="docutils literal notranslate"><span class="pre">44%</span></code>；Pick-and-Place <code class="docutils literal notranslate"><span class="pre">80%→92.5%</span></code>，Lift-and-Hold <code class="docutils literal notranslate"><span class="pre">85%→95%</span></code></p></td>
+<td><p>固定任务与预训练载荷范围内有效，不能外推为未知载荷通用泛化</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><img alt="Figure 15: OMX 上 Implicit 与 Explicit 外力耦合对比反例" src="https://arxiv.org/html/2607.11734v2/Figs/fig_explicit_force_omx.png" /></p>
+<p><em>图 2（原论文 <a class="reference external" href="https://arxiv.org/html/2607.11734v2#S5.F15">Figure 15</a>）：把预测末端外力真正通过雅可比注入动力学（explicit）反而比不注入（implicit）带来更大轨迹偏差，凸显执行器力矩与外部载荷的可辨识性边界。</em></p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h2>二、哪些隐藏前提与反例可能改变判断？<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>官方训练主动关闭接触求解</strong>：固定版本源码 <code class="docutils literal notranslate"><span class="pre">train_actuator_diffsim.py</span></code> 明确启用 <code class="docutils literal notranslate"><span class="pre">mjDSBL_CONTACT</span></code>，Newton 求解器仅跑 1 次迭代；负载物体不作为场景几何建模，夹爪直接跟随记录开度，训练轨迹按设计避免场景碰撞。<strong>因此 NeuralActuator 是无接触环境下的执行器动力学拟合，不能证明接触物理更准。</strong></p></li>
+<li><p><strong>rollout 吃的是真实回放 telemetry，不是反事实动作预测器</strong>：评估阶段每步输入的电流/负载、电压与温度仍与真实录制的轨迹对齐；论文也坦承模型不能预测“未执行过的未来新命令”会产生怎样的电流和 effort 响应。</p></li>
+<li><p><strong>外力估计仅为末端 3D 合力且强依赖独立力标注</strong>：模型不输出 6 维 wrench、接触点位置或多指分布接触力，且 force head 必须依赖已知砝码或六轴 F/T 传感器监督。</p></li>
+<li><p><strong>训练稳定化钳制不能等同物理真实性</strong>：源码对输出 torque、关节速度 <code class="docutils literal notranslate"><span class="pre">qvel</span></code> 与夹爪限位做了可微 clamp，这保障了 BPTT 数值不发散，但不构成物理接触或硬件安全边界的证明。</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="dexlab">
+<h2>三、对 DexLab 的借鉴判断与最小验证切片<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<p>在 DexLab 的接触与抓取诊断体系里，低成本硬件（或非理想执行器）的跟踪滞后很容易被误判为“接触求解器不准”或“摩擦系数不对”。NeuralActuator 最大的价值在于<strong>把执行器误差明确独立成一层，并与多引擎接口解耦</strong>；而它的接触关闭前提也划清了红线——绝不能让黑盒执行器把接触载荷吞掉。</p>
+<ul class="simple">
+<li><p><strong>直接借鉴</strong>：</p>
+<ol class="arabic simple">
+<li><p><strong>执行器 telemetry 准入合同</strong>：在任何执行器拟合之前，强制将 <code class="docutils literal notranslate"><span class="pre">q_cmd</span></code>、<code class="docutils literal notranslate"><span class="pre">q</span></code>、<code class="docutils literal notranslate"><span class="pre">qdot</span></code>、<code class="docutils literal notranslate"><span class="pre">current/load</span></code>、<code class="docutils literal notranslate"><span class="pre">voltage</span></code>、<code class="docutils literal notranslate"><span class="pre">temperature</span></code>、独立力参考、坐标系/正负号、单调时钟与硬件实例分通道记录，拒绝“把命令回写成反馈”或时钟倒流的无效日志。</p></li>
+<li><p><strong>轨迹级与硬件实例级切分</strong>：严禁按帧随机切分训练/测试集，防止温漂、摩擦历史和同一装机批次泄漏。</p></li>
+<li><p><strong>成对保留负例工况</strong>：自由运动、无载荷、正常电机、机械受限、有接触与同轨迹无接触参考必须成对留档。</p></li>
+</ol>
+</li>
+<li><p><strong>需适配验证</strong>：</p>
+<ul>
+<li><p>当 DexLab 拿到合格的低成本舵机实测日志后，做单平台、单装机实例的 <strong>actuator-only pilot</strong>：保持原生接触求解器<strong>开启</strong>，对照 direct torque surrogate、residual <span class="math notranslate nohighlight">\(K_tI+\Delta\tau\)</span> 与 GMO，用独立力参考检验执行器层是否偷偷吸收了接触载荷，并同步报告位姿误差、力误差、饱和、温升与无接触误报率。</p></li>
+</ul>
+</li>
+<li><p><strong>暂不采用</strong>：</p>
+<ul>
+<li><p>不拿 implicit torque surrogate 替代物理接触求解；</p></li>
+<li><p>不把 3D 末端合力外推为多指灵巧手接触力分布；</p></li>
+<li><p>不把读取录制 telemetry 的 rollout 当作反事实规划器或闭环世界模型；</p></li>
+<li><p>不在缺乏独立实测力参考的日志上宣称外力感知成立。</p></li>
+</ul>
+</li>
+</ul>
+<section id="id7">
+<h3>第一步最小可证伪验证切片<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>验证问题</strong>：DexLab 现有的硬件日志准入链路（<code class="docutils literal notranslate"><span class="pre">src/dexlab/hardware_log.py</span></code> 与 <code class="docutils literal notranslate"><span class="pre">docs/hardware/template/manifest.json</span></code>）能否在训练任何模型之前，先通过机器检查把“命令/执行器跟踪误差”和“独立接触载荷参考”在时间、单位、方向和切分归属上可靠分开？</p></li>
+<li><p><strong>固定条件与对照</strong>：在现有硬件日志 schema 上定义 <code class="docutils literal notranslate"><span class="pre">actuator-calibration</span></code> profile，构造合成正例与 5 类明确负例（时钟漂移/倒流、缺 effort 通道、命令复制到反馈、缺失独立力参考来源、跨轨迹帧泄漏），跑通离线准入测试，<strong>本切片不训练模型、也不产出任何物理结论</strong>。</p></li>
+<li><p><strong>通过与停止标准</strong>：全部正例通过、5 类合成负例 100% 被拒且报错指向具体缺失字段。若实际硬件日志尚未满足该数据合同，先补采集与标定合同，不提前训练 Transformer。</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id8">
+<h2>四、可核查来源与证据范围<a class="headerlink" href="#id8" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p>论文：<a class="reference external" href="https://arxiv.org/abs/2607.11734v2">NeuralActuator (arXiv:2607.11734v2)</a>（RSS 2026，正文与附录完整阅读） · <a class="reference external" href="https://people.csail.mit.edu/frankzydou/projects/NeuralActuator/index.html">项目主页</a></p></li>
+<li><p>固定源码：<a class="reference external" href="https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/541a93aac4368e73883e86a51f31a7add6bde059/NeuralActuator"><code class="docutils literal notranslate"><span class="pre">Frank-ZY-Dou/Dynamics-Modeling&#64;541a93a</span></code></a>（静态核查 <code class="docutils literal notranslate"><span class="pre">models/transformer.py</span></code>、<code class="docutils literal notranslate"><span class="pre">train_actuator_diffsim.py</span></code>、implicit/explicit coupling 与 MJX/SuperDex 后端）</p></li>
+<li><p>相关讨论与追踪：<a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/414">DexLab Discussion #414</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/415">Research intake #415</a></p></li>
+<li><p><strong>核查范围（2026-11-26）</strong>：基于 arXiv <code class="docutils literal notranslate"><span class="pre">2607.11734v2</span></code> 与固定提交 <code class="docutils literal notranslate"><span class="pre">541a93a</span></code> 的静态代码审查。全部量化数值均为作者报告；本轮未运行 MJX、Newton、MuJoCo Warp、SuperDex、OMX、SO-101 或 Franka，也未采集新真机数据。</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="robot-world-model-catalogue.html"><small>上一篇</small>机器人世界模型证据目录</a>
+        
+        
+        <a class="next" href="mask-conditioned-gcrl.html"><small>下一篇</small>视觉目标 mask 怎样进入 DexLab：先证明它是进度信号，再谈 GCRL <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">NeuralActuator：执行器误差要单独建模，接触仍要交给物理</a><ul>
+<li><a class="reference internal" href="#id1">一、这篇工作具体做了什么？</a><ul>
+<li><a class="reference internal" href="#id2">1. 问题设定与输入 / 输出</a></li>
+<li><a class="reference internal" href="#id3">2. 系统流水线与四个核心模块</a></li>
+<li><a class="reference internal" href="#id4">3. 核心机制与关键公式</a></li>
+<li><a class="reference internal" href="#id5">4. 主实验设置、结果汇总与自带反例</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">二、哪些隐藏前提与反例可能改变判断？</a></li>
+<li><a class="reference internal" href="#dexlab">三、对 DexLab 的借鉴判断与最小验证切片</a><ul>
+<li><a class="reference internal" href="#id7">第一步最小可证伪验证切片</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id8">四、可核查来源与证据范围</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

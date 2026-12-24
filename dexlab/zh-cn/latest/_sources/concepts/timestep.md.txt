@@ -1,0 +1,37 @@
+# 步长
+
+<p class="concept-page-summary">步长是积分器每次从当前状态推进到的仿真时间间隔。</p>
+<p class="concept-page-meta">运动与时间 · 核心 · 别名：dt / h</p>
+
+步长同时影响离散误差、稳定性、接触采样次数和计算成本；更小不保证结果更接近真实材料。
+
+## 看一个具体差别
+
+LIBERO 从 2 ms 改到 1 ms 后，物理诊断从 5/10 降到 3/10，原生步进成本约翻倍。
+
+## 容易混淆
+
+- 步长不是精度等级；它必须与接触参数、求解器、执行器和控制周期一起读。
+
+## 概念关系
+
+- **依赖** · [积分器](integrator.md)
+- **相关** · [敏感性](sensitivity.md)
+- **相关** · [仿真时间](simulation-time.md)
+- **相关** · [子步](substep.md)
+- **相关** · [积分器](integrator.md)
+- **相关** · [Euler 积分](euler.md)
+- **相关** · [连续碰撞检测](ccd.md)
+- **相关** · [收敛](convergence.md)
+- **相关** · [执行器饱和](actuator-saturation.md)
+- **相关** · [接触时间常数](contact-timeconstant.md)
+- **相关** · [Euler](solver-euler.md)
+- **相关** · [implicitfast](solver-implicitfast.md)
+- **相关** · [approximate_implicitfast](solver-approximate-implicitfast.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,28 @@
+# 接触深度
+
+<p class="concept-page-summary">接触深度是当前接触模型沿其定义方向测得的侵入量。</p>
+<p class="concept-page-meta">接触与约束 · 进阶 · 别名：穿透深度</p>
+
+它受几何表示、接触法向、软约束参数和采样时刻影响。
+
+## 看一个具体差别
+
+同一布料三角形可同时拥有毫米级独立内部侵入和微米级原生接触深度。
+
+## 容易混淆
+
+- 接触深度不是物体移出碰撞所需的最小平移量。
+
+## 概念关系
+
+- **属于** · [穿模](penetration.md)
+- **相关** · [接触法向](contact-normal.md)
+- **相关** · [穿模](penetration.md)
+- **相关** · [柔顺](compliance.md)
+
+## 依据与继续阅读
+
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

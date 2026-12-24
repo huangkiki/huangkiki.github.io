@@ -1,0 +1,32 @@
+# implicitfast
+
+<p class="concept-page-summary">implicitfast integrates major velocity-dependent derivatives implicitly while omitting selected costly coupling terms.</p>
+<p class="concept-page-meta">Solver and numerical options · Advanced · Also: implicitfast</p>
+
+This concept treats `implicitfast` as an independent token. It is currently registered in MuJoCo (Integration); shared naming does not imply shared semantics, implementation, precision or computational budget.
+
+## Registered contexts
+
+- **MuJoCo** · Integration
+
+## A concrete distinction
+
+Read the full profile, actual runtime path and role before claiming that `implicitfast` executed or that two occurrences are equivalent.
+
+## Common confusion
+
+- Equal token names do not guarantee equal semantics, and an engine registration does not define the token by itself.
+
+## Relations
+
+- **Related** · [Integrator](integrator.md)
+- **Related** · [Timestep](timestep.md)
+
+## Sources and further reading
+
+- [DexLab MuJoCo record](https://github.com/huangkiki/Dexlab/blob/main/docs/mujoco-incline-results.md)
+- [DexLab MuJoCo record](https://github.com/huangkiki/Dexlab/blob/main/docs/sdf-backends.md)
+- [MuJoCo official source](https://mujoco.readthedocs.io/en/stable/computation/index.html#solvers)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

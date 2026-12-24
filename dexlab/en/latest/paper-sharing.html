@@ -1,0 +1,243 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper sharing：论文分享 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'paper-sharing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="paper-sharing">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="#" aria-current="page">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/paper-sharing.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="paper-sharing">
+<h1><span class="paper-sharing-local"><span lang="en">Paper sharing</span><span class="paper-sharing-separator">：</span><span lang="zh-CN">论文分享</span></span><a class="headerlink" href="#paper-sharing" title="Link to this heading">#</a></h1>
+<section id="november-2026-picks-2026-11">
+<span id="recommendations-2026-11"></span><h2><span class="paper-sharing-local"><span lang="en">November 2026 Picks</span><span class="paper-sharing-separator">：</span><span lang="zh-CN">2026 年 11 月推荐</span></span><a class="headerlink" href="#november-2026-picks-2026-11" title="Link to this heading">#</a></h2>
+<section id="a-tutorial-on-complementarity-based-contact-models-for-robotics">
+<span id="id1"></span><span id="id2"></span><h3><span lang="en">A Tutorial on Complementarity-Based Contact Models for Robotics</span>：<br><span lang="zh-CN">机器人学中的互补接触模型教程</span><a class="headerlink" href="#a-tutorial-on-complementarity-based-contact-models-for-robotics" title="Link to this heading">#</a></h3>
+<p>Onur Beker, A. René Geist, Michael Posa, Marc Toussaint, Justin Carpentier, Georg Martius</p>
+<div class="paper-sharing-detail">
+  <div class="paper-sharing-summary">
+    <p lang="en">Derives cone complementarity models from non-penetration and Coulomb friction, comparing exact formulations, convex relaxations, and common solvers.</p>
+    <p lang="zh-CN">从不穿透与库仑摩擦推导锥互补模型，比较精确转写、凸松弛和常用求解算法。</p>
+  </div>
+  <ul class="paper-sharing-links">
+    <li><a href="../../zh-cn/latest/_static/research/paper-sharing/complementarity-contact-models.zh-CN.html"><span lang="en">Read the bilingual full text</span><span lang="zh-CN">阅读中英对照全文</span></a></li>
+    <li><a href="https://arxiv.org/html/2611.26600v1" hreflang="en"><span lang="en">arXiv v1 original</span><span lang="zh-CN">arXiv v1 原文</span></a></li>
+    <li><a href="complementarity-contact-models.html"><span lang="en">Companion reading: why does a sliding block lift off after the contact solve converges?</span><span lang="zh-CN">伴读：接触求解收敛了，滑块为什么还会离开桌面？</span></a></li>
+  </ul>
+</div></section>
+<section id="contact-and-friction-simulation-for-computer-graphics">
+<span id="contact-friction-siggraph-2022"></span><h3><span lang="en">Contact and Friction Simulation for Computer Graphics</span>：<br><span lang="zh-CN">计算机图形学中的接触与摩擦仿真</span><a class="headerlink" href="#contact-and-friction-simulation-for-computer-graphics" title="Link to this heading">#</a></h3>
+<p>Sheldon Andrews, Kenny Erleben, Zachary Ferguson · ACM SIGGRAPH 2022 Courses · pp. 1–172</p>
+<div class="paper-sharing-detail">
+  <div class="paper-sharing-summary">
+    <p lang="en">Worked examples explain missed contacts, how much push makes a block slide, and why stacked bodies need several solver sweeps. The notes also cover cloth, rope, and directional friction, with links to the course chapters.</p>
+    <p lang="zh-CN">用算例讲清为什么会漏检、推多大力会滑、两个叠放的方块为什么要迭代多轮，再讲布料、绳子和方向相关的摩擦。每节都附讲义页码。</p>
+  </div>
+  <ul class="paper-sharing-links">
+    <li><a href="../../zh-cn/latest/_static/research/paper-sharing/contact-friction-siggraph-2022-bilingual.zh-CN.html"><span lang="en">Complete bilingual text</span><span lang="zh-CN">完整中英对照</span></a></li>
+    <li><a href="https://siggraphcontact.github.io/assets/files/SIGGRAPH22_friction_contact_notes.pdf" hreflang="en"><span lang="en">Complete author PDF (172 pages)</span><span lang="zh-CN">完整英文原文（172 页）</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=vGfwbIShvog" hreflang="en"><span lang="en">Course recording (YouTube)</span><span lang="zh-CN">课程录像（YouTube）</span></a></li>
+    <li><a href="contact-friction-siggraph-2022.html"><span lang="en">Chapter links and worked examples</span><span lang="zh-CN">原文目录与中英算例</span></a></li>
+    <li><a href="https://doi.org/10.1145/3532720.3535640" hreflang="en"><span lang="en">ACM publication</span><span lang="zh-CN">ACM 正式出版页</span></a></li>
+  </ul>
+</div></section>
+</section>
+<section id="october-2026-picks-2026-10">
+<span id="recommendations-2026-10"></span><h2><span class="paper-sharing-local"><span lang="en">October 2026 Picks</span><span class="paper-sharing-separator">：</span><span lang="zh-CN">2026 年 10 月推荐</span></span><a class="headerlink" href="#october-2026-picks-2026-10" title="Link to this heading">#</a></h2>
+<section id="blademaster-paper">
+<span id="blademaster-real-time-robotic-cutting-simulation-with-online-generated-persistent-discontinuities"></span><span id="blademaster"></span><span id="id3"></span><h3><span lang="en">BladeMaster: Real-Time Robotic Cutting Simulation with Online-Generated Persistent Discontinuities</span>：<br><span lang="zh-CN">在线生成持久不连续面的实时机器人切割仿真</span><a class="headerlink" href="#blademaster-paper" title="Link to this heading">#</a></h3>
+<p>Zhanyu Yang, Yunuo Chen, Yanjia Huang, Joseph Masterjohn, Yin Yang, Chenfanfu Jiang</p>
+<div class="paper-sharing-detail">
+  <div class="paper-sharing-summary">
+    <p lang="en">Stores cutting history on material points, so cut faces remain separated after tool withdrawal and the pieces can recontact or be manipulated independently.</p>
+    <p lang="zh-CN">把切割历史记在物质点上，使切口在撤刀后保持分离，切下的材料仍可独立操作和重新接触。</p>
+  </div>
+  <ul class="paper-sharing-links">
+    <li><a href="../../zh-cn/latest/_static/research/paper-sharing/blademaster/"><span lang="en">Read the bilingual full text</span><span lang="zh-CN">阅读中英对照全文</span></a></li>
+    <li><a href="https://arxiv.org/html/2609.27342v2" hreflang="en"><span lang="en">arXiv v2 original</span><span lang="zh-CN">arXiv v2 原文</span></a></li>
+    <li><a href="cut-push.html"><span lang="en">Related experiment: how can we tell if a simulated cut fully separates tofu or banana?</span><span lang="zh-CN">相关实验：仿真里，怎么知道豆腐和香蕉真的切开了？</span></a></li>
+  </ul>
+</div><div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+</section>
+
+      
+      
+      
+    </main>
+    
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong><a href="index.html">DexLab</a> is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+            Experiments expose problems, and evidence bounds conclusions.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

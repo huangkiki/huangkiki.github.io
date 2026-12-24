@@ -1,0 +1,368 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why can a converged contact solver lift a block off the table? · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'complementarity-contact-models';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="complementarity-contact-models">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/complementarity-contact-models.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">Last updated <time datetime="2026-11-23">2026-11-23</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="why-can-a-converged-contact-solver-lift-a-block-off-the-table">
+<h1>Why can a converged contact solver lift a block off the table?<a class="headerlink" href="#why-can-a-converged-contact-solver-lift-a-block-off-the-table" title="Link to this heading">#</a></h1>
+<p>Push a sliding block across a level table. The ideal rigid-contact law lets the table support the block while it slides horizontally. One convex relaxation gives it an <strong>upward velocity</strong>, even when the solver drives its own residual to zero. The separation is a solution of the relaxed equation.</p>
+<p>Beker et al. organize five equivalent statements of the rigid law and show where alternative formulations change the physics. A single-contact block gives concrete numbers for two of those changes. <a class="reference external" href="https://arxiv.org/html/2611.26600v1">Tutorial v1</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F5">Figure 5</a></p>
+<section id="one-simulation-step">
+<h2>One simulation step<a class="headerlink" href="#one-simulation-step" title="Link to this heading">#</a></h2>
+<p>Consider a rigid block constrained to translate, with a single point of contact. Compute the end-of-step velocity without contact, then add the velocity change caused by the contact impulse:</p>
+<div class="math notranslate nohighlight">
+\[
+v^+=v_f+Gp,\qquad G=JM^{-1}J^\top.
+\]</div>
+<p>Here <span class="math notranslate nohighlight">\(p\)</span> is the step impulse, <span class="math notranslate nohighlight">\(J\)</span> maps generalized velocity to relative contact velocity, and <span class="math notranslate nohighlight">\(M\)</span> is the generalized inertia. For this block, <span class="math notranslate nohighlight">\(G\)</span> is <span class="math notranslate nohighlight">\(1/m\)</span> along each of the two axes. In a grasp, off-diagonal blocks of <span class="math notranslate nohighlight">\(G\)</span> can describe how an impulse at one finger changes the relative velocity at another. <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S2">Tutorial §2</a></p>
+<p>Let <span class="math notranslate nohighlight">\(d\)</span> be the initial gap, <span class="math notranslate nohighlight">\(h\)</span> the step size and <span class="math notranslate nohighlight">\(s=v_n^++d/h\)</span>. For this linearized step, <span class="math notranslate nohighlight">\(hs\)</span> is the predicted final gap.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Rigid law</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Separation</p></td>
+<td><p>Positive gap, zero normal and tangential impulses</p></td>
+</tr>
+<tr class="row-odd"><td><p>Loaded sticking</p></td>
+<td><p>Zero gap and slip speed. Tangential impulse magnitude can be as large as <span class="math notranslate nohighlight">\(\mu p_n\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Loaded sliding</p></td>
+<td><p>Zero gap. Tangential impulse reaches <span class="math notranslate nohighlight">\(\mu p_n\)</span> and opposes slip</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Here <span class="math notranslate nohighlight">\(p_n\ge0\)</span> is normal impulse, and <span class="math notranslate nohighlight">\(\mu\)</span> is the friction coefficient. The boundary can have both zero gap and zero normal impulse. <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S4.E39">Equation (39)</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F6">Figure 6</a></p>
+</section>
+<section id="how-sliding-becomes-lift-off">
+<h2>How sliding becomes lift-off<a class="headerlink" href="#how-sliding-becomes-lift-off" title="Link to this heading">#</a></h2>
+<p>The friction cone limits the tangential impulse. The dual cone requires <span class="math notranslate nohighlight">\(y_n\ge\mu\lVert y_t\rVert\)</span>, and the impulse must be orthogonal to <span class="math notranslate nohighlight">\(y\)</span>. In loaded sliding the impulse reaches the cone boundary, so <span class="math notranslate nohighlight">\(y_n=\mu\lVert v_t^+\rVert\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+y_n=s+\mu\lVert v_t^+\rVert &amp;\quad\Rightarrow\quad s=0,\\
+y_n=s &amp;\quad\Rightarrow\quad s=\mu\lVert v_t^+\rVert .
+\end{aligned}
+\end{split}\]</div>
+<p>The <strong>de Saxcé correction</strong> supplies the extra normal component in the exact formulation on the first line, through the variable <span class="math notranslate nohighlight">\(y\)</span>. The block can still have purely horizontal velocity. Removing the correction makes the problem convex and puts that normal component into the predicted contact velocity. With zero initial gap, the relaxed step opens a gap. <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S4.SS1.SSS2">Tutorial §4.1.2</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.SS2">§6.2</a></p>
+<p>Take <span class="math notranslate nohighlight">\(m=1\,\mathrm{kg}\)</span>, <span class="math notranslate nohighlight">\(g=10\,\mathrm{m/s^2}\)</span>, <span class="math notranslate nohighlight">\(h=0.01\,\mathrm{s}\)</span>, and <span class="math notranslate nohighlight">\(\mu=0.5\)</span>. The block starts flush with the table. The free velocities are <span class="math notranslate nohighlight">\(0.50\,\mathrm{m/s}\)</span> tangentially and <span class="math notranslate nohighlight">\(-0.10\,\mathrm{m/s}\)</span> normally. Both solutions slide with <span class="math notranslate nohighlight">\(p_t=-0.5p_n\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Contact law</p></th>
+<th class="head text-right"><p>Normal impulse (N·s)</p></th>
+<th class="head text-right"><p>Final slip speed (m/s)</p></th>
+<th class="head text-right"><p>Final normal speed (m/s)</p></th>
+<th class="head text-right"><p>Final gap (mm)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Exact rigid contact</p></td>
+<td class="text-right"><p>0.10</p></td>
+<td class="text-right"><p>0.45</p></td>
+<td class="text-right"><p>0.00</p></td>
+<td class="text-right"><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Unregularized convex relaxation</p></td>
+<td class="text-right"><p>0.28</p></td>
+<td class="text-right"><p>0.36</p></td>
+<td class="text-right"><p>0.18</p></td>
+<td class="text-right"><p>1.8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For the second row, <span class="math notranslate nohighlight">\(-0.10+0.28=0.5(0.50-0.5\times0.28)=0.18\)</span>. A contact can lose support on a later step as a result. For an engine diagnosis, read impulse, normal and tangential velocity, and gap for the same contact pair and time step. Control for geometry, restitution, compliance and stabilization before attributing the separation to the contact law. Then check whether the relationship persists when the iteration budget increases.</p>
+<p><img alt="Two analytical examples. A convex relaxation increases the 10 ms gap with free tangential speed. A fixed tangential regularizer increases steady slip under a 2 N shear load." src="_images/contact-law-examples.png" /></p>
+<p><em>Original analytical examples. A shows speeds for which both models are on the sliding branch. In B, the tangential regularizer maps impulse to velocity. The inputs and equations below and above the figure reproduce its marked values.</em></p>
+</section>
+<section id="how-a-sustained-load-can-produce-creep">
+<h2>How a sustained load can produce creep<a class="headerlink" href="#how-a-sustained-load-can-produce-creep" title="Link to this heading">#</a></h2>
+<p>Start the same block from rest with a constant <span class="math notranslate nohighlight">\(2\,\mathrm N\)</span> horizontal force. The rigid static friction limit is <span class="math notranslate nohighlight">\(\mu mg=5\,\mathrm N\)</span>. The rigid law can balance the load with <span class="math notranslate nohighlight">\(p_t=-Fh\)</span> at zero slip speed.</p>
+<p>Keep the normal law rigid and introduce a fixed tangential regularizer <span class="math notranslate nohighlight">\(r_t\)</span>. With zero tangential reference bias, the simplified convex model satisfies <span class="math notranslate nohighlight">\(v_t^++r_tp_t=0\)</span> on the cone-interior branch. Steady force balance requires the same impulse <span class="math notranslate nohighlight">\(p_t=-Fh\)</span>. The block therefore slips at <span class="math notranslate nohighlight">\(v_t^+=r_tFh\)</span>. At <span class="math notranslate nohighlight">\(r_t=0.25\,\mathrm{kg^{-1}}\)</span>, the steady speed is <span class="math notranslate nohighlight">\(5\,\mathrm{mm/s}\)</span>. This can accumulate enough displacement to invalidate a hold. <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.SS2">Tutorial §6.2</a></p>
+<p>For diagnosis, verify the effective friction bound and match the shear impulse to the slip trace. Change only the iteration budget first. If the drift converges, vary the effective tangential regularizer separately. Rotating objects, material response and models with tangential state need separate controls.</p>
+</section>
+<section id="what-changed-and-what-should-be-measured">
+<h2>What changed, and what should be measured?<a class="headerlink" href="#what-changed-and-what-should-be-measured" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Change</p></th>
+<th class="head"><p>What it affects</p></th>
+<th class="head"><p>Discriminating measurement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>More iterations on a fixed problem</p></td>
+<td><p>Numerical error</p></td>
+<td><p>Compare impulses, velocities and residuals at identical inputs</p></td>
+</tr>
+<tr class="row-odd"><td><p>Remove the de Saxcé term</p></td>
+<td><p>Sliding couples to normal separation</p></td>
+<td><p>Read separation and slip speeds at a loaded sliding contact</p></td>
+</tr>
+<tr class="row-even"><td><p>Add a fixed regularizer</p></td>
+<td><p>Compliance, and potentially sticking</p></td>
+<td><p>Measure steady drift under a known subthreshold load</p></td>
+</tr>
+<tr class="row-odd"><td><p>Use a polyhedral cone</p></td>
+<td><p>Friction depends on direction</p></td>
+<td><p>Rotate slip relative to the tangent basis with load and geometry held fixed</p></td>
+</tr>
+<tr class="row-even"><td><p>Update a proximal anchor</p></td>
+<td><p>Preserves conditioning inside each subproblem and can recover the original law at a fixed point</p></td>
+<td><p>Read the inner and outer residuals and evaluate the original contact conditions</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Algorithm 14 adds <span class="math notranslate nohighlight">\(R(p-z_k)\)</span> during each convex subproblem. The outer loop updates the impulse anchor <span class="math notranslate nohighlight">\(z_k\)</span> and the velocity-dependent correction. At a fixed point, <span class="math notranslate nohighlight">\(p=z_k\)</span> cancels the proximal term and the correction matches the new velocity. Finite-budget convergence requires separate evidence. <a class="reference external" href="https://arxiv.org/html/2611.26600v1#alg14">Algorithm 14</a></p>
+<p>Redundant contacts can distribute different impulses across the fingers while giving the same aggregate generalized impulse and body motion. Record individual loads alongside the net wrench and trajectory when touch matters. For gradient-based action selection, also check directions across contact transitions and replay the selected action with the hard forward model. <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.SS1">Tutorial §6.1</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S7.SS2">§7.2</a></p>
+</section>
+<section id="how-this-applies-to-dexlab">
+<h2>How this applies to DexLab<a class="headerlink" href="#how-this-applies-to-dexlab" title="Link to this heading">#</a></h2>
+<p>The <a class="reference internal" href="visual-comparisons.html#incline"><span class="std std-ref">six-engine incline records</span></a> already distinguish sticking, sliding and nominal zero friction. A single-contact sliding step and a subthreshold hold give two small references for distinguishing solver residual from contact law. Match geometry, frames, step and impulse sampling before using the signals on existing records. Differences in geometry, integration, effective parameters or record validity still require their own evidence. <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/421">DexLab Discussion #421</a> · <a class="reference external" href="https://arxiv.org/abs/2304.06372v3">ContactBench study</a></p>
+<p>The exact reference uses a chosen discrete rigid law. Soft pads can deform. Experiments that depend on contact area, unloading or tangential hysteresis need independent physical measurements. Engine documentation identifies possible execution paths. A native trace establishes which path actually ran in a given comparison. <a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html#soft-contact-model">MuJoCo soft contact</a> · <a class="reference external" href="https://drake.mit.edu/doxygen_cxx/group__mbp__discrete.html">Drake discrete contact</a></p>
+</section>
+<section id="read-alongside-the-original">
+<h2>Read alongside the original<a class="headerlink" href="#read-alongside-the-original" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>Source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>How do dynamics and geometry produce the solver input?</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2611.26600v1#S2">§2</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S2.F1">Figs. 1</a> and <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S2.F2">2</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>What do the cones and the correction do?</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3">§3</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F3">Figs. 3</a>, <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F4">4</a>, <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S4.F7">7</a> and <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S4.F8">8</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Which transcriptions preserve the law?</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F5">Figs. 5</a> and <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S3.F6">6</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S4">§4</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>How do formulations, solvers and engine paths compare?</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.T1">Tables 1</a>, <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.T2">2</a> and <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S6.T3">3</a></p></td>
+</tr>
+<tr class="row-even"><td><p>What changes with polyhedral friction or smooth derivatives?</p></td>
+<td><p><a class="reference external" href="https://arxiv.org/html/2611.26600v1#A1.F9">Fig. 9 and Appendix A</a> · <a class="reference external" href="https://arxiv.org/html/2611.26600v1#S7.SS2">§7.2</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The original tutorial is by Onur Beker, A. René Geist, Michael Posa, Marc Toussaint, Justin Carpentier and Georg Martius. This reading guide uses independently derived examples and an original figure. <a class="reference external" href="https://arxiv.org/abs/2611.26600v1">Tutorial and version history</a></p>
+<p><a class="reference internal" href="paper-sharing.html"><span class="std std-doc">Paper Sharing: the original paper and full Chinese translation</span></a>.</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="roboapi-campaign.html"><small>Previous</small>Poke RoboAPI closed-loop campaign (10,867 live calls)</a>
+        
+        
+        <a class="next" href="uranus-backend.html"><small>Next</small>Uranus: a generative observation backend (candidate) <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Why can a converged contact solver lift a block off the table?</a><ul>
+<li><a class="reference internal" href="#one-simulation-step">One simulation step</a></li>
+<li><a class="reference internal" href="#how-sliding-becomes-lift-off">How sliding becomes lift-off</a></li>
+<li><a class="reference internal" href="#how-a-sustained-load-can-produce-creep">How a sustained load can produce creep</a></li>
+<li><a class="reference internal" href="#what-changed-and-what-should-be-measured">What changed, and what should be measured?</a></li>
+<li><a class="reference internal" href="#how-this-applies-to-dexlab">How this applies to DexLab</a></li>
+<li><a class="reference internal" href="#read-alongside-the-original">Read alongside the original</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# 力矩
+
+<p class="concept-page-summary">力矩是力相对某点产生的转动作用。</p>
+<p class="concept-page-meta">动力学与守恒 · 核心 · 别名：关节力矩</p>
+
+接触力矩需要接触点力臂、法向、切向和内禀扭转一起计算。
+
+## 看一个具体差别
+
+Wuji 点接触可以维持位置，却缺少阻止球绕夹持线转动的力矩方向。
+
+## 容易混淆
+
+- 线动量残差为零不能覆盖角动量残差。
+
+## 概念关系
+
+- **依赖** · [力](force.md)
+- **相关** · [角动量](angular-momentum.md)
+- **相关** · [力](force.md)
+
+## 依据与继续阅读
+
+- [DexLab 接触响应](../contact-response.md)
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

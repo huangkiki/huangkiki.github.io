@@ -1,0 +1,325 @@
+# 概念星图
+
+[求解器、积分器与接触配置](../solver-taxonomy.md) · [物理引擎与模型](../engines.md)
+
+从物理量、接触、动力学、数值推进、验证证据与 Solver 配置进入词条；跨实验研究总论与概念分开标记。
+
+共 132 个概念和 27 篇研究总论；其中 54 个是独立 Solver／数值概念，覆盖 63 个引擎登记项。
+
+## 研究总论
+
+- [B-IPC 锐评：把批量 IPC 提速一个数量级，但它解决了哪一层瓶颈？](../bipc-batched-ipc.md) — 拆解 B-IPC 如何用只读共享模板、环境最内层布局、低秩接触因子和 Newton 轮级 refill 把批量 IPC 提速 4.9–10.0×，并标定大 DOF 退化、硬同拓扑墙、无梯度、H100 FP64 门槛与 DexLab libuipc 既有差距。 · 研究总论
+- [DONIC 的双手跟踪分，能看出交接成功吗？](../donic-bimanual-tracking.md) — 用杯子交接解释参考跟踪、实际接触与阶段任务结果各需要什么证据。 · 研究总论
+- [EmbodiVerse 的机器人换了身体，还能把活干完吗？](../embodiverse-evaluation.md) — 拧灯泡和推箱子的完工时间方向相反。逐项核对计时、扰动成功率，以及能下载的任务和资产。 · 研究总论
+- [CFC：角色与流体怎么互相影响，训练为何快 3 倍和 8 倍？](../cfc-character-fluid-coupling.md) — 核对固定迭代数和固定回报的训练耗时，以及关节外力接口和原生梯度的证据边界。 · 研究总论
+- [布料：同一场景，不同引擎](../cloth-comparison.md) — 分别验收形变、下垂、穿透、残余运动和成本，不把它们混成一个引擎分数。 · 研究总论
+- [Code as Policy：从“模型写代码”到可验证的机器人技能](../code-as-policy.md) — 把任务语义、反馈、动作顺序和失败恢复写成可检查、可修改的程序。 · 研究总论
+- [DAT：没有穿透，为什么布料还会被卡住？](../dat-geometric-safety.md) — 区分几何无穿透、切向位移保留和物理正确性，并给出 DexLab 的接触安全审计切片。 · 研究总论
+- [DexRetargetBench：机器人手跟上时，物体真的跟着走了吗？](../dexretargetbench.md) — 固定示范、机器人、物理和逐帧物体跟踪指标，同时保留没有排行榜结果与单机器人设置的证据边界。 · 研究总论
+- [仿真里，怎么知道豆腐和香蕉真的切开了？](../cut-push.md) — 用刀面侧推最后一块，检查它能否单独移动，以及切缝两边是否仍相连。 · 研究总论
+- [多求解器如何同步？preCICE 做什么？](../solver-coupling.md) — 分开墙钟时间、仿真时间、内部步长和跨求解器交换周期。 · 研究总论
+- [DMA 怎么用一套控制器转动没见过的工具？](../dexmimicanything-in-hand.md) — 比较同预算的局部与全局表征，读清两指接触奖励、未见物体跟踪与真机参考的适用条件。 · 研究总论
+- [LIBERO：从原生任务到可验证的改进](../libero-workflow.md) — 区分原任务成功、观测刷新、接触诊断和数值敏感性。 · 研究总论
+- [NeDO 锐评：它加速了迭代步，但离“解决物理仿真”还有多远？](../nedo-learned-cloth-solver.md) — 结合最新开源训练代码拆解 NeDO 如何在单点小时间步舒适区学出无矩阵迭代步，以及碰撞/DAT 占比、人工双钳位稳态、梯度截断、断裂范式与 Tensor Core/FP32 调度边界。 · 研究总论
+- [NeuralActuator：执行器误差要单独建模，接触仍要交给物理](../neural-actuator.md) — 先证明命令、状态、telemetry 与力参考能区分执行器误差和接触载荷，再谈学习型 torque surrogate。 · 研究总论
+- [物理 caption 怎样进入 DexLab：先评参考覆盖，再查视频事实](../physcapbench.md) — 在比较物理描述前，先确认参考记录是否覆盖对象、接触、因果和时间顺序。 · 研究总论
+- [PhysicsNeMo：位置预测准了，接触事件也准吗？](../physicsnemo-contact-surrogates.md) — 用车壳穿越和握球卸载说明：动作输入、接触事件和探针覆盖要分别验证。 · 研究总论
+- [投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验](../pd-soft-materials.md) — 系统调研 2013–2026 年 Projective Dynamics 柔性材料仿真谱系，并在同网格五组对照实验中量化 PD、Chebyshev-PD、ADMM-PD、PD-LBFGS、VBD、干摩擦接触与 DiffPD 反传的精度和边界。 · 研究总论
+- [Real2Worlds2Real：先验收碰撞几何，再扩大训练世界](../real2worlds2real-collision-geometry.md) — 借齿轮插入和叠杯区分任务几何验收、仿真泛化和真机结果。 · 研究总论
+- [RoboAgentLab：怎样让机器人 Agent 的动作和结果对得上？](../roboagentlab-episode-evidence.md) — 用 HumanCLAW 沙发回放说明动作请求、原生指标和任务验收为何需要分别留证。 · 研究总论
+- [RoboSimStudio：让场景改动和接触结果对得上](../robosimstudio-real2sim.md) — 从海绵擦杆看参数生效、真机支撑失配和仿真辅助保持。 · 研究总论
+- [机器人世界模型：从动作预测到可信训练环境](../robot-world-models.md) — 比较机器人动作条件环境、策略优化与结构化状态，保留固定来源、独立验证和公开实现边界。 · 研究总论
+- [SAPO 锐评：硬裁剪之外，那半截梯度该怎样保留？](../sapo-soft-adaptive-policy.md) — 拆解 SAPO 如何用正负非对称温度的连续门控替代硬裁剪，并区分作者曲线、Swift 实现与 DexLab 当前可直接采用的策略训练诊断。 · 研究总论
+- [视觉目标 mask 怎样进入 DexLab：先证明它是进度信号，再谈 GCRL](../mask-conditioned-gcrl.md) — 目标 mask 进入策略或奖励前，必须先通过单调性、遮挡和误检检查。 · 研究总论
+- <a href="../_static/research/dexterous-simulation.html">当我们在讨论灵巧操作仿真时，我们在讨论什么？</a> — 从任务、本体、物理、传感、策略和验证六层理解灵巧操作仿真。 · 研究总论
+- [当我们在讨论仿真 Sim-to-Real Gap 问题时，我们在讨论什么？](../failure-root-cause-atlas.md) — Sim-to-Real Gap 不是单一误差或引擎排名，而是一条从任务、参数、动力学和观测一直延伸到真机验证的证据链。 · 研究总论
+- [mjbench 测到 MuJoCo 快了 9.34 倍，快在哪？](../mjbench-step-timing.md) — 用软夹爪的两次变化区分接触数量、求解耗时与抓持结果，拆开柔性组加速比的分母。 · 研究总论
+- [接触求解收敛了，滑块为什么还会离开桌面？](../complementarity-contact-models.md) — 用同一个解析滑块解释凸松弛的抬离和固定正则化的慢滑，定位接触定律与求解误差各自的证据。 · 研究总论
+
+## 运动与时间
+
+- [加速度](acceleration.md) — 加速度描述速度随时间的变化率。
+- [控制周期](control-period.md) — 控制周期是控制器两次发出新命令之间的仿真时间。
+- [坐标系](coordinate-frame.md) — 坐标系规定位置、方向、速度和力相对谁表达。
+- [仿真时间](simulation-time.md) — 仿真时间由物理步数乘步长推进，不是墙钟时间。
+- [状态](model-state.md) — 状态是仿真在某一时刻保存的位置、速度及必要内部量。
+- [步长](timestep.md) — 步长是积分器每次从当前状态推进到的仿真时间间隔。
+- [速度](velocity.md) — 速度描述状态位置随时间变化的瞬时率。
+- [自由度](degrees-of-freedom.md) — 自由度是独立描述系统运动的坐标维数。
+- [子步](substep.md) — 一个外层控制或交换周期内可以连续执行多个物理子步。
+
+## 接触与约束
+
+- [condim](condim.md) — MuJoCo 接触允许的力和力矩分量。夹住还会扭、球滚个不停、物体沿面滑动，先分清是哪种相对运动。
+- [接触](contact.md) — 接触是几何表面接近到足以交换法向或切向作用力的状态。
+- [接触力](contact-force.md) — 接触力是接触模型在当前求解时刻通过接触点交换的力。
+- [接触法向](contact-normal.md) — 接触法向规定法向力与分离速度在几何上的正方向。
+- [摩擦](friction.md) — 摩擦约束接触面之间的相对切向运动或切向趋势。
+- [gap](gap.md) — MuJoCo 3.9 起，gap 让接触更早被检测，同时保留原来的普通接触施力距离。
+- [关节限位](joint-limit.md) — 关节限位是一个限制关节坐标进入不允许区域的双边或单边约束。
+- [margin](margin.md) — MuJoCo 3.9 起，margin 设定普通接触何时开始施力。物体还没碰到就被顶开，先核对它。
+- [非穿模](non-penetration.md) — 非穿模是对几何不相交范围的承诺，不是动力学正确性的总称。
+- [穿模](penetration.md) — 穿模是碰撞表面在记录时刻进入彼此内部或跨越表面。
+- [重置](reset.md) — 重置把任务恢复到一个新的初始状态，并应恢复控制与约束依赖的隐藏量。
+- [滑移](slip.md) — 滑移是接触面之间出现持续切向相对运动。
+- [支撑](support.md) — 支撑是某个接触或力源实际承担物体重量或外载的作用。
+- [Broadphase SAP（Sweep-and-Prune）与 Drake SAP 辨析](broadphase-sap.md) — PhysX CPU 模式的 SAP（Sweep-and-Prune）是碰撞检测的 Broadphase 粗筛算法，而 Drake 的 SAP（Semi-Analytic Primal）是接触与摩擦动力学求解器；两者同名缩写，但处于物理管线的完全不同阶段。
+- [碰撞过滤](collision-filtering.md) — 碰撞过滤决定哪些几何对可以产生接触。
+- [接触深度](contact-depth.md) — 接触深度是当前接触模型沿其定义方向测得的侵入量。
+- [接触参数合成（priority / solmix）](contact-parameter-mixing.md) — 改了某个 geom 的参数却没效果时，先检查两侧最终合成出的接触参数。
+- [接触切换](contact-switching.md) — 接触切换是接触对、法向或活动约束在时间上发生建立、丢失或替换。
+- [等式约束](equality-constraint.md) — 等式约束要求某个几何或传动关系在求解后保持接近目标。
+- [自碰撞](self-collision.md) — 自碰撞是同一机器人或多体系统内部的几何接触。
+- [软约束](soft-constraint.md) — 软约束允许有限的几何误差，通过带刚度、阻尼和阻抗的响应来纠正。
+
+## 动力学与守恒
+
+- [执行器饱和](actuator-saturation.md) — 执行器饱和是控制律要求的输出超过执行器或关节允许的力或力矩上限。
+- [角动量](angular-momentum.md) — 角动量描述转动惯性乘以角速度，并包含接触点力臂贡献。
+- [人工阻尼](artificial-damping.md) — 人工阻尼不是材料指定阻尼，而是由积分、投影、截断或稳定化引入的额外耗散。
+- [阻尼](damping.md) — 阻尼产生与速度相反、通常耗散能量的一般化力。
+- [能量交换](energy-exchange.md) — 能量交换是驱动、重力、接触、阻尼和数值投影之间发生的能量转移。
+- [力](force.md) — 力是改变线动量的作用，按作用点、方向和时间定义。
+- [重力](gravity.md) — 重力是质量在引力场中受到的一般化外力。
+- [超弹性](hyperelasticity.md) — 超弹性用有限应变下的应变能函数描述大变形材料的可恢复响应。
+- [冲量](impulse.md) — 冲量是力在一段时间上的积分，直接对应动量变化。
+- [惯量](inertia.md) — 惯量描述物体或多体系统对加速度的阻力。
+- [质量](mass.md) — 质量描述物体对线加速度的惯性以及重力的比例。
+- [动量](momentum.md) — 线动量等于质量乘质心速度。
+- [刚度](stiffness.md) — 刚度描述位移偏离目标时恢复力增长的快慢。
+- [力矩](torque.md) — 力矩是力相对某点产生的转动作用。
+- [电枢惯量](armature.md) — Armature 是把齿轮或电机转子惯量折合到关节后的附加惯量。
+- [柔顺](compliance.md) — 柔顺描述约束或接触在力作用下的可变形程度。
+- [动能](kinetic-energy.md) — 动能是物体由于平动和转动速度而具有的能量。
+- [近不可压缩性](near-incompressibility.md) — 近不可压缩性指材料体积几乎不变，体积模量远大于剪切模量。
+- [势能](potential-energy.md) — 势能是与保守力位形相关的能量。
+- [恢复系数](restitution.md) — 恢复系数描述碰撞后法向分离速度相对碰撞前接近速度的比例。
+- [功](work.md) — 功是力或力矩沿位移或角位移累积的能量传递。
+
+## 数值推进
+
+- [积分器](integrator.md) — 积分器规定如何从当前状态计算下一时刻的位置与速度。
+- [投影动力学](projective-dynamics.md) — 投影动力学把隐式弹性动力学拆成局部投影与全局常量线性求解，并复用一次预分解。
+- [残差](residual.md) — 残差衡量当前数值结果偏离方程或记录一致性的程度。
+- [活动集](active-set.md) — 活动集是当前进入求解的有效约束集合。
+- [接触时间常数](contact-timeconstant.md) — 接触时间常数决定软约束恢复速度，并受步长稳定性下限影响。
+- [连续碰撞检测](ccd.md) — 连续碰撞检测在一步运动扫掠中寻找可能发生的首次碰撞。
+- [可微仿真](differentiable-simulation.md) — 可微仿真对物理求解过程求导，把梯度回传到材料、控制或场景参数。
+- [discrete 积分](discrete.md) — MuJoCo `discrete` 把约束求解和隐式速度更新放进同一有效惯量度量。
+- [有效惯量](effective-inertia.md) — 有效惯量把质量、阻尼、刚度、传动或执行器反馈合并为当前步更新使用的系统。
+- [Euler 积分](euler.md) — Euler 积分用当前或新速度推进状态，计算简单但对刚度和高速接触更敏感。
+- [implicitfast](implicitfast.md) — `implicitfast` 隐式处理部分速度相关力，并省略较昂贵的科氏与离心导数。
+- [质量矩阵](mass-matrix.md) — 质量矩阵把加速度映射为广义惯性力，并编码关节耦合。
+- [精度](precision.md) — 精度描述状态、参数和运算使用的浮点表示。
+- [半隐式](semi-implicit.md) — 半隐式方法先更新速度，再用新速度更新位置。
+- [求解迭代](solver-iteration.md) — 迭代是求解器逐步减小残差或更新约束变量的过程。
+- [求解状态](solver-status.md) — 求解状态报告原生算法为何停止或返回当前结果。
+- [预测接触](speculative-contact.md) — 预测接触在表面尚未真正重叠时加入可能的一步内接触约束。
+- [容差](tolerance.md) — 容差定义求解器何时认为残差已足够小。
+
+## 验证与证据
+
+- [证据边界](evidence-boundary.md) — 证据边界说明结论覆盖的模型、配置、条件、指标与分母。
+- [原生读回](readback.md) — 原生读回是从实际运行引擎取得的配置、状态、接触或力字段。
+- [数值一致性](numerical-consistency.md) — 数值一致性检查记录中的力、速度、冲量和状态是否在同一模型与时刻下互相吻合。
+- [正负对照](positive-negative-control.md) — 正对照应通过，负对照应在关闭或替换被检验条件后被拒绝。
+- [敏感性](sensitivity.md) — 敏感性描述输出对步长、参数、几何或求解预算变化的响应幅度。
+- [任务成功](task-success.md) — 任务成功是任务定义的最终状态和过程条件全部满足。
+- [收敛](convergence.md) — 收敛指随步长或求解预算变细，结果趋于稳定且残差减小。
+- [留出集](held-out.md) — 留出集是不用于调参的评价条件。
+
+## Solver 与数值选项
+
+- [接触求解器四大门派（凸优化牛顿 / PGS-TGS / XPBD-VBD / IPC）](contact-solver-families.md) — 按“撞上之后怎么算力与防穿模”的数学机制，把常见接触求解路线分为四大门派：全局凸优化牛顿、逐接触点迭代（PGS/TGS）、位置/顶点迭代（XPBD/VBD）与势垒+CCD 防穿模（IPC）。
+- [100 sweeps](solver-100-sweeps.md) — 100 sweeps 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [approximate_implicitfast](solver-approximate-implicitfast.md) — approximate_implicitfast 是框架提供的近似隐式积分配置，不自动等价于 MuJoCo 同名积分器。
+- [ASYNC_CG](solver-async-cg.md) — ASYNC_CG 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [AUGMENTED_CG](solver-augmented-cg.md) — AUGMENTED_CG 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [AUTO](solver-auto.md) — AUTO 是分支选择策略，不是已执行算法或运行时遥测。
+- [BFGS](solver-bfgs.md) — BFGS 用低秩 Hessian 近似执行拟 Newton 更新。
+- [C1_REGULARIZED](solver-c1-regularized.md) — C1_REGULARIZED 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [CG](solver-cg.md) — 共轭梯度用一组共轭方向迭代求解线性或局部线性化系统。
+- [CINF_REGULARIZED](solver-cinf-regularized.md) — CINF_REGULARIZED 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [convex](solver-convex.md) — convex 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [CUDA_CG](solver-cuda-cg.md) — CUDA_CG 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [CUDA_GMRES](solver-cuda-gmres.md) — CUDA_GMRES 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [DVI](solver-dvi.md) — DVI 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [elliptic](solver-elliptic.md) — 椭圆摩擦锥让切向摩擦限额随方向连续变化，更接近各向同性锥。
+- [Euler](solver-euler.md) — Euler 是显式或半隐式的一阶时间推进选项；具体阻尼处理仍需读实现。
+- [experimental-shell](solver-experimental-shell.md) — experimental-shell 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [EXPERIMENTAL_CUDA_SPARSE_CHOLESKY](solver-experimental-cuda-sparse-cholesky.md) — EXPERIMENTAL_CUDA_SPARSE_CHOLESKY 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [EXPERIMENTAL_CUDA_SPARSE_LDLT](solver-experimental-cuda-sparse-ldlt.md) — EXPERIMENTAL_CUDA_SPARSE_LDLT 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [EXPERIMENTAL_CUDA_SPARSE_LU](solver-experimental-cuda-sparse-lu.md) — EXPERIMENTAL_CUDA_SPARSE_LU 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [external forces every iteration](solver-external-forces-every-iteration.md) — external forces every iteration 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [Featherstone](solver-featherstone.md) — Featherstone 以递归 articulated-body 动力学处理关节树。
+- [FP64](solver-fp64.md) — FP64 表示双精度浮点计算或读回路径；是否启用取决于具体引擎、构建和配置，不是某一引擎专属能力。
+- [friction every iteration](solver-friction-every-iteration.md) — friction every iteration 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [GMRES](solver-gmres.md) — GMRES 通过 Krylov 子空间最小化残差，适用于一般非对称线性系统。
+- [hydroelastic](solver-hydroelastic.md) — Hydroelastic 接触把几何侵入映射为体积或压力分布接触响应。
+- [implicitfast](solver-implicitfast.md) — implicitfast 隐式处理主要速度相关导数，省略部分昂贵耦合项。
+- [ImplicitMPM](solver-implicitmpm.md) — ImplicitMPM 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [Kamino](solver-kamino.md) — Kamino 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [kLagged](solver-klagged.md) — kLagged 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [kSap](solver-ksap.md) — kSap 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [kSimilar](solver-ksimilar.md) — kSimilar 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [LDLT](solver-ldlt.md) — LDLT 将对称系统分解为下三角矩阵、对角块和转置因子。
+- [LU](solver-lu.md) — LU 将一般线性系统分解为下三角与上三角因子。
+- [MINRES](solver-minres.md) — MINRES 面向对称不定的线性系统，以残差最小化为目标。
+- [Newton](solver-newton.md) — Newton 类方法在当前记录中表示求解非线性约束或残差方程，而不是 Newton 物理引擎本身。
+- [PADMM](solver-padmm.md) — PADMM 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [PARALLEL_CG](solver-parallel-cg.md) — PARALLEL_CG 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [patch friction](solver-patch-friction.md) — patch friction 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [PBD](solver-pbd.md) — PBD 通过投影约束修正位置，再根据修正反推速度。
+- [PGS](solver-pgs.md) — PGS 逐行更新约束变量，常用于投影 Gauss-Seidel 接触求解。
+- [point](solver-point.md) — 点接触只通过离散接触点传递力，缺少连续表面压力分布。
+- [pyramidal](solver-pyramidal.md) — 棱锥摩擦锥用线性面近似圆摩擦锥，通常更便宜但方向误差不同。
+- [rigid coupling](solver-rigid-coupling.md) — rigid coupling 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [SAP](solver-sap.md) — SAP 是把非穿透与摩擦写成锥约束的接触求解路径。
+- [SemiImplicit](solver-semiimplicit.md) — 半隐式推进用当前状态推进位置，并对部分速度相关项作隐式处理。
+- [Signorini](solver-signorini.md) — Signorini 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [SR1](solver-sr1.md) — SR1 用对称秩一公式更新二阶近似。
+- [Style3D](solver-style3d.md) — Style3D 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [surface cloth](solver-surface-cloth.md) — surface cloth 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [TGS](solver-tgs.md) — TGS 在子步中推进位置与速度求解，常与 PhysX 的刚度和子步语义一起出现。
+- [VBD](solver-vbd.md) — VBD 通过分块坐标和局部变分更新推进隐式刚体或软体动力学。
+- [VBD compliant](solver-vbd-compliant.md) — VBD compliant 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [VBD legacy](solver-vbd-legacy.md) — VBD legacy 是一个求解或运行选项；它的角色和生效条件由具体配置决定。
+- [XPBD](solver-xpbd.md) — XPBD 在 PBD 中加入柔度和时间步相关的约束乘子。
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+加速度 <acceleration>
+控制周期 <control-period>
+坐标系 <coordinate-frame>
+仿真时间 <simulation-time>
+状态 <model-state>
+步长 <timestep>
+速度 <velocity>
+自由度 <degrees-of-freedom>
+子步 <substep>
+condim <condim>
+接触 <contact>
+接触力 <contact-force>
+接触法向 <contact-normal>
+摩擦 <friction>
+gap <gap>
+关节限位 <joint-limit>
+margin <margin>
+非穿模 <non-penetration>
+穿模 <penetration>
+重置 <reset>
+滑移 <slip>
+支撑 <support>
+Broadphase SAP（Sweep-and-Prune）与 Drake SAP 辨析 <broadphase-sap>
+碰撞过滤 <collision-filtering>
+接触深度 <contact-depth>
+接触参数合成（priority / solmix） <contact-parameter-mixing>
+接触切换 <contact-switching>
+等式约束 <equality-constraint>
+自碰撞 <self-collision>
+软约束 <soft-constraint>
+执行器饱和 <actuator-saturation>
+角动量 <angular-momentum>
+人工阻尼 <artificial-damping>
+阻尼 <damping>
+能量交换 <energy-exchange>
+力 <force>
+重力 <gravity>
+超弹性 <hyperelasticity>
+冲量 <impulse>
+惯量 <inertia>
+质量 <mass>
+动量 <momentum>
+刚度 <stiffness>
+力矩 <torque>
+电枢惯量 <armature>
+柔顺 <compliance>
+动能 <kinetic-energy>
+近不可压缩性 <near-incompressibility>
+势能 <potential-energy>
+恢复系数 <restitution>
+功 <work>
+积分器 <integrator>
+投影动力学 <projective-dynamics>
+残差 <residual>
+活动集 <active-set>
+接触时间常数 <contact-timeconstant>
+连续碰撞检测 <ccd>
+可微仿真 <differentiable-simulation>
+discrete 积分 <discrete>
+有效惯量 <effective-inertia>
+Euler 积分 <euler>
+implicitfast <implicitfast>
+质量矩阵 <mass-matrix>
+精度 <precision>
+半隐式 <semi-implicit>
+求解迭代 <solver-iteration>
+求解状态 <solver-status>
+预测接触 <speculative-contact>
+容差 <tolerance>
+证据边界 <evidence-boundary>
+原生读回 <readback>
+数值一致性 <numerical-consistency>
+正负对照 <positive-negative-control>
+敏感性 <sensitivity>
+任务成功 <task-success>
+收敛 <convergence>
+留出集 <held-out>
+接触求解器四大门派（凸优化牛顿 / PGS-TGS / XPBD-VBD / IPC） <contact-solver-families>
+100 sweeps <solver-100-sweeps>
+approximate_implicitfast <solver-approximate-implicitfast>
+ASYNC_CG <solver-async-cg>
+AUGMENTED_CG <solver-augmented-cg>
+AUTO <solver-auto>
+BFGS <solver-bfgs>
+C1_REGULARIZED <solver-c1-regularized>
+CG <solver-cg>
+CINF_REGULARIZED <solver-cinf-regularized>
+convex <solver-convex>
+CUDA_CG <solver-cuda-cg>
+CUDA_GMRES <solver-cuda-gmres>
+DVI <solver-dvi>
+elliptic <solver-elliptic>
+Euler <solver-euler>
+experimental-shell <solver-experimental-shell>
+EXPERIMENTAL_CUDA_SPARSE_CHOLESKY <solver-experimental-cuda-sparse-cholesky>
+EXPERIMENTAL_CUDA_SPARSE_LDLT <solver-experimental-cuda-sparse-ldlt>
+EXPERIMENTAL_CUDA_SPARSE_LU <solver-experimental-cuda-sparse-lu>
+external forces every iteration <solver-external-forces-every-iteration>
+Featherstone <solver-featherstone>
+FP64 <solver-fp64>
+friction every iteration <solver-friction-every-iteration>
+GMRES <solver-gmres>
+hydroelastic <solver-hydroelastic>
+implicitfast <solver-implicitfast>
+ImplicitMPM <solver-implicitmpm>
+Kamino <solver-kamino>
+kLagged <solver-klagged>
+kSap <solver-ksap>
+kSimilar <solver-ksimilar>
+LDLT <solver-ldlt>
+LU <solver-lu>
+MINRES <solver-minres>
+Newton <solver-newton>
+PADMM <solver-padmm>
+PARALLEL_CG <solver-parallel-cg>
+patch friction <solver-patch-friction>
+PBD <solver-pbd>
+PGS <solver-pgs>
+point <solver-point>
+pyramidal <solver-pyramidal>
+rigid coupling <solver-rigid-coupling>
+SAP <solver-sap>
+SemiImplicit <solver-semiimplicit>
+Signorini <solver-signorini>
+SR1 <solver-sr1>
+Style3D <solver-style3d>
+surface cloth <solver-surface-cloth>
+TGS <solver-tgs>
+VBD <solver-vbd>
+VBD compliant <solver-vbd-compliant>
+VBD legacy <solver-vbd-legacy>
+XPBD <solver-xpbd>
+```

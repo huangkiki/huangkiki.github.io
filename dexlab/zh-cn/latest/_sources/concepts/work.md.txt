@@ -1,0 +1,26 @@
+# 功
+
+<p class="concept-page-summary">功是力或力矩沿位移或角位移累积的能量传递。</p>
+<p class="concept-page-meta">动力学与守恒 · 进阶 · 别名：驱动功</p>
+
+主动执行器本身是能量源，不能把机器人所有异常速度都归给被动 solver。
+
+## 看一个具体差别
+
+卡滞后继续深压时，驱动功、重力功和接触冲量要进入同一本账。
+
+## 容易混淆
+
+- 末端速度大不等于 solver 注入了全部能量。
+
+## 概念关系
+
+- **相关** · [力](force.md)
+- **相关** · [能量交换](energy-exchange.md)
+- **相关** · [势能](potential-energy.md)
+
+## 依据与继续阅读
+
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,76 @@
+# Broadphase SAP（Sweep-and-Prune）与 Drake SAP 辨析
+
+<p class="concept-page-summary">PhysX CPU 模式的 SAP（Sweep-and-Prune）是碰撞检测的 Broadphase 粗筛算法，而 Drake 的 SAP（Semi-Analytic Primal）是接触与摩擦动力学求解器；两者同名缩写，但处于物理管线的完全不同阶段。</p>
+<p class="concept-page-meta">接触与约束 · 进阶 · 别名：Sweep-and-Prune / 扫描裁剪 / PhysX eSAP / Broadphase 碰撞粗筛 / Semi-Analytic Primal</p>
+
+在物理引擎配置中，Broadphase 负责根据 AABB 包围盒快速筛出可能相交的候选几何对，不计算接触力；接触求解器则在窄相生成接触点之后，求解下一时间步的广义速度与接触冲量。
+
+## 先用 10 秒大白话听懂
+
+物理引擎每一帧都要干两件完全不同的活：**先找谁可能撞上了，再算撞上之后怎么受力**。PhysX CPU 的 `SAP` 和 Drake 的 `SAP` 只是**英文缩写撞衫了**，干的活完全不是一回事：
+
+- **PhysX CPU 的 `SAP`（Sweep-and-Prune，粗筛保安）**：画面里有 1000 个物体，两两精算要算 50 万次太慢。它给每个物体套个透明纸箱（包围盒），把纸箱投影到坐标轴上排个队，从左往右扫一遍（Sweep）——影子连挨都不挨着的直接划掉（Prune），只把可能撞上的名单交给下一步精算。**它完全不算力，也不管摩擦力**。
+- **Drake 的 `SAP`（Semi-Analytic Primal，算力法官）**：前面已经查清楚“手指碰到了杯子、脚踩到了斜面”，它把“不能穿模 + 接触弹性 + 库仑摩擦”写进**一个碗底唯一的凸优化公式**里，用牛顿法直接滚到碗底，算出下一帧所有物体的唯一速度和接触力。**它完全不管前面怎么找碰撞**。
+
+---
+
+## 同名不同阶段：一张表分清 PhysX SAP 与 Drake SAP
+
+物理仿真每一步通常分为三个串联阶段：**Broadphase（碰撞粗筛）→ Narrowphase（窄相精确几何检测）→ Contact Solver（接触与摩擦动力学求解）**。
+
+| 对比维度 | PhysX CPU 模式 `SAP` | Drake `SAP` |
+| --- | --- | --- |
+| **英文全称** | **Sweep-and-Prune**（扫描裁剪） | **Semi-Analytic Primal**（半解析原始求解器） |
+| **管线阶段** | **Broadphase（碰撞粗筛）** | **Contact & Friction Solver（接触约束动力学求解）** |
+| **输入** | 场景中各刚体/形状的 AABB（轴对齐包围盒） | 窄相输出的接触点、法向、穿透深度、材质参数与自由速度 $v^*$ |
+| **输出** | 可能发生碰撞的**候选几何对列表**（交给窄相） | 下一时间步的**广义速度 $v$ 与接触冲量 $\gamma$** |
+| **核心算法** | 沿坐标轴维护 AABB 端点有序数组，利用帧间相干性做增量插入排序并扫描重叠区间（`PxBroadPhaseType::eSAP`） | 将柔顺接触与库仑摩擦写成严格凸无约束最小化 $\min_v \ell(v)$，用带精确线搜索的牛顿法全局收敛求解 |
+| **对应引擎的另一半** | 接触求解由 PhysX 的 **PGS / TGS** 负责 | 几何粗筛与窄相由 Drake 的 **`SceneGraph` / FCL** 负责 |
+| **其他引擎也在用吗？** | **非常常见**：MuJoCo 默认粗筛、Bullet（`btAxisSweep3`）底层都有 SAP 思路；GPU 引擎多改用 BVH 树或空间网格 | **名称为 Drake 专属**，但同属“全局凸优化 + 牛顿法”门派（与 MuJoCo Newton 一脉相承） |
+
+## 各自的工作机制与工程边界
+
+### 1. PhysX CPU 模式的 `SAP`（Sweep-and-Prune）
+
+- **工作原理**：将每个刚体的世界空间 AABB 投影到坐标轴上，维护起止端点的排序列表。当刚体在相邻时间步位移不大（高时间相干性）时，增量插入排序的交换次数极少，均摊复杂度接近 $O(n)$；只要两个物体的区间在三轴上同时重叠，就输出为候选碰撞对。
+- **适用与局限**：
+  - 仅在 **CPU 模式**下作为经典 Broadphase 可选（PhysX 5 提供 `eSAP`、`eMBP`、`eABP` 及 GPU 模式的 `eGPU`）。
+  - 对静态物体居多、动态物体连续小步移动的中小规模场景高效；若大量动态物体高速大范围穿梭，PhysX 官方通常推荐 `eABP` 或 `eMBP`，GPU 管线则直接使用 `eGPU`。
+  - 切换 `eSAP` / `eABP` / `eMBP` 只影响碰撞粗筛的速度和内存，**不改变接触动力学求解模型**。
+
+### 2. Drake 的 `SAP`（Semi-Analytic Primal）
+
+- **工作原理**：在 `SceneGraph` 完成碰撞检测并给出点接触或水弹性（hydroelastic）接触面片之后，Drake 的 `SapSolver` 将正则化柔顺接触与近似库仑摩擦锥化为广义速度空间上的**严格凸、无约束优化问题** $\min_v \ell(v)$，再通过半解析残差/Hessian 与精确线搜索牛顿法求解。
+- **适用与局限**：
+  - 严格凸保证了解的**存在性与唯一性**以及全局收敛，能统一耦合刚体接触、关节限位与 `DeformableModel` 柔体约束。
+  - 在 Drake 1.57.0 中，SAP 与离散接触近似模式（`kSap`、`kLagged`、`kSimilar`）配合使用；不同近似模式会直接影响斜面静摩擦/滑动摩擦力和动量守恒检查结果，必须与配置一并记录。
+  - 它**不做任何 AABB 碰撞粗筛**，也不替代上游几何检测。
+
+## 继续阅读
+
+- 想看 **MuJoCo Newton / Drake SAP** 与 **PhysX PGS-TGS**、**Genesis/Newton XPBD-VBD**、**libuipc/SuperDex IPC** 之间的完整区别，见 [接触求解器四大门派](contact-solver-families.md)。
+- 查看 Drake `SAP` 在 DexLab 中的登记上下文，见 [SAP 求解器词条](solver-sap.md)。
+
+## 看一个具体差别
+
+PhysX CPU 场景中 `PxBroadPhaseType::eSAP` 只决定如何维护 AABB 排序区间、向窄相报出重叠对，实际接触力仍由 PhysX 的 PGS/TGS 求解器算；Drake 中 `SAP`（`SapSolver`）则接管 `SceneGraph` 传来的接触约束，通过无约束凸优化加精确线搜索牛顿法求解接触冲量。
+
+## 容易混淆
+
+- 不要把 PhysX CPU 配置里的 `eSAP` 当成接触动力学求解器，PhysX 的接触求解器是 PGS 或 TGS。
+- 不要把 Drake 的 `SAP` 当成碰撞粗筛算法，Drake 的几何粗筛与窄相查询在 `SceneGraph` / FCL 侧完成。
+
+## 概念关系
+
+- **对照** · [SAP](solver-sap.md)
+- **相关** · [接触求解器四大门派（凸优化牛顿 / PGS-TGS / XPBD-VBD / IPC）](contact-solver-families.md)
+- **相关** · [接触](contact.md)
+- **相关** · [碰撞过滤](collision-filtering.md)
+- **相关** · [摩擦](friction.md)
+
+## 依据与继续阅读
+
+- [NVIDIA PhysX 5 官方文档：Broad-Phase 碰撞算法（eSAP / eABP / eMBP）](https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyCollision.html#broad-phase-algorithms)
+- [Drake SAP 论文：Unconstrained Convex Optimization for Compliant Contact（Castro et al., IEEE TRO 2022）](https://arxiv.org/abs/2110.10107)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,31 @@
+# Non-penetration
+
+<p class="concept-page-summary">Non-penetration is a guarantee about geometric non-intersection, not a synonym for correct dynamics.</p>
+<p class="concept-page-meta">Contact and constraints · Core · Also: penetration-free</p>
+
+Truncation, projection or constraints may prevent penetration while still altering momentum, energy or artificial damping.
+
+## A concrete distinction
+
+DAT centers geometric safety; DexLab still needs separate contact-impulse, drive-work and energy ledgers.
+
+## Common confusion
+
+- Penetration-free does not imply momentum conservation or accurate real-material contact force.
+
+## Relations
+
+- **Contrasts with** · [Penetration](penetration.md)
+- **Related** · [Energy exchange](energy-exchange.md)
+- **Related** · [Momentum](momentum.md)
+- **Related** · [Artificial damping](artificial-damping.md)
+- **Related** · [Continuous collision detection](ccd.md)
+- **Related** · [B-IPC under scrutiny: an order-of-magnitude speedup for batched IPC, and which bottlenecks remain untouched](../bipc-batched-ipc.md)
+- **Related** · [Four Contact Solver Families (Convex Newton / PGS-TGS / XPBD-VBD / IPC)](contact-solver-families.md)
+
+## Sources and further reading
+
+- [DAT paper](https://arxiv.org/abs/2604.15513v1)
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+
+[← Back to concept atlas](index.md)

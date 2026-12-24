@@ -1,0 +1,335 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cut a soft block in half · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cutting';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="cutting">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/cutting.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="cut-a-soft-block-in-half">
+<h1>Cut a soft block in half<a class="headerlink" href="#cut-a-soft-block-in-half" title="Link to this heading">#</a></h1>
+<p>This experiment implements one <strong>synthetic tofu-like block halving</strong> task from the mechanisms in <a class="reference external" href="https://arxiv.org/abs/2609.27342v2">BladeMaster, arXiv:2609.27342v2</a>. A force-driven blade cuts and withdraws; a later diagnostic impulse checks whether the two pieces move independently. This is an independent CPU implementation, not the authors’ code or a reproduction of their GPU speed or real-food accuracy.</p>
+<section class="cutting-player" aria-label="Tofu halving">
+<header><h3>Tofu halving</h3><div class="cutting-view-switch" aria-label="Representation"><button type="button" data-cutting-view="surface" data-src="_static/cutting/tofu/surface.gif" aria-pressed="true">Surface</button><button type="button" data-cutting-view="particles" data-src="_static/cutting/tofu/particles.gif" aria-pressed="false">Particles</button></div></header>
+<img src="_static/cutting/tofu/surface.gif" alt="Tofu halving" width="100%" loading="lazy">
+<p>Cut, withdraw and check independent motion.</p>
+</section><p>Surface and particle views share the same saved physical states and play at physical speed. Blue and orange are persistent cut-side labels; colour alone does not establish mechanical separation. At 2.4 s, the right half receives a known external impulse. This is a diagnostic intervention, not a robot manipulation policy. The first version has no robot arm, camera controller or learned policy.</p>
+<section id="what-is-implemented">
+<h2>What is implemented<a class="headerlink" href="#what-is-implemented" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Paper mechanism</p></th>
+<th class="head"><p>Implementation and scope</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Eq. 1–2: fixed reference stencils</p></td>
+<td><p>Eight trilinear reference weights per material point; fixed-corotated elasticity, explicit MUSL and PIC/FLIP in FP64</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eq. 3–7: geometric side assignment and contact work</p></td>
+<td><p>One finite straight blade, persistent <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">→</span> <span class="pre">1/2</span></code> labels; cutting-band half-width <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">Δx</span></code>, rear extent <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">Δx</span></code> plus relative sweep; front extent two proxy radii</p></td>
+</tr>
+<tr class="row-even"><td><p>Eq. 8–9, 17: compatible logical grids</p></td>
+<td><p>Simultaneous conservative exchanges between 0/1 and 0/2 in P2G and MUSL; no 1/2 exchange; the FLIP difference uses coupled old momentum as in Eq. 17</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eq. 10–13: material contact</p></td>
+<td><p>Current-space spherical proxies, reference-neighbour exclusion within <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">Δx</span></code>, lifted for opposing cut sides; persistent tangent history and Coulomb slip</p></td>
+</tr>
+<tr class="row-even"><td><p>Eq. 14–16: tool contact</p></td>
+<td><p>Box closest-point queries, predicted-gap impulse and the same opposite impulse on the dynamic blade; attitude fixed by a guide, reaction torque recorded</p></td>
+</tr>
+<tr class="row-odd"><td><p>Directional resistance</p></td>
+<td><p>Contact work accumulates toward <code class="docutils literal notranslate"><span class="pre">Gc</span> <span class="pre">V^(2/3)</span> <span class="pre">(1−ζ)/ζ</span></code>; saturated damage releases the positive cutting-direction impulse at subsequent contacts. Damage does not scale elasticity or directly trigger separation</p></td>
+</tr>
+<tr class="row-even"><td><p>Rendering</p></td>
+<td><p>A reference linked volume stores Hermite points/normals on primal links, disconnects them from native cut history and solves local QEF dual vertices. Fixed weights follow a reconstructed compatible TLMPM field. Current support is recorded x/y straight cuts in an offline CPU rebuild; <a class="reference internal" href="cutting-surface.html"><span class="std std-doc">full boundary</span></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The 0.2 kg blade has three dynamic translation coordinates. A bounded PD drive follows an edge-height target; material reaction changes its velocity. A gravity-compensated guide fixes attitude, and a unilateral rigid-board stop supplies a separately recorded external impulse. This is not the paper’s freely rotating gravity-drop experiment. This page retains the v0.61.0 single-cut baseline; the new version adds <a class="reference internal" href="banana-cutting.html"><span class="std std-doc">three sequential banana cuts</span></a>. Later <a class="reference internal" href="tofu-scoring.html"><span class="std std-doc">crossed scoring</span></a> and <a class="reference internal" href="cut-push.html"><span class="std std-doc">continuous pushing with optional Newtonian viscosity</span></a> have separate records; this historical page remains elastic. The separate <a class="reference internal" href="banana-force.html"><span class="std std-doc">paper-parameter J2 mode and single-cut force protocol</span></a> now include constitutive checks, 20 samplings, sensitivity and 64×-particle refinement. Numerical timestep/contact convergence remains unproven and GPU kernels remain unimplemented.</p>
+</section>
+<section id="parameters-and-frozen-acceptance">
+<h2>Parameters and frozen acceptance<a class="headerlink" href="#parameters-and-frozen-acceptance" title="Link to this heading">#</a></h2>
+<p>The block is 60 × 30 × 30 mm, with density 1,100 kg/m³, Young’s modulus 6 kPa and Poisson ratio 0.35. Density and modulus borrow the paper’s soft-block example (§IV-A); the remaining settings are selected synthetic experiment parameters. <strong>None is a measured tofu calibration.</strong> Total mass is 59.4 g. The default grid is 7.5 mm, eight particles per cell (1,024 particles), with a 0.5 ms timestep. The blade is 1 × 50 × 40 mm.</p>
+<p>Other selected constants: PIC/FLIP blend 0.95; normal scale 0.1; static/dynamic friction 0.3/0.2; tangent stiffness/damping scales 0.05/0.1; cutting-energy scale 0.5 J/m² and sharpness 0.9. Drive stiffness/damping are 250 N/m and 14 N·s/m, capped at 10 N. Particle proxy radius is <code class="docutils literal notranslate"><span class="pre">Δx/4</span></code>. Contact penalty and tangent stiffness scale with timestep, so changing timestep is a sensitivity test, not automatically a same-constitutive-law convergence proof.</p>
+<p>The 3 s sequence settles to 0.3 s, cuts through 1.3 s, holds to 1.6 s, withdraws by 2.2 s and probes at 2.4 s. The blade’s target may reach −4 mm to load the board stop; its measured edge cannot pass below the board. The probe adds velocity (0.12, 0, 0.1) m/s to particles originally on the right, equivalent to an external impulse of (0.003564, 0, 0.002970) N·s.</p>
+<p>Acceptance was frozen before the first run: initially one connected transfer graph; finally two components with mass fractions within 0.02 of 0.5; persistent labels; at least 1 mm relative x motion with at most 3 mm passive-half x displacement; fully withdrawn blade; nonzero material reaction above 0.001 N; Jacobian at least 0.05; proxy overlap at most one radius; and independently recomputed momentum errors at most 10⁻⁹ N·s. Record checks also reconcile frame velocities, external impulses and blade reaction feedback. These are numerical/task checks, not experimental force accuracy.</p>
+</section>
+<section id="evidence-and-limitations">
+<h2>Evidence and limitations<a class="headerlink" href="#evidence-and-limitations" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Halving</p></th>
+<th class="head text-right"><p>Components</p></th>
+<th class="head text-right"><p>Relative motion (mm)</p></th>
+<th class="head text-right"><p>Peak reaction (N)</p></th>
+<th class="head text-right"><p>Record time (s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">004-full</span></code></p></td>
+<td><p>Pass</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>3.221</p></td>
+<td class="text-right"><p>0.07661</p></td>
+<td class="text-right"><p>24.06</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">005-partial</span></code></p></td>
+<td><p>Rejected</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.166</p></td>
+<td class="text-right"><p>0.06947</p></td>
+<td class="text-right"><p>24.11</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">006-uncut</span></code></p></td>
+<td><p>Rejected</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.147</p></td>
+<td class="text-right"><p>0.00000</p></td>
+<td class="text-right"><p>24.13</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">007-half-step</span></code></p></td>
+<td><p>Pass</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>4.187</p></td>
+<td class="text-right"><p>0.15817</p></td>
+<td class="text-right"><p>48.35</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">008-refined</span></code></p></td>
+<td><p>Pass</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>2.863</p></td>
+<td class="text-right"><p>0.06367</p></td>
+<td class="text-right"><p>47.42</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All five final records pass numerical accounting checks. Each full cut has mass fractions 0.5/0.5. Halving the timestep changes the peak material reaction from 0.07661 to 0.15817 N; force convergence is <strong>not established</strong>. The final batch uses 181–261 MiB peak cgroup memory. 8 invocations including development and the failed export consumed 307.37 s, within the frozen 36-invocation / 7,200 s budget (600 s each). Microkernel tests and repository delivery gates have separate accounting.</p>
+<p>Attempt 001 completed dynamics but failed score serialization. Attempts 002–003 corrected the paper Eq. 17 FLIP expression, feedback accounting and relative sweep; they are superseded development records, retained with their original hashes. The final solver/scorer source is frozen across 004–008. Rendering is excluded from all costs above. These timings do not establish real-time performance.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/tofu-cut/evidence.json">All attempt metrics, source hashes and failures</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/releases/download/v0.61.0/tofu-cut-evidence-v1.tar.gz">Raw records, including development attempts</a>.</p>
+<p>The scorer reconstructs connectivity from the reference transfer graph, including unassigned bridges. It reads saved states and native observations without importing the solver. A partial cut and an uncut block must remain connected and fail the halving task. Short probes, absent observations, altered frozen thresholds and changed artifact hashes are rejected or cannot pass completion.</p>
+<p>Spherical contact proxies permit finite overlap. The reconstructed display surface is an approximation, not a measurement of cut quality. A symmetric half cut does not establish quarter-cut accuracy, force agreement with real tofu, robustness to arbitrary paths or robot safety. Real tests would be needed to identify elasticity/friction/cutting resistance and then validate force and separated-mass ratios independently.</p>
+</section>
+<section id="reproduce">
+<h2>Reproduce<a class="headerlink" href="#reproduce" title="Link to this heading">#</a></h2>
+<p>Install the existing DexLab environment and the optional <code class="docutils literal notranslate"><span class="pre">cutting</span></code> dependencies, then use the repository’s bounded execution and shared research guard. Each output directory must be new. Example from the repository root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s1">'.[cutting]'</span>
+<span class="nv">CUT_ROOT</span><span class="o">=</span>/path/on/mounted/data/tofu-test
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$CUT_ROOT</span><span class="s2">"</span>
+python<span class="w"> </span>scripts/bounded_run.py<span class="w"> </span>--profile<span class="w"> </span>adaptive<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--resource-plan<span class="w"> </span><span class="s2">"</span><span class="nv">$CUT_ROOT</span><span class="s2">/plan.json"</span><span class="w"> </span>--cpu-cores<span class="w"> </span><span class="m">4</span><span class="w"> </span>--io-device<span class="w"> </span>/dev/sda<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--data-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$CUT_ROOT</span><span class="s2">"</span><span class="w"> </span>--timeout<span class="w"> </span><span class="m">600</span><span class="w"> </span>--receipt<span class="w"> </span><span class="s2">"</span><span class="nv">$CUT_ROOT</span><span class="s2">/resources.json"</span><span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python<span class="w"> </span>scripts/research_guard.py<span class="w"> </span>run<span class="w"> </span>--lock<span class="w"> </span>/path/to/shared/window.lock<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--kind<span class="w"> </span>qualification<span class="w"> </span>--receipt<span class="w"> </span><span class="s2">"</span><span class="nv">$CUT_ROOT</span><span class="s2">/window.json"</span><span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>dexlab.tofu_cut<span class="w"> </span>--output<span class="w"> </span><span class="s2">"</span><span class="nv">$CUT_ROOT</span><span class="s2">/full"</span>
+.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>dexlab.cutting_score<span class="w"> </span><span class="s2">"</span><span class="nv">$CUT_ROOT</span><span class="s2">/full"</span>
+</pre></div>
+</div>
+<p>Use the actual mounted device and existing shared guard path on the host. <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">partial</span></code> and <code class="docutils literal notranslate"><span class="pre">--mode</span> <span class="pre">uncut</span></code> retain their negative task scores. <code class="docutils literal notranslate"><span class="pre">--dt</span> <span class="pre">0.00025</span></code> and <code class="docutils literal notranslate"><span class="pre">--grid-spacing</span> <span class="pre">0.006</span></code> select the recorded sensitivity cases. A successful runner exit means the record completed, not necessarily that the task passed; use <code class="docutils literal notranslate"><span class="pre">score.json</span></code> or the scorer’s exit code for the task result. Replay is generated by <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">dexlab.cutting_showcase</span> <span class="pre">RUN</span> <span class="pre">--output</span> <span class="pre">MEDIA</span></code> from the saved states, under a separate guarded postprocessing window.</p>
+<p>Each run saves <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>, <code class="docutils literal notranslate"><span class="pre">states.npz</span></code>, <code class="docutils literal notranslate"><span class="pre">trace.npz</span></code> and <code class="docutils literal notranslate"><span class="pre">score.json</span></code>, with source/package versions and SHA-256 hashes. Resource receipts and the cumulative attempt ledger preserve failures and cost. <a class="reference external" href="https://github.com/huangkiki/Dexlab/tree/main/demos/tofu-cut">Source and experiment entry</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/192">Implementation task #192</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/191">Cutting discussion #191</a>.</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="cutting-experiments.html"><small>Previous</small>Cutting & pushing</a>
+        
+        
+        <a class="next" href="banana-cutting.html"><small>Next</small>Three sequential banana cuts <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Cut a soft block in half</a><ul>
+<li><a class="reference internal" href="#what-is-implemented">What is implemented</a></li>
+<li><a class="reference internal" href="#parameters-and-frozen-acceptance">Parameters and frozen acceptance</a></li>
+<li><a class="reference internal" href="#evidence-and-limitations">Evidence and limitations</a></li>
+<li><a class="reference internal" href="#reproduce">Reproduce</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

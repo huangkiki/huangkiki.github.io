@@ -1,0 +1,29 @@
+# kLagged
+
+<p class="concept-page-summary">kLagged is a solver or runtime option whose role and activation conditions are determined by the full profile.</p>
+<p class="concept-page-meta">Solver and numerical options · Advanced · Also: klagged</p>
+
+This concept treats `kLagged` as an independent token. It is currently registered in Drake (Discrete contact approximation); shared naming does not imply shared semantics, implementation, precision or computational budget.
+
+## Registered contexts
+
+- **Drake** · Discrete contact approximation
+
+## A concrete distinction
+
+Read the full profile, actual runtime path and role before claiming that `kLagged` executed or that two occurrences are equivalent.
+
+## Common confusion
+
+- Equal token names do not guarantee equal semantics, and an engine registration does not define the token by itself.
+
+## Relations
+
+
+## Sources and further reading
+
+- [DexLab Drake record](https://github.com/huangkiki/Dexlab/blob/main/docs/drake-contact-paths-results.md)
+- [DexLab Drake record](https://github.com/huangkiki/Dexlab/blob/main/docs/drake-incline-results.md)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

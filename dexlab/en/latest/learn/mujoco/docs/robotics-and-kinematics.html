@@ -1,0 +1,355 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E2 · 机器人映射、FK、Jacobian 与局部 IK · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/robotics-and-kinematics';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/robotics-and-kinematics">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/mujoco/docs/robotics-and-kinematics.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e2-fkjacobian-ik">
+<h1>E2 · 机器人映射、FK、Jacobian 与局部 IK<a class="headerlink" href="#e2-fkjacobian-ik" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>基线为 <strong>MuJoCo 3.15.0 原生 C/官方 Python</strong>，固定源码 <code class="docutils literal notranslate"><span class="pre">9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5</span></code>。先修：<a class="reference internal" href="modeling-and-frames.html"><span class="std std-doc">坐标与惯量</span></a>、<a class="reference internal" href="state-and-time.html"><span class="std std-doc">状态与时间</span></a>、<a class="reference internal" href="actuation-and-control.html"><span class="std std-doc">驱动与控制</span></a>，以及最小二乘和矩阵秩。本篇完成 A5 的原生机器人接口：把外部关节名称/单位映射到模型，读取正确 frame 的 FK/Jacobian，理解有条件的 IK，以及将结果转成交由控制器执行的目标。</p>
+<p>代码仅做语法与来源检查，未运行 IK、仿真或控制实验。局部 IK 的停止阈值是教学参数，不是机器人精度指标；求出候选姿态也不证明可执行、无碰撞或抓取成功。</p>
+<section id="id1">
+<h2>1. 机器人导入后先固定映射契约<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>URDF/MJCF 的资产、单位、inertial 和编译选项见 E1。导入后应建立原生名称映射，而非按文件列表顺序拼数组。外部消息顺序、joint ID、qpos 地址、qvel 地址、actuator ID 与 ctrl 地址是不同集合。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>外部概念</p></th>
+<th class="head"><p>对应 MuJoCo 信息</p></th>
+<th class="head"><p>核对条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>机器人基坐标</p></td>
+<td><p>body 名称与其当前 <code class="docutils literal notranslate"><span class="pre">xpos/xmat</span></code></p></td>
+<td><p>固定底座、free base 和世界 frame 是否区分</p></td>
+</tr>
+<tr class="row-odd"><td><p>某个关节名称</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.joint(name).id</span></code></p></td>
+<td><p>不存在要报错，不让 -1 当 NumPy 最后一项</p></td>
+</tr>
+<tr class="row-even"><td><p>关节配置切片</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jnt_qposadr</span></code> + joint 类型宽度</p></td>
+<td><p>hinge/slide 1，ball 4，free 7</p></td>
+</tr>
+<tr class="row-odd"><td><p>速度/力切片</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jnt_dofadr</span></code> + DOF 宽度</p></td>
+<td><p>与 qpos 宽度不同</p></td>
+</tr>
+<tr class="row-even"><td><p>执行器命令</p></td>
+<td><p>actuator 名称、ctrladr/ctrlnum/ctrlspec</p></td>
+<td><p>一个 joint 不保证一个 actuator，一个 actuator 不保证一个 ctrl</p></td>
+</tr>
+<tr class="row-odd"><td><p>末端工具 frame</p></td>
+<td><p>明确的 site</p></td>
+<td><p>法兰、工具尖端、视觉 marker、body 质心不能混用</p></td>
+</tr>
+<tr class="row-even"><td><p>观测时间</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data.time</span></code> 与采样阶段</p></td>
+<td><p>外部墙钟时间需独立记录，不隐式改物理步长</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>外部编码器角 <span class="math notranslate nohighlight">\(q_e\)</span> 与模型角可用经核实的 <span class="math notranslate nohighlight">\(q_m=sq_e+b\)</span> 映射，s 为方向/单位比例，b 为零位偏移。速度为 <span class="math notranslate nohighlight">\(v_m=sv_e\)</span>；若需要保持功率一致，力的映射还应满足 <span class="math notranslate nohighlight">\(\tau_e=s\tau_m\)</span>（一个标量、常数 s 的坐标变换假设）。不要对角度改符号却保留力矩原符号，也不要将这种坐标比例与真实齿轮效率混为一谈。</p>
+<p>XML joint <code class="docutils literal notranslate"><span class="pre">ref</span></code> 设置模型初始 pose 对应的 qpos 值；运行 FK 的位移使用 qpos−qpos0。一个 ref=0.5 的 hinge 在 qpos=0.5 时仍处于 XML 描述的初始几何 pose，因此“全部 qpos 写零”并不总是机器人零位。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L2448">joint ref</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_smooth.c#L108">FK 关节变换</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">mj_name2id</span></code> 未找到返回 -1；Python 名称访问提供对象化入口，但也要明确处理错误名称。静态融合、编译重排或重新编译后重建映射，不把当前 ID 写成可跨版本永久 ID。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mujoco.h#L602">名称 API</a>。</p>
+</section>
+<section id="fk-frame">
+<h2>2. FK 计算的是哪一个 frame<a class="headerlink" href="#fk-frame" title="Link to this heading">#</a></h2>
+<p>MuJoCo 的树形 FK 将 body 参考变换与关节运动沿父链组合。需要末端工具 pose 时，读取命名 site 的 <code class="docutils literal notranslate"><span class="pre">site_xpos/site_xmat</span></code>；需要 body 原点则读 xpos/xmat；需要质心则读 xipos/ximat。<code class="docutils literal notranslate"><span class="pre">body_pos</span></code> 是局部模型参数，不是当前世界位置。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjdata.h#L214">运行字段</a>。</p>
+<p>设置 qpos 后调用 <code class="docutils literal notranslate"><span class="pre">mj_kinematics</span></code> 会刷新运动学。计算 Jacobian 还需要由 <code class="docutils literal notranslate"><span class="pre">mj_comPos</span></code> 刷新的 subtree_com/cdof；只调用 kinematics 后立刻使用旧 cdof 是容易漏掉的依赖。完整 <code class="docutils literal notranslate"><span class="pre">mj_forward</span></code> 也能提供这些前置阶段，但还会做碰撞、控制回调等更多工作，IK 中不必为每个候选点执行全部动力学。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_util.c#L176">Jacobian 实际读取</a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/examples/control-robotics/two_link.xml">示例模型</a>为世界 XY 平面中的两个 Z 轴 hinge，杆长 <span class="math notranslate nohighlight">\(L_1=0.25\)</span> m、<span class="math notranslate nohighlight">\(L_2=0.20\)</span> m，工具高度固定 0.2 m，参考角为零。根据建模定义，解析位置为</p>
+<div class="math notranslate nohighlight">
+\[x=L_1\cos q_1+L_2\cos(q_1+q_2),\qquad y=L_1\sin q_1+L_2\sin(q_1+q_2).\]</div>
+<p>这可用于阅读源码时核对变换方向；没有通过运行数据验证。这个二维公式只适用于本模型的轴、零位、site 和固定基座，不能用于有 ref、其他轴系或浮动基座的机器人。</p>
+</section>
+<section id="jacobian-qpos">
+<h2>3. 原生 Jacobian 不是有限差分 qpos<a class="headerlink" href="#jacobian-qpos" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mj_jacSite(model,data,jacp,jacr,site_id)</span></code> 返回两个 3×nv 矩阵，分别满足</p>
+<div class="math notranslate nohighlight">
+\[v_{site,W}=J_pv,\qquad \omega_{site,W}=J_rv.\]</div>
+<p>输出在世界轴下表达；Jacobian 的列属于广义速度切空间，ball/free 的四元数不产生第四个角速度列。site 原点变化会改变平移 Jacobian，纯粹改变 site 轴向不会把这两个输出矩阵自动变为 site 局部轴表达。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mujoco.h#L566">公开接口</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_util.c#L274">site 包装</a>。</p>
+<p>若要局部轴表达，应左乘 <span class="math notranslate nohighlight">\(R_{WS}^T\)</span>；若还换参考点，必须加刚体速度的叉乘项，不能只旋转矩阵。Jacobian 的转置将<strong>同一参考点、同一轴系</strong>的力/力矩映射到广义力：<span class="math notranslate nohighlight">\(\tau=J_p^TF+J_r^TT\)</span>。这是一条虚功关系，不是“任何期望末端力都能由当前驱动器实现”的保证。</p>
+<p>源码沿 DOF 祖先链从末端向根遍历，取 cdof 的角速度部分，并通过 <span class="math notranslate nohighlight">\(\omega\times r\)</span> 修正线速度。固定 body 先查 weldid；不影响末端的 DOF 列为零。这样可以解释为什么夹爪外物体的 free joint 列不应进入手臂末端 IK，为什么浮动基座列必须明确保留或排除。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_util.c#L189">mj_jac 的祖先遍历</a>。</p>
+<p>本例 XY Jacobian 的解析形式为</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}J=\begin{bmatrix}
+-L_1\sin q_1-L_2\sin(q_1+q_2)&amp;-L_2\sin(q_1+q_2)\\
+L_1\cos q_1+L_2\cos(q_1+q_2)&amp;L_2\cos(q_1+q_2)
+\end{bmatrix}.\end{split}\]</div>
+<p>在伸直或折叠时两列可能相关，矩阵降秩；靠增大反馈增益不能恢复缺失的局部运动方向。若附加末端 yaw 目标，本例只有两个 DOF，却提出三个独立任务分量，一般没有精确解。</p>
+</section>
+<section id="mujoco-ik">
+<h2>4. MuJoCo 提供工具，不提供通用 IK 解算入口<a class="headerlink" href="#mujoco-ik" title="Link to this heading">#</a></h2>
+<p>原生核心提供 FK、Jacobian、配置差分/积分；完整 IK 的目标、约束、优化器与停止条件由应用决定。<code class="docutils literal notranslate"><span class="pre">mj_inverse</span></code> 是逆动力学，输入加速度并求力，不是求关节角。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/simulation.rst#L1415">原生坐标说明</a>。</p>
+<p>对位置任务定义 <span class="math notranslate nohighlight">\(e=p_d-p(q)\)</span>，在当前配置附近 <span class="math notranslate nohighlight">\(p(q\oplus\Delta)\approx p(q)+J\Delta\)</span>。一个有阻尼的局部最小二乘步为</p>
+<div class="math notranslate nohighlight">
+\[\Delta=\arg\min_z\|\bar Jz-\bar e\|^2+\lambda^2\|z\|^2
+=\bar J^T(\bar J\bar J^T+\lambda^2I)^{-1}\bar e.\]</div>
+<p>这里本例只有转动 DOF，<span class="math notranslate nohighlight">\(\bar e=e/L_*\)</span>、<span class="math notranslate nohighlight">\(\bar J=J/L_*\)</span>，<span class="math notranslate nohighlight">\(L_*=0.5\)</span> m 用于规范化任务量纲；代码用线性求解而非显式求逆。lambda&gt;0 改善近奇异时的步长行为，但引入偏差，不能保证可达性或全局收敛。对混合平移/旋转关节还需定义关节尺度，不能直接套用本例同一 rad 步长上限。</p>
+<p>局部 IK 的完整最小流程是：</p>
+<ol class="arabic simple">
+<li><p>使用独立 scratch MjData，复制必要的配置/目标 frame 输入；不要在真实控制 data 上试探候选姿态。</p></li>
+<li><p>更新 kinematics 与 comPos，得到残差和正确 DOF 列的 Jacobian。</p></li>
+<li><p>解阻尼步，限制局部步长；用 <code class="docutils literal notranslate"><span class="pre">mj_integratePos</span></code> 沿切空间更新配置。</p></li>
+<li><p>处理适用的限位，重新算残差；不下降时回溯，仍无改进则报告未收敛。</p></li>
+<li><p>同时检查残差、最大迭代、无改进退出；返回 candidate、residual、converged，不能只返回一个数组暗示成功。</p></li>
+</ol>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/examples/control-robotics/position_ik.py">源码阅读片段 position_ik.py</a>实现这一有界过程：60 次上限、6 个回溯系数、0.1 rad 的步长上限。只求两个 hinge 的 XY 位置，采用本例标量 range 投影；没有碰撞检测、闭环 equality、动力学约束或运行收敛证据。这些限制写入函数说明，不能把该片段当通用机器人 IK 库。</p>
+<section id="id2">
+<h3>姿态、冗余与约束如何改变问题<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>姿态任务可定义世界轴误差 <span class="math notranslate nohighlight">\(e_R=\log(R_dR^T)\)</span>，与世界轴 Jr 配对；若定义 body 误差 <span class="math notranslate nohighlight">\(\log(R^TR_d)\)</span>，则应匹配相应的局部 Jacobian。姿态误差是 3 维旋转向量而非四元数四维差。大角度下对数映射的导数不能无条件近似为单位矩阵；上面的局部小步方法需要重新线性化，π 附近有分支问题。</p>
+<p>同时优化位置与姿态时，应明确长度尺度/权重，例如 <span class="math notranslate nohighlight">\([e_p/L_*,e_R]\)</span>，不能将 1 m 与 1 rad 当相同误差。冗余机器人还需确定参考姿态、关节限位裕量或其他次目标；使用阻尼伪逆构造的“零空间”投影通常不再是精确投影，因此次任务可能扰动主任务。</p>
+<p>闭环机构的 equality 残差可作为附加约束，碰撞距离/关节限位可作为不等式；这已经超出本例的 unconstrained DLS。运动学可行不代表动力学可行；“将 qpos clamp 到 range”也不保证闭环或非碰撞约束仍满足。完整约束与接触算法在 E3 继续追踪。</p>
+</section>
+</section>
+<section id="joint-mocap">
+<h2>5. joint 限位、耦合与 mocap 各自解决什么<a class="headerlink" href="#joint-mocap" title="Link to this heading">#</a></h2>
+<p>hinge/slide range 控制标量位置范围，ball range 的上界限制总旋转角而非逐轴欧拉角；free 不支持 joint range。本版本 joint actuatorfrcrange 只对标量关节生效。限制是否启用还看 limited/autolimits，而不是“XML 中出现 range”一句话。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L2394">range/limited</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_objects.cc#L3193">编译检查</a>。</p>
+<p>动力学 joint limit 是由约束产生响应的软限制，不是每步硬剪切 qpos。本例 IK 的标量 range 投影只是优化候选点的几何操作，不复制物理求解器。控制目标应保留限位裕量，并记录饱和/不可达；不要把目标继续推向限位后“最终速度小了”当作跟踪成功。</p>
+<p>两指夹爪的耦合可用 fixed tendon 的长度组合或 equality joint 描述，但语义不同：tendon 提供传动/长度关系，不凭空删除自由度；joint equality 通过约束求解追踪多项式关系。对于参考值 x0/y0，原生关系是</p>
+<div class="math notranslate nohighlight">
+\[y-y_0=a_0+a_1(x-x_0)+a_2(x-x_0)^2+a_3(x-x_0)^3+a_4(x-x_0)^4.\]</div>
+<p>符号与偏移应按夹爪轴/零位推导，不能机械复制另一个机器人的 mimic multiplier。URDF 导入后还须查实际原生约束和传动是否存在，不由 <code class="docutils literal notranslate"><span class="pre">&lt;mimic&gt;</span></code> 文本推定运行等价。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L5405">fixed tendon</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L4961">joint equality</a>。</p>
+<p>mocap body 是外部指定 pose 的静态运动学输入；把动态末端通过 weld 连接到它，可以构造目标约束驱动，但仍受软约束参数与场景影响。它不是“发现了机器人真实关节电机命令”。直接把抓到的物体焊接到夹爪更会改变任务物理，不能作为真实接触抓取证据。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L4872">weld 语义</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/modeling.rst#L1541">mocap 机制</a>。</p>
+</section>
+<section id="ik">
+<h2>6. 从 IK 候选到可执行控制接口<a class="headerlink" href="#ik" title="Link to this heading">#</a></h2>
+<p>IK 输出 qd 后，不应直接覆盖 live data.qpos。为 scalar gear=1 position/pid 写位置 setpoint；motor 模式先算关节控制力，再做 transmission 分配/限制。IK 的 joint range 与 actuator 的 setpoint range 也应分别核对；本例 shoulder 的 joint range 为 ±2.5 rad，PID 位置输入只允许 ±1.8 rad，因此几何上满足 joint range 的候选仍可能被执行器裁剪。带动态电机时应进一步考虑内环、activation 和电气响应。轨迹还需要速度/加速度限制，离散路点要插值或限速，避免位置目标瞬间跳变。</p>
+<p>对一般机器人可将执行器分配写成 <span class="math notranslate nohighlight">\(B^Tp\approx\tau_d\)</span>：欠驱动时目标可能不在可达子空间，多 actuator 时解可能不唯一，饱和使问题变成带约束的分配。Jacobian 转置力控制与 DLS 位置 IK 也不同：前者计算广义力，后者计算配置增量。把 IK 的 Δ 直接写进 motor ctrl 在量纲上就错了。</p>
+<p>外部 ROS/设备控制接入应保留一条明确的单写入链：收取带时间戳和单位的消息 → 按模型名称映射 → 验证维度、范围、时效 → 在指定控制 tick 更新目标 → 原生 actuator → 步进 → 复制观测及阶段信息。网络线程只发布目标快照，物理线程负责 data 的所有写入；是否插值、保持旧值、超时中止由任务契约决定，不在 MuJoCo 回调内阻塞等待消息。</p>
+<p>要核对“控制器发出了正确命令”，至少区分期望目标、限速目标、实际 ctrl/act、actuator_force、qfrc_actuator 和测得状态。重复发布相同消息不应重置任务计时；reset 时外部目标、内部控制器状态和模型状态一起按约定恢复。硬件到仿真的零位、单位及齿轮参数也应记录为 adapter 信息，不能写成 MuJoCo 本身的默认行为。</p>
+</section>
+<section id="id3">
+<h2>7. 阅读练习与答案<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p><strong>1.</strong> 两个 hinge 的 actuator 顺序与 joint 顺序相反，是否还能直接 <code class="docutils literal notranslate"><span class="pre">data.ctrl[:]</span> <span class="pre">=</span> <span class="pre">q_target</span></code>？</p>
+<p>答案：不能据数组等长判断。先按 actuator 名称、transmission 与 ctrl 输入含义映射；motor 输入更不是位置目标。</p>
+<p><strong>2.</strong> 模型还有被抓物体的 free joint，为什么机器人 site 的 Jacobian 仍有这些列？</p>
+<p>答案：输出宽度是全模型 nv；无祖先关系的列为零。IK 应显式选择机器人 DOF，避免将全模型宽度误解为全都可控。</p>
+<p><strong>3.</strong> 只更新 kinematics 后调用 jacSite，为何可能错误？</p>
+<p>答案：jacSite 经 mj_jac 读取 cdof 与 subtree_com；需要当前配置的 comPos。读取到更新后的 site_xpos 不证明所有 Jacobian 依赖已更新。</p>
+<p><strong>4.</strong> 双杆末端想向 x 方向收缩，但初值完全伸直，DLS 是否保证立即找到弯曲解？</p>
+<p>答案：不保证。该初值局部 x 方向一阶导数可能为零；阻尼不创造缺失的导数。需要合适初值、其他搜索策略或明确未收敛输出，不能无限循环。</p>
+<p><strong>5.</strong> 只限制 qpos 的每个数到 [-π,π] 能处理 ball joint 限位吗？</p>
+<p>答案：不能。ball 用四元数，原生限制是相对参考的总旋转角；逐分量裁剪会破坏姿态表示。应在旋转流形上定义约束。</p>
+<p><strong>6.</strong> equality 中 y0=0.1、x0=0.2，想要 y=−x，应设置 a0、a1 为多少？</p>
+<p>答案：a1=−1，a0=−0.3，其他系数为零；代入得到 y−0.1=−0.3−(x−0.2)，即 y=−x。忽略 reference 会引入常量偏差。</p>
+<p><strong>7.</strong> IK 返回 residual 小于阈值后，哪些结论仍没有证明？</p>
+<p>答案：没有证明无碰撞、速度/加速度/力矩可执行、闭环一致、接触稳定、控制跟踪和实机精度。这里仅满足该局部运动学任务的数值停止条件；本课脚本更没有执行验证这一条件。</p>
+<p>继续阅读<a class="reference internal" href="task-interfaces.html"><span class="std std-doc">任务接口</span></a>，把“目标可定义”连接到有超时、失败原因和可信观测的状态机。<a class="reference internal" href="validation/e2.html"><span class="std std-doc">验证记录</span></a>注明本次交付范围。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/robotics-and-kinematics.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="force-observations.html"><small>Previous</small>力、力矩、冲量与读数时点</a>
+        
+        
+        <a class="next" href="sensors-and-sampling.html"><small>Next</small>传感器与采样：一个 sensordata 不等于一个时刻 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E2 · 机器人映射、FK、Jacobian 与局部 IK</a><ul>
+<li><a class="reference internal" href="#id1">1. 机器人导入后先固定映射契约</a></li>
+<li><a class="reference internal" href="#fk-frame">2. FK 计算的是哪一个 frame</a></li>
+<li><a class="reference internal" href="#jacobian-qpos">3. 原生 Jacobian 不是有限差分 qpos</a></li>
+<li><a class="reference internal" href="#mujoco-ik">4. MuJoCo 提供工具，不提供通用 IK 解算入口</a><ul>
+<li><a class="reference internal" href="#id2">姿态、冗余与约束如何改变问题</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#joint-mocap">5. joint 限位、耦合与 mocap 各自解决什么</a></li>
+<li><a class="reference internal" href="#ik">6. 从 IK 候选到可执行控制接口</a></li>
+<li><a class="reference internal" href="#id3">7. 阅读练习与答案</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

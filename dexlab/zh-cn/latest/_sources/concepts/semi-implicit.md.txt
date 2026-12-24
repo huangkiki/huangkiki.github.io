@@ -1,0 +1,26 @@
+# 半隐式
+
+<p class="concept-page-summary">半隐式方法先更新速度，再用新速度更新位置。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：semiimplicit</p>
+
+半隐式不等于一次隐式求解，也不等于完整隐式位置更新。
+
+## 看一个具体差别
+
+课程中的“旧旧 / 新旧”用于说明更新顺序，不能替代引擎源码核查。
+
+## 容易混淆
+
+- Semi-implicit 是一个方法家族，具体实现可能处理不同力项。
+
+## 概念关系
+
+- **相关** · [Euler 积分](euler.md)
+- **相关** · [implicitfast](implicitfast.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab 求解配置分层](../solver-taxonomy.md)
+
+[← 返回概念星图](index.md)

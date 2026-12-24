@@ -1,0 +1,29 @@
+# 数值一致性
+
+<p class="concept-page-summary">数值一致性检查记录中的力、速度、冲量和状态是否在同一模型与时刻下互相吻合。</p>
+<p class="concept-page-meta">验证与证据 · 核心 · 别名：实现一致性</p>
+
+它排除记录错误、符号错误和时间错位，不证明真实材料准确。
+
+## 看一个具体差别
+
+动量残差和接触力求和属于这一层，而画面不参与通过。
+
+## 容易混淆
+
+- 一致性通过不是物理正确性通过。
+
+## 概念关系
+
+- **相关** · [原生读回](readback.md)
+- **相关** · [证据边界](evidence-boundary.md)
+- **相关** · [接触求解收敛了，滑块为什么还会离开桌面？](../complementarity-contact-models.md)
+- **相关** · [当我们在讨论仿真 Sim-to-Real Gap 问题时，我们在讨论什么？](../failure-root-cause-atlas.md)
+- **相关** · [动量](momentum.md)
+- **相关** · [残差](residual.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

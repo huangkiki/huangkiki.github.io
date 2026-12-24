@@ -1,0 +1,72 @@
+# 接触
+
+<p class="concept-page-summary">接触是几何表面接近到足以交换法向或切向作用力的状态。</p>
+<p class="concept-page-meta">接触与约束 · 核心 · 别名：碰撞接触</p>
+
+接触检测提出候选，接触模型决定响应，求解器再与其他约束共同求力。
+
+## 看一个具体差别
+
+手指有接触读数不代表能承重；还要检查持续接触、力方向、支撑对象和物体运动。
+
+## 容易混淆
+
+- 接触存在不等于摩擦足够，也不等于任务成功。
+
+## 概念关系
+
+- **相关** · [碰撞过滤](collision-filtering.md)
+- **相关** · [margin](margin.md)
+- **相关** · [gap](gap.md)
+- **相关** · [condim](condim.md)
+- **相关** · [接触法向](contact-normal.md)
+- **相关** · [摩擦](friction.md)
+- **相关** · [支撑](support.md)
+- **相关** · [投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验](../pd-soft-materials.md)
+- **相关** · [DAT：没有穿透，为什么布料还会被卡住？](../dat-geometric-safety.md)
+- **相关** · [机器人世界模型：从动作预测到可信训练环境](../robot-world-models.md)
+- **相关** · [接触求解收敛了，滑块为什么还会离开桌面？](../complementarity-contact-models.md)
+- **相关** · <a href="../_static/research/dexterous-simulation.html">当我们在讨论灵巧操作仿真时，我们在讨论什么？</a>
+- **相关** · [布料：同一场景，不同引擎](../cloth-comparison.md)
+- **相关** · [关节限位](joint-limit.md)
+- **相关** · [自碰撞](self-collision.md)
+- **相关** · [接触切换](contact-switching.md)
+- **相关** · [预测接触](speculative-contact.md)
+- **相关** · [接触力](contact-force.md)
+- **相关** · [投影动力学](projective-dynamics.md)
+- **相关** · [Broadphase SAP（Sweep-and-Prune）与 Drake SAP 辨析](broadphase-sap.md)
+- **相关** · [接触求解器四大门派（凸优化牛顿 / PGS-TGS / XPBD-VBD / IPC）](contact-solver-families.md)
+- **相关** · [Newton](solver-newton.md)
+- **相关** · [CG](solver-cg.md)
+- **相关** · [PGS](solver-pgs.md)
+- **相关** · [elliptic](solver-elliptic.md)
+- **相关** · [pyramidal](solver-pyramidal.md)
+- **相关** · [C1_REGULARIZED](solver-c1-regularized.md)
+- **相关** · [CINF_REGULARIZED](solver-cinf-regularized.md)
+- **相关** · [experimental-shell](solver-experimental-shell.md)
+- **相关** · [PBD](solver-pbd.md)
+- **相关** · [rigid coupling](solver-rigid-coupling.md)
+- **相关** · [convex](solver-convex.md)
+- **相关** · [Signorini](solver-signorini.md)
+- **相关** · [XPBD](solver-xpbd.md)
+- **相关** · [VBD](solver-vbd.md)
+- **相关** · [VBD legacy](solver-vbd-legacy.md)
+- **相关** · [VBD compliant](solver-vbd-compliant.md)
+- **相关** · [SemiImplicit](solver-semiimplicit.md)
+- **相关** · [Featherstone](solver-featherstone.md)
+- **相关** · [Kamino](solver-kamino.md)
+- **相关** · [Style3D](solver-style3d.md)
+- **相关** · [ImplicitMPM](solver-implicitmpm.md)
+- **相关** · [TGS](solver-tgs.md)
+- **相关** · [surface cloth](solver-surface-cloth.md)
+- **相关** · [patch friction](solver-patch-friction.md)
+- **相关** · [SAP](solver-sap.md)
+- **相关** · [hydroelastic](solver-hydroelastic.md)
+- **相关** · [point](solver-point.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab 接触响应](../contact-response.md)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,313 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MuJoCo 从对象到源码 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/guide';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/guide">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/mujoco/docs/guide.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="mujoco">
+<h1>MuJoCo 从对象到源码<a class="headerlink" href="#mujoco" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>本文基于官方 MuJoCo 3.15.0，源码提交 <code class="docutils literal notranslate"><span class="pre">9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5</span></code>。当前目标是建立能读代码、解释配置、定位问题的知识结构。文中的最小片段用于理解 API，本轮没有执行物理实验；接触、抓取及性能实验后续引用 DexLab 的对应记录。</p>
+<section id="id1">
+<h2>1. 先理解四层对象<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<pre class="mermaid">flowchart LR
+    A[MJCF / mjSpec] --&gt;|编译| B[mjModel]
+    B --&gt; C[mjData]
+    C --&gt; D[前向计算与积分]
+    D --&gt; C
+    B --&gt; E[viewer / Renderer]
+    C --&gt; E
+</pre><p><code class="docutils literal notranslate"><span class="pre">mjSpec</span></code> 是可编辑的模型描述，<code class="docutils literal notranslate"><span class="pre">mjModel</span></code> 是编译后的模型参数与拓扑，<code class="docutils literal notranslate"><span class="pre">mjData</span></code> 是一次仿真的状态、派生量与工作缓冲。一个模型可以对应多份 data；多份 data 不等于它们可以同时写同一组可变模型参数。</p>
+<p>场景树不是渲染树的同义词。body 描述运动学组织，geom 描述碰撞和外观，site 用于定位和观测，joint 引入自由度，actuator 把控制量映射为驱动力。不要用增加一个视觉 geom 的方式假定自己添加了一个独立动力学刚体。</p>
+<p>源码入口：<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjmodel.h">模型字段</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjdata.h">运行数据字段</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/modeledit.rst">模型编辑</a>。</p>
+</section>
+<section id="id2">
+<h2>2. 建模时区分几何、惯量与坐标<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>MJCF 的局部坐标沿 body 层级组合。视觉上物体位于某处，不意味着 body 原点或质心也在那里。先检查 body frame、inertial frame、geom frame，再讨论位置、速度和施力点。</p>
+<p>质量和惯量可以由几何推断，也可以显式指定；二者均需要核对单位和惯性主轴。网格外观、碰撞几何与惯量近似可能不同，导入同一个网格并不自动保证三个部分具有相同精度。使用 primitive 建模时也要检查 <code class="docutils literal notranslate"><span class="pre">size</span></code> 的定义，例如 box 使用半尺寸。</p>
+<p><code class="docutils literal notranslate"><span class="pre">default</span></code> 提供属性继承，不是运行时控制器；<code class="docutils literal notranslate"><span class="pre">equality</span></code> 是约束，不是普通关节；tendon 描述传动/长度关系，不一定代表真实可变形绳索。flex、肌肉和插件应分别阅读其模型及支持限制，不从“能在 XML 里写出来”推出所有数值配置都兼容。</p>
+<p>阅读顺序：<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/modeling.rst">建模说明</a> → 相关编译字段 → <code class="docutils literal notranslate"><span class="pre">mjModel</span></code> 中的实际数组。</p>
+</section>
+<section id="id3">
+<h2>3. 状态的维度与意义<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">qpos</span></code> 长度是 <code class="docutils literal notranslate"><span class="pre">nq</span></code>，<code class="docutils literal notranslate"><span class="pre">qvel</span></code> 长度是 <code class="docutils literal notranslate"><span class="pre">nv</span></code>。位置位于配置空间，速度位于切空间，因此两者不必等长：自由关节的位置包含三维平移和四元数，共 7 个分量；速度为 6 个分量。控制长度 <code class="docutils literal notranslate"><span class="pre">nu</span></code> 又是另一回事，不能把关节数、自由度数、位置长度和驱动器数混用。</p>
+<p>索引模型时优先使用命名访问或 ID 查询，再通过 <code class="docutils literal notranslate"><span class="pre">jnt_qposadr</span></code>、<code class="docutils literal notranslate"><span class="pre">jnt_dofadr</span></code> 找到不同状态数组的位置。四元数更新应使用引擎提供的积分/差分函数；逐元素相加一般不会保持单位四元数，也不表示正确的旋转差。</p>
+<p>下面的片段未显式调用 <code class="docutils literal notranslate"><span class="pre">mj_step</span></code>；本轮未执行，加载时编译器内部可能执行测试计算：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">mujoco</span>
+
+<span class="n">xml</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">&lt;mujoco&gt;</span>
+<span class="s2">  &lt;worldbody&gt;</span>
+<span class="s2">    &lt;body name="box" pos="0 0 1"&gt;</span>
+<span class="s2">      &lt;freejoint/&gt;</span>
+<span class="s2">      &lt;geom type="box" size="0.05 0.05 0.05" mass="1"/&gt;</span>
+<span class="s2">    &lt;/body&gt;</span>
+<span class="s2">  &lt;/worldbody&gt;</span>
+<span class="s2">&lt;/mujoco&gt;</span>
+<span class="s2">"""</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">mujoco</span><span class="o">.</span><span class="n">MjModel</span><span class="o">.</span><span class="n">from_xml_string</span><span class="p">(</span><span class="n">xml</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">mujoco</span><span class="o">.</span><span class="n">MjData</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+<span class="n">mujoco</span><span class="o">.</span><span class="n">mj_forward</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">nq</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">nv</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">nu</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span><span class="o">.</span><span class="n">xpos</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>阅读练习：在 XML 中增加一个无 joint 的子 body，解释它为何不会凭空增加独立自由度。再把 freejoint 改为 hinge，分别判断 <code class="docutils literal notranslate"><span class="pre">nq</span></code> 与 <code class="docutils literal notranslate"><span class="pre">nv</span></code> 的变化；先从数据结构解释，暂不要求运行实验。</p>
+</section>
+<section id="id4">
+<h2>4. 一步仿真做了什么<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mj_forward</span></code> 计算给定状态下的派生量和前向动力学，不负责完整的时间推进。<code class="docutils literal notranslate"><span class="pre">mj_step</span></code> 先执行前向计算，然后进入选定的积分分支。直接改写 <code class="docutils literal notranslate"><span class="pre">qpos</span></code> 后，不能假定位置相关派生字段已经同步更新。</p>
+<p>3.15.0 的 <code class="docutils literal notranslate"><span class="pre">mj_step</span></code> 包含 Euler、RK4、implicit/implicitfast 和 discrete 分支；discrete 分支还检查 IPC 开关。读旧教程时不能只看到“Euler 或 RK4”就认为已经覆盖当前版本。</p>
+<p><code class="docutils literal notranslate"><span class="pre">mj_step1</span></code> 与 <code class="docutils literal notranslate"><span class="pre">mj_step2</span></code> 允许在中间写控制与外力，但不等价于任意积分器下的 <code class="docutils literal notranslate"><span class="pre">mj_step</span></code>：本版本 <code class="docutils literal notranslate"><span class="pre">mj_step2</span></code> 对 RK4 配置走 Euler 分支。这是接口选择会改变数值行为的具体例子。</p>
+<p>另一个常见问题是采样时序：状态积分后，某些力、传感器或派生量仍对应此前的计算阶段。做日志时必须说明采样发生在何时，不能仅把当前 <code class="docutils literal notranslate"><span class="pre">data.time</span></code> 贴到每个字段上就认定它们完全同步。</p>
+<p>直接阅读：<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_forward.c#L2023">mj_step / mj_step1 / mj_step2</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/simulation.rst">仿真循环说明</a>。</p>
+</section>
+<section id="id5">
+<h2>5. 控制量不等于关节力矩<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">data.ctrl</span></code> 是 actuator 的输入，其物理意义由 transmission、gain、bias 和 activation dynamics 等决定。motor、position、velocity 等建模方式不能只看相同的输入数字。传动比例、控制范围与输出力范围也处于不同位置。</p>
+<p>解释力时，先区分广义空间与约束空间。以连续时间记号书写：</p>
+<div class="math notranslate nohighlight">
+\[
+M(q)\dot v+c(q,v)=\tau_{passive}+\tau_{actuator}+\tau_{applied}+J^Tf_{constraint}.
+\]</div>
+<p>偏置项移到右边时符号改变。<code class="docutils literal notranslate"><span class="pre">qfrc_*</span></code> 属于广义力；<code class="docutils literal notranslate"><span class="pre">efc_force</span></code> 属于约束空间，不能直接按数组长度相加。离散积分和约束正则化引入的数值关系需要另按对应路径解释。</p>
+<p>施加 Cartesian 力时还要区分作用点与表达坐标系。改变作用点会改变力矩；直接施加广义力与在空间中施加力，并不是同一层 API。控制闭环还应分别记录控制目标、经过饱和后的输入和实际驱动力。</p>
+</section>
+<section id="id6">
+<h2>6. 接触模型、求解算法和积分器<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>这三个选择分别回答：接触如何产生力/约束、数值问题如何求解、状态如何沿时间更新。MuJoCo 的 Newton 算法不是 Newton Physics 引擎，elliptic 摩擦锥也不是一种时间积分器。</p>
+<p>源码中可以看到 PGS、CG、Newton 的分派，以及按约束岛或整体求解的不同路径。<code class="docutils literal notranslate"><span class="pre">iterations</span></code> 是上限，实际迭代数与终止条件需要读回；<code class="docutils literal notranslate"><span class="pre">tolerance</span></code> 缩小不自动意味着接触形变或抓取滑移也同比减小。</p>
+<p><code class="docutils literal notranslate"><span class="pre">condim</span></code> 决定参与的接触约束方向；摩擦参数、摩擦锥近似、接触参数合并规则和 <code class="docutils literal notranslate"><span class="pre">solref/solimp</span></code> 分属不同设置。后两者控制约束的参考响应与阻抗，不能不加推导地直接当成某种材料的杨氏模量。</p>
+<p>先读 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_collision_driver.c">collision driver</a> 理解接触生成与参数，再读 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_constraint.c">constraint</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_solver.c">solver</a>。完整公式和假设以 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/computation/index.rst">Computation</a> 为入口。</p>
+</section>
+<section id="viewer">
+<h2>7. 传感器、viewer 与离屏渲染<a class="headerlink" href="#viewer" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">sensordata</span></code> 通过模型中的 sensor 地址和维度解释；一个 sensor 可能有多个通道，不应按 sensor ID 直接当标量数组索引。位置、速度、力等传感器还可能在不同计算阶段更新。</p>
+<p>viewer 用于交互显示，Renderer 用于离屏图像生成，二者都不是动力学求解器。RGB、深度、分割有不同输出意义，读取深度前应核对所用接口返回的是原始缓冲还是已处理的距离数据，不能把旧版 low-level 转换再套到高层接口上。</p>
+<p>相机局部参数与运行时世界位姿也要分开。图像生成成功只说明渲染路径工作；不会自动证明触觉标定、相机标定或视觉闭环控制正确。源码从 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/renderer.py">Renderer</a> 进入，先追输出数据的产生位置。</p>
+</section>
+<section id="id7">
+<h2>8. 性能、批量和扩展的学习顺序<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>先区分模型编译、动力学步进、碰撞、约束求解、渲染和数据拷贝的职责，再讨论并行。多个 <code class="docutils literal notranslate"><span class="pre">mjData</span></code> 允许组织多实例工作，但不会自动让单实例算法变成 GPU 批量求解。</p>
+<p>原生 MuJoCo、MJX、MuJoCo-Warp 等路线具有不同实现与支持矩阵；同一个 MJCF 能加载，不保证全部元素、精度、传感器与求解设置具有相同实现。扩展课应按后端单列，保留核心/绑定/后端版本。</p>
+<p>插件、回调、模型编辑、ROS/控制接口各自有状态所有权和线程约束。最小扩展先回答：谁写状态、谁推进时间、谁消费观测、谁负责资源释放。避免为了统一使用方式隐藏掉这些差别。</p>
+</section>
+<section id="id8">
+<h2>9. 怎样判断自己理解到了哪一层<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>能够根据模型解释 <code class="docutils literal notranslate"><span class="pre">nq/nv/nu</span></code>；从一个控制输入追到 actuator 和广义力；指出一次 <code class="docutils literal notranslate"><span class="pre">mj_step</span></code> 的积分分支；解释接触参数与 solver 的区别；说明某个观测量属于哪一坐标系和计算阶段。这些是源码阅读的阶段成果。</p>
+<p>尚需专题展开的内容包括模型编译器、flex/IPC、肌肉与传动、插件、GPU 后端、传感器实现及各求解算法的逐函数推导，见<a class="reference internal" href="curriculum.html"><span class="std std-doc">课程路线</span></a>。不以本篇导读代表所有专题已完成。</p>
+<p>需要实测结果时进入 <a class="reference internal" href="../../../index.html"><span class="std std-doc">DexLab</span></a>，并保留对应引擎版本、配置和工况。本仓当前不新增实验批次或独立评分器。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/guide.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="curriculum.html"><small>Previous</small>MuJoCo 两条学习路线</a>
+        
+        
+        <a class="next" href="source-map.html"><small>Next</small>mujoco-atlas 固定版本源码入口 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">MuJoCo 从对象到源码</a><ul>
+<li><a class="reference internal" href="#id1">1. 先理解四层对象</a></li>
+<li><a class="reference internal" href="#id2">2. 建模时区分几何、惯量与坐标</a></li>
+<li><a class="reference internal" href="#id3">3. 状态的维度与意义</a></li>
+<li><a class="reference internal" href="#id4">4. 一步仿真做了什么</a></li>
+<li><a class="reference internal" href="#id5">5. 控制量不等于关节力矩</a></li>
+<li><a class="reference internal" href="#id6">6. 接触模型、求解算法和积分器</a></li>
+<li><a class="reference internal" href="#viewer">7. 传感器、viewer 与离屏渲染</a></li>
+<li><a class="reference internal" href="#id7">8. 性能、批量和扩展的学习顺序</a></li>
+<li><a class="reference internal" href="#id8">9. 怎样判断自己理解到了哪一层</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

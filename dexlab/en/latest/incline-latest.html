@@ -1,0 +1,802 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Latest stable incline retest · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'incline-latest';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="incline-latest">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/incline-latest.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="latest-stable-incline-retest">
+<h1>Latest stable incline retest<a class="headerlink" href="#latest-stable-incline-retest" title="Link to this heading">#</a></h1>
+<p>The ten engines were checked against stable releases and retested on 2026-11-27. RaiSim was retested on 2.19.0 on 2026-11-30. Each engine ran nine scored conditions and one control with support collision disabled.</p>
+<p>The same 4 cm, 64 g cube starts at rest for each 2 s run. Timesteps are 2, 1 and 0.5 ms. On a 15° incline it should stay put at friction 0.5 and accelerate freely at friction zero. On a 35° incline at friction 0.5 it should slide.</p>
+<p>The scorer verifies that the measured state and force agree before testing motion and load against the limits. Each pass earns one point. Valid failures and invalid records earn zero. Disabled-collision controls are scored separately.</p>
+<p><a class="reference internal" href="visual-comparisons.html#incline"><span class="std std-ref">Ten-engine ranking</span></a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/releases/download/milestone-2026-11-27-incline-stable-versions/dexlab-incline-native-2026-11-27.zip">November 27 time series and checksums</a> · <a href="historical-retests.html#incline-retest">RaiSim 2.19.0 retest evidence</a></p>
+<section id="results-by-condition">
+<h2>Results by condition<a class="headerlink" href="#results-by-condition" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Engine version</p></th>
+<th class="head"><p>Static</p></th>
+<th class="head"><p>Sliding</p></th>
+<th class="head"><p>Nominal zero friction</p></th>
+<th class="head text-right"><p>Score</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SuperDex 1.0.1</p></td>
+<td><p>Pass / Pass / Fail</p></td>
+<td><p>Pass / Pass / Pass</p></td>
+<td><p>Pass / Pass / Pass</p></td>
+<td class="text-right"><p>8/9</p></td>
+</tr>
+<tr class="row-odd"><td><p>PhysX 5.9.1</p></td>
+<td><p>Pass / Pass / Pass</p></td>
+<td><p>Invalid / Pass / Pass</p></td>
+<td><p>Pass / Pass / Fail</p></td>
+<td class="text-right"><p>7/9</p></td>
+</tr>
+<tr class="row-even"><td><p>Genesis 1.5.0</p></td>
+<td><p>Pass / Pass / Pass</p></td>
+<td><p>Pass / Pass / Pass</p></td>
+<td><p>Fail / Fail / Fail</p></td>
+<td class="text-right"><p>6/9</p></td>
+</tr>
+<tr class="row-odd"><td><p>Drake 1.59.0</p></td>
+<td><p>Pass / Pass / Pass</p></td>
+<td><p>Fail / Fail / Fail</p></td>
+<td><p>Pass / Pass / Pass</p></td>
+<td class="text-right"><p>6/9</p></td>
+</tr>
+<tr class="row-even"><td><p>RaiSim 2.19.0</p></td>
+<td><p>Pass / Pass / Pass</p></td>
+<td><p>Fail / Fail / Fail</p></td>
+<td><p>Pass / Pass / Pass</p></td>
+<td class="text-right"><p>6/9</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chaos 5.8.4</p></td>
+<td><p>Fail / Fail / Fail</p></td>
+<td><p>Fail / Pass / Pass</p></td>
+<td><p>Pass / Pass / Pass</p></td>
+<td class="text-right"><p>5/9</p></td>
+</tr>
+<tr class="row-even"><td><p>MuJoCo 4.0.1</p></td>
+<td><p>Fail / Fail / Fail</p></td>
+<td><p>Fail / Fail / Fail</p></td>
+<td><p>Pass / Pass / Pass</p></td>
+<td class="text-right"><p>3/9</p></td>
+</tr>
+<tr class="row-odd"><td><p>Bullet 3.2.7</p></td>
+<td><p>Pass / Pass / Fail</p></td>
+<td><p>Fail / Fail / Fail</p></td>
+<td><p>Fail / Pass / Fail</p></td>
+<td class="text-right"><p>3/9</p></td>
+</tr>
+<tr class="row-even"><td><p>Newton Physics 1.8.0</p></td>
+<td><p>Fail / Fail / Pass</p></td>
+<td><p>Invalid / Invalid / Invalid</p></td>
+<td><p>Invalid / Invalid / Invalid</p></td>
+<td class="text-right"><p>1/9</p></td>
+</tr>
+<tr class="row-odd"><td><p>SOFA 26.06.00</p></td>
+<td><p>Fail / Fail / Fail</p></td>
+<td><p>Fail / Fail / Fail</p></td>
+<td><p>Fail / Fail / Fail</p></td>
+<td class="text-right"><p>0/9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Within each column, entries follow 2, 1 and 0.5 ms.</p>
+<p>Chaos moved from 3/9 on UE 5.7.1 to 5/9 on UE 5.8.4. All three 35° sliding traces now pass the state–impulse check. At 1 and 0.5 ms the cubes also meet the physical limits. At 2 ms the cube still has four contact points at 0.5 s. Its normal support is 0.48458 N, and the measured tangential force is −0.24229 N. The contact-force residual over the scoring window is 0.03337 N RMS against a 0.01 N limit. Resolving the origin of the support deficit requires the per-contact velocity impulse and position correction at the same solver step.</p>
+</section>
+<section id="disabled-collision-controls">
+<h2>Disabled-collision controls<a class="headerlink" href="#disabled-collision-controls" title="Link to this heading">#</a></h2>
+<p>Nine engines’ controls were rejected as expected. The Chaos cube starts at rest on a 15° incline, reports zero contacts over 2,000 steps, and ends at −19.61037 m. The velocity check first exceeds its limit at step 1,431. The maximum difference at 2 s is 0.00034517 m/s against the frozen 0.0001 m/s limit.</p>
+<p>Chaos stores velocity in single precision at each step. Replaying the update with the native timestep and centimeter units matches the full native velocity trace within 3.6e-15 m/s. The state and contact CSVs are byte-identical in 5.7.1 and 5.8.4, and both control records retain their invalid verdict.</p>
+</section>
+<section id="first-observed-discrepancies">
+<h2>First observed discrepancies<a class="headerlink" href="#first-observed-discrepancies" title="Link to this heading">#</a></h2>
+<p>An instantaneous threshold crossing locates the deviation in time. The final verdict uses the full scoring window specified by the protocol.</p>
+<p>The six invalid Newton Physics traces first exceed the allowed difference between one position increment and the reported closing velocity times the timestep. Contacts and force are already present at those steps. A check of the solver’s position and velocity writeback at the same substep would locate the remaining source of that difference. The PhysX record first fails at 0.938 s. Its impulse’s largest orthogonal component is 0.10090 nN·s against the analytic plane normal and 0.01505 nN·s against the measured native normal. The native-vs-analytic normal angle is about 2.19e-7 rad.</p>
+<p>Genesis reads back friction of 0.01 on the first supported step of each requested-zero case. The corresponding tangential force points uphill. Over the scoring window, the loss of downhill acceleration is about 0.09476 m/s², consistent with friction of 0.01 on the 15° plane.</p>
+<section id="mujoco">
+<h3>MuJoCo<a class="headerlink" href="#mujoco" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Initial condition</p></th>
+<th class="head text-right"><p>Time (s)</p></th>
+<th class="head"><p>First observation</p></th>
+<th class="head text-right"><p>Measured / limit</p></th>
+<th class="head"><p>Synchronized state or force</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>1.472</p></td>
+<td><p>Static displacement</p></td>
+<td class="text-right"><p>1.00082 / 1 mm</p></td>
+<td><p>4 contacts · Fₙ 0.606447 N · Fₜ -0.162497 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>1.508</p></td>
+<td><p>Static displacement</p></td>
+<td class="text-right"><p>1.00023 / 1 mm</p></td>
+<td><p>4 contacts · Fₙ 0.606447 N · Fₜ -0.162497 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>1.5265</p></td>
+<td><p>Static displacement</p></td>
+<td class="text-right"><p>1.00024 / 1 mm</p></td>
+<td><p>4 contacts · Fₙ 0.606447 N · Fₜ -0.162497 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.196</p></td>
+<td><p>Rotation</p></td>
+<td class="text-right"><p>0.011904 / 0.01 rad</p></td>
+<td><p>2 contacts · Fₙ 0.507276 N · Fₜ -0.253638 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.273</p></td>
+<td><p>Rotation</p></td>
+<td class="text-right"><p>0.0102801 / 0.01 rad</p></td>
+<td><p>1 contacts · Fₙ 0.703488 N · Fₜ -0.338388 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.2055</p></td>
+<td><p>Rotation</p></td>
+<td class="text-right"><p>0.0102052 / 0.01 rad</p></td>
+<td><p>1 contacts · Fₙ 0.36362 N · Fₜ -0.18045 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="superdex">
+<h3>SuperDex<a class="headerlink" href="#superdex" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Initial condition</p></th>
+<th class="head text-right"><p>Time (s)</p></th>
+<th class="head"><p>First observation</p></th>
+<th class="head text-right"><p>Measured / limit</p></th>
+<th class="head"><p>Synchronized state or force</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>1.5865</p></td>
+<td><p>Static displacement</p></td>
+<td class="text-right"><p>1.00006 / 1 mm</p></td>
+<td><p>6 contacts · Fₙ 0.606447 N · Fₜ -0.162497 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="genesis">
+<h3>Genesis<a class="headerlink" href="#genesis" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Initial condition</p></th>
+<th class="head text-right"><p>Time (s)</p></th>
+<th class="head"><p>First observation</p></th>
+<th class="head text-right"><p>Measured / limit</p></th>
+<th class="head"><p>Synchronized state or force</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0 · 2 ms</p></td>
+<td class="text-right"><p>0.004</p></td>
+<td><p>Effective contact friction</p></td>
+<td class="text-right"><p>0.01 / 0</p></td>
+<td><p>4 contacts · Fₙ 0.727736 N · Fₜ -0.00727736 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 1 ms</p></td>
+<td class="text-right"><p>0.002</p></td>
+<td><p>Effective contact friction</p></td>
+<td class="text-right"><p>0.01 / 0</p></td>
+<td><p>4 contacts · Fₙ 0.657257 N · Fₜ -0.00657257 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0 · 0.5 ms</p></td>
+<td class="text-right"><p>0.001</p></td>
+<td><p>Effective contact friction</p></td>
+<td class="text-right"><p>0.01 / 0</p></td>
+<td><p>4 contacts · Fₙ 0.623247 N · Fₜ -0.00623247 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="newton-physics">
+<h3>Newton Physics<a class="headerlink" href="#newton-physics" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Initial condition</p></th>
+<th class="head text-right"><p>Time (s)</p></th>
+<th class="head"><p>First observation</p></th>
+<th class="head text-right"><p>Measured / limit</p></th>
+<th class="head"><p>Synchronized state or force</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>Static speed</p></td>
+<td class="text-right"><p>1.17761 / 1 mm/s</p></td>
+<td><p>4 contacts · Fₙ 0.606354 N · Fₜ -0.162484 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>1.698</p></td>
+<td><p>Static displacement</p></td>
+<td class="text-right"><p>1.00002 / 1 mm</p></td>
+<td><p>4 contacts · Fₙ 0.605837 N · Fₜ -0.161957 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.002</p></td>
+<td><p>Position–velocity consistency</p></td>
+<td class="text-right"><p>59.228 / 53.775 nm</p></td>
+<td><p>4 contacts, z change -3991.65 vs -3932.42 nm</p></td>
+<td><p>Invalid</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.003</p></td>
+<td><p>Position–velocity consistency</p></td>
+<td class="text-right"><p>55.753 / 53.771 nm</p></td>
+<td><p>4 contacts, z change -2987.68 vs -2931.93 nm</p></td>
+<td><p>Invalid</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.001</p></td>
+<td><p>Position–velocity consistency</p></td>
+<td class="text-right"><p>61.931 / 53.771 nm</p></td>
+<td><p>4 contacts, z change -495.464 vs -433.532 nm</p></td>
+<td><p>Invalid</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 2 ms</p></td>
+<td class="text-right"><p>0.046</p></td>
+<td><p>Position–velocity consistency</p></td>
+<td class="text-right"><p>57.261 / 55.994 nm</p></td>
+<td><p>4 contacts, z change -60457.7 vs -60400.5 nm</p></td>
+<td><p>Invalid</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0 · 1 ms</p></td>
+<td class="text-right"><p>0.002</p></td>
+<td><p>Position–velocity consistency</p></td>
+<td class="text-right"><p>57.342 / 56.571 nm</p></td>
+<td><p>4 contacts, z change -1315.03 vs -1257.69 nm</p></td>
+<td><p>Invalid</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 0.5 ms</p></td>
+<td class="text-right"><p>0.001</p></td>
+<td><p>Position–velocity consistency</p></td>
+<td class="text-right"><p>59.763 / 56.571 nm</p></td>
+<td><p>4 contacts, z change -329.688 vs -269.925 nm</p></td>
+<td><p>Invalid</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="physx">
+<h3>PhysX<a class="headerlink" href="#physx" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Initial condition</p></th>
+<th class="head text-right"><p>Time (s)</p></th>
+<th class="head"><p>First observation</p></th>
+<th class="head text-right"><p>Measured / limit</p></th>
+<th class="head"><p>Synchronized state or force</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.938</p></td>
+<td><p>Normal-impulse direction</p></td>
+<td class="text-right"><p>0.100897 / 0.100000 nN·s</p></td>
+<td><p>4 contacts, native normal (0.5735766, 0, 0.8191519)</p></td>
+<td><p>Invalid</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 0.5 ms</p></td>
+<td class="text-right"><p>0.921</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.0104006 / 0.01 N</p></td>
+<td><p>4 contacts · Fₙ 0.596046 N · Fₜ -2.68976e-08 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="drake">
+<h3>Drake<a class="headerlink" href="#drake" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Initial condition</p></th>
+<th class="head text-right"><p>Time (s)</p></th>
+<th class="head"><p>First observation</p></th>
+<th class="head text-right"><p>Measured / limit</p></th>
+<th class="head"><p>Synchronized state or force</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.867641 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 1.22585 N · Fₜ -0.753624 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.198963 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 0.335636 N · Fₜ -0.169587 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.207688 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 0.326262 N · Fₜ -0.168959 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="chaos">
+<h3>Chaos<a class="headerlink" href="#chaos" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Initial condition</p></th>
+<th class="head text-right"><p>Time (s)</p></th>
+<th class="head"><p>First observation</p></th>
+<th class="head text-right"><p>Measured / limit</p></th>
+<th class="head"><p>Synchronized state or force</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.224</p></td>
+<td><p>Rotation</p></td>
+<td class="text-right"><p>0.0100792 / 0.01 rad</p></td>
+<td><p>4 contacts · Fₙ 0.606444 N · Fₜ -0.162498 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.312</p></td>
+<td><p>Static displacement</p></td>
+<td class="text-right"><p>1.00094 / 1 mm</p></td>
+<td><p>4 contacts · Fₙ 0.606432 N · Fₜ -0.162509 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.623</p></td>
+<td><p>Static displacement</p></td>
+<td class="text-right"><p>1.00019 / 1 mm</p></td>
+<td><p>4 contacts · Fₙ 0.606511 N · Fₜ -0.162445 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.0332199 / 0.01 N</p></td>
+<td><p>4 contacts · Fₙ 0.484584 N · Fₜ -0.242292 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="bullet">
+<h3>Bullet<a class="headerlink" href="#bullet" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Initial condition</p></th>
+<th class="head text-right"><p>Time (s)</p></th>
+<th class="head"><p>First observation</p></th>
+<th class="head text-right"><p>Measured / limit</p></th>
+<th class="head"><p>Synchronized state or force</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.014463 / 0.01 N</p></td>
+<td><p>3 contacts · Fₙ 0.613046 N · Fₜ -0.151681 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.242</p></td>
+<td><p>Rotation</p></td>
+<td class="text-right"><p>0.0100975 / 0.01 rad</p></td>
+<td><p>1 contacts · Fₙ 0.963964 N · Fₜ -0.481931 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.335</p></td>
+<td><p>Rotation</p></td>
+<td class="text-right"><p>0.0101218 / 0.01 rad</p></td>
+<td><p>2 contacts · Fₙ 0.503738 N · Fₜ -0.25186 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.38519 / 0.01 N</p></td>
+<td><p>2 contacts · Fₙ 0.858786 N · Fₜ -0.429335 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0 · 2 ms</p></td>
+<td class="text-right"><p>1.18</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.221127 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 0.38532 N · Fₜ 2.77556e-17 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.45985 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 0.146596 N · Fₜ 6.93889e-18 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sofa">
+<h3>SOFA<a class="headerlink" href="#sofa" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Initial condition</p></th>
+<th class="head text-right"><p>Time (s)</p></th>
+<th class="head"><p>First observation</p></th>
+<th class="head text-right"><p>Measured / limit</p></th>
+<th class="head"><p>Synchronized state or force</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>15° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.182</p></td>
+<td><p>Static displacement</p></td>
+<td class="text-right"><p>1.00201 / 1 mm</p></td>
+<td><p>1 contacts · Fₙ 0.771246 N · Fₜ -0.385623 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.363</p></td>
+<td><p>Static displacement</p></td>
+<td class="text-right"><p>1.00428 / 1 mm</p></td>
+<td><p>1 contacts · Fₙ 0.76908 N · Fₜ -0.38454 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.27513 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 0.443916 N · Fₜ 0.059495 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.502</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.213765 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 0.323099 N · Fₜ -0.161549 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.300926 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 0.24514 N · Fₜ -0.12257 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.611096 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 1.06088 N · Fₜ -0.530439 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0 · 2 ms</p></td>
+<td class="text-right"><p>1.076</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.36373 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 0.242717 N · Fₜ 6.93889e-18 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>15° · μ=0 · 1 ms</p></td>
+<td class="text-right"><p>1.346</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.363333 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 0.243114 N · Fₜ 6.93889e-18 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>15° · μ=0 · 0.5 ms</p></td>
+<td class="text-right"><p>1.6655</p></td>
+<td><p>Force balance (instantaneous)</p></td>
+<td class="text-right"><p>0.361772 / 0.01 N</p></td>
+<td><p>1 contacts · Fₙ 0.244675 N · Fₜ -6.93889e-18 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="raisim">
+<h3>RaiSim<a class="headerlink" href="#raisim" title="Link to this heading">#</a></h3>
+<p>All ten state files and ten contact files from 2.19.0 match the SHA256 checksums of their 2.18.1 counterparts. Both releases scored 6/9 and have the same first crossings below.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Initial condition</p></th>
+<th class="head text-right"><p>Time (s)</p></th>
+<th class="head"><p>First observation</p></th>
+<th class="head text-right"><p>Measured / limit</p></th>
+<th class="head"><p>Synchronized state or force</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>35° · μ=0.5 · 2 ms</p></td>
+<td class="text-right"><p>0.056</p></td>
+<td><p>Rotation</p></td>
+<td class="text-right"><p>0.0107059 / 0.01 rad</p></td>
+<td><p>4 contacts · Fₙ 0.514293 N · Fₜ -0.253814 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-odd"><td><p>35° · μ=0.5 · 1 ms</p></td>
+<td class="text-right"><p>0.055</p></td>
+<td><p>Rotation</p></td>
+<td class="text-right"><p>0.0102451 / 0.01 rad</p></td>
+<td><p>4 contacts · Fₙ 0.514298 N · Fₜ -0.253824 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>35° · μ=0.5 · 0.5 ms</p></td>
+<td class="text-right"><p>0.055</p></td>
+<td><p>Rotation</p></td>
+<td class="text-right"><p>0.0101602 / 0.01 rad</p></td>
+<td><p>4 contacts · Fₙ 0.514295 N · Fₜ -0.253822 N</p></td>
+<td><p>Fail</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="visual-comparisons.html"><small>Previous</small>Comparative experiments: from visible motion to criteria</a>
+        
+        
+        <a class="next" href="incline-extension.html"><small>Next</small>Incline comparison with Chaos, Bullet and SOFA <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Latest stable incline retest</a><ul>
+<li><a class="reference internal" href="#results-by-condition">Results by condition</a></li>
+<li><a class="reference internal" href="#disabled-collision-controls">Disabled-collision controls</a></li>
+<li><a class="reference internal" href="#first-observed-discrepancies">First observed discrepancies</a><ul>
+<li><a class="reference internal" href="#mujoco">MuJoCo</a></li>
+<li><a class="reference internal" href="#superdex">SuperDex</a></li>
+<li><a class="reference internal" href="#genesis">Genesis</a></li>
+<li><a class="reference internal" href="#newton-physics">Newton Physics</a></li>
+<li><a class="reference internal" href="#physx">PhysX</a></li>
+<li><a class="reference internal" href="#drake">Drake</a></li>
+<li><a class="reference internal" href="#chaos">Chaos</a></li>
+<li><a class="reference internal" href="#bullet">Bullet</a></li>
+<li><a class="reference internal" href="#sofa">SOFA</a></li>
+<li><a class="reference internal" href="#raisim">RaiSim</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

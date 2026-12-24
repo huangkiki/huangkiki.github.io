@@ -1,0 +1,27 @@
+# Coordinate frame
+
+<p class="concept-page-summary">A coordinate frame defines what positions, orientations, velocities and forces are expressed relative to.</p>
+<p class="concept-page-meta">Motion and time · Core · Also: world frame / body frame</p>
+
+Components and signs can change with the frame even though the underlying physical claim should not.
+
+## A concrete distinction
+
+MuJoCo free-joint angular velocity must be rotated from body to world frame before checking angular momentum.
+
+## Common confusion
+
+- Equal numbers do not imply equal frames; verify the frame before comparing vectors.
+
+## Relations
+
+- **Related** · [State](model-state.md)
+- **Related** · [Native readback](readback.md)
+- **Related** · [Contact normal](contact-normal.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

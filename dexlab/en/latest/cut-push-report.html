@@ -1,0 +1,389 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How can we tell if a simulated cut fully separates tofu or banana? · Experiment report · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cut-push-report';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="cut-push-report">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/cut-push-report.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="how-can-we-tell-if-a-simulated-cut-fully-separates-tofu-or-banana-experiment-report">
+<h1>How can we tell if a simulated cut fully separates tofu or banana? · Experiment report<a class="headerlink" href="#how-can-we-tell-if-a-simulated-cut-fully-separates-tofu-or-banana-experiment-report" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="cut-push.html"><span class="std std-doc">Read the findings</span></a></p>
+<p>Two tofu cuts create three pieces; three banana cuts create four. After the last cut, the blade lifts just clear of the board, stays inside the kerf, pushes sideways, then withdraws. Every frame shows measured knife contact force and each material region’s x displacement from its initial position.</p>
+<div class="cutting-showcase cut-push-showcase"><div class="cutting-showcase-grid"><section class="cutting-player" aria-label="Tofu: two cuts, then push"><header><h3>Tofu: two cuts, then push</h3><div class="cutting-view-switch"><button type="button" data-cutting-view="surface" data-src="_static/cutting/tofu-cut-push/surface-rtx.gif" aria-pressed="true">Surface · RTX</button><button type="button" data-cutting-view="particles" data-src="_static/cutting/tofu-cut-push/particles.gif" aria-pressed="false">Particles</button></div></header><img src="_static/cutting/tofu-cut-push/surface-rtx.gif" alt="DexLab recorded replay" width="100%" loading="lazy"></section><section class="cutting-player" aria-label="Banana: three cuts, then push"><header><h3>Banana: three cuts, then push</h3><div class="cutting-view-switch"><button type="button" data-cutting-view="surface" data-src="_static/cutting/banana-cut-push/surface-rtx.gif" aria-pressed="true">Surface · RTX</button><button type="button" data-cutting-view="particles" data-src="_static/cutting/banana-cut-push/particles.gif" aria-pressed="false">Particles</button></div></header><img src="_static/cutting/banana-cut-push/surface-rtx.gif" alt="DexLab recorded replay" width="100%" loading="lazy"></section></div></div><p>Force and displacement come from saved simulation states; no direct material velocity increment. Synthetic materials, without real-food calibration.</p>
+<p>The surface views use RTX path tracing, soft area lights and material-attached flesh textures. The original particle views remain available through the switch. <a class="reference internal" href="cutting-surface.html"><span class="std std-doc">Surface reconstruction and replay provenance</span></a> describe the geometry repair; saved particles, blade motion, forces and task scores are unchanged.</p>
+<section id="reading-the-frame">
+<h2>Reading the frame<a class="headerlink" href="#reading-the-frame" title="Link to this heading">#</a></h2>
+<p>The first row shows knife-on-material contact magnitude |F| and world Fx/Fz (N), excluding the drive and board support. The second shows each fixed material region’s centroid x displacement (mm), ordered left to right, relative to the initial state. Regions remain connected before cutting. Time is native physical time; GIF playback is uniformly slowed for readability.</p>
+<p>Display displacement and acceptance displacement have separate baselines: acceptance starts at the end of the final cut (3.30 s for tofu, 5.30 s for banana), testing the active piece relative to the remaining pieces. Cutting compression does not count as successful side pushing.</p>
+</section>
+<section id="motion-and-reference">
+<h2>Motion and reference<a class="headerlink" href="#motion-and-reference" title="Link to this heading">#</a></h2>
+<p>Tofu uses a 90×30×30 mm block, 5 mm grid and 0.5 mm blade. Banana retains the curved synthetic geometry, 6 mm grid and 1 mm blade. The displayed tofu run uses 0.125 ms and banana uses 0.25 ms; the 0.25 ms tofu record remains the sensitivity baseline. Density is 1100 kg/m³, E=6 kPa and ν=0.35; these are synthetic rather than measured food properties.</p>
+<p>The displayed tofu adds <strong>Newtonian viscosity, η=5 Pa·s</strong>, to fixed-corotated elastic stress. Banana retains the η=0 elastic baseline. The coefficient is a predeclared synthetic parameter, not fitted to food or video appearance. The default <code class="docutils literal notranslate"><span class="pre">--viscosity</span> <span class="pre">0</span></code> retains the old path; this tofu showcase explicitly uses <code class="docutils literal notranslate"><span class="pre">--viscosity</span> <span class="pre">5</span></code>.</p>
+<p>With spatial velocity gradient <code class="docutils literal notranslate"><span class="pre">L=grad_X(v)</span> <span class="pre">F⁻¹</span></code> and symmetric rate <code class="docutils literal notranslate"><span class="pre">D=(L+Lᵀ)/2</span></code>, the viscous Cauchy stress is <code class="docutils literal notranslate"><span class="pre">σᵥ=2ηD</span></code>. Its first Piola form <code class="docutils literal notranslate"><span class="pre">Pᵥ=JσᵥF⁻ᵀ</span></code> is added to internal forces. This chooses zero second-viscosity coefficient, corresponding to bulk viscosity <code class="docutils literal notranslate"><span class="pre">2η/3</span></code>. The rate uses the current cut-compatible P2G velocity before this step’s force impulses, with explicit integration. Separated cut histories do not exchange viscous forces.</p>
+<p><a class="reference external" href="https://arxiv.org/html/2609.27342v2">BladeMaster §III-B</a> mentions optional Newtonian viscosity. This equation and η=5 are declared implementation choices here, not an author-provided tofu calibration. PIC/FLIP (FLIP fraction 0.95), tangential contact damping and knife-drive damping retain their existing settings and remain distinct from material viscosity.</p>
+<p>Each step records <code class="docutils literal notranslate"><span class="pre">dt</span> <span class="pre">Σ</span> <span class="pre">V₀</span> <span class="pre">Pᵥ:grad_X(v)</span> <span class="pre">=</span> <span class="pre">dt</span> <span class="pre">Σ</span> <span class="pre">2ηV₀J</span> <span class="pre">D:D</span></code>. This is constitutive viscous dissipation, not total mechanical energy change including gravity, contact, drive and numerical transfer. Rigid translation and rotation have zero symmetric rate; material viscosity need not eliminate rigid rocking on the board.</p>
+<p>After the last cut, the edge target rises from −4 mm to 2 mm over 0.20 s, staying inside the material; it moves sideways by 12 mm over 1.20 s, then withdraws to 36 mm over 0.60 s. Tofu is pushed left and recorded for 6 s; banana is pushed right and recorded for 8 s. These are drive targets; rendering uses the actual integrated knife pose. Cutting is disabled during pushing; the solver advances material positions and velocities.</p>
+</section>
+<section id="tofu-jitter-check">
+<h2>Tofu jitter check<a class="headerlink" href="#tofu-jitter-check" title="Link to this heading">#</a></h2>
+<p>After withdrawal, the left piece repeatedly reverses during 5.4–6.0 s while knife contact is zero. Halving the timestep from 0.25 ms to 0.125 ms reduces its centroid x peak-to-peak motion at 20 Hz display samples from <strong>0.199 mm to 0.071 mm</strong>. Native-particle second-difference RMS drops from <strong>0.133 mm to 0.032 mm</strong>. Surface and particle motion improve together; the earlier elastic showcase selected the latter run without smoothing frames, changing positions or adding material velocity.</p>
+<p>Both complete records pass the original mechanical acceptance. Whole-worker time increases from <strong>627.38 s to 1254.22 s</strong>, including initialization, recording and scoring, rather than pure solver time. Initial gravity settling is retained; the material is not pre-equilibrated. Contact penalties and per-second transfer dissipation also change with timestep, so this is a sensitivity improvement, not convergence or calibrated tofu damping.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/cut-push/showcase-selection.json">Selection record</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/cut-push/motion-sensitivity.json">Raw-array diagnostic</a></p>
+</section>
+<section id="matched-comparison-after-adding-viscosity">
+<h2>Matched comparison after adding viscosity<a class="headerlink" href="#matched-comparison-after-adding-viscosity" title="Link to this heading">#</a></h2>
+<!-- viscosity-results:start -->
+<p>At fixed 0.125 ms, only η changes from 0 to 5 Pa·s. In the same 5.4–6.0 s post-withdrawal window, centroid x peak-to-peak motion is <strong>0.0711 → 0.0384 mm</strong>; native-particle second-difference RMS <strong>0.0323 → 0.0140 mm</strong> (decreases); excess reversing travel <strong>0.1820 → 0.0713 mm</strong>. No smoothing, omitted frames or modified native positions. Maximum knife contact in this window is <strong>0 N</strong>.</p>
+<p>The displayed complete 6 s tofu run passes all 18 checks. Its matched-viscosity no-push control fails only the two expected motion/contact-impulse checks. Material, knife, external-input and viscous-dissipation arrays agree exactly through 3.30 s. Final piece x displacements from the last-cut baseline are <strong>-11.096 / -0.137 / -0.053 mm</strong>. Complete cases and the short probe are listed separately:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head text-right"><p>η (Pa·s)</p></th>
+<th class="head text-right"><p>Δt (ms)</p></th>
+<th class="head text-right"><p>Relative dx (mm)</p></th>
+<th class="head text-right"><p>Knife impulse (N·s)</p></th>
+<th class="head text-right"><p>Viscous dissipation (J)</p></th>
+<th class="head text-right"><p>Worker (s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">viscosity-001-probe</span></code></p></td>
+<td><p>Short probe, not acceptance</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>0.250</p></td>
+<td class="text-right"><p>-0.000</p></td>
+<td class="text-right"><p>0.000000</p></td>
+<td class="text-right"><p>0.000161584</p></td>
+<td class="text-right"><p>121.11</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">viscosity-002-tofu</span></code></p></td>
+<td><p>Pass</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>0.250</p></td>
+<td class="text-right"><p>10.905</p></td>
+<td class="text-right"><p>0.095026</p></td>
+<td class="text-right"><p>0.000170974</p></td>
+<td class="text-right"><p>726.92</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">viscosity-003-tofu-half</span></code> (shown)</p></td>
+<td><p>Pass</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>0.125</p></td>
+<td class="text-right"><p>11.001</p></td>
+<td class="text-right"><p>0.092625</p></td>
+<td class="text-right"><p>0.000135789</p></td>
+<td class="text-right"><p>1445.54</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">viscosity-004-tofu-half-control</span></code></p></td>
+<td><p>Expected rejection</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>0.125</p></td>
+<td class="text-right"><p>-0.240</p></td>
+<td class="text-right"><p>-0.001006</p></td>
+<td class="text-right"><p>0.000133319</p></td>
+<td class="text-right"><p>1449.93</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>18 zero-viscosity material-step comparisons are bitwise identical to the old implementation; offline scores for seven complete elastic records and two historical protocols are unchanged. Tests cover shear, volumetric rate, objectivity, rigid motion, momentum and discrete dissipation. A separate auditor reconstructs velocity gradients and constitutive dissipation from each record’s saved states, and checks finite, nonnegative dissipation across all substeps.</p>
+<p>Constitutive dissipation is not total system energy loss. These changes apply only to the declared synthetic model and window. Whole-worker costs include initialization/JIT, recording and scoring. Initial gravity settling is retained; this does not establish calibrated tofu damping, force convergence or contact-model accuracy.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/cut-push/viscosity-protocol.json">Viscosity protocol</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/cut-push/viscosity-evidence.json">Evidence</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/cut-push/viscosity-sensitivity.json">Matched sensitivity</a></p>
+<!-- viscosity-results:end -->
+</section>
+<section id="retained-elastic-paired-validation">
+<h2>Retained elastic paired validation<a class="headerlink" href="#retained-elastic-paired-validation" title="Link to this heading">#</a></h2>
+<p>Each material has nominal-step, half-step and no-lateral-push cases; the original half-step tofu has an additional no-lateral-push control at the same timestep. The control retains the same vertical motion and cutting, removing only lateral drive. Independent scoring checks the native transfer graph, progressive components, mass, positive Jacobian, overlap and complete momentum/external-impulse accounting. Directional knife impulse must be ≥0.001 N·s, active-piece relative displacement ≥1 mm, and other-piece |dx|≤3 mm, preserving the prior thresholds.</p>
+<!-- cut-push-results:start -->
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head text-right"><p>Δt (ms)</p></th>
+<th class="head text-right"><p>Pieces</p></th>
+<th class="head text-right"><p>Relative dx (mm)</p></th>
+<th class="head text-right"><p>Knife impulse (N·s)</p></th>
+<th class="head text-right"><p>Worker (s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physics-001-tofu</span></code></p></td>
+<td><p>Pass</p></td>
+<td class="text-right"><p>0.250</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>10.906</p></td>
+<td class="text-right"><p>0.094646</p></td>
+<td class="text-right"><p>627.38</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physics-002-banana</span></code> (shown)</p></td>
+<td><p>Pass</p></td>
+<td class="text-right"><p>0.250</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>10.209</p></td>
+<td class="text-right"><p>0.021000</p></td>
+<td class="text-right"><p>249.66</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physics-003-tofu-half</span></code> (elastic baseline)</p></td>
+<td><p>Pass</p></td>
+<td class="text-right"><p>0.125</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>11.043</p></td>
+<td class="text-right"><p>0.091680</p></td>
+<td class="text-right"><p>1254.22</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physics-004-banana-half</span></code></p></td>
+<td><p>Pass</p></td>
+<td class="text-right"><p>0.125</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>10.629</p></td>
+<td class="text-right"><p>0.020038</p></td>
+<td class="text-right"><p>495.36</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physics-005-tofu-control</span></code></p></td>
+<td><p>Expected rejection</p></td>
+<td class="text-right"><p>0.250</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>-0.240</p></td>
+<td class="text-right"><p>-0.004750</p></td>
+<td class="text-right"><p>634.95</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">physics-006-banana-control</span></code></p></td>
+<td><p>Expected rejection</p></td>
+<td class="text-right"><p>0.250</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>-0.247</p></td>
+<td class="text-right"><p>-0.018299</p></td>
+<td class="text-right"><p>249.55</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">physics-007-tofu-half-control</span></code></p></td>
+<td><p>Expected rejection</p></td>
+<td class="text-right"><p>0.125</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>-0.236</p></td>
+<td class="text-right"><p>-0.002326</p></td>
+<td class="text-right"><p>1248.61</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Worker time includes initialization/JIT, recording and scoring, not just the solver. Each nominal/control pair is array-identical through the final cut; historical tofu rescoring is unchanged. Large raw NPZ files are retained and hashed. This PR provides compact evidence and reproduction commands, without a new data release.</p>
+<!-- cut-push-results:end -->
+<p>Half-step runs show timestep sensitivity, not convergence. Surfaces now use recorded-plane linked volumes, Hermite data and local dual vertices. This remains an offline CPU reconstruction limited to x/y straight cuts; coarse particle deformation can create small spikes, and visual topology cannot replace native connectivity/contact scoring. <a class="reference internal" href="cutting-surface.html"><span class="std std-doc">Implementation and paper differences</span></a>. This is neither a six-native-engine cutting comparison nor a matched-author-configuration accuracy ranking (<a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/200">#200</a>).</p>
+</section>
+<section id="reproduction-and-history">
+<h2>Reproduction and history<a class="headerlink" href="#reproduction-and-history" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>dexlab.tofu_cut<span class="w"> </span>--task<span class="w"> </span>tofu-sequential<span class="w"> </span>--grid-spacing<span class="w"> </span>.005<span class="w"> </span>--dt<span class="w"> </span>.000125<span class="w"> </span>--viscosity<span class="w"> </span><span class="m">5</span><span class="w"> </span>--motion-protocol<span class="w"> </span>cut-push<span class="w"> </span>--output<span class="w"> </span>TOFU
+python<span class="w"> </span>-m<span class="w"> </span>dexlab.tofu_cut<span class="w"> </span>--task<span class="w"> </span>banana<span class="w"> </span>--motion-protocol<span class="w"> </span>cut-push<span class="w"> </span>--output<span class="w"> </span>BANANA
+python<span class="w"> </span>-m<span class="w"> </span>dexlab.cutting_score<span class="w"> </span>TOFU
+python<span class="w"> </span>-m<span class="w"> </span>dexlab.cutting_showcase<span class="w"> </span>TOFU<span class="w"> </span>--output<span class="w"> </span>TOFU_MEDIA
+python<span class="w"> </span>scripts/render_cutting_studio.py<span class="w"> </span>TOFU<span class="w"> </span>TOFU_RTX
+python<span class="w"> </span>scripts/render_cutting_studio.py<span class="w"> </span>BANANA<span class="w"> </span>BANANA_RTX
+</pre></div>
+</div>
+<p>The optional RTX commands require the <a class="reference internal" href="studio-rendering.html#replay-a-rigid-scene"><span class="std std-ref">studio render environment</span></a>, cutting dependencies and VTK. They read existing <code class="docutils literal notranslate"><span class="pre">manifest.json</span></code>, <code class="docutils literal notranslate"><span class="pre">states.npz</span></code> and <code class="docutils literal notranslate"><span class="pre">trace.npz</span></code>; output directories must be new. Add <code class="docutils literal notranslate"><span class="pre">--preview</span></code> for four saved frames.</p>
+<p>Run under the <a class="reference internal" href="cutting.html#reproduce"><span class="std std-ref">resource limits</span></a>. Use <code class="docutils literal notranslate"><span class="pre">--motion-protocol</span> <span class="pre">cut-no-push</span></code> for the control, retaining its matching positive case’s timestep and viscosity. Use <code class="docutils literal notranslate"><span class="pre">--viscosity</span> <span class="pre">0</span> <span class="pre">--dt</span> <span class="pre">.00025</span></code> for the retained elastic tofu baseline and <code class="docutils literal notranslate"><span class="pre">--dt</span> <span class="pre">.000125</span></code> for the banana half-step case. Historical <code class="docutils literal notranslate"><span class="pre">knife-push</span></code> (withdraw then re-enter) and <code class="docutils literal notranslate"><span class="pre">impulse</span></code> records retain their own protocols.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/cut-push/protocol.json">Protocol</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/cut-push/evidence.json">Evidence</a> · <a class="reference internal" href="tofu-comparison.html"><span class="std std-doc">Historical tofu</span></a> · <a class="reference internal" href="banana-cutting.html"><span class="std std-doc">Historical banana</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">How can we tell if a simulated cut fully separates tofu or banana? · Experiment report</a><ul>
+<li><a class="reference internal" href="#reading-the-frame">Reading the frame</a></li>
+<li><a class="reference internal" href="#motion-and-reference">Motion and reference</a></li>
+<li><a class="reference internal" href="#tofu-jitter-check">Tofu jitter check</a></li>
+<li><a class="reference internal" href="#matched-comparison-after-adding-viscosity">Matched comparison after adding viscosity</a></li>
+<li><a class="reference internal" href="#retained-elastic-paired-validation">Retained elastic paired validation</a></li>
+<li><a class="reference internal" href="#reproduction-and-history">Reproduction and history</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

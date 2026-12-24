@@ -1,0 +1,34 @@
+# 积分器
+
+<p class="concept-page-summary">积分器规定如何从当前状态计算下一时刻的位置与速度。</p>
+<p class="concept-page-meta">数值推进 · 核心 · 别名：时间积分</p>
+
+Euler、implicitfast、implicit 和 discrete 对阻尼、刚度与约束使用不同的有效系统。
+
+## 看一个具体差别
+
+G1 闭链脚踝中，`implicitfast` 与约束求解的有效惯量不一致，而 `discrete` 使用了同一系统。
+
+## 容易混淆
+
+- 积分器名称不能单独证明梯度、能量或接触行为。
+
+## 概念关系
+
+- **依赖** · [步长](timestep.md)
+- **相关** · [有效惯量](effective-inertia.md)
+- **相关** · [步长](timestep.md)
+- **相关** · [加速度](acceleration.md)
+- **相关** · [Euler 积分](euler.md)
+- **相关** · [implicitfast](implicitfast.md)
+- **相关** · [discrete 积分](discrete.md)
+- **相关** · [Euler](solver-euler.md)
+- **相关** · [implicitfast](solver-implicitfast.md)
+- **相关** · [approximate_implicitfast](solver-approximate-implicitfast.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,32 @@
+# FP64
+
+<p class="concept-page-summary">FP64 表示双精度浮点计算或读回路径；是否启用取决于具体引擎、构建和配置，不是某一引擎专属能力。</p>
+<p class="concept-page-meta">Solver 与数值选项 · 进阶 · 别名：fp64</p>
+
+这个概念把 `FP64` 作为独立 token 组织。它目前登记于 SuperDex（标签中的精度）；跨配置出现不表示语义、实现、精度或计算预算相同。
+
+## 登记上下文
+
+- **SuperDex** · 标签中的精度
+
+## 看一个具体差别
+
+先读取具体配置、实际运行路径与角色，再讨论 `FP64` 是否执行以及执行的是哪一种版本。
+
+## 容易混淆
+
+- 同名 token 不保证语义相同；引擎登记项也不能替代 token 本身。
+
+## 概念关系
+
+- **相关** · [精度](precision.md)
+- **相关** · [原生读回](readback.md)
+
+## 依据与继续阅读
+
+- [DexLab SuperDex 记录](https://github.com/huangkiki/Dexlab/blob/main/docs/superdex-incline-results.md)
+- [DexLab SuperDex 记录](https://github.com/huangkiki/Dexlab/blob/main/docs/superdex-solver-audit.md)
+- [DexLab SuperDex 记录](https://github.com/huangkiki/Dexlab/blob/main/docs/sdf-backends.md)
+- [DexLab 求解配置分层](../solver-taxonomy.md)
+
+[← 返回概念星图](index.md)

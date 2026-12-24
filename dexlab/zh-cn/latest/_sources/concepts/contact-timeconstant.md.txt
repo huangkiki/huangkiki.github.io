@@ -1,0 +1,28 @@
+# 接触时间常数
+
+<p class="concept-page-summary">接触时间常数决定软约束恢复速度，并受步长稳定性下限影响。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：timeconst</p>
+
+读回的正数 timeconst 不一定等于运行时有效值；refsafe 可能按步长替换或提高。
+
+## 看一个具体差别
+
+六卡接触诊断中，增大接触时间常数会让相同步长的侵入明显恶化。
+
+## 容易混淆
+
+- 时间常数缩短不证明接触模型更真实，只改变数值响应速度。
+
+## 概念关系
+
+- **依赖** · [步长](timestep.md)
+- **相关** · [软约束](soft-constraint.md)
+- **相关** · [敏感性](sensitivity.md)
+- **相关** · [步长](timestep.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

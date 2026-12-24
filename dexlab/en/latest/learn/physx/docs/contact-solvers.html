@@ -1,0 +1,623 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E3：接触、求解器与力观测 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/physx/docs/contact-solvers';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/physx/docs/contact-solvers">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/physx/docs/contact-solvers.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e3">
+<h1>E3：接触、求解器与力观测<a class="headerlink" href="#e3" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">PhysX contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">课程路线</span></a> · <a class="reference internal" href="source-map.html"><span class="std std-doc">源码地图</span></a> · <a class="reference internal" href="validation/e3.html"><span class="std std-doc">E3 检查与限制</span></a></p>
+<p>先修：<a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1</span></a> 的 Actor/Shape/COM、惯量和步进边界；<a class="reference internal" href="control-robotics.html"><span class="std std-doc">E2</span></a> 可帮助区分 drive 输入与求解后的接触响应。本章连接 A4 与 B1–B5，并补足 B0 的约束行/求解数据基础。应用读者可先读第 1–3、7–9 节，源码读者按顺序阅读。</p>
+<p><strong>阅读身份</strong>：官方标签 <code class="docutils literal notranslate"><span class="pre">ovphysx-0.6.3</span></code>，提交 <code class="docutils literal notranslate"><span class="pre">da950a3537927784951853c66618036f332ca0ce</span></code>，对应 SDK 头文件 <strong>5.11.0</strong>。这是本文的原生 C++ 源码基线，不能证明历史 Isaac Sim 5.1 / UniSim 1.7.10 内置的 PhysX 二进制、补丁、PGS/TGS、迭代或材料参数。历史批次仍以 <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/126">DexLab #126</a> 的实际配置证据为准；绝不把本章默认值回填成历史实测值。新源码出现的 API 也不能直接套给旧宿主。</p>
+<p>本章只做源码与公式核对、原创 C++ 片段的语法/类型检查。没有链接或运行 PhysX，没有接触实验、基准或训练，也没有得出引擎排名。后续观测验证与实验复用 <a class="reference internal" href="../../../index.html"><span class="std std-doc">DexLab</span></a>。</p>
+<section id="simulate">
+<h2>1. 一次 simulate 到底解决什么<a class="headerlink" href="#simulate" title="Link to this heading">#</a></h2>
+<p>接触不是一个选项，而是有顺序的职责链：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>阶段</p></th>
+<th class="head"><p>原生对象与产物</p></th>
+<th class="head"><p>不应混淆的概念</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>几何与过滤</p></td>
+<td><p>Shape geometry、局部位姿、材料、filter data；候选 shape pair</p></td>
+<td><p>视觉网格与 collision geometry 可以不同；overlap 不等于接触冲量</p></td>
+</tr>
+<tr class="row-odd"><td><p>碰撞检测</p></td>
+<td><p>narrow phase 生成/维护法向、接触点、separation 与 patch</p></td>
+<td><p>PCM 是接触生成/缓存路径，不是 PGS 的另一种名字</p></td>
+</tr>
+<tr class="row-even"><td><p>约束准备</p></td>
+<td><p>材料组合、rest distance、有效质量、恢复/柔顺、摩擦 anchor；solver rows</p></td>
+<td><p>同一接触模型可进入不同求解器；恢复系数不是数值容差</p></td>
+</tr>
+<tr class="row-odd"><td><p>岛与求解</p></td>
+<td><p>相互耦合的刚体、articulation、contact/joint rows；迭代冲量与速度</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">positionIterations</span></code> 不是直接调用一遍碰撞检测的次数</p></td>
+</tr>
+<tr class="row-even"><td><p>积分与更新</p></td>
+<td><p>位姿、速度、缓存、sleep/CCD/完成任务</p></td>
+<td><p>PGS/TGS 是 solver；不能把它们直接当作 Euler/Backward Euler 积分器标签</p></td>
+</tr>
+<tr class="row-odd"><td><p>读回</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fetchResults</span></code>、接触回调、状态查询</p></td>
+<td><p>一个回调中的 contact impulse 也不是全量六维力传感器</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>从 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpScene.cpp#L2999-L3003"><code class="docutils literal notranslate"><span class="pre">NpScene::simulate</span></code></a> 进入（下列为固定源码入口，而非执行日志）：</p>
+<ol class="arabic simple">
+<li><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpScene.cpp#L2886-L2916"><code class="docutils literal notranslate"><span class="pre">NpScene::simulateOrCollide</span></code></a> 检查阶段与正时间步，向 scene 提交任务。</p></li>
+<li><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScPipeline.cpp#L84-L126"><code class="docutils literal notranslate"><span class="pre">Sc::Scene::simulate/collideStep</span></code></a> 把碰撞任务接到 advance；<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScPipeline.cpp#L1371-L1426"><code class="docutils literal notranslate"><span class="pre">advanceStep</span></code></a> 再组织 narrow phase、island、solver、post-solver、after-integration 与可选 CCD/finalization。<code class="docutils literal notranslate"><span class="pre">setContinuation</span></code> 写的是依赖边，阅读时不要把设置顺序当成执行顺序。</p></li>
+<li><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowlevel/software/src/PxsNphaseImplementationContext.cpp#L475-L493"><code class="docutils literal notranslate"><span class="pre">PxsNphaseImplementationContext</span></code></a> 依 <code class="docutils literal notranslate"><span class="pre">getPCM()</span></code> 分支调用 PCM 或普通 discrete narrow phase。几何 cooking 与 SDF 动态三角网格例外见 E1；并非所有 mesh pair 在所有后端都有同一路径。</p></li>
+<li><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScScene.cpp#L848-L894"><code class="docutils literal notranslate"><span class="pre">ScScene</span></code> 构造分支</a> 在 CPU dynamics 下按 <code class="docutils literal notranslate"><span class="pre">desc.solverType</span></code> 建立 <code class="docutils literal notranslate"><span class="pre">DynamicsContext</span></code> 或 <code class="docutils literal notranslate"><span class="pre">DynamicsTGSContext</span></code>；GPU dynamics 另建 context 并传入 solverType。本文跟踪 CPU 实现，不能用这张 CPU 调用图证明 GPU 内核完全相同。</p></li>
+<li><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScPipeline.cpp#L2049-L2101"><code class="docutils literal notranslate"><span class="pre">updateDynamics</span></code></a> 将 contacts、岛、<code class="docutils literal notranslate"><span class="pre">dt</span></code> 与重力交给选中的 dynamics context。PGS/TGS 的实际迭代与积分见第 5–6 节。</p></li>
+<li><p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpSceneFetchResults.cpp#L484-L538"><code class="docutils literal notranslate"><span class="pre">fetchResults</span></code> 的完成与回调处理</a>承接 E1：提交工作、工作完成、回调送达和应用拿到一致状态是不同时间点。</p></li>
+</ol>
+</section>
+<section id="id1">
+<h2>2. 过滤、距离与法向约定<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="id2">
+<h3>2.1 检测、响应、通知分别打开<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxFiltering.h#L163-L247"><code class="docutils literal notranslate"><span class="pre">PxPairFlag</span></code></a> 中，<code class="docutils literal notranslate"><span class="pre">eCONTACT_DEFAULT</span> <span class="pre">=</span> <span class="pre">eSOLVE_CONTACT</span> <span class="pre">|</span> <span class="pre">eDETECT_DISCRETE_CONTACT</span></code>，<strong>并不默认要求接触点通知</strong>。要接收普通离散接触，应用的 filter shader/callback 应在保留自己的过滤规则后，给目标 pair 加上 <code class="docutils literal notranslate"><span class="pre">eNOTIFY_TOUCH_FOUND/PERSISTS/LOST</span></code> 和 <code class="docutils literal notranslate"><span class="pre">eNOTIFY_CONTACT_POINTS</span></code>；scene 还要注册 <code class="docutils literal notranslate"><span class="pre">PxSimulationEventCallback</span></code>。<code class="docutils literal notranslate"><span class="pre">eNOTIFY_CONTACT_POINTS</span></code> 单独存在不会凭空产生事件。Trigger 默认只有检测与 found/lost，不施加接触响应。</p>
+<p><code class="docutils literal notranslate"><span class="pre">eKILL</span></code> 与 <code class="docutils literal notranslate"><span class="pre">eSUPPRESS</span></code> 的重新过滤条件不同；<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxFiltering.h#L260-L298"><code class="docutils literal notranslate"><span class="pre">PxFilterFlag</span></code> 定义</a>应与应用 filter data 生命周期一起读。不要把 mask 过滤、joint collision 禁用、trigger、sleep 与“solver 没算出力”合并成一个故障。</p>
+<p>Sweep CCD 还需 scene <code class="docutils literal notranslate"><span class="pre">eENABLE_CCD</span></code>、参与动态 body 的 <code class="docutils literal notranslate"><span class="pre">eENABLE_CCD</span></code> 和 pair <code class="docutils literal notranslate"><span class="pre">eDETECT_CCD_CONTACT</span></code>；<code class="docutils literal notranslate"><span class="pre">eNOTIFY_TOUCH_CCD</span></code> 才报告相应 CCD passes。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxFiltering.h#L100-L117">CCD 契约</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxFiltering.h#L181-L194">三层开关</a>。这与 TGS 的内部时间小步不是同一机制，也不能由更大 contactOffset 替代。</p>
+</section>
+<section id="contactoffset-restoffset">
+<h3>2.2 contactOffset 不是刚度，restOffset 不是容差<a class="headerlink" href="#contactoffset-restoffset" title="Link to this heading">#</a></h3>
+<p>令几何表面 separation 为 <span class="math notranslate nohighlight">\(s\)</span>，单位长度；负值表示穿透。令两 shape 的 restOffset 总和为 <span class="math notranslate nohighlight">\(r\)</span>，contactOffset 总和为 <span class="math notranslate nohighlight">\(c\)</span>。生成接触的距离范围由 <span class="math notranslate nohighlight">\(c\)</span> 控制，期望静止距离由 <span class="math notranslate nohighlight">\(r\)</span> 控制，求解准备使用的间隙是：</p>
+<div class="math notranslate nohighlight">
+\[
+g=s-r.
+\]</div>
+<p>每个 shape 的 contactOffset 应为正且大于其 restOffset。默认 contactOffset 为 <code class="docutils literal notranslate"><span class="pre">0.02</span> <span class="pre">*</span> <span class="pre">scale.length</span></code>，restOffset 为 0；这是当前 SDK 的尺度约定，不是所有模型都应使用的米制调参建议。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxShape.h#L351-L394">Shape 接口</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyContactPrepShared.h#L311-L328">实际 separation−restDistance</a>。增加接触生成距离不等于改变 penalty stiffness，也不能证明更准确。</p>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSimulationEventCallback.h#L436-L466"><code class="docutils literal notranslate"><span class="pre">PxContactPairPoint</span></code></a> 的 normal 从 <strong>shape 1 指向 shape 0</strong>，position/normal/impulse 均在 world；separation 是几何距离。求合力前固定 actor/shape 身份和取力对象，不按“机器人总在 pair[0]”猜符号。<code class="docutils literal notranslate"><span class="pre">eINTERNAL_CONTACTS_ARE_FLIPPED</span></code> 在 extraction 中用于 face index 交换，不应由应用再次无条件翻转 normal；看<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSimulationEventCallback.h#L629-L678">实际提取实现</a>。</p>
+</section>
+<section id="id3">
+<h3>2.3 影响接触响应的不同旋钮<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>单位与对象</p></th>
+<th class="head"><p>真实含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>static/dynamic friction</p></td>
+<td><p>无量纲，Material</p></td>
+<td><p>摩擦上限参数，经 pair combine 后进入 patch；不是速度阻尼</p></td>
+</tr>
+<tr class="row-odd"><td><p>restitution ≥ 0</p></td>
+<td><p>无量纲，Material</p></td>
+<td><p>恢复速度目标；低于 bounce threshold 时不反弹</p></td>
+</tr>
+<tr class="row-even"><td><p>restitution &lt; 0、damping</p></td>
+<td><p>力型分别质量/时间²、质量/时间；Material</p></td>
+<td><p>本版重载为隐式柔顺弹簧刚度的负值与阻尼；acceleration spring 改为 1/时间²、1/时间</p></td>
+</tr>
+<tr class="row-odd"><td><p>bounceThresholdVelocity</p></td>
+<td><p>长度/时间，Scene</p></td>
+<td><p>抑制小碰撞反弹；默认 <code class="docutils literal notranslate"><span class="pre">0.2*scale.speed</span></code>，不是位置误差阈值</p></td>
+</tr>
+<tr class="row-even"><td><p>frictionOffsetThreshold</p></td>
+<td><p>长度，Scene</p></td>
+<td><p>分离较大的点不产生摩擦的距离条件</p></td>
+</tr>
+<tr class="row-odd"><td><p>frictionCorrelationDistance</p></td>
+<td><p>长度，Scene</p></td>
+<td><p>friction anchor 的空间相关/合并距离</p></td>
+</tr>
+<tr class="row-even"><td><p>maxDepenetrationVelocity</p></td>
+<td><p>长度/时间，RigidBody</p></td>
+<td><p>接触纠正穿透的速度限额，不能当作 force limit</p></td>
+</tr>
+<tr class="row-odd"><td><p>maxContactImpulse</p></td>
+<td><p>质量·长度/时间，RigidBody</p></td>
+<td><p>每个 contact 的冲量上限；动态/运动学 pair 取两侧较小值，静态 pair 用动态侧值；不是全物体总力或驱动上限</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>来源：<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxMaterial.h#L124-L205">Material</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneDesc.h#L721-L761">Scene 距离与速度阈值</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidBody.h#L694-L730">Body 两种限额</a>。这里的量纲以一致的质量/长度/时间单位制为前提；<code class="docutils literal notranslate"><span class="pre">PxTolerancesScale</span></code> 不会自动把输入毫米变米。接触修改器还能改 normal、target velocity、max impulse、inv mass/inertia scale；这些是动力学改动，不能在“观测函数”里悄悄启用。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxContactModifyCallback.h#L95-L174">修改接口</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxContactModifyCallback.h#L407-L450">线程契约</a>。</p>
+</section>
+</section>
+<section id="id4">
+<h2>3. 材料不是取任意一面的系数<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="pair">
+<h3>3.1 刚性 pair 的组合规则<a class="headerlink" href="#pair" title="Link to this heading">#</a></h3>
+<p>两边分别声明 combine mode，但 pair 采用的是 <strong>枚举值较大的 mode</strong>：AVERAGE=0、MIN=1、MULTIPLY=2、MAX=3。先选规则，再算系数。它不表示总是选择较大的材料系数。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxMaterial.h#L75-L110">枚举定义</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowlevel/software/include/PxsMaterialCombiner.h#L13-L112">实际 combiner</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>mode</p></th>
+<th class="head"><p>标量组合 <span class="math notranslate nohighlight">\(C(a,b)\)</span></p></th>
+<th class="head"><p>阅读例：<span class="math notranslate nohighlight">\(a=0.2,b=0.8\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AVERAGE</p></td>
+<td><p><span class="math notranslate nohighlight">\((a+b)/2\)</span></p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>MIN</p></td>
+<td><p><span class="math notranslate nohighlight">\(\min(a,b)\)</span></p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>MULTIPLY</p></td>
+<td><p><span class="math notranslate nohighlight">\(ab\)</span></p></td>
+<td><p>0.16</p></td>
+</tr>
+<tr class="row-odd"><td><p>MAX</p></td>
+<td><p><span class="math notranslate nohighlight">\(\max(a,b)\)</span></p></td>
+<td><p>0.8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>例：一边 MIN、另一边 MULTIPLY，实际用 MULTIPLY，得到 0.16。静/动摩擦分别组合，然后实现约束 <code class="docutils literal notranslate"><span class="pre">muDynamic=max(combinedDynamic,0)</span></code>、<code class="docutils literal notranslate"><span class="pre">muStatic=max(combinedStatic,muDynamic)</span></code>。任一材料 <code class="docutils literal notranslate"><span class="pre">eDISABLE_FRICTION</span></code> 会使 pair 静/动摩擦都为 0，并禁用 strong friction。系数不限定必须 ≤1。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowlevel/software/include/PxsMaterialCombiner.h#L86-L117">组合后的钳制</a>。</p>
+<p>这是一套 SDK 规则，不是由各材料单独的“物理摩擦系数”推导出真实表面配对摩擦的普适定律。mesh face material 的身份来自 Shape/face index，见 <a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1</span></a> 和 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxShape.h#L333-L349"><code class="docutils literal notranslate"><span class="pre">getMaterialFromInternalFaceIndex</span></code></a>。</p>
+</section>
+<section id="restitution">
+<h3>3.2 负 restitution 的特殊分支<a class="headerlink" href="#restitution" title="Link to this heading">#</a></h3>
+<p>本版 <code class="docutils literal notranslate"><span class="pre">restitution</span> <span class="pre">&lt;</span> <span class="pre">0</span></code> 表示柔顺接触刚度 <span class="math notranslate nohighlight">\(k=-e&gt;0\)</span>；damping 为 <span class="math notranslate nohighlight">\(d\ge0\)</span>。这是接触模型的选择，不是“负反弹系数”。实现具体顺序：</p>
+<ul class="simple">
+<li><p>仅一侧柔顺时，restitution 强制用 MIN，从而保留负值，不服从用户的普通 combine mode。</p></li>
+<li><p>两侧柔顺且一侧 force spring、另一侧 acceleration spring 时，后者的 restitution 和 damping 优先。</p></li>
+<li><p>两侧柔顺用 MULTIPLY 时，结果额外取负，避免两个负数相乘意外回到刚性分支。</p></li>
+<li><p><strong>damping 的注释/实现差异</strong>：头文件概述说刚柔混合取柔顺侧 damping；实际 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowlevel/software/include/PxsMaterialCombiner.h#L35-L83"><code class="docutils literal notranslate"><span class="pre">PxsCombineMaterials</span></code></a> 在恰有一侧柔顺时使用 <code class="docutils literal notranslate"><span class="pre">max(d0,d1)</span></code>。若刚性侧保存了更大的 damping（即使它单独作为刚性材质时该值不起作用），不能按概述断言它会被忽略。本文记录实现，不用未运行的例子宣称测得缺陷。</p></li>
+</ul>
+<p>力型的一维、固定有效质量说明模型可写成：</p>
+<div class="math notranslate nohighlight">
+\[
+f_n=-k g-d v_n,\qquad
+v_n^+=v_n^-+w p_n,\qquad p_n=h f_n^+.
+\]</div>
+<p>这里 <span class="math notranslate nohighlight">\(v_n&lt;0\)</span> 为接近，<span class="math notranslate nohighlight">\(p_n\)</span> 为法向冲量，<span class="math notranslate nohighlight">\(w=1/m_{eff}\)</span>；在把 <span class="math notranslate nohighlight">\(g^+=g+h v_n^+\)</span> 代入的隐式离散里，出现分母 <span class="math notranslate nohighlight">\(1+h(d+hk)w\)</span>。若输出按 acceleration 解释，<span class="math notranslate nohighlight">\(k,d\)</span> 单位改为 <span class="math notranslate nohighlight">\(s^{-2},s^{-1}\)</span>，分母为 <span class="math notranslate nohighlight">\(1+h(d+hk)\)</span>，随后用有效质量转换成冲量。此推导帮助读懂系数，假定无摩擦/恢复/其他约束、单一有效质量，并非完整 PhysX 算法。</p>
+<p>实际 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyContactPrepShared.h#L214-L269"><code class="docutils literal notranslate"><span class="pre">computeCompliantContactCoefficients</span></code> 与 TGS 版本</a>明确构造 <code class="docutils literal notranslate"><span class="pre">a=h*(d+h*k)</span></code>，force/acceleration 使用不同 response；当分离且本步不预计闭合时抑制 damping。最终还受实际累计冲量更新、impulse cap、offset、solver 耦合与迭代影响。因此不能把“隐式弹簧”扩写成“整个 PhysX 一律 Backward Euler penalty 接触”。</p>
+</section>
+</section>
+<section id="id5">
+<h2>4. 从接触点到约束行<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="id6">
+<h3>4.1 一个可手算的法向行<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p>先假定两个普通刚体、单位法向 <span class="math notranslate nohighlight">\(n\)</span>、世界 COM 惯量 <span class="math notranslate nohighlight">\(I_i\)</span>、无质量缩放/锁轴/gyro/柔顺，<span class="math notranslate nohighlight">\(r_i=x_c-x_{COM,i}\)</span>。法向相对速度与 unit response 为：</p>
+<div class="math notranslate nohighlight">
+\[
+v_n=n^T(v_0+\omega_0\times r_0-v_1-\omega_1\times r_1),
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+w=\frac1{m_0}+\frac1{m_1}
+ +(r_0\times n)^T I_0^{-1}(r_0\times n)
+ +(r_1\times n)^T I_1^{-1}(r_1\times n).
+\]</div>
+<p><span class="math notranslate nohighlight">\(w\)</span> 的单位是质量的倒数，法向冲量增量 <span class="math notranslate nohighlight">\(\Delta p_n\)</span> 的单位是质量·长度/时间。速度响应为 <span class="math notranslate nohighlight">\(\Delta v=M^{-1}J_n^T\Delta p_n\)</span>。无限质量/运动学物体在相应响应项中贡献零，运动学目标速度仍影响相对速度。实际刚体准备使用逆惯量平方根、dominance/mass scale 和 offset slop，见 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyContactPrepShared.h#L275-L367"><code class="docutils literal notranslate"><span class="pre">constructContactConstraint</span></code></a>。</p>
+<p>固定本行几何与其他行当前结果，理想刚性单边条件可写为 <span class="math notranslate nohighlight">\(p_n\ge0\)</span>、<span class="math notranslate nohighlight">\(v_n^+-v_{target}\ge0\)</span>、<span class="math notranslate nohighlight">\(p_n(v_n^+-v_{target})=0\)</span>。一种说明性的投影更新为：</p>
+<div class="math notranslate nohighlight">
+\[
+p_n^{new}=\operatorname{clip}\left(p_n^{old}+\frac{v_{target}-v_n}{w},\,0,\,p_{max}\right).
+\]</div>
+<p>若设置有限 <span class="math notranslate nohighlight">\(p_{max}\)</span>，即使已到上限，非穿透条件仍可能不满足；不能仍宣称解满足未限幅的互补条件。<code class="docutils literal notranslate"><span class="pre">v_target</span></code> 还会包含恢复目标、接触 target velocity 与位置纠正，真实分支见下节。公式中的 <span class="math notranslate nohighlight">\(w=0\)</span> 不能直接相除；源码显式处理 response 非正情况。</p>
+<p><strong>Articulation 不可用“两块独立 link 刚体”公式代替。</strong> link 接触冲量通过 articulation 的树响应计算；不能只读该 link 的质量和惯量。实际 PGS <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyArticulationContactPrep.cpp#L153-L181"><code class="docutils literal notranslate"><span class="pre">getImpulseResponse_</span></code></a>分别调用参与 link 的 <code class="docutils literal notranslate"><span class="pre">getImpulseResponse</span></code> 并组合响应，随后用 <code class="docutils literal notranslate"><span class="pre">1/(unitResponse+cfm)</span></code> 准备行。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyArticulationContactPrep.cpp#L235-L299">法向准备</a>。</p>
+<p>同一 articulation 两个 link 在理论上有交叉响应，但必须追到当前调用路径，不能仅见函数名就宣称已完整计入：该文件另一个 scalar helper 的 self-response 分支被 <code class="docutils literal notranslate"><span class="pre">allowSelfCollision=false</span></code> 和 <code class="docutils literal notranslate"><span class="pre">&amp;&amp;0</span></code> 禁用；上述 SIMD helper 没走它。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyArticulationContactPrep.cpp#L105-L147">禁用分支</a>。TGS 虽有 scalar self-response 分支，其 SIMD overload 忽略该 bool，已查的 contact prep 调用传入 false。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSContactPrep.cpp#L270-L331">TGS overload</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSContactPrep.cpp#L871-L887">contact 调用</a>。这是具体 response 近似路径的边界，不据此否定所有 articulation 自碰撞，也不把理论全耦合矩阵冒充此实现。</p>
+<p>这里的 CFM 是对 response 的正则化，不是 contactOffset、时间步或收敛 tolerance。原生 <code class="docutils literal notranslate"><span class="pre">PxArticulationLink::setCfmScale</span></code> 默认 0.025、范围 0–1；源码先按场景长度尺度赋值，再乘 link 的测试冲量响应比例，接触准备取双方的较大 CFM。它随模型响应缩放，不能把公开 scale 数字直接当成接触弹簧的 N/m。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationLink.h#L110-L135">公开入口</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyFeatherstoneArticulation.cpp#L3699-L3709">初始缩放</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyFeatherstoneForwardDynamic.cpp#L843-L854">响应缩放</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyFeatherstoneForwardDynamic.cpp#L895-L904">其余 link 缩放</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyArticulationContactPrep.cpp#L372-L378">pair CFM</a>。增加正则化改变响应及约束误差，不能称为“同一物理问题只算得更快”。</p>
+</section>
+<section id="id7">
+<h3>4.2 恢复、偏置和实际数据布局<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>准备代码先算 <span class="math notranslate nohighlight">\(g=s-r\)</span> 与接近速度；只有恢复系数为正、接近速度超过 bounce threshold 且预计本步闭合时才添加 <span class="math notranslate nohighlight">\(-e v_n^-\)</span> 恢复目标。内部传入的 bounce threshold 带其约定符号；公开 API 是正速度大小。穿透位置误差经 <span class="math notranslate nohighlight">\(1/h\)</span> 与 bias coefficient 转为速度纠正，再受 max depenetration bias 限制。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyContactPrepShared.h#L316-L359">刚性/柔顺分支</a>。</p>
+<p>PGS 的每个 contact block 不是一个密集全局矩阵：header 包含法向、质量/摩擦等共享量；接着是各法向行、对齐的累计法向冲量数组、friction rows。每行携带 <span class="math notranslate nohighlight">\(r\times n\)</span> 经逆惯量平方根变换后的量、velocity multiplier、biased/unbiased error 和 max impulse。读取与写回布局见 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DySolverConstraints.cpp#L188-L230"><code class="docutils literal notranslate"><span class="pre">solveContact</span></code></a>；准备时<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyContactPrep.cpp#L150-L181">法向冲量清零</a>。虽然局部变量叫 <code class="docutils literal notranslate"><span class="pre">forceBuffer/appliedForce</span></code>，其数值是 <strong>impulse</strong>，不可直接标 N。</p>
+<p>多约束写成 <span class="math notranslate nohighlight">\(A=JM^{-1}J^T\)</span> 可以帮助理解行耦合与病态质量比；此处不是说 CPU contact solver 显式组装并 Cholesky 分解完整 <span class="math notranslate nohighlight">\(A\)</span>。PGS 用各行 response 的倒数与即时速度更新处理耦合；articulation response 由树动力学计算。小 response、长链、几乎冗余约束、质量/惯量尺度差与 finite precision 都可能影响有限迭代的误差。</p>
+</section>
+<section id="patch-frictionstrong-friction-warm-start">
+<h3>4.3 Patch friction、strong friction 与 warm start<a class="headerlink" href="#patch-frictionstrong-friction-warm-start" title="Link to this heading">#</a></h3>
+<p>本固定版本 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneDesc.h#L28-L52"><code class="docutils literal notranslate"><span class="pre">PxFrictionType</span></code></a> <strong>只剩 ePATCH</strong>，frictionType 已 deprecated；不要抄旧教程列举 one-directional/two-directional 选项让读者配置不存在的枚举。一个 patch 最多选择两个 friction anchors，每个 anchor 有两个切向约束。接触点数、patch 数、anchor 数不是同一量。</p>
+<p>理想各向同性 Coulomb 写为 <span class="math notranslate nohighlight">\(\|p_t\|_2\le\mu p_n\)</span>；这只是参照模型。PGS 实现按切向行分别检查静摩擦界、越界后投影到动摩擦范围；TGS 把一个 anchor 两个方向的累计冲量合成长度后钳制，减小方向分开处理的非对称性。法向容量来自 patch 的 accumulated normal impulse，并含 anchor 缩放，不能给每个 contact point 都复制一份完整摩擦圆。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DySolverConstraints.cpp#L230-L306">PGS 行钳制</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSContactPrep.cpp#L1646-L1772">TGS 成对切向计算</a>。</p>
+<p>Strong friction 保留跨步的 friction error/anchor 相关性；它不等于无限静摩擦。<code class="docutils literal notranslate"><span class="pre">eDISABLE_STRONG_FRICTION</span></code> 去掉这种跨步记忆，但不自动令摩擦系数归零。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxMaterial.h#L27-L61">材料说明</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyContactPrepShared.h#L51-L101">上一帧 patch 相关性读取</a>。设置接触 target velocity 的准备路径还会禁用 strong friction，<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSContactPrep.cpp#L1474-L1499">TGS extract 路径</a>。</p>
+<p>“有缓存”不能推导成“把上帧所有法向/切向 lambda 原值 warm start”。已跟踪的 CPU PGS 法向 buffer 在准备时清零，TGS 切向 row 的 <code class="docutils literal notranslate"><span class="pre">appliedForce</span></code> 也初始化为零；接触流/PCM、anchor 记忆、单次 solve 内累计冲量是三个层次。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSContactPrep.cpp#L752-L795">TGS 初始化</a>。本文不由这几处推出所有 joint/GPU 路径均没有 warm start。</p>
+<p>TGS 某些单 anchor 情况还可用 torsional patch radius 构造绕法向的纯角向摩擦行；它近似压缩表面的转动摩擦。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxShape.h#L429-L471">Shape 契约</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSContactPrep.cpp#L800-L833">TGS 半径和行准备</a>。这会影响第 7 节“仅由点力重建 wrench”的完整性。</p>
+</section>
+</section>
+<section id="pgs-tgs">
+<h2>5. PGS 与 TGS 的迭代、终止与误差<a class="headerlink" href="#pgs-tgs" title="Link to this heading">#</a></h2>
+<section id="pgs">
+<h3>5.1 PGS：带投影的顺序冲量更新<a class="headerlink" href="#pgs" title="Link to this heading">#</a></h3>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DySolverConstraintsShared.h#L26-L78"><code class="docutils literal notranslate"><span class="pre">solveDynamicContacts</span></code></a>从当前 body velocity 得到本行误差，使用已准备的 multiplier 算冲量增量，限制累计冲量，再立即更新两 body 的线/角速度供后续行使用。柔顺分支还有 impulse multiplier，所以第 4 节的简单刚性投影式不能覆盖所有行。</p>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DySolverControl.cpp#L191-L283"><code class="docutils literal notranslate"><span class="pre">solveV_Blocks</span></code></a>执行 position iterations，最后一遍做 conclude，然后保存 motion velocities，再做 velocity iterations 和 writeback。这里的“position”主要指包含位置纠正 bias 的速度约束阶段，不是每轮直接调用 <code class="docutils literal notranslate"><span class="pre">setGlobalPose</span></code>。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DySolverConstraints.cpp#L478-L498">conclude 的实际写入</a>将相应行切换到 unbiased 项，降低纠正穿透造成的最终离开速度；摩擦默认只在最后三次 position iterations 及全部 velocity iterations 执行。Scene flag <code class="docutils literal notranslate"><span class="pre">eENABLE_FRICTION_EVERY_ITERATION</span></code> 可改变前者。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneDesc.h#L245-L259">Scene flag</a>。</p>
+<p><strong>零 velocity iteration 的细节</strong>：公开 setter 允许 <code class="docutils literal notranslate"><span class="pre">minVelocityIters=0</span></code>；但这个有接触约束的 CPU PGS 路径会至少执行一次 velocity/writeback，平行路径亦如此。不能根据用户填写 0 就标“实际完全不做 velocity pass”。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DySolverControl.cpp#L244-L283">串行保障</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DySolverControl.cpp#L662-L715">平行保障</a>。无约束路径单独处理，不把该结论扩到所有分支。</p>
+</section>
+<section id="tgs">
+<h3>5.2 TGS：位置迭代推进内部时间<a class="headerlink" href="#tgs" title="Link to this heading">#</a></h3>
+<p>TGS 收集岛中 body 的位置/速度迭代需求上界，也纳入 articulation；<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSDynamics.cpp#L1624-L1630"><code class="docutils literal notranslate"><span class="pre">SetStepperTask</span></code></a>明确令：</p>
+<div class="math notranslate nohighlight">
+\[
+h_{internal}=h/N_{position}.
+\]</div>
+<p>body count 汇聚见<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSDynamics.cpp#L746-L773">preIntegrateBodies</a>，articulation 汇聚见<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSDynamics.cpp#L1421-L1453">setupArticulations</a>。因此提高岛内一件物体的 iteration 请求可能影响整岛，而非只让该物体独立算更多次。</p>
+<p>每轮位置迭代求解后调用 <code class="docutils literal notranslate"><span class="pre">integrateBodies/stepArticulations</span></code>，累计 <code class="docutils literal notranslate"><span class="pre">elapsedTime</span></code>。后续 constraint evaluation 使用自准备以来的线/角位移，更新原始 separation/bias 与 target motion；无需把它描述成每个内部小步都重新跑一次完整 narrow phase。最后 velocity iterations 不再推进位姿，之后独立 writeback。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSDynamics.cpp#L2386-L2460">实际循环</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSContactPrep.cpp#L1509-L1581">动态 separation 与冲量钳制</a>。</p>
+<p>TGS 对每个 position/velocity iteration 都处理摩擦，与 PGS 默认不同。这些差异意味着“PGS 4 次 = TGS 4 次 = 另一个引擎 4 次”没有成立的数值依据。</p>
+</section>
+<section id="tol">
+<h3>5.3 终止不是 tol=某个数字<a class="headerlink" href="#tol" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">PxRigidDynamic::setSolverIterationCounts</span></code> 的当前默认是 4 position、1 velocity，范围分别 1–255、0–255；articulation 有自己的同名设置。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidDynamic.h#L368-L394">公开契约</a>。上面已追踪的 contact loops 按预算计数结束，<strong>不是以用户输入的绝对/相对 residual tolerance 作为提前退出条件</strong>。不应为表格整齐而替 PhysX 填一个 <code class="docutils literal notranslate"><span class="pre">1e-9</span></code>。</p>
+<p>可以在纸上定义互补/速度残差或沿当前数据做诊断，但残差量纲、归一化、接触状态、bias 与 friction projection 都必须先固定。没有实际实现与导出，就不要宣称某个“误差值”是 SDK 原生报告。更高 iteration budget 不是更高浮点精度；这里的 <code class="docutils literal notranslate"><span class="pre">PxReal</span></code> 仍是 float。有限迭代也不是精确满足刚性约束的保证。PGS/TGS 的迭代顺序和离散化会影响误差，文档不据理论期望宣布某个模型已稳定。</p>
+</section>
+</section>
+<section id="id8">
+<h2>6. 积分、外力与三种“子步”<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>PGS 普通刚体的 unconstrained velocity 先计入重力，乘 <code class="docutils literal notranslate"><span class="pre">max(1-damping*h,0)</span></code>，再做速度上限处理。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyBodyCoreIntegrator.h#L18-L62">bodyCoreComputeUnconstrainedVelocity</a>。接触求解后，位置按保存的 motion velocity 推进；最终存储 velocity 还会计入 velocity iterations 的更新，两者不能总写成同一个 <span class="math notranslate nohighlight">\(v_{k+1}\)</span>。旋转使用常角速度段的闭式 quaternion 更新并归一化。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyBodyCoreIntegrator.h#L102-L153">integrateCore</a>。</p>
+<p>只在无接触、无阻尼、无 gyro、恒外加速度的简化情况下，可用 semi-implicit 关系解释平移：</p>
+<div class="math notranslate nohighlight">
+\[
+v_{k+1}=v_k+h a,\qquad x_{k+1}=x_k+h v_{k+1}.
+\]</div>
+<p>对 world angular velocity 为常量的一小段，姿态更新为 <span class="math notranslate nohighlight">\(q^+=\Delta q\otimes q\)</span>，其中 <span class="math notranslate nohighlight">\(\Delta q=(\hat\omega\sin(\|\omega\|h/2),\cos(\|\omega\|h/2))\)</span>，零角速度取恒等。不能把四元数四个分量分别当独立角坐标积分；实际限制、inertia transform 和 articulation 路径仍需按源码区分。</p>
+<p>TGS 的 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSDynamics.cpp#L1153-L1222"><code class="docutils literal notranslate"><span class="pre">integrateCoreStep</span></code></a>每内部小步推进 position/quaternion 并累积 delta motion。外力默认在一次 <code class="docutils literal notranslate"><span class="pre">simulate(h)</span></code> 开头施加；<code class="docutils literal notranslate"><span class="pre">eENABLE_EXTERNAL_FORCES_EVERY_ITERATION_TGS</span></code> 则按内部小步分配。这个开关会改变自由落体的位移，且岛的 iteration 数影响结果。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneDesc.h#L262-L275">公开说明</a>。</p>
+<p>一个不运行引擎即可推导的例子：初速度为零、恒加速度 <span class="math notranslate nohighlight">\(a\)</span>、无阻尼/接触。整步预施加外力后以 <span class="math notranslate nohighlight">\(ah\)</span> 运动，位移是 <span class="math notranslate nohighlight">\(ah^2\)</span>；若 <span class="math notranslate nohighlight">\(N\)</span> 次先加速再积分，则</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta x=a(h/N)^2\sum_{j=1}^{N}j
+=\frac{N+1}{2N}ah^2.
+\]</div>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSDynamics.cpp#L2379-L2383">无约束分支</a>与<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSDynamics.cpp#L1277-L1286">先外力后积分循环</a>支撑上述简化。它说明为什么换开关/岛迭代数会换离散结果；不是自由落体实验结果，也不覆盖约束或非恒力。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>名称</p></th>
+<th class="head"><p>会重新进入什么</p></th>
+<th class="head"><p>读回与控制边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>应用外层小步</p></td>
+<td><p>调用多次 <code class="docutils literal notranslate"><span class="pre">simulate(h_s)/fetchResults</span></code></p></td>
+<td><p>每次可重新提交控制、重新碰撞检测、读回；普通外力需要按 E2 的累加/清理规则重新提供</p></td>
+</tr>
+<tr class="row-odd"><td><p>TGS 内部位置小步</p></td>
+<td><p>同一 solve 的约束更新和积分</p></td>
+<td><p>不是独立 public step，没有每小步自动执行应用控制器或重新发布传感器帧</p></td>
+</tr>
+<tr class="row-even"><td><p>CCD passes</p></td>
+<td><p>同一 public step 的连续碰撞处理</p></td>
+<td><p>可能额外产生接触通知；不等于 TGS 迭代数，也不保证普通离散报告已涵盖所有碰撞</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>单位尺度、dt、iteration count、位置 bias、柔顺参数和接触几何必须一同记录。把步长减半也会改变每步 impulse cap 所对应的平均力上限。GPU 与宿主的同步/批量机制留待 E5/E6；本文没有证明对接触切换、投影或缓存路径存在可用梯度，PGS/TGS 名称本身不代表可微。</p>
+</section>
+<section id="solver-impulse">
+<h2>7. 从 solver impulse 到可解释的观测<a class="headerlink" href="#solver-impulse" title="Link to this heading">#</a></h2>
+<section id="id9">
+<h3>7.1 法向、切向和纯力矩分开看<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<p>PGS <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DySolverConstraints.cpp#L504-L556"><code class="docutils literal notranslate"><span class="pre">writeBackContact</span></code></a>把累计 normal impulse 写入 contact force buffer；TGS 也有<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSContactPrep.cpp#L1860-L1909">对应 writeback</a>。对应用而言，本版至少要分清：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>数据</p></th>
+<th class="head"><p>来源</p></th>
+<th class="head"><p>能说明什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PxContactPairPoint.impulse</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">extractContacts()</span></code></p></td>
+<td><p>实现为 <code class="docutils literal notranslate"><span class="pre">normal</span> <span class="pre">*</span> <span class="pre">scalarImpulse</span></code>，<strong>只有法向冲量</strong>；未提供 impulse 时 extractor 写零，不能据零认定测得零力</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PxContactPairFrictionAnchor.impulse</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">extractFrictionAnchors()</span></code></p></td>
+<td><p>world 切向冲量，位置是 friction anchor；它不是与 contact point 数组一一对应的另一列</p></td>
+</tr>
+<tr class="row-even"><td><p>contact force threshold event</p></td>
+<td><p>pair 通知/Body threshold</p></td>
+<td><p>事件筛选机制，不是完整 wrench 数值或驱动饱和证据</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PxConstraint::getForce(linear,angular)</span></code></p></td>
+<td><p>普通 joint 的 underlying constraint</p></td>
+<td><p>最近维持该约束的力/力矩，不是碰撞点列表，也不等于 articulation cache 输入 jointForce</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSimulationEventCallback.h#L436-L481">公开字段与 extraction</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSimulationEventCallback.h#L629-L678">法向提取</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSimulationEventCallback.h#L681-L706">anchor 提取</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxConstraint.h#L144-L153">constraint 契约</a>。D6 drive 默认不把 drive 力加进 <code class="docutils literal notranslate"><span class="pre">getForce</span></code> 总量；<code class="docutils literal notranslate"><span class="pre">PxD6JointDriveFlag::eOUTPUT_FORCE</span></code> 会改变报告总量，连带影响 break 判断。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/extensions/PxD6Joint.h#L157-L176">D6 flag</a>。</p>
+<p><strong>完整性限制需要保留在数据里。</strong> normal stream 存在、has impulses、friction stream 存在、实际提取条数、事件类型/步编号，应分别记录。CCD 通知路径将 <code class="docutils literal notranslate"><span class="pre">frictionPatches=NULL</span></code>，<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScShapeInteraction.cpp#L430-L481">ScShapeInteraction 分支</a>；因此 CCD 报告没有 anchor 不证明摩擦为零。Lost/sleep/过滤不报告也不能补成“本步真实零接触力”。删除 actor/shape 的标志需要单独处理，不能在回调中解引用已经移除的对象。</p>
+<p>本版 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyContactPrep.cpp#L677-L698"><code class="docutils literal notranslate"><span class="pre">writeBackContactFriction</span></code></a>只合并成对的切向行；在三行的“一个 anchor 加 twist”情况下，不把额外纯 torsional row 写成 anchor 的点冲量。<strong>所以即使法向点与切向 anchor 都收集了，用 <span class="math notranslate nohighlight">\(r\times p\)</span> 得到的也只是已报告点冲量的力矩，不能无条件宣称完整 contact wrench。</strong> GPU、宿主传感器的聚合与遗漏需另行核实，不能从 CPU 接口存在推断运行覆盖。</p>
+</section>
+<section id="id10">
+<h3>7.2 平均力、坐标与采样<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>对一个明确的 public step，长度为 <span class="math notranslate nohighlight">\(h&gt;0\)</span>，把法向点冲量 <span class="math notranslate nohighlight">\(p_i\)</span>、可用切向 anchor 冲量 <span class="math notranslate nohighlight">\(t_j\)</span> 都按同一作用对象和 world 方向整理。所报告线冲量与关于 world 参考点 <span class="math notranslate nohighlight">\(o\)</span> 的点冲量矩为：</p>
+<div class="math notranslate nohighlight">
+\[
+P_{reported}=\sum_i p_i+\sum_j t_j,\qquad
+L_{reported,o}=\sum_i(x_i-o)\times p_i+\sum_j(a_j-o)\times t_j.
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\bar F_{reported}=P_{reported}/h,\qquad
+\bar\tau_{reported,o}=L_{reported,o}/h.
+\]</div>
+<p>这是时间区间平均量，不是碰撞瞬时峰值；单位分别为质量·长度/时间²与质量·长度²/时间²。若观测覆盖 <span class="math notranslate nohighlight">\(K\)</span> 个 public steps，应先汇总各步冲量，再除以覆盖时间 <span class="math notranslate nohighlight">\(\sum h_k\)</span>；不能重复累计同一报告，不能按渲染帧时长或 TGS 内部 <span class="math notranslate nohighlight">\(h/N\)</span> 误除整个 public-step 冲量。CCD 多次碰撞还需依据事件/额外数据分清同一步的多个贡献；本章片段不承诺完成 CCD 聚合。</p>
+<p>若传感器 frame 的 world 姿态为 <span class="math notranslate nohighlight">\(R_{WS}\)</span>、原点为 <span class="math notranslate nohighlight">\(o_S\)</span>，先在 world 对 <span class="math notranslate nohighlight">\(o_S\)</span> 求矩，再令 <span class="math notranslate nohighlight">\(F_S=R_{WS}^T F_W\)</span>、<span class="math notranslate nohighlight">\(\tau_S=R_{WS}^T\tau_{W,o_S}\)</span>。只旋转 torque 却不平移参考点会漏掉杠杆项。若要 articulation generalized contact effort，还需在正确 COM/tool frame 及 DOF 顺序下使用 <span class="math notranslate nohighlight">\(J^T\)</span>；不能把三维 world 接触力直接填入 <code class="docutils literal notranslate"><span class="pre">cache.jointForce</span></code>。该 cache 字段是 E2 的输入契约，而非传感器读数。</p>
+<p>接触事件用当前 step 的显式编号与配置快照绑定，回调复制数据后在合适的 <code class="docutils literal notranslate"><span class="pre">fetchResults</span></code> 边界消费。<code class="docutils literal notranslate"><span class="pre">onContactModify</span></code> 是求解前的响应修改，<code class="docutils literal notranslate"><span class="pre">onContact</span></code> 是通知；不要互换。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSimulationEventCallback.h#L806-L823">回调写入与线程限制</a>。质量缩放、dominance、impulse cap、D6 输出 flag 和纯角向摩擦均可能改变解释；这些元数据比笼统列名“force”更重要。</p>
+</section>
+</section>
+<section id="c">
+<h2>8. 原生 C++ 阅读片段<a class="headerlink" href="#c" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/examples/e3_contact_readback.cpp"><code class="docutils literal notranslate"><span class="pre">examples/e3_contact_readback.cpp</span></code></a>只定义 pair flags 和复制报告的函数，没有 <code class="docutils literal notranslate"><span class="pre">main</span></code>，不初始化、链接或运行引擎。调用方在自己的合法 filter 和 <code class="docutils literal notranslate"><span class="pre">onContact</span></code> 中使用，负责稳定 actor/shape 身份、回调同步、生命周期与整数 step 编号。示例刻意分别保存 normal points 与 friction anchors，保留“stream/impulse 是否可用”，不把缺失项伪造成零测量。</p>
+<p>匹配头文件的 <code class="docutils literal notranslate"><span class="pre">-fsyntax-only</span></code> 能检查当前 API 名称、字段与类型；它不验证回调是否发生、方向是否与宿主包装一致、冲量是否完整、实际力学或性能。详细结果见 <a class="reference internal" href="validation/e3.html"><span class="std std-doc">E3 验收记录</span></a>。</p>
+</section>
+<section id="id11">
+<h2>9. 易错点与排查顺序<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>有可视化重叠，没有报告</strong>：依次核对 collision geometry、shape flags、pair 过滤、detect/solve/notify 三类开关、scene callback、sleep 与 removed 标志，最后才追 solver；不能先把“0”解释成真实力。</p></li>
+<li><p><strong>改 friction 不影响现象</strong>：先查 pair combine 规则、另一材料的 disable flag、static 被抬升到 dynamic、anchor/距离条件、是否走到实际宿主内核。当前源码不替历史配置背书。</p></li>
+<li><p><strong>改迭代数位置也变了</strong>：TGS 的 <span class="math notranslate nohighlight">\(h/N\)</span> 和外力分配、本岛最大请求、位置 bias/积分都可能参与；不是单独“收敛更好了”的证明。</p></li>
+<li><p><strong>感觉有力，但 contactPoints 只有 normal</strong>：本版 extraction 确实这样做；另看 anchors，并记录 CCD/纯 torsion 缺项。不要靠范数从法向重建切向。</p></li>
+<li><p><strong>把 drive 上限当抓持力上限</strong>：drive effort、joint constraint reaction、接触冲量以及力矩是不同量；不能只靠 <code class="docutils literal notranslate"><span class="pre">maxForce</span></code> 推出接触 <span class="math notranslate nohighlight">\(F_n\)</span>。</p></li>
+<li><p><strong>换 h 后报告 force 变了</strong>：先核对除数/重复聚合/采样区间，再核 impulse cap、离散恢复/柔顺和迭代；没有固定条件不能作引擎差异结论。</p></li>
+<li><p><strong>宣称数值稳定或可微</strong>：源码分支与片段语法只说明算法和接口；复杂接触的运行稳定性、重复性、梯度与准确度均未验收。</p></li>
+</ol>
+</section>
+<section id="id12">
+<h2>10. 阅读练习与答案<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<p><strong>题 1</strong>：A 的 friction mode=MIN、B=MULTIPLY，系数 0.2/0.8；为什么 pair 不是 0.2？</p>
+<p><strong>答案</strong>：先按枚举最大值选 MULTIPLY，再相乘得 0.16。若 static 组合小于 dynamic，还会被抬到 dynamic；只看单侧数字不够。</p>
+<p><strong>题 2</strong>：刚性材质 <code class="docutils literal notranslate"><span class="pre">restitution=0,damping=10</span></code> 与柔顺材质 <code class="docutils literal notranslate"><span class="pre">restitution=-100,damping=2</span></code> 接触，是否能根据头文件概述说 damping 一定为 2？</p>
+<p><strong>答案</strong>：不能。当前 combiner 在恰一侧柔顺时 restitution 用 MIN 得 −100，damping 用 MAX 得 10。这里是代码阅读结论，没有运行证明或更改官方 SDK。</p>
+<p><strong>题 3</strong>：两普通刚体质量均为 2，法向穿过 COM，无其他响应因素。<span class="math notranslate nohighlight">\(w\)</span> 和让 <span class="math notranslate nohighlight">\(v_n=-1\)</span> 变为 0 所需的理想冲量是多少？</p>
+<p><strong>答案</strong>：<span class="math notranslate nohighlight">\(w=1/2+1/2=1\)</span>（质量单位的倒数），<span class="math notranslate nohighlight">\(p_n=(0-(-1))/w=1\)</span>（质量·长度/时间）。若换成 articulation links，不能继续套独立 body 公式。</p>
+<p><strong>题 4</strong>：TGS <code class="docutils literal notranslate"><span class="pre">simulate(0.01)</span></code>，岛请求 5 次 position iteration。内部步是多少？是否等价于应用调用 5 次 <code class="docutils literal notranslate"><span class="pre">simulate(0.002)</span></code>？</p>
+<p><strong>答案</strong>：内部 <span class="math notranslate nohighlight">\(h_s=0.002\)</span>；不等价。外层重新碰撞检测、控制/force 提交、回调与缓存边界不同，内部使用累计 delta motion 更新准备好的约束。</p>
+<p><strong>题 5</strong>：公开 API 允许 PGS velocity count=0，为何仍能在源码看到一遍 velocity solve？</p>
+<p><strong>答案</strong>：有约束的 CPU PGS 路径为 writeback 保证至少一遍；应读实际循环，不只转录 setter 范围。这不是所有后端/无约束路径的统一承诺。</p>
+<p><strong>题 6</strong>：法向报告冲量为 <span class="math notranslate nohighlight">\((0,0.02,0)\)</span>，public step <span class="math notranslate nohighlight">\(h=0.001\)</span>，能否写“瞬时总接触力 20 N”？</p>
+<p><strong>答案</strong>：在米/千克/秒制下，只能得到这段时间的已报告平均法向力 <span class="math notranslate nohighlight">\((0,20,0)\)</span> N；切向 anchor、纯 torsional row、缺失报告与事件聚合仍需核对，且不是瞬时峰值。</p>
+<p><strong>题 7</strong>：报告一个法向点和一个切向 anchor 后，<span class="math notranslate nohighlight">\(\sum r\times p/h\)</span> 是否必然等于真实完整 contact torque？</p>
+<p><strong>答案</strong>：不必然。参考点/坐标/作用对象先要一致；当前 friction writeback 没把额外纯 twist row 放入 anchor 点冲量，CCD friction stream 还可能缺失。结果只能按数据覆盖称“reported point-impulse moment”。</p>
+<p><strong>题 8</strong>：PCM、strong friction、累计 lambda 都保留一些信息，是否意味着同一种 warm start？</p>
+<p><strong>答案</strong>：不是。PCM 属接触生成缓存，strong friction 保留 anchor/friction error，累计 lambda 用于本次 solve 的投影更新。已查的法向 buffer/部分切向 row 在准备阶段清零；不能由缓存存在推断上帧全部冲量被重用。</p>
+<p><strong>题 9</strong>：能否将 SDK 当前默认 PGS/4+1/patch friction 写入 DexLab 历史 Isaac Sim 5.1 那一行？</p>
+<p><strong>答案</strong>：不能。必须找历史原生 PhysX binary/补丁、宿主转换与 scene/body/material 实际配置；本源树只证明本章阅读基线。#126 未核实部分继续保持未知。</p>
+</section>
+<section id="id13">
+<h2>后续边界<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<p>E3 交付的是原生接触、CPU PGS/TGS、积分与观测的源码课程。运行态通知完整性、宿主版本/传感器映射、GPU 内核逐路径一致性、各种几何组合和硬件稳定性未验收。E4 继续传感器/渲染，E5 处理学习/数据，E6 展开后端与扩展特色，E7 再把完整课程与 DexLab 的已有实验索引连接起来。没有新增独立评分器或声称这些后续专题已完成。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/docs/contact-solvers.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/4674bb969c22a363edccb8c82fb50ded/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="control-robotics.html"><small>Previous</small>E2 · 驱动、机器人与任务接口</a>
+        
+        
+        <a class="next" href="sensors-rendering.html"><small>Next</small>E4：传感、场景查询与调试显示 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E3：接触、求解器与力观测</a><ul>
+<li><a class="reference internal" href="#simulate">1. 一次 simulate 到底解决什么</a></li>
+<li><a class="reference internal" href="#id1">2. 过滤、距离与法向约定</a><ul>
+<li><a class="reference internal" href="#id2">2.1 检测、响应、通知分别打开</a></li>
+<li><a class="reference internal" href="#contactoffset-restoffset">2.2 contactOffset 不是刚度，restOffset 不是容差</a></li>
+<li><a class="reference internal" href="#id3">2.3 影响接触响应的不同旋钮</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">3. 材料不是取任意一面的系数</a><ul>
+<li><a class="reference internal" href="#pair">3.1 刚性 pair 的组合规则</a></li>
+<li><a class="reference internal" href="#restitution">3.2 负 restitution 的特殊分支</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">4. 从接触点到约束行</a><ul>
+<li><a class="reference internal" href="#id6">4.1 一个可手算的法向行</a></li>
+<li><a class="reference internal" href="#id7">4.2 恢复、偏置和实际数据布局</a></li>
+<li><a class="reference internal" href="#patch-frictionstrong-friction-warm-start">4.3 Patch friction、strong friction 与 warm start</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pgs-tgs">5. PGS 与 TGS 的迭代、终止与误差</a><ul>
+<li><a class="reference internal" href="#pgs">5.1 PGS：带投影的顺序冲量更新</a></li>
+<li><a class="reference internal" href="#tgs">5.2 TGS：位置迭代推进内部时间</a></li>
+<li><a class="reference internal" href="#tol">5.3 终止不是 tol=某个数字</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id8">6. 积分、外力与三种“子步”</a></li>
+<li><a class="reference internal" href="#solver-impulse">7. 从 solver impulse 到可解释的观测</a><ul>
+<li><a class="reference internal" href="#id9">7.1 法向、切向和纯力矩分开看</a></li>
+<li><a class="reference internal" href="#id10">7.2 平均力、坐标与采样</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#c">8. 原生 C++ 阅读片段</a></li>
+<li><a class="reference internal" href="#id11">9. 易错点与排查顺序</a></li>
+<li><a class="reference internal" href="#id12">10. 阅读练习与答案</a></li>
+<li><a class="reference internal" href="#id13">后续边界</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

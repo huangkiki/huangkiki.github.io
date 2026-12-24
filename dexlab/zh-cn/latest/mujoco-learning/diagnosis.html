@@ -1,0 +1,247 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从步进、接触与控制理解 MuJoCo，学习 4.0 新特性，再回到仿真失败与改进。">
+  <title>从失败到下一次改进 · DexLab</title>
+  <link rel="stylesheet" href="../_static/simulation-learning.css">
+  <link rel="stylesheet" href="../_static/site-chrome.css">
+  <script src="../_static/simulation-learning.js" defer></script>
+  <script src="../_static/documentation_options.js"></script>
+  <script src="../_static/doctools.js"></script>
+  <script src="../_static/sphinx_highlight.js"></script>
+  <script src="../_static/translations.js"></script>
+  <link rel="stylesheet" href="../_static/site-search.css">
+<script src="../_static/language_data.js"></script>
+<script src="../_static/searchtools.js"></script>
+<script src="../_static/site-search.js"></script>
+</head>
+<body data-lesson="mujoco-learning/diagnosis">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../concepts/index.html">概念</a>
+  <a href="../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../about.html">项目与系统架构</a></li>
+            <li><a href="../quickstart.html">安装与复现</a></li>
+            <li><a href="../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../en/latest/mujoco-learning/diagnosis.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout">
+    <aside class="lesson-rail">
+      <details class="chapter-menu" open>
+        <summary>MuJoCo 学习路线</summary>
+        <div class="progress-info" data-enhanced hidden><span id="read-count" aria-live="polite"></span><progress id="read-progress" max="7" value="0" aria-label="阅读进度"></progress></div>
+        <nav aria-label="课程目录"><ol>
+          
+          <li><a href="../learning.html" data-lesson-link="learning"><span class="lesson-number">1</span><span>从一个问题开始<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="step.html" data-lesson-link="mujoco-learning/step"><span class="lesson-number">2</span><span>一步仿真，几种时间<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="contact.html" data-lesson-link="mujoco-learning/contact"><span class="lesson-number">3</span><span>接触、摩擦与求解<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="mujoco4.html" data-lesson-link="mujoco-learning/mujoco4"><span class="lesson-number">4</span><span>读懂 MuJoCo 4<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="sleeping.html" data-lesson-link="mujoco-learning/sleeping"><span class="lesson-number">5</span><span>原生岛屿休眠（中英对照）<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="performance.html" data-lesson-link="mujoco-learning/performance"><span class="lesson-number">6</span><span>性能与运行路径<small class="read-state" hidden>已读</small></span></a></li>
+          
+          <li><a href="#" data-lesson-link="mujoco-learning/diagnosis" aria-current="page"><span class="lesson-number">7</span><span>从失败到下一次改进<small class="read-state" hidden>已读</small></span></a></li>
+          
+        </ol></nav>
+        <a class="resume-link" id="resume-learning" hidden></a>
+        <div class="rail-links"><a href="../learn/mujoco/docs/curriculum.html">MuJoCo 深入课程</a><a href="../learning.html#all-courses">全部引擎与基础课程</a></div>
+      </details>
+    </aside>
+    <main id="main-content" role="main" class="lesson-article">
+      <div class="reading-controls" data-enhanced hidden><button type="button" id="detail-mode" aria-pressed="false">展开深入讲解</button><span>第 7 / 7 课</span></div>
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>从失败到下一次改进<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><strong>学习的终点，是能解释下一次该改什么，以及为什么。</strong> 用 DexLab 已有的 Wuji 球体夹持案例，把时间、接触模型与证据连接起来。</p>
+<section id="id2">
+<h2>从动作读到后果<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>在这个合成场景中，夹爪先闭合，1.0 s 时撤掉准备阶段的支撑，随后评估 1.2–3.2 s 的保持阶段。</p>
+<p>点接触 v3 的整个保持窗口内，两指持续接触；接触本身不提供内禀力矩。球体质心偏离两接触点连线约 0.310–0.985 mm，重力对该轴产生非零力矩。球体相对指垫参考发生转动与位移，最大保持位移达到 <strong>2.734 mm</strong>，超过原定 2 mm 阈值。</p>
+<p>这条证据首先指向接触模型的力矩表达限制：两点的力不能产生绕连线的力矩。它不支持从“夹不住”直接推断求解器坏了。接触点和手指会移动，这一瞬时几何分析也不能唯一解释全部轨迹。<a class="reference internal" href="../wuji-contact.html"><span class="std std-doc">完整测量与原始记录入口</span></a></p>
+</section>
+<section id="id3">
+<h2>改了什么，测到了什么<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>v4 保持同一手、控制器和指令，给物体接触加入合成扭转摩擦。最大保持位移降到 <strong>1.025 mm</strong>，通过原保持与主动释放判据。求解器没有修改，实验使用原生 <strong>MuJoCo 3.17.0</strong>，不是 4.0 测试。</p>
+<details class="explanation"><summary>为什么结果仍需保留边界？</summary>
+<p>新接触定律从准备阶段就生效，撤支撑时的状态也会改变。因此，这个开发对照支持新接触配置在该场景下通过判据，不能唯一归因全部位移差异。参数是合成设定，没有实测指垫材料标定；保持阶段仍有缓慢漂移，也没有证明无限时长稳定。</p>
+<p>就像给瞬时“转轴”增加阻转能力，模型能表达原先缺失的一类力矩。但真实接触的压力分布、形变与状态变化比理想转轴复杂，类比不能取代原生力矩和状态测量。</p>
+</details>
+</section>
+<section id="id4">
+<h2>如何决定下一次实验<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>先提出一个能被证据区分的问题。例如：在匹配撤支撑状态后，这一扭转分量是否仍能改善保持？它需要状态匹配、相同控制与独立测量；这是下一次受控对照的思路，不是已经完成的结果。</p>
+<p>实际系统也可以沿同一条链推进：明确任务 → 找到第一失效层 → 改一个机制 → 在原判据下复验。已有记录足够回答的问题，不必重新跑全套引擎。</p>
+</section>
+<section id="id5">
+<h2>怎样连接技能改进与仿真改进<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p>策略失败可以暴露仿真的表达或观测缺口；修正仿真之后，还要检查策略是否从中受益。这种相互改进需要两边各自的证据。上面的案例完成了接触配置对照，尚不能证明自动发现问题、自动改引擎、再自动提升策略的完整闭环。</p>
+<details><summary>自测：1.025 mm 能证明 MuJoCo 4 比旧版更好吗？</summary><p>不能。该对照在 MuJoCo 3.17.0 内改变接触配置，没有比较引擎版本，也没有修改求解器。结论只能落在实际改变与测量覆盖的范围。</p></details>
+</section>
+<section id="id6">
+<h2>接着读什么<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="../wuji-contact.html"><span class="std std-doc">打开完整 Wuji 案例</span></a>看原始回放、测量与限制；<a href="../_static/research/dexterous-simulation.html">回到研究导读</a>理解更广的仿真问题；或进入<a class="reference internal" href="../learn/mujoco/docs/curriculum.html"><span class="std std-doc">MuJoCo 完整课程</span></a>，沿模型、状态、接触、求解器和源码继续。</p>
+</section>
+</section>
+
+      <div class="completion" data-enhanced hidden>
+        <button type="button" id="mark-read" aria-pressed="false">标记为已读</button>
+        <p id="save-status" role="status">进度仅保存在此浏览器，可随时取消。</p>
+      </div>
+      <nav class="lesson-pagination" aria-label="前后课程">
+      <a href="performance.html"><small>上一课</small>性能与运行路径</a>
+      
+      </nav>
+      <footer class="lesson-footer"><a href="https://rl-robotics.github.io/#/learn/intro">交互组织参考：RL × Robotics</a><p>深入课程保留原始版本与证据边界；本路线的 4.0 更新另列来源。</p></footer>
+    </main>
+    <aside class="section-rail" aria-label="本课内容"><ul>
+<li><a class="reference internal" href="#">从失败到下一次改进</a><ul>
+<li><a class="reference internal" href="#id2">从动作读到后果</a></li>
+<li><a class="reference internal" href="#id3">改了什么，测到了什么</a></li>
+<li><a class="reference internal" href="#id4">如何决定下一次实验</a></li>
+<li><a class="reference internal" href="#id5">怎样连接技能改进与仿真改进</a></li>
+<li><a class="reference internal" href="#id6">接着读什么</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../index.html#experiments">实验结论</a>
+        <a href="../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

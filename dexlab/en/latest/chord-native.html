@@ -1,0 +1,359 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run and inspect a native CHORD task · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chord-native';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="chord-native">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/chord-native.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="run-and-inspect-a-native-chord-task">
+<h1>Run and inspect a native CHORD task<a class="headerlink" href="#run-and-inspect-a-native-chord-task" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/chord/NATIVE.zh-CN.md">简体中文</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/chord/README.md">Task preparation</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/285">Native migration issue</a></p>
+<p>The first tissue-box policy has completed <strong>32 environments × 50 iterations × 24 rollout steps = 38,400 samples</strong>, followed by a separate 600-step native checkpoint reload. All 21 Adam parameter states reached 1,000 updates and contain finite, nonzero moments. This establishes execution of the training and reload path, not successful manipulation.</p>
+<p><strong>Training and native reload: 1/3 demonstration tasks. In-process record consistency on that tissue run passes; cross-process repeatability still fails. Fully migrated: 0/3.</strong> The procedural synthbox smoke is separate: one environment, one iteration, eight samples and 20 optimizer updates; it also completed a 600-step reload. ARCTIC box-grab and mixer-use still require authorized data and matching assets.</p>
+<p>The <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/chord/results/native-20261102.json">measured result manifest</a> contains checkpoint identities, native settings, artifact hashes and unsuccessful attempts. Raw attempts are preserved locally; this compact manifest is not a public raw-data archive. No native task video was captured.</p>
+<section id="what-the-recording-checks-found">
+<h2>What the recording checks found<a class="headerlink" href="#what-the-recording-checks-found" title="Link to this heading">#</a></h2>
+<p>The tissue recorder wrote 600 pre-step records, 600 post-step records <strong>before automatic reset</strong>, and 3,000 physics-substep records of the applied virtual-object-control (VOC) commands. Its measured scale and applied command components were all zero. These are controller outputs, not contact-force measurements. Contact sensor buffers are recorded separately with explicit invalid-position masks.</p>
+<p>The pinned upstream command resets the per-environment VOC scale to one, even when the evaluation configuration specifies zero assistance and zero decay steps. It only updates that scale after physics. The DexLab evaluator records this initial value and zeros the scale <strong>before the first policy action</strong>, without a warm-up physics step or a change to the original source. It rejects nonzero assistance before subsequent actions. Synthbox’s first successful reload preceded this correction and is not VOC-off qualification.</p>
+<p>The prospectively fixed recorder-parity tolerance is <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> across all 600 returned action/observation/reward/done/object-state samples. It failed:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Separate native processes</p></th>
+<th class="head text-right"><p>Maximum absolute discrepancy</p></th>
+<th class="head"><p>Interpretation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GPU recorder off/on</p></td>
+<td class="text-right"><p>12.6922106743</p></td>
+<td><p>Recorder parity failed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU recorder off/off repeat</p></td>
+<td class="text-right"><p>16.6666135788</p></td>
+<td><p>The underlying closed-loop run also fails this repeatability criterion; the recorder alone is not an established cause.</p></td>
+</tr>
+<tr class="row-even"><td><p>Default CPU recorder off/on</p></td>
+<td class="text-right"><p>15.9844508171</p></td>
+<td><p>Changing device did not qualify parity.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The compared fields have different units; these maxima are <strong>not position errors</strong>. GPU off/on and off/off first exceeded tolerance at control step 28. A separate CPU enhanced-determinism/one-thread diagnostic stalled during initialization and was stopped with its native stack preserved; it is not a supported evaluation profile. The CPU path also warned about contact collision-group support, so its filtered contact matrices are not qualified.</p>
+<p><code class="docutils literal notranslate"><span class="pre">score.py</span> <span class="pre">parity</span></code> and <code class="docutils literal notranslate"><span class="pre">score.py</span> <span class="pre">repeat</span></code> retain these cross-process failures. They test trajectory repeatability, not whether one recorder captured its own returned trajectory faithfully. The in-process check below separates those questions. No reward-derived success, holding/slip result or full-reference completion is claimed. The original tolerance and all failures remain intact in <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/285">#285</a>.</p>
+<section id="enhanced-determinism-repeatability-check">
+<h3>Enhanced-determinism repeatability check<a class="headerlink" href="#enhanced-determinism-repeatability-check" title="Link to this heading">#</a></h3>
+<p>A 2026-12-07 follow-up ran two recorder-off processes and one recorder-on process with the same checkpoint, seed, source and PhysX <code class="docutils literal notranslate"><span class="pre">enable_enhanced_determinism=true</span></code>. Each completed 600 steps. The same <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> tolerance remained fixed:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Pair</p></th>
+<th class="head text-right"><p>First value over tolerance</p></th>
+<th class="head text-right"><p>Maximum absolute discrepancy</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>recorder off / off</p></td>
+<td class="text-right"><p>step 50, <code class="docutils literal notranslate"><span class="pre">8.06e-6</span></code></p></td>
+<td class="text-right"><p>3.7585 at step 127</p></td>
+</tr>
+<tr class="row-odd"><td><p>recorder off / on</p></td>
+<td class="text-right"><p>step 51, <code class="docutils literal notranslate"><span class="pre">1.49e-6</span></code></p></td>
+<td class="text-right"><p>4.4853 at step 575</p></td>
+</tr>
+<tr class="row-even"><td><p>recorder off-repeat / same on</p></td>
+<td class="text-right"><p>step 50, <code class="docutils literal notranslate"><span class="pre">0.07417</span></code></p></td>
+<td class="text-right"><p>4.4941 at step 575</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The two recorder-off invocation files are byte-identical, yet their returned trajectories diverge after 49 identical control steps. The first divergence in the second off/on pairing is therefore already present in the off/off control. This excludes recorder instrumentation as the sole cause at the observed first divergence; it does not prove zero scheduling effect, closed-loop repeatability or physical hold/slip.</p>
+<p>The successful runs used an 8 GiB / 4-core / 2048-task envelope. A 256-task attempt reached <code class="docutils literal notranslate"><span class="pre">pids.events</span> <span class="pre">max</span> <span class="pre">1</span></code> before the first policy action, so the larger runtime-specific limit is recorded rather than reported as a physics failure. Kernel and sampled memory peaks are unavailable for these three runs and remain null. <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/chord/results/recorder-determinism-20261207.json">Structured result</a>.</p>
+</section>
+<section id="in-process-record-consistency-and-tracking-diagnostic">
+<h3>In-process record consistency and tracking diagnostic<a class="headerlink" href="#in-process-record-consistency-and-tracking-diagnostic" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">score.py</span> <span class="pre">consistency</span></code> compares the recorder-on native hook rows with the same process’s lightweight trajectory. All aligned values match the frozen <code class="docutils literal notranslate"><span class="pre">1e-6</span></code> tolerance:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head text-right"><p>Compared values</p></th>
+<th class="head text-right"><p>Maximum absolute error</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>action</p></td>
+<td class="text-right"><p>600</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>previous policy observation</p></td>
+<td class="text-right"><p>599</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>reward</p></td>
+<td class="text-right"><p>600</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>object position outside reset</p></td>
+<td class="text-right"><p>599</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>object quaternion outside reset</p></td>
+<td class="text-right"><p>599</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Control step 517 triggers the automatic episode reset, so its pre-reset native object pose is correctly excluded from the returned post-reset trajectory comparison. <code class="docutils literal notranslate"><span class="pre">score.py</span> <span class="pre">tracking</span></code> now qualifies the recorder through this in-process test and emits non-success reference diagnostics even when cross-process parity fails:</p>
+<ul class="simple">
+<li><p>position RMSE <strong>73.475 mm</strong>, maximum <strong>163.575 mm</strong>;</p></li>
+<li><p>orientation RMSE <strong>43.968 mrad</strong>;</p></li>
+<li><p>all <strong>518/518</strong> reference frames observed;</p></li>
+<li><p>zero native terminations, one timeout, and zero applied VOC assistance;</p></li>
+<li><p>reward is not used for task success, and no physical slip is inferred.</p></li>
+</ul>
+<p>This qualifies capture integrity for this run. It does not make the closed-loop trajectory repeatable or establish learned task success.</p>
+</section>
+</section>
+<section id="runtime-used-for-these-runs">
+<h2>Runtime used for these runs<a class="headerlink" href="#runtime-used-for-these-runs" title="Link to this heading">#</a></h2>
+<p>The original CHORD checkout is fixed at <code class="docutils literal notranslate"><span class="pre">0530204f3a085fb9ba9cc41b771fc4c853edeab8</span></code>. The official image is <code class="docutils literal notranslate"><span class="pre">nvcr.io/nvidia/isaac-lab&#64;sha256:f07c37e3f0c9f58f7febd0aa9a425523d282be623c0db81ac61006d0e24be07f</span></code>.</p>
+<p>Release and Python-package versions are different: the image’s Isaac Lab <code class="docutils literal notranslate"><span class="pre">VERSION</span></code> is <strong>2.3.2</strong>, while its <code class="docutils literal notranslate"><span class="pre">isaaclab</span></code> distribution is <strong>0.54.2</strong>. The standalone Isaac Sim <code class="docutils literal notranslate"><span class="pre">VERSION</span></code> is <strong>5.1.0-rc.19+release.26219.9c81211b.gl</strong> and it has no <code class="docutils literal notranslate"><span class="pre">isaacsim</span></code> distribution metadata. <code class="docutils literal notranslate"><span class="pre">runtime.py</span></code> preserves both identities without starting the simulator.</p>
+<p>The runtime used Python 3.11.13, PyTorch 2.7.0+cu128, RSL-RL 3.1.2 and NumPy 1.26.0. Isolated additional packages were pyarrow 17.0.0, tensordict 0.8.3, wandb 0.22.2, onnxruntime 1.23.2, pytorch-ignite 0.5.3, coloredlogs 15.0.1 and humanfriendly 10.0. Whole-body task auto-import requires the ONNX/Ignite dependencies even for the Sharpa task. The downloaded official URDF importer was frozen at 2.4.31; later runs disabled registry updates.</p>
+<p>Native readback identified <code class="docutils literal notranslate"><span class="pre">omni.physx-107.3.26</span></code>, TGS, GPU dynamics and broad phase, patch friction, PCM collision handling, 100 Hz physics and 20 Hz control. <strong>The extension version is not the native PhysX core version; the latter remains unresolved.</strong> These runs establish no cross-engine or material-equivalence result.</p>
+<p>Follow the <a class="reference external" href="https://github.com/nvidia-isaac/video_to_data/blob/0530204f3a085fb9ba9cc41b771fc4c853edeab8/robotic_grounding/docs/SETUP.md">pinned upstream setup</a> in a separate runtime. Accept the applicable licenses through your own authorized workflow. For the official container, provide writable Kit <code class="docutils literal notranslate"><span class="pre">cache</span></code>, <code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">logs</span></code>, persistent runtime home, and timezone data. A read-only checkout also needs an installed/configured Git LFS clean filter with writable <strong>external</strong> <code class="docutils literal notranslate"><span class="pre">lfs.storage</span></code>; otherwise source verification can fail on correctly materialized assets. This does not waive any hash check.</p>
+</section>
+<section id="reproduce-the-execution-checks">
+<h2>Reproduce the execution checks<a class="headerlink" href="#reproduce-the-execution-checks" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">prepare.py</span></code> still only prepares commands. Its Hydra output now stays inside the fresh attempt. <code class="docutils literal notranslate"><span class="pre">motion.py</span></code> validates the actual legacy <code class="docutils literal notranslate"><span class="pre">ManoSharpaData</span></code> reader used by this dual-hand task, rather than the newer whole-body <code class="docutils literal notranslate"><span class="pre">motion_v1</span></code> reader. Tissue-box contains 390 source frames at 30 Hz; the native half-speed interpolation produces 518 reference frames at 20 Hz. A 600-step rollout can reset repeatedly and does not imply it completed all those reference frames.</p>
+<p>Before executing any native command, use the <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/task-coverage.md#resources-and-recovery">measured resource envelope and research lock</a>. The initial complex-model pilot used 24 GiB/4 CPU cores/256 tasks, then the approximately 5 GiB measured pilot selected an 8 GiB envelope with a 1.5 margin. Full training peaked at approximately 6 GiB within that limit; any new training batch must recalculate its margin. All attempts used zero cgroup swap and retained at least 8 GiB desktop reserve. The sampled whole-GPU stop threshold was 20,480 MiB; it is not a hard allocation quota. Each native attempt was limited to 900 seconds inside a 7,200-second cumulative native budget.</p>
+<p>For containers, <code class="docutils literal notranslate"><span class="pre">bounded_run.py</span> <span class="pre">--delegate-containers</span></code> exposes <code class="docutils literal notranslate"><span class="pre">DEXLAB_BOUNDED_CGROUP</span></code>; the container must use that actual ancestor as <code class="docutils literal notranslate"><span class="pre">--cgroup-parent</span></code>, and its host PID membership must be verified. A successful Docker start alone is not isolation evidence. Keep environment installation, compression and large hashing outside timed native runs.</p>
+<p>The following commands are <strong>children of that qualified envelope</strong>, in a namespace where the source, runtime, checkpoint and output paths are visible:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Inspect a locally produced checkpoint; this does not claim native reload.</span>
+<span class="s2">"</span><span class="nv">$CHORD_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/checkpoint.py<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_CHECKPOINT</span><span class="s2">"</span>
+
+<span class="c1"># Two separate processes, identical source/checkpoint/seed and finite budgets.</span>
+<span class="s2">"</span><span class="nv">$CHORD_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/evaluate.py<span class="w"> </span>--task<span class="w"> </span>tissue-box<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_SOURCE</span><span class="s2">"</span><span class="w"> </span>--checkpoint<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_CHECKPOINT</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--attempt<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-off"</span><span class="w"> </span>--seed<span class="w"> </span><span class="m">24</span><span class="w"> </span>--steps<span class="w"> </span><span class="m">600</span><span class="w"> </span>--headless
+
+<span class="s2">"</span><span class="nv">$CHORD_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/evaluate.py<span class="w"> </span>--task<span class="w"> </span>tissue-box<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_SOURCE</span><span class="s2">"</span><span class="w"> </span>--checkpoint<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_CHECKPOINT</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--attempt<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-on"</span><span class="w"> </span>--seed<span class="w"> </span><span class="m">24</span><span class="w"> </span>--steps<span class="w"> </span><span class="m">600</span><span class="w"> </span>--headless<span class="w"> </span>--record
+
+<span class="c1"># Offline NumPy scoring; inspect hashes before comparing preserved artifacts.</span>
+<span class="s2">"</span><span class="nv">$DEXLAB_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/score.py<span class="w"> </span>parity<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-off"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-on"</span>
+<span class="s2">"</span><span class="nv">$DEXLAB_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/score.py<span class="w"> </span>consistency<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-on"</span>
+<span class="s2">"</span><span class="nv">$DEXLAB_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/score.py<span class="w"> </span>tracking<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-on"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-off"</span>
+</pre></div>
+</div>
+<p>Each evaluator attempt copies and hashes the checkpoint, verifies source identity, saves environment/agent configuration and records runtime identity plus invocation status. Existing attempts cannot be reused. <code class="docutils literal notranslate"><span class="pre">parity</span></code> and <code class="docutils literal notranslate"><span class="pre">repeat</span></code> return exit code 2 on cross-process mismatch. <code class="docutils literal notranslate"><span class="pre">consistency</span></code> checks recorder fidelity within one process. <code class="docutils literal notranslate"><span class="pre">tracking</span></code> requires the latter, includes the failed cross-process comparison as a separate diagnostic, and never promotes reward to task success. A simulator process can exit zero after an initialization error, so require complete invocation records and actual optimizer/checkpoint evidence rather than an exit status alone.</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="research-ledger.html"><small>Previous</small>Dexterous manipulation evidence ledger</a>
+        
+        
+        <a class="next" href="engines.html"><small>Next</small>Engines, solvers and modeling assumptions <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Run and inspect a native CHORD task</a><ul>
+<li><a class="reference internal" href="#what-the-recording-checks-found">What the recording checks found</a><ul>
+<li><a class="reference internal" href="#enhanced-determinism-repeatability-check">Enhanced-determinism repeatability check</a></li>
+<li><a class="reference internal" href="#in-process-record-consistency-and-tracking-diagnostic">In-process record consistency and tracking diagnostic</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#runtime-used-for-these-runs">Runtime used for these runs</a></li>
+<li><a class="reference internal" href="#reproduce-the-execution-checks">Reproduce the execution checks</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

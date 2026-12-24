@@ -1,0 +1,304 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>接触求解器四大门派（凸优化牛顿 / PGS-TGS / XPBD-VBD / IPC） · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=540d3cec"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'concepts/contact-solver-families';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../_static/site-search.css">
+<script src="../_static/language_data.js"></script>
+<script src="../_static/searchtools.js"></script>
+<script src="../_static/site-search.js"></script>
+</head>
+<body data-reader-page="concepts/contact-solver-families">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="index.html">概念</a>
+  <a href="../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../about.html">项目与系统架构</a></li>
+            <li><a href="../quickstart.html">安装与复现</a></li>
+            <li><a href="../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../en/latest/concepts/contact-solver-families.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="pgs-tgs-xpbd-vbd-ipc">
+<h1>接触求解器四大门派（凸优化牛顿 / PGS-TGS / XPBD-VBD / IPC）<a class="headerlink" href="#pgs-tgs-xpbd-vbd-ipc" title="链接到此标题。">#</a></h1>
+<p class="concept-page-summary">按“撞上之后怎么算力与防穿模”的数学机制，把常见接触求解路线分为四大门派：全局凸优化牛顿、逐接触点迭代（PGS/TGS）、位置/顶点迭代（XPBD/VBD）与势垒+CCD 防穿模（IPC）。</p>
+<p class="concept-page-meta">Solver 与数值选项 · 核心 · 别名：接触求解器路线 / PGS / TGS / XPBD / VBD / IPC 势垒 / 全局凸优化牛顿</p>
+<p>同一引擎内部往往同时包含多条求解路径（如 MuJoCo 可选 Newton/CG/PGS，Genesis 刚体与柔体分走不同路径），因此对比必须落到“具体求解路线与配置”，而不是给引擎贴单一标签。</p>
+<section id="id1">
+<h2>先用 10 秒大白话看懂<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>碰撞检测找出“谁撞上了谁”之后，物理引擎要回答一个核心问题：<strong>每个接触点该给多大的支持力和摩擦力，才能既不穿模、又符合摩擦规律？</strong></p>
+<p>目前机器人与图形学仿真里，解决这个问题主要有 <strong>4 个门派</strong>（注意：这里分的是<strong>求解算法路线</strong>，不是给引擎贴死标签——很多引擎内部同时支持不止一种）：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>门派</p></th>
+<th class="head"><p>大白话怎么干活</p></th>
+<th class="head"><p>典型代表（主流路径）</p></th>
+<th class="head"><p>强项</p></th>
+<th class="head"><p>常见短板 / 代价</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1. 全局凸优化 + 牛顿法</strong></p></td>
+<td><p>把“不穿模 + 接触弹性 + 摩擦”揉进<strong>一个只有唯一碗底的能量碗</strong>，用牛顿法直接滚到碗底，一次解出所有物体的耦合速度与接触力</p></td>
+<td><p><strong>MuJoCo（Newton）</strong>、<strong>Drake（SAP）</strong></p></td>
+<td><p>全局收敛、解唯一、复杂多点耦合和静摩擦精度高；Drake SAP 还把刚体、水弹性与 FEM 柔体放进同一个碗里解</p></td>
+<td><p>需要构造并求解全局/块稀疏线性系统，单步计算比逐点迭代重；柔顺正则化会引入一定物理柔度（需调参/标定）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2. 逐接触点迭代（PGS / TGS）</strong></p></td>
+<td><p>像修晃动的桌脚一样，<strong>一个接触点一个接触点轮流微调</strong>冲量，多扫几轮慢慢凑平（Projected Gauss-Seidel / Temporal Gauss-Seidel）</p></td>
+<td><p><strong>PhysX（PGS / TGS）</strong>、<strong>Bullet</strong>、<strong>RaiSim</strong>（LCP/MLCP 路线）</p></td>
+<td><p>速度快、内存小、极易扩展到大规模场景与实时交互，游戏与海量并行 RL 非常成熟</p></td>
+<td><p>强耦合/高质量比/高刚度接触下收敛慢，迭代次数不够时容易出现抖动、微滑移或“捏不紧”</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3. 位置 / 顶点迭代（XPBD / VBD）</strong></p></td>
+<td><p>不先解全局速度冲量矩阵，而是<strong>直接在位置层面逐约束投影或逐顶点局部松弛</strong>，靠高频子步/多轮扫掠把形变和碰撞推回合法位置</p></td>
+<td><p><strong>Genesis（PBD 柔体）</strong>、<strong>Newton（XPBD / VBD）</strong></p></td>
+<td><p>天然贴合 <strong>GPU 超大规模并行</strong>，特别擅长布料、软体、大规模粒子与实时可变形操作</p></td>
+<td><p>刚度与摩擦表现容易受迭代次数、子步数和松弛顺序影响；刚体强耦合接触精度通常不如全局牛顿</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4. 势垒函数 + CCD 防穿模（IPC 路线）</strong></p></td>
+<td><p>在物体表面周围立一道“越靠近斥力越趋近无穷大”的<strong>光滑势垒墙</strong>，每一步牛顿搜索都用**连续碰撞检测（CCD）**卡死步长上限，从数学上保证轨迹绝不穿透</p></td>
+<td><p><strong>libuipc</strong>、<strong>SuperDex（高精度全局牛顿 / IPC 思路）</strong></p></td>
+<td><p><strong>硬保证不穿模、不翻转</strong>，对薄布料、细小尖锐几何（如苹果梗/针尖）和复杂自碰撞极度稳健</p></td>
+<td><p>单步算力开销最重（线性求解 + CCD 线搜索），实时大吞吐门槛高</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="dexlab-3">
+<h2>选型与读 DexLab 实验时的 3 个提醒<a class="headerlink" href="#dexlab-3" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>同一引擎可以跨门派</strong>：例如 MuJoCo 除了默认的 <code class="docutils literal notranslate"><span class="pre">Newton</span></code>，也自带 <code class="docutils literal notranslate"><span class="pre">CG</span></code> 和 <code class="docutils literal notranslate"><span class="pre">PGS</span></code>；Genesis 刚体可用 <code class="docutils literal notranslate"><span class="pre">Newton</span> <span class="pre">/</span> <span class="pre">CG</span></code>，布料则走 <code class="docutils literal notranslate"><span class="pre">PBD</span></code>；Newton Physics 同时封装了 <code class="docutils literal notranslate"><span class="pre">XPBD</span></code>、<code class="docutils literal notranslate"><span class="pre">VBD</span></code>、<code class="docutils literal notranslate"><span class="pre">Featherstone</span></code>、<code class="docutils literal notranslate"><span class="pre">SemiImplicit</span></code> 和 <code class="docutils literal notranslate"><span class="pre">Kamino</span></code>。读结果时务必核对具体运行的 solver 配置，不要只看引擎名字。</p></li>
+<li><p><strong>没有“全能第一”的门派</strong>：</p>
+<ul class="simple">
+<li><p>做<strong>高精度接触操作、精细插拔、斜面静摩擦核验</strong>：优先关注门派 1（全局凸优化牛顿）与门派 4（IPC / 高精度全局求解）；</p></li>
+<li><p>做<strong>大规模刚体并行、实时游戏级交互</strong>：门派 2（PGS / TGS）依然是工程主力；</p></li>
+<li><p>做<strong>GPU 实时布料与软体大并行</strong>：门派 3（XPBD / VBD）吞吐优势显著，但涉及薄片自穿模与硬接触时需对照门派 4 核查。</p></li>
+</ul>
+</li>
+<li><p><strong>别把碰撞粗筛混进求解器门派</strong>：PhysX CPU 配置里的 <code class="docutils literal notranslate"><span class="pre">eSAP</span></code>（Sweep-and-Prune）是<strong>碰撞粗筛（Broadphase）</strong>，不是接触求解器；Drake 的 <code class="docutils literal notranslate"><span class="pre">SAP</span></code>（Semi-Analytic Primal）才属于上面的<strong>门派 1</strong>。详见 <a class="reference internal" href="broadphase-sap.html"><span class="std std-doc">Broadphase SAP 与 Drake SAP 辨析</span></a>。</p></li>
+</ol>
+</section>
+<section id="id2">
+<h2>看一个具体差别<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>面对高刚度细小接触或强耦合摩擦（如苹果梗抓取、斜面静摩擦），全局牛顿或势垒类路线更容易把耦合约束一次算准；面对万级刚体或实时布料，PGS/TGS 或 XPBD/VBD 的并行吞吐优势更明显。</p>
+</section>
+<section id="id3">
+<h2>容易混淆<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p>“四大门派”区分的是接触求解算法路线，不是引擎排名，也不代表某个引擎只支持其中一种。</p></li>
+<li><p>PhysX CPU 的 <code class="docutils literal notranslate"><span class="pre">eSAP</span></code> 属于碰撞粗筛（Broadphase），不在这四个接触求解门派之内。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>概念关系<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p><strong>相关</strong> · <a class="reference internal" href="solver-sap.html"><span class="std std-doc">SAP</span></a></p></li>
+<li><p><strong>相关</strong> · <a class="reference internal" href="broadphase-sap.html"><span class="std std-doc">Broadphase SAP（Sweep-and-Prune）与 Drake SAP 辨析</span></a></p></li>
+<li><p><strong>相关</strong> · <a class="reference internal" href="contact.html"><span class="std std-doc">接触</span></a></p></li>
+<li><p><strong>相关</strong> · <a class="reference internal" href="friction.html"><span class="std std-doc">摩擦</span></a></p></li>
+<li><p><strong>相关</strong> · <a class="reference internal" href="non-penetration.html"><span class="std std-doc">非穿模</span></a></p></li>
+</ul>
+</section>
+<section id="id5">
+<h2>依据与继续阅读<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://arxiv.org/abs/2110.10107">Drake SAP 论文：Unconstrained Convex Optimization for Compliant Contact（Castro et al., IEEE TRO 2022）</a></p></li>
+<li><p><a class="reference external" href="https://mujoco.readthedocs.io/en/stable/computation/index.html">MuJoCo 数值积分与约束</a></p></li>
+<li><p><a class="reference external" href="https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyCollision.html#broad-phase-algorithms">NVIDIA PhysX 5 官方文档：Broad-Phase 碰撞算法（eSAP / eABP / eMBP）</a></p></li>
+</ul>
+<p><a class="reference internal" href="index.html"><span class="std std-doc">← 返回概念星图</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="held-out.html"><small>上一篇</small>留出集</a>
+        
+        
+        <a class="next" href="solver-100-sweeps.html"><small>下一篇</small>100 sweeps <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">接触求解器四大门派（凸优化牛顿 / PGS-TGS / XPBD-VBD / IPC）</a><ul>
+<li><a class="reference internal" href="#id1">先用 10 秒大白话看懂</a></li>
+<li><a class="reference internal" href="#dexlab-3">选型与读 DexLab 实验时的 3 个提醒</a></li>
+<li><a class="reference internal" href="#id2">看一个具体差别</a></li>
+<li><a class="reference internal" href="#id3">容易混淆</a></li>
+<li><a class="reference internal" href="#id4">概念关系</a></li>
+<li><a class="reference internal" href="#id5">依据与继续阅读</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../index.html#experiments">实验结论</a>
+        <a href="../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

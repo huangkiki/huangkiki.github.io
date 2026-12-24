@@ -1,0 +1,30 @@
+# Hyperelasticity
+
+<p class="concept-page-summary">Hyperelasticity describes the recoverable large-deformation response of a material through a finite-strain strain-energy function.</p>
+<p class="concept-page-meta">Dynamics and conservation · Core · Also: hyperelastic material / Neo-Hookean / Stable Neo-Hookean</p>
+
+Stress follows from the derivative of strain energy with respect to strain. Stable Neo-Hookean is one common form, but the same stress curve can come from different solver and parameter combinations, so constitutive error must be separated from iterative truncation.
+
+## A concrete distinction
+
+At 50% uniaxial stretch, standard PD's co-rotational area-preserving model was 8.13% stiffer than the Stable Neo-Hookean closed form; ADMM-PD or PD-LBFGS removed that bias.
+
+## Common confusion
+
+- Hyperelasticity is not a linear spring; stiffness calibrated at small strain does not extrapolate to 30%-50% strain.
+- A matching constitutive model does not prove solver convergence, and vice versa.
+
+## Relations
+
+- **Related** · [Stiffness](stiffness.md)
+- **Related** · [Potential energy](potential-energy.md)
+- **Related** · [Near-incompressibility](near-incompressibility.md)
+- **Related** · [Projective Dynamics](projective-dynamics.md)
+- **Related** · [Projective Dynamics for soft materials: survey and controlled experiments](../pd-soft-materials.md)
+
+## Sources and further reading
+
+- [DexLab Projective Dynamics soft-material survey and five experiments](../pd-soft-materials.md)
+- [Bouaziz et al., Projective Dynamics (SIGGRAPH 2014)](https://doi.org/10.1145/2601097.2601116)
+
+[← Back to concept atlas](index.md)

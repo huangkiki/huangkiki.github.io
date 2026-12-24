@@ -1,0 +1,276 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E3 验证记录 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/evidence/e3-validation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../../_static/site-search.css">
+<script src="../../../../_static/language_data.js"></script>
+<script src="../../../../_static/searchtools.js"></script>
+<script src="../../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/evidence/e3-validation">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../../concepts/index.html">Concepts</a>
+  <a href="../../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../../zh-cn/latest/learn/drake/docs/evidence/e3-validation.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e3">
+<h1>E3 验证记录<a class="headerlink" href="#e3" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="../curriculum.html"><span class="std std-doc">Drake contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>对应 <a class="reference external" href="https://github.com/huangkiki/drake-atlas/issues/4">Issue #4</a>。开始前核实本地 main 与 origin/main 均为 E2 <code class="docutils literal notranslate"><span class="pre">fd561c91486679416fab6cc7b6b6dfb44acba911</span></code>，工作树干净、Issue OPEN、无进行中 PR；在 <code class="docutils literal notranslate"><span class="pre">docs/e3-contact-solvers</span></code> 分支实现。本文记录本地内容和静态证据；远端发布由主任务在审查后核实。</p>
+<section id="id1">
+<h2>交付与边界<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>合同</p></th>
+<th class="head"><p>文件与范围</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A4、B2：几何、材料与接触律</p></td>
+<td><p><a class="reference internal" href="../contact-models.html"><span class="std std-doc">contact-models</span></a>：role/filter/Context、point/hydro、摩擦/耗散组合和原生属性</p></td>
+</tr>
+<tr class="row-odd"><td><p>B0 装配、B1/B3/B4：一步调用、动力学、数值与终止</p></td>
+<td><p><a class="reference internal" href="../contact-solvers.html"><span class="std std-doc">contact-solvers</span></a>：free motion、面片离散、三种近似、SAP Newton/线性求解/终止、连续积分和可微边界</p></td>
+</tr>
+<tr class="row-even"><td><p>B5：力、冲量与采样</p></td>
+<td><p><a class="reference internal" href="../contact-observation.html"><span class="std std-doc">contact-observation</span></a>：受力侧、GeometryId/BodyIndex、wrench 参考点、平均力、sampled/live 与任务观测合同</p></td>
+</tr>
+<tr class="row-odd"><td><p>原创原生 API</p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/contact_inspection.py">contact_inspection.py</a>：球/地面的显式材料、Diagram/Context 和独立读回函数；未执行</p></td>
+</tr>
+<tr class="row-even"><td><p>阅读理解</p></td>
+<td><p>三篇共 22 道带答案练习；公式假设和单位随正文给出</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>全部引用固定 Drake v1.57.0 官方提交 <code class="docutils literal notranslate"><span class="pre">1e1466ba466e7ce8fa9fcca4e086ce1383e5427d</span></code>，tree <code class="docutils literal notranslate"><span class="pre">6353dc7fc1a0aec84904838e7a39a38932594597</span></code>。固定链接和新增文件身份收录 <a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/sources.json">sources.json</a> 与<a class="reference internal" href="../source-map.html"><span class="std std-doc">source-map</span></a>。源码版本不是实际 wheel、宿主、ABI 或 DexLab 已验收版本。</p>
+</section>
+<section id="id2">
+<h2>语义审校中确认的差异<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">DiscreteContactSolver</span></code> 当前仅有 kSap；固定 tree 中无 TAMSI 文件。kSap/kSimilar/kLagged 是近似选择，不能复制历史 kTamsi API。</p></li>
+<li><p>连续 point 使用分段 quintic Stribeck；连续 hydroelastic 的实际 traction 用 atan 正则化及 dynamic friction。离散装配也只读取 dynamic friction。</p></li>
+<li><p>Lagged 的 n0 是旧状态下的弹性力/法向速度重算值，不是上一轮 solver impulse；切向限额也不是当前 μγn。</p></li>
+<li><p>SAP 残差缩放实现为 <code class="docutils literal notranslate"><span class="pre">diag(A)^(-1/2)</span></code>，header 的正平方根注释与实现/量纲不符；cost 成功条件还实际要求 α&gt;0.5。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">relaxation_time</span></code> 的公开“缺失报错”文字与当前每侧 0.1 s fallback 装配不一致。示例显式给值，按实际组合解释。</p></li>
+<li><p>当前 SAP AutoDiff 特化已用隐函数定理传播梯度；旧 header 中“有约束就不可用”的说明不能覆盖该实现。但未因此声称任意几何参数、接触切换或端到端任务梯度都可用。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ContactSolverResults.ft</span></code> 的注释误写 velocities，driver 的赋值及除 h 路径证明实际为 tangential force；vt 才是 velocity。</p></li>
+</ul>
+<p>上述判断均在正文就近指向具体实现及有差异的声明。它们是源码审查发现，不是原生执行或上游确认的结论。</p>
+<p>Python 签名另外核对：<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/geometry/geometry_py_common.cc#L701-L719">材料可选参数</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/geometry/geometry_py_hydro.cc#L123-L142">hydro 属性重载</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/multibody/plant_py.cc#L1073-L1089">碰撞注册</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/multibody/plant_py.cc#L73-L155">point 与 hydro 读回</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/geometry/geometry_py_scene_graph.cc#L722-L788">几何字段</a>。</p>
+</section>
+<section id="id3">
+<h2>静态检查<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--check</span></code> 与 <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">scripts/check_docs.py</span></code>：通过。</p></li>
+<li><p>全仓 5 个 Python 示例及 3 个完整 Python fences 的 <code class="docutils literal notranslate"><span class="pre">ast.parse</span></code>：通过；未执行 imports、构造函数或回调。</p></li>
+<li><p>83 个 manifest 源文件 Git blob 与固定官方 tree 一致；313 处官方 blob 引用均固定同一提交，路径收录、行号在实际文件内。</p></li>
+<li><p>标准库解析原创球 URDF，核对单体/无关节、质量、API 球半径和均匀实心球中央惯量；独立核对材料组合、冲量除 h、力矩平移符号：通过。</p></li>
+<li><p>固定 tree 路径与 solver 枚举复核无 TAMSI 入口；主要公式与调用边界另人工读实际函数核对，不能由链接 gate 代替语义检查。</p></li>
+<li><p>作者自审覆盖 Issue 范围、单位/正负号、源码矛盾与英文状态；未宣称独立 reviewer 批准。</p></li>
+</ul>
+<p>首轮源码行号 gate 发现三个引用末行超出文件长度（penetration_as_point_pair、coulomb_friction、contact_results），按实际字段位置修正后重跑；没有改动固定版本或放宽检查。</p>
+</section>
+<section id="id4">
+<h2>未运行与下一项<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>未运行 Parser/模型构建、几何查询、contact Eval、Simulator、强制事件、SAP/IK、AutoDiff、传感、GUI、实验、训练或 benchmark。AST 和 blob 校验不能证明绑定运行、接触精度、稳定性、可微梯度或抓取成功。示例未创建柔性体，未提供真实 hydro slip 统计或传感器模型。</p>
+<p>本项不改变 DexLab <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/117">#117</a> 的运行验收状态；后续实验案例继续复用 DexLab 的原始版本和协议。下一项建议 E4，把传感器、渲染和可视化建立在本课坐标/采样合同上；E6 在 E3 合入后也满足依赖，但 E5 仍需 E4。当前未启动下一项，执行前应重新核实 main、Issue 和 PR。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/evidence/e3-validation.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="e2-validation.html"><small>Previous</small>E2 验证记录</a>
+        
+        
+        <a class="next" href="e4-validation.html"><small>Next</small>E4 验证记录 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E3 验证记录</a><ul>
+<li><a class="reference internal" href="#id1">交付与边界</a></li>
+<li><a class="reference internal" href="#id2">语义审校中确认的差异</a></li>
+<li><a class="reference internal" href="#id3">静态检查</a></li>
+<li><a class="reference internal" href="#id4">未运行与下一项</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../../index.html#experiments">Findings</a>
+        <a href="../../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

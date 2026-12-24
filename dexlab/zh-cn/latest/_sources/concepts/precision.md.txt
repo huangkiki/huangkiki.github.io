@@ -1,0 +1,27 @@
+# 精度
+
+<p class="concept-page-summary">精度描述状态、参数和运算使用的浮点表示。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：FP32 / FP64</p>
+
+FP32 可能影响小量、长时间和病态问题，但不能从一次穿模直接推断精度是根因。
+
+## 看一个具体差别
+
+相同默认接触参数下，MuJoCo 与 MJWarp 的最大侵入只相差约 0.000151 mm。
+
+## 容易混淆
+
+- 引擎、接触参数和精度应分开归因。
+
+## 概念关系
+
+- **相关** · [残差](residual.md)
+- **相关** · [穿模](penetration.md)
+- **相关** · [FP64](solver-fp64.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

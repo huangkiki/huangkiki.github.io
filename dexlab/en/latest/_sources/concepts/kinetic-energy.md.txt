@@ -1,0 +1,27 @@
+# Kinetic energy
+
+<p class="concept-page-summary">Kinetic energy is energy associated with translational and rotational velocity.</p>
+<p class="concept-page-meta">Dynamics and conservation · Advanced · Also: K</p>
+
+For multibody systems, compute it from the actual mass matrix and all velocities, not only COM translation.
+
+## A concrete distinction
+
+Reporting only object potential change during an escape misses robot-link kinetic energy.
+
+## Common confusion
+
+- Peak speed cannot replace an energy budget.
+
+## Relations
+
+- **Related** · [Mass matrix](mass-matrix.md)
+- **Related** · [Energy exchange](energy-exchange.md)
+- **Related** · [Restitution](restitution.md)
+
+## Sources and further reading
+
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

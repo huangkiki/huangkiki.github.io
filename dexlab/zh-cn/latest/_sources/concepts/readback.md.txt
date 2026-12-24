@@ -1,0 +1,34 @@
+# 原生读回
+
+<p class="concept-page-summary">原生读回是从实际运行引擎取得的配置、状态、接触或力字段。</p>
+<p class="concept-page-meta">验证与证据 · 核心 · 别名：运行读回</p>
+
+配置文件名、命令参数和日志声称不能代替实际有效参数。
+
+## 看一个具体差别
+
+记录 MuJoCo 的编译后 timestep、integrator 和解算器，而不是只保存源 XML。
+
+## 容易混淆
+
+- AUTO、默认值与请求值不是运行时生效值。
+
+## 概念关系
+
+- **相关** · [状态](model-state.md)
+- **相关** · [数值一致性](numerical-consistency.md)
+- **相关** · [机器人世界模型：从动作预测到可信训练环境](../robot-world-models.md)
+- **相关** · [NeuralActuator：执行器误差要单独建模，接触仍要交给物理](../neural-actuator.md)
+- **相关** · [当我们在讨论仿真 Sim-to-Real Gap 问题时，我们在讨论什么？](../failure-root-cause-atlas.md)
+- **相关** · [LIBERO：从原生任务到可验证的改进](../libero-workflow.md)
+- **相关** · [坐标系](coordinate-frame.md)
+- **相关** · [软约束](soft-constraint.md)
+- **相关** · [重力](gravity.md)
+- **相关** · [FP64](solver-fp64.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,315 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research experience: from existing experiments to the next check · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'experience';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="experience">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/experience.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="research-experience-from-existing-experiments-to-the-next-check">
+<h1>Research experience: from existing experiments to the next check<a class="headerlink" href="#research-experience-from-existing-experiments-to-the-next-check" title="Link to this heading">#</a></h1>
+<p>Each experience retains conditions, observations, explanation, advice, limits and evidence. A versioned index generates this page and checks report/data-summary SHA-256 hashes. Download raw trajectories from the immutable releases linked in each report and verify their manifests. This page adds no new holdout or reliable coverage.</p>
+<!-- research-experience:start -->
+<section id="static-calibration-works-mass-transfer-still-needs-checks">
+<span id="normal-response"></span><h2>Static calibration works; mass transfer still needs checks<a class="headerlink" href="#static-calibration-works-mass-transfer-still-needs-checks" title="Link to this heading">#</a></h2>
+<p><strong>Conditions:</strong> A 40 mm cube, 0.2 kg, 0.5 ms; 2/4/6/−1 N loading. The 20 kN/m response is a synthetic target.</p>
+<p><strong>Observation:</strong> MuJoCo initially measured about 80 kN/m and approached 20 kN/m after calibration. Fixed parameters gave 10.01/40.04 kN/m at 0.1/0.4 kg; the predeclared mass conversion gave 20.04/19.93 kN/m.</p>
+<p><strong>Explanation and evidence level:</strong> Established in this fixture: reference-acceleration response depends on mass and impedance. Equal parameter names do not establish equal material stiffness across engines.</p>
+<p><strong>Advice:</strong> Check effective response on declared fitting loads, apply an explicit conversion hypothesis, and validate other loads and masses independently.</p>
+<p><strong>Limits:</strong> This constant-impedance, four-point face-contact fixture does not supply a universal geometry formula or measured material calibration. Historical PhysX identity remains missing under the #126 audit.</p>
+<p><strong>First check in a new scene:</strong> Check inertia, contact count, native parameters and force/displacement slope; retain the separating-load segment.</p>
+<p><strong>Starting candidate:</strong> MuJoCo 3.11.0 / native Newton: reported solimp=[.9,.9,.001,.5,2], fitted solref stiffness −2499.883; read the complete damping and mass rule from the frozen manifest. SuperDex 1.0.0 FP64 and historical PhysX have separate profiles.</p>
+<p><strong>Cost:</strong> 17 historical records: 11 passed, 6 failed; includes fitting and validation, not one comparative cohort.</p>
+<p><strong>Evidence:</strong> <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/contact-benchmark/NORMAL_RESPONSE.md">demos/contact-benchmark/NORMAL_RESPONSE.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/contact-benchmark/NORMAL_RESPONSE.zh-CN.md">demos/contact-benchmark/NORMAL_RESPONSE.zh-CN.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/benchmarks/contact-normal-v1.json">benchmarks/contact-normal-v1.json</a></p>
+</section>
+<section id="similar-static-response-does-not-imply-similar-transients-or-cost">
+<span id="transient-cost"></span><h2>Similar static response does not imply similar transients or cost<a class="headerlink" href="#similar-static-response-does-not-imply-similar-transients-or-cost" title="Link to this heading">#</a></h2>
+<p><strong>Conditions:</strong> A 0.2 kg cube; synthetic K=20 kN/m and D=40 N·s/m; 0.5/0.25/0.125 ms. Transients include historical PhysX; repeated costs use MuJoCo 3.14 / SuperDex 1.0 FP64.</p>
+<p><strong>Observation:</strong> Low-impedance MuJoCo transient RMS is 2.771→1.327→0.617 µm, versus 120.654→76.542→67.765 µm at high impedance. The cost cohort passes 9/9 versus 0/9; SuperDex passes 0/9, including tension failures. Three historical PhysX transient cases pass.</p>
+<p><strong>Explanation and evidence level:</strong> Established: decreasing the step does not generally remove these configuration/model differences. This SuperDex damping depends on elastic contact force and is not the same law as a constant linear damper.</p>
+<p><strong>Advice:</strong> Accept static response, transients, no tension and cost together; check the contact law before a timestep sweep.</p>
+<p><strong>Limits:</strong> These are synthetic targets. Cost repetitions rebuild scenes within one process, not independent-process repeatability or a universal ranking. Historical PhysX lacks core telemetry and is not a current SDK recommendation.</p>
+<p><strong>First check in a new scene:</strong> Freeze the response target, damping definition and load epochs; record native stepping and observation costs separately.</p>
+<p><strong>Starting candidate:</strong> MuJoCo 3.14 / native Newton: low impedance d=.001 and direct solref=[−24975,−49.95] are a starting candidate for this target. Use the frozen manifest and revalidate transfers.</p>
+<p><strong>Cost:</strong> 27 cost records: 9 joint passes, 18 failures. Smaller steps add calls; observation overhead is not solver cost.</p>
+<p><strong>Evidence:</strong> <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/contact-benchmark/TRANSIENT_RESPONSE.md">demos/contact-benchmark/TRANSIENT_RESPONSE.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/contact-benchmark/RESPONSE_COST.md">demos/contact-benchmark/RESPONSE_COST.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/response-cost-v1.json">docs/evidence/response-cost-v1.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/benchmarks/contact-response-cost-v1.json">benchmarks/contact-response-cost-v1.json</a></p>
+</section>
+<section id="passing-one-scene-does-not-establish-transfer">
+<span id="mass-size-transfer"></span><h2>Passing one scene does not establish transfer<a class="headerlink" href="#passing-one-scene-does-not-establish-transfer" title="Link to this heading">#</a></h2>
+<p><strong>Conditions:</strong> Mass 0.12–0.28 kg, half-size 15–25 mm, three fixed response profiles and ten conditions at 0.5 ms.</p>
+<p><strong>Observation:</strong> All 30 records completed; 1/30 passes engineering checks, 0/30 passes transient/joint checks. No mass or area compensation was applied.</p>
+<p><strong>Explanation and evidence level:</strong> Established: these fixed profiles fail this transfer set. The evidence does not attribute every failure to a solver algorithm.</p>
+<p><strong>Advice:</strong> Check mass, size and contact-topology sensitivity first. Declare any parameter conversion before freezing new holdouts.</p>
+<p><strong>Limits:</strong> This transfer set was frozen after development and before outcomes, not a hidden blind test. Old records cannot become unseen holdouts for new tuning.</p>
+<p><strong>First check in a new scene:</strong> Start near the target mass/geometry and check inertia, contact count, displacement response and tension.</p>
+<p><strong>Starting candidate:</strong> Use the MuJoCo 3.14 high/low-impedance and SuperDex 1.0 FP64 profiles in contact-transfer-v1 as failed baselines. No configuration is qualified for direct transfer across this range.</p>
+<p><strong>Cost:</strong> All 30 trajectories remain; report additional tuning and readmission costs separately.</p>
+<p><strong>Evidence:</strong> <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/contact-benchmark/TRANSFER.md">demos/contact-benchmark/TRANSFER.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/contact-transfer-v1.json">docs/evidence/contact-transfer-v1.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/benchmarks/contact-transfer-v1.json">benchmarks/contact-transfer-v1.json</a></p>
+</section>
+<section id="separate-physx-physical-error-from-observation-error">
+<span id="physx-observation"></span><h2>Separate PhysX physical error from observation error<a class="headerlink" href="#separate-physx-physical-error-from-observation-error" title="Link to this heading">#</a></h2>
+<p><strong>Conditions:</strong> PhysX SDK 5.9.0 / native CPU FP32: PGS, PGS friction-every-iteration, TGS and TGS external-forces-every-iteration on nine frozen incline cases.</p>
+<p><strong>Observation:</strong> Pass counts are 7/9, 7/9, 3/9 and 3/9; 13 positives fail numerical checks; all four negatives are valid and rejected. Moving TGS cases have state/impulse residuals of 1.09e−7 to 1.96e−7 N·s.</p>
+<p><strong>Explanation and evidence level:</strong> Established: impulses and velocities use separate native FP32 operation paths, and independent repeats reproduce records. Every residual is not yet uniquely decomposed. Initializing inertia before disabling collision corrected the earlier negative-control mass. New offline decomposition reduces the PGS direction residual using native normals; native mass/gravity still do not remove TGS exceedances. Original scores are unchanged.</p>
+<p><strong>Advice:</strong> Check mass, impulse epochs and FP32 readbacks before tuning. #163 preserves old checks and owns independent diagnosis, a frozen new protocol and holdouts.</p>
+<p><strong>Limits:</strong> Failure in four finite profiles does not establish PhysX unsuitability. GPU, Isaac and arbitrary penetration scenarios are not covered; no general tuning-success claim follows.</p>
+<p><strong>First check in a new scene:</strong> Check N=mg cosθ and the static-friction inequality first, then sliding acceleration and per-step impulses.</p>
+<p><strong>Starting candidate:</strong> Native SDK 5.9.0 PGS is one development starting point for this incline, not a global optimum. Use the frozen mass, step, iterations and offsets; do not transplant same-named framework defaults.</p>
+<p><strong>Cost:</strong> 40 formal records, 10.782 s total acquisition service time; instrumented correctness cost, not a throughput ranking.</p>
+<p><strong>Evidence:</strong> <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/physx-incline-results.md">docs/physx-incline-results.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/physx-incline-protocol.md">docs/physx-incline-protocol.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/physx-incline/profiles.json">docs/evidence/physx-incline/profiles.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/physx-incline/readback-interpretation.json">docs/evidence/physx-incline/readback-interpretation.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/physx-precision-diagnostics.md">docs/physx-precision-diagnostics.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/physx-precision-diagnostics.zh-CN.md">docs/physx-precision-diagnostics.zh-CN.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/physx-incline/precision-pgs.json">docs/evidence/physx-incline/precision-pgs.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/physx-incline/precision-tgs.json">docs/evidence/physx-incline/precision-tgs.json</a></p>
+</section>
+<section id="pinch-diagnosis-must-explain-load-slip-and-release">
+<span id="pinch-load"></span><h2>Pinch diagnosis must explain load, slip and release<a class="headerlink" href="#pinch-diagnosis-must-explain-load-slip-and-release" title="Link to this heading">#</a></h2>
+<p><strong>Conditions:</strong> A native Genesis finite fixture, four force caps and ±2 mm initial offsets: 16 fixed cases. Separate MuJoCo cube-pinch and robot SDF historical scenes also exist.</p>
+<p><strong>Observation:</strong> Genesis cannot retain the object at 0.2/0.4 N caps; 0.8/10 N holds and releases. This result is limited to the reported fixture and drive.</p>
+<p><strong>Explanation and evidence level:</strong> Established: drive caps change load capacity. Friction/torque balance starts diagnosis; small contact-force residuals alone do not establish grasp success.</p>
+<p><strong>Advice:</strong> Start with object load, each side’s normal force and effective friction, then check finite pads, slip and release alongside actual drive output.</p>
+<p><strong>Limits:</strong> This is not a unified cross-engine pinch ranking. #145 inertia/frames and #132→#134 shared-drive/594-episode research remain independently open.</p>
+<p><strong>First check in a new scene:</strong> Validate no-pinch/low-force negatives, then the full lift, hold, offset and release trajectory; inspect actual object motion.</p>
+<p><strong>Starting candidate:</strong> Reuse the native version and complete drive parameters in the Genesis force-limit report. For robot grasping, start from the verified MuJoCo/SuperDex 14 s SDF case and requalify new geometry.</p>
+<p><strong>Cost:</strong> Report force-cap sweeps, drive and geometry preparation separately; historical robot success does not provide free admission of a new task.</p>
+<p><strong>Evidence:</strong> <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/force-limit-results.md">docs/force-limit-results.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/pinch-load-results.md">docs/pinch-load-results.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/apple-stem-grasp/README.md">demos/apple-stem-grasp/README.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/pinch-boundary-roadmap.md">docs/pinch-boundary-roadmap.md</a></p>
+</section>
+<section id="use-one-physical-question-to-expose-configuration-differences">
+<span id="six-engine-incline"></span><h2>Use one physical question to expose configuration differences<a class="headerlink" href="#use-one-physical-question-to-expose-configuration-differences" title="Link to this heading">#</a></h2>
+<p><strong>Conditions:</strong> Native incline cohorts: MuJoCo 3.15.0, SuperDex 1.0.0, Genesis 1.4.3, Newton Physics 1.6.1, PhysX 5.9.0 and Drake 1.57.0; each records contact law, precision and applicable profiles.</p>
+<p><strong>Observation:</strong> All six have positive, negative and failed evidence. Genesis floors nominal-zero contact friction to .01; SuperDex BFGS/SR1 execute Newton-equivalent steps under assembly every step.</p>
+<p><strong>Explanation and evidence level:</strong> Established effective-parameter/execution-path differences change the interpretation of same-named profiles. Initial pass rates do not replace equal-budget tuned comparisons.</p>
+<p><strong>Advice:</strong> Filter candidates by sticking/sliding, low friction and contact scale; inspect invalid records, physical error and cost together.</p>
+<p><strong>Limits:</strong> Cohort protocols and admission scope remain separate. The full matrix maps research scope, not universal rank. Numerical work remains in #157/#159/#163/#165.</p>
+<p><strong>First check in a new scene:</strong> Check the target static-friction threshold and frictionless control first, then sliding, rotation and force/state consistency.</p>
+<p><strong>Starting candidate:</strong> Select nearby conditions with valid observations from the full matrix; take exact settings from each frozen protocol. No new coverage-v1 reliability admission is claimed.</p>
+<p><strong>Cost:</strong> Compare cost only under matched conditions, budgets and observation paths; separate initialization and native stepping.</p>
+<p><strong>Evidence:</strong> <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/mujoco-incline-results.md">docs/mujoco-incline-results.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/superdex-incline-results.md">docs/superdex-incline-results.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/genesis-incline-results.md">docs/genesis-incline-results.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/newton-incline-results.md">docs/newton-incline-results.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/physx-incline-results.md">docs/physx-incline-results.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/drake-contact-paths-results.md">docs/drake-contact-paths-results.md</a></p>
+</section>
+<section id="the-same-core-still-requires-effective-state-checks-after-conversion">
+<span id="framework-path"></span><h2>The same core still requires effective-state checks after conversion<a class="headerlink" href="#the-same-core-still-requires-effective-state-checks-after-conversion" title="Link to this heading">#</a></h2>
+<p><strong>Conditions:</strong> Matched MuJoCo/MJWarp 3.11.0 and Warp 1.16.0; native versus an Isaac Sim 6.1 source-tag build, 200-step cube support/no-floor diagnostics.</p>
+<p><strong>Observation:</strong> Four of 55 selected GPU fields differ despite equal CPU models. Aligning them still fails the original momentum check and does not reproduce the framework trajectory; three independent native processes record identical steps.</p>
+<p><strong>Explanation and evidence level:</strong> Established: matching imported models does not guarantee matching effective GPU models; these four fields do not explain the full divergence. CPU out-of-bounds contact readback is corrected; unavailable values cannot be interpreted as zero.</p>
+<p><strong>Advice:</strong> Save source assets, intermediate models and effective parameters; align control epochs, contact paths, inertia and capacity before comparing.</p>
+<p><strong>Limits:</strong> Attribution covers isolated factors only, not all internal state or a unique framework cause. Latest-native, full incline/collision/pinch and holdouts remain in #152.</p>
+<p><strong>First check in a new scene:</strong> Compare no-contact trajectories first, then model/state around the first divergence and native contact addresses.</p>
+<p><strong>Starting candidate:</strong> This matched version is for attribution. Selection still separates latest stable native from official compatible framework versions; reuse the public default/aligned protocols.</p>
+<p><strong>Cost:</strong> Retain initialization, observation, cache and independent-process costs; 200-step diagnostics do not establish long-grasp throughput.</p>
+<p><strong>Evidence:</strong> <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/framework-mjwarp-diagnostics.md">docs/framework-mjwarp-diagnostics.md</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/framework-mjwarp/matched-core.json">docs/evidence/framework-mjwarp/matched-core.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/framework-mjwarp/archive.json">docs/evidence/framework-mjwarp/archive.json</a></p>
+</section>
+<section id="libero-native-success-does-not-imply-credible-contacts">
+<span id="libero-workflow"></span><h2>LIBERO: native success does not imply credible contacts<a class="headerlink" href="#libero-native-success-does-not-imply-credible-contacts" title="Link to this heading">#</a></h2>
+<p><strong>Conditions:</strong> Official cream-cheese-to-basket, Panda / robosuite 1.4.0 / MuJoCo 2.3.7 Newton elliptic; 20 Hz control, original 2 ms step.</p>
+<p><strong>Observation:</strong> Original and 1 ms heldout action executions both complete 10/10 tasks; numerical screens pass 5/10 and 3/10, with about double stepping cost. Five settling steps change one end-effector position component by 4.481 mm while the old observation is retained.</p>
+<p><strong>Explanation and evidence level:</strong> Observation assignment omission is verified. Positive contact time constants couple to the timestep safety floor in pinned source. Smaller steps do not consistently help; the mechanism behind 12.163 mm floor overlap continues in #174.</p>
+<p><strong>Advice:</strong> Refresh observations first; distinguish controller goals, actuator output and contact forces. Retain failures and localize controlled experiments to the actual contact. No new physics profile is recommended.</p>
+<p><strong>Limits:</strong> Demonstration action execution only: no fixed-policy closed-loop effect, real-material accuracy or mid-episode restore qualification. Holdouts are ten demonstrations of one task, not new-task generalization.</p>
+<p><strong>First check in a new scene:</strong> Check initial state/controller reset, post-settling observation, native contact pair/epoch/frame, effective parameters and unchanged native success.</p>
+<p><strong>Starting candidate:</strong> Retain LIBERO 8f1084e / robosuite 1.4.0 / MuJoCo 2.3.7 defaults with the reversible observation-refresh patch; 1 ms remains an unqualified comparison.</p>
+<p><strong>Cost:</strong> Eight candidates (six physical configurations and two audits), three development and ten heldout demos; all 40 current-protocol records retained. Heldout native stepping totals 2.239 s / 4.481 s; full recording costs remain in the ledger.</p>
+<p><strong>Evidence:</strong> <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/libero/summary.json">docs/evidence/libero/summary.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/libero/patch-validation.json">docs/evidence/libero/patch-validation.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/libero-contact/protocol.json">demos/libero-contact/protocol.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/libero/process-repeat.json">docs/evidence/libero/process-repeat.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/libero/budget.json">docs/evidence/libero/budget.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/libero/resources.json">docs/evidence/libero/resources.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/libero/native-package-integrity.json">docs/evidence/libero/native-package-integrity.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/libero/history.json">docs/evidence/libero/history.json</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/libero/archive.json">docs/evidence/libero/archive.json</a></p>
+<!-- research-experience:end -->
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="results.html"><small>Previous</small>Results and failures</a>
+        
+        
+        <a class="next" href="coverage.html"><small>Next</small>Historical evidence and complete configuration matrix <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Research experience: from existing experiments to the next check</a><ul>
+<li><a class="reference internal" href="#static-calibration-works-mass-transfer-still-needs-checks">Static calibration works; mass transfer still needs checks</a></li>
+<li><a class="reference internal" href="#similar-static-response-does-not-imply-similar-transients-or-cost">Similar static response does not imply similar transients or cost</a></li>
+<li><a class="reference internal" href="#passing-one-scene-does-not-establish-transfer">Passing one scene does not establish transfer</a></li>
+<li><a class="reference internal" href="#separate-physx-physical-error-from-observation-error">Separate PhysX physical error from observation error</a></li>
+<li><a class="reference internal" href="#pinch-diagnosis-must-explain-load-slip-and-release">Pinch diagnosis must explain load, slip and release</a></li>
+<li><a class="reference internal" href="#use-one-physical-question-to-expose-configuration-differences">Use one physical question to expose configuration differences</a></li>
+<li><a class="reference internal" href="#the-same-core-still-requires-effective-state-checks-after-conversion">The same core still requires effective-state checks after conversion</a></li>
+<li><a class="reference internal" href="#libero-native-success-does-not-imply-credible-contacts">LIBERO: native success does not imply credible contacts</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

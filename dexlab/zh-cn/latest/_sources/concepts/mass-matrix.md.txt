@@ -1,0 +1,32 @@
+# 质量矩阵
+
+<p class="concept-page-summary">质量矩阵把加速度映射为广义惯性力，并编码关节耦合。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：M(q)</p>
+
+接触求解、逆动力学和有效惯量都依赖其条件数与耦合结构。
+
+## 看一个具体差别
+
+闭链另一侧电机通过约束改变输出关节的有效质量矩阵。
+
+## 容易混淆
+
+- 质量矩阵不是多个物体质量的对角列表。
+
+## 概念关系
+
+- **相关** · [惯量](inertia.md)
+- **相关** · [电枢惯量](armature.md)
+- **相关** · [自由度](degrees-of-freedom.md)
+- **相关** · [动能](kinetic-energy.md)
+- **相关** · [有效惯量](effective-inertia.md)
+- **相关** · [近不可压缩性](near-incompressibility.md)
+- **相关** · [PADMM](solver-padmm.md)
+- **相关** · [DVI](solver-dvi.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← 返回概念星图](index.md)

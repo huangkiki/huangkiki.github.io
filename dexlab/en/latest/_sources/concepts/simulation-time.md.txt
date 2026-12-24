@@ -1,0 +1,27 @@
+# Simulation time
+
+<p class="concept-page-summary">Simulation time advances by physics-step count times timestep, not by wall-clock time.</p>
+<p class="concept-page-meta">Motion and time · Core · Also: sim time</p>
+
+Whether a record covers the whole task depends on simulation clock, sample epoch and step count, not video duration.
+
+## A concrete distinction
+
+Two six-second videos may step at 2 ms and 4 ms, producing different samples and contact events.
+
+## Common confusion
+
+- Playback speed is not simulation speed, and render frame rate is not physics rate.
+
+## Relations
+
+- **Related** · [Timestep](timestep.md)
+- **Contrasts with** · [Control period](control-period.md)
+- **Related** · [How do solvers synchronize, and what does preCICE do?](../solver-coupling.md)
+- **Related** · [Control period](control-period.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

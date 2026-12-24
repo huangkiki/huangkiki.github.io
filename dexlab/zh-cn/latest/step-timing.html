@@ -1,0 +1,240 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物理步性能看板 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'step-timing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="step-timing">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/step-timing.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>物理步性能看板<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p>选一个场景和两条记录，比较走一个物理步用了多少真实时间。两台 DexLab 主机都用 i9-14900K 和 RTX 4090，单场景 CPU 与 GPU 单独列出。点击表格里的数字或状态，可以查看样本、运行参数和移植时遇到的问题。</p>
+<link rel="stylesheet" href="../../step-timing/board.css">
+<div id="step-board">
+  <div data-slot="sources" role="group" aria-label="数据来源"></div>
+  <div data-slot="controls"></div><div data-slot="detail" aria-live="polite"></div>
+  <div data-slot="extra"></div><div data-slot="matrix"></div>
+  <noscript><p>交互控件需要 JavaScript。下方的实验协议、原始记录和作者快照可直接打开。</p></noscript>
+</div>
+<script defer src="../../step-timing/board.js"></script><section id="id2">
+<h2>从回放读计时<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>箱堆从同一初态释放后，Bullet 在第 343 步首次碰墙，MuJoCo 在第 370 步首次碰墙。因此表中两条耗时各自包含了不同的接触过程。另一个例子是 ALOHA。两臂收到相同的 2,800 行指令，Drake 左指对锅盖的有效接触在第 1,002 步结束；到第 1,200 步，锅盖在 Drake 中高 0.118 米，在 MuJoCo 中高 0.261 米。同样的指令在 Genesis 中抬起了两件物体。每 100 步观察一次，两者首次升高 5 厘米的采样步分别是 1,100 和 2,600，与 MuJoCo 一致。曲线中实线是锅盖，虚线是胡萝卜。</p>
+<p><a data-step-selection href="#source=local&amp;scene=boxpile&amp;device=cpu&amp;la=records%2Fmujoco%2Fboxpile.json&amp;lb=records%2Fbullet%2Fboxpile.json">箱堆接触与耗时</a> · <a data-step-selection href="#source=local&amp;scene=aloha_pot&amp;device=cpu&amp;la=records%2Fmujoco%2Faloha_pot.json&amp;lb=records%2Fdrake%2Faloha_pot-cpu.json&amp;view=replay">打开 Drake 回放</a> · <a data-step-selection href="#source=local&amp;scene=aloha_pot&amp;device=cpu&amp;la=records%2Fmujoco%2Faloha_pot.json&amp;lb=records%2Fgenesis%2Faloha_pot-cpu.json&amp;view=replay">对照 Genesis 回放</a></p><p>主机 02 上，Chaos 箱堆跑完 2,000 步，五次计时的中位数为 152.886 微秒/步。第 200 步采样时，一个箱子的中心已和 MuJoCo 相距 12.6 厘米。两个引擎分别在第 333、370 步首次碰墙。</p>
+<p>软夹爪的两块指垫应与盒子碰撞。Newton 保留原始碰撞过滤时，第 1 步有 0 个指垫与刚体的候选接触，第 700 步盒子原点升到 143.3 毫米。只让指垫额外与手掌、手指和地面碰撞，第 1 步就出现 746 个候选，手指向外移，最后盒子原点停在 −3.9 毫米。MuJoCo 原版结束时为 96.6 毫米。</p>
+<p><a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=boxpile&amp;device=cpu&amp;la=records%2Fmujoco%2Fjf-4090%2Fboxpile.json&amp;lb=records%2Fchaos%2Fjf-4090%2Fboxpile-cpu.json">对照 Chaos 与 MuJoCo 的箱堆</a> · <a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=flex_gripper&amp;device=gpu&amp;la=records%2Fnewton%2Fjf-4090%2Fflex_gripper-gpu.json">查看 Newton 软夹爪的箱体高度</a></p></section>
+<section id="id3">
+<h2>第二台主机补齐了哪些任务？<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>上一轮受阻的 85 个引擎与任务组合在主机 02 上逐项重试。17 项完成全程并取得近似移植的计时，5 项推进到仿真但出现明显的运动偏差或求解失败，63 项仍受阻。其中 10 项停在 RaiSim 的本机授权检查。其余 53 项的记录给出实际停下的位置，例如 PhysX 读取 MuJoCo 的 ALOHA 模型返回 0 个对象，Bullet 读入肌肉人后得到 0 个可动关节轴，无法施加原来的 700 路控制。每格可点开查看原始错误和模型要求。</p>
+<p>Sharpa 盘球说明了为什么计时前要看动作。在 Genesis 中，球离目标一直不到 11 毫米，但 20 秒只转了 <strong>0.100 圈</strong>。第一步就能看出原因：转靶导入时多了 0.1 kg·m² 转子惯量，同样的电机扭矩只把靶加速到 0.000006 rad/s，MuJoCo 达到 0.006 rad/s。把转子惯量改回原值 0 后，Genesis 转了 <strong>6.261 圈</strong>，MuJoCo 转了 <strong>6.255 圈</strong>。这时计时才有意义。Genesis 的五次 CPU 计时中位数为 <strong>282.299 微秒/步</strong>。它仍过滤了一对碰撞几何，表中标为近似。</p>
+<p><a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=sharpa_baoding&amp;device=cpu&amp;la=records%2Fmujoco%2Fjf-4090%2Fsharpa_baoding.json&amp;lb=records%2Fgenesis%2Fjf-4090%2Fsharpa_baoding.json">比较三次盘球的实际圈数</a> · <a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=go1_terrain&amp;device=cpu&amp;la=records%2Fmujoco%2Fjf-4090%2Fgo1_terrain.json&amp;lb=records%2Fgenesis%2Fjf-4090%2Fgo1_terrain.json">查看 Go1 的 100 秒地形回放记录</a></p></section>
+<section id="id4">
+<h2>数据与口径<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>作者历史来自 Kevin Zakka 的 mjbench 快照 <code class="docutils literal notranslate"><span class="pre">99ba1d5</span></code>。Threadripper 7960X 上的 <strong>607 个实测构建</strong>各有一份记录，另有一份空的未构建清单。原始 JSON 保存各次计时，历史曲线展示单构建的漂移校正耗时，拟合平台用于比较跨版本变化。打开下面的预览，观察软夹爪在选定 A、B 版本的曲线、平均接触数和约束行。</p>
+<p><a class="reference external" href="https://mjbench.org/#scene=flex_gripper&amp;a=8347901f3&amp;b=8892bf44b&amp;mean=deformable"><img alt="Kevin Zakka 的 mjbench 性能看板预览" src="_images/mjbench-author-dashboard.png" /></a></p>
+<p><a href="../../step-timing/history/index.html?lang=zh#a=8347901f3&amp;b=8892bf44b&amp;scene=flex_gripper&amp;mean=deformable">冻结的作者看板</a> · <a href="../../step-timing/index.json">查看本机证据索引</a> · <a href="../../step-timing/protocol.json">冻结协议</a></p><p><a class="reference external" href="https://mjbench.org/#a=8347901f3&amp;b=8892bf44b&amp;scene=flex_gripper&amp;mean=deformable">作者的夹爪对照</a> · <a class="reference internal" href="mjbench-step-timing.html"><span class="std std-doc">计时与接触数的解读</span></a></p>
+<p>上游名为 <code class="docutils literal notranslate"><span class="pre">humanoid100</span></code> 的模型包含一个人形和 100 个可自由运动的物体。本机的 12 个任务构成十引擎覆盖表，另外 6 个 MuJoCo 配置可在场景菜单里查看。各引擎按自己的定义统计接触、约束和迭代；缺少可核对的数值时显示横线。模型输入、控制或运动过程有偏差时，原始记录说明首次偏差和下一项核对。接触力精度需要独立的参考力实验。</p>
+<p>主机 01 和主机 02 都配备 i9-14900K 和 RTX 4090。用「测试主机」切换后，A/B、覆盖表和原始数据都跟随同一台机器。主机 02 独立复跑了 12 项任务和 6 个算法设置，四个策略任务的末状态哈希均与主机 01 一致。</p>
+<p>本机基线固定到物理核采集。采集期间桌面还有其他进程活动；稳定版的独立重复样本可在原始 JSON 核查。作者在专用主机上用成对的参考构建校正漂移。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="experiments.html"><small>上一篇</small>按任务查实验</a>
+        
+        
+        <a class="next" href="historical-retests.html"><small>下一篇</small>历史实验复测 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">物理步性能看板</a><ul>
+<li><a class="reference internal" href="#id2">从回放读计时</a></li>
+<li><a class="reference internal" href="#id3">第二台主机补齐了哪些任务？</a></li>
+<li><a class="reference internal" href="#id4">数据与口径</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

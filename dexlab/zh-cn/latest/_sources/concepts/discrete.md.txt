@@ -1,0 +1,28 @@
+# discrete 积分
+
+<p class="concept-page-summary">MuJoCo `discrete` 把约束求解和隐式速度更新放进同一有效惯量度量。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：离散积分器</p>
+
+它把阻尼与正位置刚度纳入 `M + hD + h²K`，其 `qacc` 表示一步速度差分。
+
+## 看一个具体差别
+
+G1 脚踝在位置执行器加闭链时用 discrete 保持稳定。
+
+## 容易混淆
+
+- 稳定不是能量守恒或所有模型的普适正确性证明。
+
+## 概念关系
+
+- **属于** · [积分器](integrator.md)
+- **相关** · [有效惯量](effective-inertia.md)
+- **对照** · [implicitfast](implicitfast.md)
+- **相关** · [积分器](integrator.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← 返回概念星图](index.md)

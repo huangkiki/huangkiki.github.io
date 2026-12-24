@@ -1,0 +1,268 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cutting-surface reconstruction: matched mechanisms and remaining gaps · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'cutting-surface';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="cutting-surface">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/cutting-surface.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="cutting-surface-reconstruction-matched-mechanisms-and-remaining-gaps">
+<h1>Cutting-surface reconstruction: matched mechanisms and remaining gaps<a class="headerlink" href="#cutting-surface-reconstruction-matched-mechanisms-and-remaining-gaps" title="Link to this heading">#</a></h1>
+<p>This page evaluates visual topology and motion binding only. A visible kerf is not evidence of correct mechanical separation; native particle connectivity, contact and momentum remain independently scored.</p>
+<section id="implemented-from-paper-iii-f">
+<h2>Implemented from paper III-F<a class="headerlink" href="#implemented-from-paper-iii-f" title="Link to this heading">#</a></h2>
+<p>Tofu and banana now share one reference-configuration surface reconstruction:</p>
+<ol class="arabic simple">
+<li><p>primal links of a uniform reference grid store Hermite intersection points and unit normals for the original boundary and recorded blade surfaces;</p></li>
+<li><p>a candidate link disconnects only after native particle histories locally contain side digits 1 and 2 for that cut, so unassigned material below a partial cut remains connected;</p></li>
+<li><p>while material remains connected, remaining-link components are computed per cell with one QEF dual vertex per local region; once saved native mechanical components are disjoint, each is rebuilt as a closed local volume clipped by its recorded cut half-spaces, so a triangle cannot share incompatible motion fields;</p></li>
+<li><p>a complete cut creates coincident faces with opposing normals for adjacent components;</p></li>
+<li><p>every surface representative inherits a native mechanical component and persistent cut code, then follows a compatible TLMPM motion field through fixed trilinear weights.</p></li>
+</ol>
+<p>Analytical acceptance covers original Hermite points on the zero level set, unit normals, a closed uncut surface, two components after a complete cut, four components after orthogonal intersecting cuts, a connected lower bridge for partial cuts, opposing cap normals, no open edges and no degenerate triangles. Replay adds no visual opening; the currently published parallel complete-cut tasks also do not mix native mechanical components within one triangle.</p>
+</section>
+<section id="surface-stability-and-rtx-presentation">
+<h2>Surface stability and RTX presentation<a class="headerlink" href="#surface-stability-and-rtx-presentation" title="Link to this heading">#</a></h2>
+<p>The cut-push gallery uses a repaired display surface and OVRTX path tracing. The old QEF solve retained weak tangent directions on the curved banana and clipped unstable representatives to cell edges. The repair drops singular directions below 10% of the leading value, retains the Hermite mass point in those directions, and triangulates concave dual quads using the better projected diagonal. Exact cut planes and native component membership remain constraints. This changes the reconstructed display mesh, not the saved particles or their mechanics.</p>
+<p>Partial cut labels must not clip unlabelled material on the other side of a still-connected component. At 4.70 s, the banana’s third cut initially labelled only five particles on one side; the previous display incorrectly hid the right segment for one frame. Frame 94 was rerendered from native sample 470 after correcting this condition, with its neighboring states checked. Scanning all 161 banana and 121 tofu display states found no other affected frame. The receipt retains the original render hashes and the frame-specific repair; no neighboring frame was copied or interpolated.</p>
+<p>In the initial banana diagnostic, inward-facing triangles against the analytic normal decreased from 540 to 8; the remaining flags lie at the non-differentiable authored end caps. The smooth flanks have none. Maximum reference-boundary residual decreased from 1.233 mm to 0.454 mm. Across the selected 0, 0.8 and 8 s probes, the largest vertex change from the old display was 1.834 mm in world coordinates. These are <strong>display-reconstruction diagnostics</strong>, not material-accuracy estimates. <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/cut-push/surface-quality.json">Selected-frame measurements</a> retain both versions.</p>
+<p>Soft area lights, PBR roughness and material-space fibre/cut-face textures describe appearance only. No vertex smoothing, temporal motion interpolation or new physics step is used. Cached disconnected reference topology is reused only while all native cut codes and component labels match; current saved <code class="docutils literal notranslate"><span class="pre">x/F</span></code> motion is evaluated again for every frame. OVRTX mesh points and object/camera transforms are read back for every rendered frame. The complete 20 fps replay covers 161 banana and 121 tofu frames; GIF playback remains uniformly slowed to 120 ms per frame.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/cutting/banana-cut-push/studio-provenance.json">Banana RTX receipt</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/cutting/tofu-cut-push/studio-provenance.json">Tofu RTX receipt</a>. Original particle media and physical scores remain unchanged; historical gallery entries retain their original renderer hashes.</p>
+</section>
+<section id="remaining-differences-from-the-paper">
+<h2>Remaining differences from the paper<a class="headerlink" href="#remaining-differences-from-the-paper" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Paper capability</p></th>
+<th class="head"><p>Current boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The finite blade edge sweeps each substep and disconnects the reference links it actually intersects online.</p></td>
+<td><p>Replay recovers axis-aligned x/y planes from the saved blade path and combines them with persistent side labels. Lateral sweep beyond half a material-sampling spacing is rejected; arbitrary curved or tilted paths are unsupported.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Only cells affected during the current step are updated.</p></td>
+<td><p>CPU replay rebuilds changed reference topology and reuses unchanged disconnected topology; it does not implement the authors’ local GPU update path.</p></td>
+</tr>
+<tr class="row-even"><td><p>Surface representatives embed directly in the compatible TLMPM motion field at that time.</p></td>
+<td><p>Historical records did not save logical-grid motion fields. DexLab reconstructs each needed node by a local Gaussian average of the saved <code class="docutils literal notranslate"><span class="pre">x/F</span></code> affine predictions from compatible particles in the same mechanical component; a common affine field remains exact. Once a saved state is disconnected, this implementation also rebuilds each native mechanical component as a closed local volume instead of exactly reproducing the paper’s online per-cell update. Topology follows native history, while coarse particle deformation can still produce small outer-surface artifacts.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The authors’ surface-grid resolution and geometry assets.</p></td>
+<td><p>These are unpublished. DexLab independently uses surface spacing equal to one quarter of the mechanical grid spacing; the banana remains an authored shape rather than the authors’ asset or a scanned specimen.</p></td>
+</tr>
+<tr class="row-even"><td><p>Independent motion after fully intersecting through-cuts.</p></td>
+<td><p>Analytical tests cover four independent closed regions, but no formal record and public video yet qualify motion around the intersection line. The current crossed-scoring task covers shallow cuts whose lower bridge remains connected.</p></td>
+</tr>
+<tr class="row-odd"><td><p>A new partial crack forming inside an already separated piece.</p></td>
+<td><p>Complete cuts remain closed and split again when the next cut completes. The intermediate state where a later cut has started but not passed through a piece separated by an earlier cut is not independently qualified, so the final frame does not establish exact frame-by-frame equivalence to the paper.</p></td>
+</tr>
+<tr class="row-even"><td><p>Compact active states on GPU and real-time performance.</p></td>
+<td><p>Unimplemented. Surface reconstruction runs offline in NumPy/SciPy, with VTK or OVRTX presentation, and cannot reproduce the paper’s timing result.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The supported straight-cut tasks may therefore be described as using paper-style linked volumes, Hermite data and local dual contouring. They are not a complete reproduction of the BladeMaster surface system. Each public media directory records source hashes, renderer hashes, resolution, frame mapping and these limits in <code class="docutils literal notranslate"><span class="pre">provenance.json</span></code>.</p>
+<p><a class="reference internal" href="cutting-fidelity.html"><span class="std std-doc">Cutting-fidelity matrix</span></a> · <a class="reference internal" href="tofu-scoring.html"><span class="std std-doc">Crossed shallow scoring</span></a> · <a class="reference internal" href="cut-push.html"><span class="std std-doc">Continuous cutting and blade pushing</span></a> · <a class="reference external" href="https://arxiv.org/html/2609.27342v2#S3.SS6">BladeMaster III-F</a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="cutting-comparison.html"><small>Previous</small>Do cut pieces stay independent?</a>
+        
+        
+        <a class="next" href="libero-workflow.html"><small>Next</small>LIBERO: from a native task to a verifiable change <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Cutting-surface reconstruction: matched mechanisms and remaining gaps</a><ul>
+<li><a class="reference internal" href="#implemented-from-paper-iii-f">Implemented from paper III-F</a></li>
+<li><a class="reference internal" href="#surface-stability-and-rtx-presentation">Surface stability and RTX presentation</a></li>
+<li><a class="reference internal" href="#remaining-differences-from-the-paper">Remaining differences from the paper</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

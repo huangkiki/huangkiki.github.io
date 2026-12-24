@@ -1,0 +1,26 @@
+# Active set
+
+<p class="concept-page-summary">The active set is the collection of constraints currently included in the solve.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: active constraints</p>
+
+Contact make/break, limits or force saturation can change the active set and make force or acceleration piecewise.
+
+## A concrete distinction
+
+A torque kink near a limit can come from active-constraint switching rather than an FP32 bug.
+
+## Common confusion
+
+- Active-set changes are not ordinary noise and cannot be removed by smoothing a plot.
+
+## Relations
+
+- **Related** · [Joint limit](joint-limit.md)
+- **Related** · [Contact switching](contact-switching.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← Back to concept atlas](index.md)

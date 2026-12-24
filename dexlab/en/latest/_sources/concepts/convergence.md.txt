@@ -1,0 +1,33 @@
+# Convergence
+
+<p class="concept-page-summary">Convergence means results stabilize and residuals shrink as timestep or solve budget refines.</p>
+<p class="concept-page-meta">Validation and evidence · Advanced · Also: time convergence / solver convergence</p>
+
+Demonstrate it over a refinement grid and error curve; agreement at two adjacent settings is insufficient.
+
+## A concrete distinction
+
+Spatial refinement of contact response was initially non-monotonic before a stable improvement appeared.
+
+## Common confusion
+
+- Solver tolerance convergence and whole-model temporal convergence are different claims.
+
+## Relations
+
+- **Depends on** · [Timestep](timestep.md)
+- **Related** · [Tolerance](tolerance.md)
+- **Related** · [Sensitivity](sensitivity.md)
+- **Related** · [Projective Dynamics for soft materials: survey and controlled experiments](../pd-soft-materials.md)
+- **Related** · [NeDO under scrutiny: a clever learned update step, not a solved physics engine](../nedo-learned-cloth-solver.md)
+- **Related** · [Timestep](timestep.md)
+- **Related** · [Solver status](solver-status.md)
+- **Related** · [Projective Dynamics](projective-dynamics.md)
+- **Related** · [Differentiable simulation](differentiable-simulation.md)
+- **Related** · [B-IPC under scrutiny: an order-of-magnitude speedup for batched IPC, and which bottlenecks remain untouched](../bipc-batched-ipc.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

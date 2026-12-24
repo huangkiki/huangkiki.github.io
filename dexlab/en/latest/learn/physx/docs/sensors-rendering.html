@@ -1,0 +1,619 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E4：传感、场景查询与调试显示 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/physx/docs/sensors-rendering';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/physx/docs/sensors-rendering">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/physx/docs/sensors-rendering.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e4">
+<h1>E4：传感、场景查询与调试显示<a class="headerlink" href="#e4" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">PhysX contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">完整课程</span></a> · <a class="reference internal" href="source-map.html"><span class="std std-doc">源码地图</span></a> · <a class="reference internal" href="validation/e4.html"><span class="std std-doc">本章检查</span></a></p>
+<p>先修 <a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1</span></a> 的 frame、状态所有权与 <code class="docutils literal notranslate"><span class="pre">simulate/fetchResults</span></code>；力观测接续 <a class="reference internal" href="contact-solvers.html"><span class="std std-doc">E3</span></a>。本章完成 A6 的原生能力与应用边界：先识别要观测的量，再选择查询、动力学数据或宿主图像管线。它不是相机/雷达产品实现或运行验收。</p>
+<p><strong>阅读基线</strong>：<code class="docutils literal notranslate"><span class="pre">ovphysx-0.6.3</span></code>，固定提交 <code class="docutils literal notranslate"><span class="pre">da950a3537927784951853c66618036f332ca0ce</span></code>，SDK 头文件 5.11.0。此身份只约束本文的原生 C++ API 和实现；不代表历史 Isaac Sim 5.1 / UniSim 1.7.10 的内置 binary、宿主传感器实现或当前安装状态。实验最终复用 <a class="reference internal" href="../../../index.html"><span class="std std-doc">DexLab</span></a>，本次不运行仿真、渲染、基准或训练。</p>
+<section id="id1">
+<h2>1. 先问观测来自哪一层<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>目标</p></th>
+<th class="head"><p>本版原生入口</p></th>
+<th class="head"><p>输出与责任边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>几何距离/遮挡/相交</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PxScene::raycast/sweep/overlap</span></code>，或 <code class="docutils literal notranslate"><span class="pre">PxGeometryQuery</span></code></p></td>
+<td><p>碰撞几何的命中信息；没有自动的激光扫描周期、噪声、强度或像素图</p></td>
+</tr>
+<tr class="row-odd"><td><p>刚体/关节状态</p></td>
+<td><p>pose/velocity、articulation cache</p></td>
+<td><p>物理状态，需要显式 frame、索引、采样阶段；不是已经标定的编码器/IMU</p></td>
+</tr>
+<tr class="row-even"><td><p>受力与加速度</p></td>
+<td><p>contact point/anchor impulse、incoming joint force、body/link acceleration</p></td>
+<td><p>数值与有效性各不相同；见第 5 节及 E3</p></td>
+</tr>
+<tr class="row-odd"><td><p>碰撞形状/法向/约束图示</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PxVisualizationParameter</span></code>、<code class="docutils literal notranslate"><span class="pre">PxRenderBuffer</span></code></p></td>
+<td><p>world 调试点/线/三角形，绘制由应用完成；不返回 RGB/H×W 深度图</p></td>
+</tr>
+<tr class="row-even"><td><p>状态调试、录制与远端查看</p></td>
+<td><p>PVD、OmniPVD</p></td>
+<td><p>调试协议/对象与属性流；viewer、transport 和显示管线另有职责</p></td>
+</tr>
+<tr class="row-odd"><td><p>RGB、光学 depth、instance/semantic segmentation</p></td>
+<td><p>应用或宿主 renderer/sensor pipeline</p></td>
+<td><p>视觉资产、相机内外参、光照、材质、像素格式、曝光/时间戳、GPU readback 与标签映射均须宿主定义</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>原生 SDK 可以作为自建传感器的几何和动力学基础。所谓“PhysX 支持某宿主 RGB 相机”必须区分核心物理、绑定/资产适配、renderer、sensor 扩展版本，不能反向把宿主能力写成核心 <code class="docutils literal notranslate"><span class="pre">PxScene</span></code> 的原生像素接口。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneQuerySystem.h#L135-L221">查询接口</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/common/PxRenderBuffer.h#L44-L133">调试 buffer</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/pvd/PxPvdSceneClient.h#L54-L108">PVD scene client</a>。</p>
+</section>
+<section id="id2">
+<h2>2. 三类几何查询的输入与结果<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="raycastsweepoverlap">
+<h3>2.1 Raycast、sweep、overlap 不是三个传感器<a class="headerlink" href="#raycastsweepoverlap" title="Link to this heading">#</a></h3>
+<p><strong>Raycast</strong> 对一条有限射线求交：</p>
+<div class="math notranslate nohighlight">
+\[
+x(t)=o+t d,\quad \|d\|=1,\quad 0\le t\le D.
+\]</div>
+<p><span class="math notranslate nohighlight">\(o\)</span> 为 world 原点、<span class="math notranslate nohighlight">\(d\)</span> 为 world 单位方向，<span class="math notranslate nohighlight">\(D\)</span> 和 hit.distance 都用模型长度单位。归一化不是装饰：非单位方向会使参数不再等于几何距离。头文件的 range 描述包含零，但本固定 CPU <code class="docutils literal notranslate"><span class="pre">multiQuery</span></code> 对 raycast 实际检查 <code class="docutils literal notranslate"><span class="pre">distance&gt;0</span></code>；原创示例使用有限正数。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneQuerySystem.h#L135-L161">公开声明</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/scenequery/src/SqQuery.cpp#L757-L793">实际输入检查</a>。从物体内部发射的行为依几何而异；不要统一假定返回出口面。</p>
+<p><strong>Sweep</strong> 将一个支持的 geometry 以固定姿态沿方向平移，回答“这一段平移先遇到什么”。不是对物体施力，也不执行动态碰撞响应。查询几何支持 box/sphere/capsule/convex core/convex mesh；不能直接以任意三角网格作为扫掠体。<code class="docutils literal notranslate"><span class="pre">inflation</span></code> 扩大扫掠几何，相应命中距离不能冒充未膨胀表面的距离。<code class="docutils literal notranslate"><span class="pre">eASSUME_NO_INITIAL_OVERLAP</span></code> 只适用于确知初始不重叠的条件；<code class="docutils literal notranslate"><span class="pre">eMTD</span></code> 的重叠 distance 可为负。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneQuerySystem.h#L163-L193">sweep 契约</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxGeometryHit.h#L30-L57">hit flags/初始重叠</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxGeometryHit.h#L91-L112">distance 语义</a>。</p>
+<p><strong>Overlap</strong> 在给定 pose 判断相交对象集合，没有沿射线的最近距离排序，也不返回像 raycast 一样的 position/normal。普通 overlap 应提供 touch buffer，并将过滤结果设为 TOUCH 或用 <code class="docutils literal notranslate"><span class="pre">eNO_BLOCK</span></code>；需要“有没有任何一个”时可用 <code class="docutils literal notranslate"><span class="pre">eANY_HIT</span></code>。不要由 <code class="docutils literal notranslate"><span class="pre">PxQueryHitType</span></code> 的一般说明推断 overlap 的 BLOCK 是可靠的“最近对象”，本接口明确不建议它。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneQuerySystem.h#L195-L221">overlap 契约</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/scenequery/src/SqQuery.cpp#L784-L787">实际 buffer 检查</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PxGeometryQuery</span></code> 则直接对调用方给定的 geometry/pose 求交，不负责 scene 中 actor/shape 的发现和 queryFilterData。它适合明确对象对的局部计算，不能自动代替 scene 的空间索引。支持的几何组合逐项列在<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxGeometryQuery.h#L39-L110">原生声明</a>，不要据某种 geometry 可以 raycast 就断言它也支持所有 sweep/overlap 组合。</p>
+</section>
+<section id="hit">
+<h3>2.2 Hit 字段是带有效位的数据<a class="headerlink" href="#hit" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段/类型</p></th>
+<th class="head"><p>形状/单位</p></th>
+<th class="head"><p>使用条件</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PxRaycastHit</span></code> / <code class="docutils literal notranslate"><span class="pre">PxSweepHit</span></code></p></td>
+<td><p>单个 location hit + actor/shape 指针</p></td>
+<td><p>不是图像 tensor，也不是 SDK 代管的长期观测对象</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">position</span></code>, <code class="docutils literal notranslate"><span class="pre">normal</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PxVec3</span></code>，world；长度/单位方向</p></td>
+<td><p>查返回的 <code class="docutils literal notranslate"><span class="pre">hit.flags</span></code> 是否含 POSITION/NORMAL，不能只看请求 flags</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">distance</span></code></p></td>
+<td><p>标量长度</p></td>
+<td><p>ray 为沿单位方向的距离；sweep 初始重叠/MTD 需特殊处理</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">u,v</span></code></p></td>
+<td><p>ray 的无量纲重心坐标</p></td>
+<td><p>只在支持的 mesh/heightfield 等几何及 UV 有效位下使用；不是像素坐标</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">faceIndex</span></code></p></td>
+<td><p>cooked geometry 的面索引</p></td>
+<td><p>可能为 <code class="docutils literal notranslate"><span class="pre">0xffffffff</span></code>；mesh cooking 可重映射；不是类别 ID</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">actor</span></code>, <code class="docutils literal notranslate"><span class="pre">shape</span></code></p></td>
+<td><p>原生对象指针</p></td>
+<td><p>只在对应对象仍活着时有效；复制 hit 不延长对象生命</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PxOverlapHit</span></code></p></td>
+<td><p>face index 基类 + actor/shape</p></td>
+<td><p>无 location hit 的 position/normal/distance 字段</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>来源：<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxQueryReport.h#L25-L45">数据继承和指针</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxGeometryHit.h#L67-L133">face index/有效位</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxGeometryHit.h#L135-L143">overlap hit</a>。图像分割若要稳定标签，应在对象仍有效的同步边界用应用映射转换成稳定 ID，并保存 ID→语义定义；不能把内存地址或 faceIndex 原样当跨设备类别。</p>
+</section>
+</section>
+<section id="id3">
+<h2>3. 过滤、最近命中与多命中完整性<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h3>3.1 三层过滤不要串用<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Shape 是否参与查询</strong>：<code class="docutils literal notranslate"><span class="pre">eSCENE_QUERY_SHAPE</span></code> 独立于 <code class="docutils literal notranslate"><span class="pre">eSIMULATION_SHAPE</span></code>。一个 trigger 也可参与 scene queries，不能靠“它是 trigger”保证传感射线忽略它。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxShape.h#L41-L90">Shape flags</a>。</p></li>
+<li><p><strong>查询选哪些候选</strong>：<code class="docutils literal notranslate"><span class="pre">PxQueryFlag::eSTATIC/eDYNAMIC</span></code>、Shape 的 <code class="docutils literal notranslate"><span class="pre">queryFilterData</span></code> 与传入 <code class="docutils literal notranslate"><span class="pre">PxQueryFilterData.data</span></code>。Simulation filter data 是另一套字段；改了碰撞 mask 不自动改射线可见性。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxShape.h#L196-L232">两套 filter data</a>。</p></li>
+<li><p><strong>具体命中决策</strong>：启用 PREFILTER/POSTFILTER 并提供 callback，分别在精确相交前/后决定 NONE、TOUCH、BLOCK。preFilter 只允许修改 <code class="docutils literal notranslate"><span class="pre">eMODIFIABLE_FLAGS</span></code> 中的 hit flags；postFilter 可以覆盖前面的 hit type。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxQueryFiltering.h#L130-L173">callback 契约</a>。</p></li>
+</ol>
+<p>默认硬编码 mask 规则是四个 32-bit word 对应 AND 后 OR。若 query data 全零则不做这个筛选；否则：</p>
+<div class="math notranslate nohighlight">
+\[
+keep=\bigvee_{i=0}^{3}(q_i\mathbin{\&amp;}s_i),\qquad keep=0\Rightarrow skip.
+\]</div>
+<p>它先于用户 callback 执行，所以 callback 不一定看得到已被 mask 排除的对象。<code class="docutils literal notranslate"><span class="pre">eDISABLE_HARDCODED_FILTER</span></code> 与 legacy batch flag 在本版共用 bit 6，可显式跳过该规则；不能靠只提供 callback 达到同样效果。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxQueryFiltering.h#L31-L57">flags</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/scenequery/src/SqQuery.cpp#L312-L352">实际方程与 prefilter 顺序</a>。</p>
+<p>过滤“自身”通常要排除机器人全部相关 actors/shapes，而不是只排除传感器挂载的那个 link；哪些支架/玻璃/外壳可见属于模型约定。并发 ray queries 的 filter callback 不应修改 scene 或共享可变状态；每次查询的输出 buffer 独立管理。</p>
+</section>
+<section id="any-closest-bool-hasblock">
+<h3>3.2 ANY 不等于 closest，bool 不等于 hasBlock<a class="headerlink" href="#any-closest-bool-hasblock" title="Link to this heading">#</a></h3>
+<p>默认无 touch buffer、无用户 filter 时，单 raycast 返回最近 BLOCK；有 touch capacity 时，候选默认按 TOUCH 处理。以源码的 <code class="docutils literal notranslate"><span class="pre">maxNbTouches</span></code> 判断为准，避免把头文件概述中 <code class="docutils literal notranslate"><span class="pre">nbTouches</span></code> 的措辞误读为“查询前要手工填写已命中数量”。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/scenequery/src/SqQuery.cpp#L481-L500">默认分类实现</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PxQueryFlag::eANY_HIT</span></code> 是整次 scene query 的提前退出：遇到任何被接受的交点就放入 <code class="docutils literal notranslate"><span class="pre">block</span></code>，<strong>不保证最近</strong>；<code class="docutils literal notranslate"><span class="pre">PxHitFlag::eANY_HIT</span></code> 则用于单个多 primitive 几何内的求交行为。两者名字近似，作用层次不同，测距不能为性能随意打开。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxQueryFiltering.h#L40-L45">query flag</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/geometry/PxGeometryHit.h#L37-L43">hit flag</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/scenequery/src/SqQuery.cpp#L563-L586">实际提前退出</a>。</p>
+<p>API 的 bool 表示找到某种命中，不保证 <code class="docutils literal notranslate"><span class="pre">hasBlock=true</span></code>。如果全是 TOUCH，必须读 touches；只有 <code class="docutils literal notranslate"><span class="pre">hasBlock</span></code> 为真才读 <code class="docutils literal notranslate"><span class="pre">block</span></code>。有 BLOCK 时，只报告不远于最近 BLOCK 的 TOUCH；若要沿途全部可见命中，应明确返回 TOUCH/使用 NO_BLOCK，并处理多 primitive flags 和 buffer 完整性。命中序列不保证按距离排序。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxQueryReport.h#L68-L122">结果契约</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxQueryFiltering.h#L69-L96">分类说明</a>。</p>
+<p><strong>固定 buffer 不是完整性保证</strong>：<code class="docutils literal notranslate"><span class="pre">PxHitBuffer</span></code> 满后会丢弃任意一部分 touches，不保证保留最近 N 个；溢出不自动给 warning/error。<code class="docutils literal notranslate"><span class="pre">count==capacity</span></code> 只能说明“可能截断”，不能区分恰好装满和实际超出。需要全量时可继承 native callback 分块复制，在 <code class="docutils literal notranslate"><span class="pre">processTouches</span></code> 返回 true 继续，并按自己的内存/停止策略记录是否完整；不能只增大数组一次就宣布 all hits。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxQueryReport.h#L128-L181">buffer 截断定义</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">PxQueryCache</span></code> 的已缓存 shape <strong>跳过过滤并被当成 BLOCK</strong>，且只用于不带 touch buffer 的相应查询。更换 mask、排除自身、删除对象时必须考虑缓存失效；否则“上一帧有效”会绕开这一帧的可见性策略。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxQueryReport.h#L214-L246">缓存契约</a>。本章示例不使用 cache，避免混入这层状态。</p>
+</section>
+</section>
+<section id="id5">
+<h2>4. 更新时间、调用链与线程边界<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="scene-query-c">
+<h3>4.1 Scene query 并非直接扫描最新 C++ 对象<a class="headerlink" href="#scene-query-c" title="Link to this heading">#</a></h3>
+<p>当前源码链为 <code class="docutils literal notranslate"><span class="pre">PxScene</span></code> → <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpSceneQueries.cpp#L515-L539"><code class="docutils literal notranslate"><span class="pre">NpScene::raycast/sweep/overlap</span></code></a> → 本 scene 的 query system → <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/scenequery/src/SqQuery.cpp#L757-L814"><code class="docutils literal notranslate"><span class="pre">SceneQueries::multiQuery</span></code></a> → pruner 候选、过滤、具体 geometry 求交、hit callback。查询对象具有自己维护的 bounds/树；源码还支持独立 query system，不能假定所有调用都经过相同的 <code class="docutils literal notranslate"><span class="pre">PxScene</span></code> 生命周期。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetquerysystemallqueries/SnippetQuerySystemAllQueries.cpp#L304-L333">独立 query system 示例入口</a>。</p>
+<p>默认 query 更新与 <code class="docutils literal notranslate"><span class="pre">fetchResults</span></code> 相接。<code class="docutils literal notranslate"><span class="pre">PxSceneQueryUpdateMode</span></code> 分成 build+commit、只 build、都不做；同步 changed bounds 是必需阶段，build/commit 控制树构建和提交。只 build 时，refit/commit 可延迟到下一 query 或显式 flush；手动模式则由应用按文档完成 <code class="docutils literal notranslate"><span class="pre">sceneQueriesUpdate/fetchQueries</span></code>，不能调用 query 后假定所有手动工作已自动完成。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneQueryDesc.h#L82-L114">更新模式</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">multiQuery</span></code> 的逻辑 const 内部会 <code class="docutils literal notranslate"><span class="pre">flushUpdates()</span></code>；<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/scenequery/src/SqManager.cpp#L396-L418"><code class="docutils literal notranslate"><span class="pre">PrunerManager::flushUpdates</span></code></a>在有脏数据时取锁、更新 shape 并 commit。这解释了“查询是读接口”为什么仍可能产生维护工作。需要大量并行查询时，可在合法写阶段显式 <code class="docutils literal notranslate"><span class="pre">flushQueryUpdates()</span></code>，减少首个 query 的维护停顿；这不是零成本或加速幅度的实测承诺。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneQuerySystem.h#L120-L133">公开说明</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpSceneQueries.cpp#L595-L603">NpScene 写检查</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">sceneQueriesUpdate()</span></code> 启动树构建，与 <code class="docutils literal notranslate"><span class="pre">fetchQueries()</span></code> 配对；后者等待并提交，不是 <code class="docutils literal notranslate"><span class="pre">fetchResults()</span></code> 的替代品。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneQuerySystem.h#L307-L361">接口</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpSceneQueries.cpp#L744-L768">实际 fetchQueries 检查</a>。选 <code class="docutils literal notranslate"><span class="pre">PxDynamicTreeSecondaryPruner::eNONE</span></code> 时，新插入对象还可能在构建完成前暂时不可查询；这是被明确记录的可见性取舍，不应报告为传感器“随机漏检”。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneQueryDesc.h#L47-L76">secondary pruner</a>。</p>
+</section>
+<section id="id6">
+<h3>4.2 建议采用一个明确的采样边界<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p>本章的应用约定：<code class="docutils literal notranslate"><span class="pre">simulate(h_k)</span></code> → 成功 <code class="docutils literal notranslate"><span class="pre">fetchResults</span></code> → 必需的 query 同步 → 在一致的状态读取 sensor pose 和 query → 复制值/稳定 ID → 交给后续线程。记录已完成物理步编号 <span class="math notranslate nohighlight">\(k\)</span>、<span class="math notranslate nohighlight">\(t_k=\sum_{j\le k}h_j\)</span>、采样 pose、query flags/mask 和 range；不要把渲染 FPS 当物理采样率。</p>
+<p>若传感器外参 <span class="math notranslate nohighlight">\(T_{AS}\)</span> 固定在 Actor 上：</p>
+<div class="math notranslate nohighlight">
+\[
+T_{WS}=T_{WA}T_{AS},\qquad o_W=T_{WS}o_S,\qquad d_W=R_{WS}d_S.
+\]</div>
+<p>先用 Actor/COM 的正确约定构造 <span class="math notranslate nohighlight">\(T_{WS}\)</span>，不要把 COM 偏置重复乘进去。多束扫描若全部使用同一 <span class="math notranslate nohighlight">\(T_{WS}\)</span>，就是同一状态的理想快照；滚动扫描必须给每束独立时间/pose 并定义世界运动的采样方法。单次 <code class="docutils literal notranslate"><span class="pre">raycast</span></code> 不会自动模拟转速、发射时差、返回波形或运动畸变。</p>
+<p><code class="docutils literal notranslate"><span class="pre">eREQUIRE_RW_LOCK</span></code> 启用时，scene 读取前要取得 read lock；多个 readers 可以并发，reader/writer 互斥，禁止 read→write 锁升级。原生 <code class="docutils literal notranslate"><span class="pre">PxSceneReadLock/PxSceneWriteLock</span></code> 提供 RAII。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxScene.h#L1454-L1506">锁契约</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneLock.h#L20-L92">RAII</a>。锁不是物理完成事件，不能因为持锁就跳过 <code class="docutils literal notranslate"><span class="pre">fetchResults</span></code> 或解除某个 API 的运行阶段禁令。query buffer/cache/callback 的生命周期和线程安全仍由应用负责。</p>
+<p>示例接受调用方提供的 pose 快照。调用方必须在相同状态边界取得它，并阻止该 pose 所属场景在准备与 query 之间被其他线程推进；函数内部的 query read lock 不能追溯修复已经过期的外参。</p>
+</section>
+</section>
+<section id="imu">
+<h2>5. 力、加速度与理想 IMU 的边界<a class="headerlink" href="#imu" title="Link to this heading">#</a></h2>
+<section id="id7">
+<h3>5.1 哪个数组才是观测<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>下表 <span class="math notranslate nohighlight">\(M,L,T\)</span> 分别表示模型的质量、长度与时间单位。数据项的参考帧、作用点、有效位和采样区间必须随观测一起保存。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>数据</p></th>
+<th class="head"><p>索引/参考帧/单位</p></th>
+<th class="head"><p>限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>contact points / friction anchors</p></td>
+<td><p>各自 world 点与冲量，质量·长度/时间</p></td>
+<td><p>见 E3：两数组不一一对应，CCD/torsion 有缺项；不是完整触觉阵列</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cache.jointForce</span></code></p></td>
+<td><p>有效 DOF 顺序，力或力矩</p></td>
+<td><p>E2 的关节 effort 输入/计算输出字段，不能自动当实测电机扭矩</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cache.linkIncomingJointForce</span></code></p></td>
+<td><p>N=getNbLinks，low-level link index；child joint frame；力 <span class="math notranslate nohighlight">\(ML/T^2\)</span>、力矩 <span class="math notranslate nohighlight">\(ML^2/T^2\)</span></p></td>
+<td><p>父 link 传给子 link 的总空间力；root 为零，不等于 root 完全不受力</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cache.linkAcceleration</span></code> / <code class="docutils literal notranslate"><span class="pre">getLinkAcceleration</span></code></p></td>
+<td><p>COM，world，经典线/角加速度</p></td>
+<td><p>第一物理步前零；不是把 <code class="docutils literal notranslate"><span class="pre">PxSpatialVelocity</span></code> 名字中的 velocity 当单位</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PxRigidBody::getLinear/AngularAcceleration</span></code></p></td>
+<td><p>COM/world 对应状态，长度/时间²、弧度/时间²</p></td>
+<td><p>RigidDynamic 需 scene creation flag；Direct GPU 普通 CPU getter 有额外限制</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h#L278-L300"><code class="docutils literal notranslate"><span class="pre">linkIncomingJointForce</span></code> 声明</a>使用 <code class="docutils literal notranslate"><span class="pre">eLINK_INCOMING_JOINT_FORCE</span></code> 读取，不能靠 cache 创建后直接读未刷新的数组。CPU <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyFeatherstoneArticulation.cpp#L383-L444"><code class="docutils literal notranslate"><span class="pre">copyInternalStateToCache</span></code> 的对应路径</a>综合惯量×加速度、内部/外部项和 solver impulse/h，把作用点移到 joint，再旋转到 child joint frame；GPU 路径读已经计算的数据。它是求解状态导出的合成传力，不能按名字猜“仅接触”或“仅 drive”。</p>
+<p>若用 public child actor pose 与 <code class="docutils literal notranslate"><span class="pre">getChildPose()</span></code> 构造 <span class="math notranslate nohighlight">\(T_{WJ}\)</span>，将 joint force 转到 world 后，关于目标点 <span class="math notranslate nohighlight">\(o\)</span> 的力矩是：</p>
+<div class="math notranslate nohighlight">
+\[
+F_W=R_{WJ}F_J,\qquad
+\tau_{W,o}=R_{WJ}\tau_J+(p_{WJ}-o)\times F_W.
+\]</div>
+<p>两边观测 frame/作用方向/时间区间必须一致才可比较，不能将 joint torque 与某个 contact normal 的大小直接相减。</p>
+</section>
+<section id="id8">
+<h3>5.2 “返回零”可能只是未启用<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>本版 RigidDynamic 加速度默认不计算，需要在 <code class="docutils literal notranslate"><span class="pre">PxSceneDesc</span></code> 创建 scene 时开启 <strong>不可运行时修改</strong>的 <code class="docutils literal notranslate"><span class="pre">eENABLE_BODY_ACCELERATIONS</span></code>。未启用则普通 getter 返回零；articulation links 不以该 flag 为前提。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneDesc.h#L297-L320">flag 定义</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidBody.h#L470-L497">公开 getter</a>。</p>
+<p>当前 CPU ordinary-body 实现在模拟任务中按上一状态速度差除本步时间计算，遇 reset flag 则置零并重置历史。因而接触冲量、硬设速度和 reset 都会影响解释，不是连续瞬时加速度仪。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpScene.cpp#L3805-L3836">实际差分/重置</a>。非 Direct-GPU 的 GPU dynamics 路径可在第一次 getter 时触发 lazy copy；Direct GPU CPU getter 则警告后返回零，应使用匹配的 Direct GPU API 数据入口。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpRigidDynamic.cpp#L181-L221">具体分支</a>。本文未执行 GPU，也不把此数据入口存在视为 GPU 观测验收。</p>
+<p>Articulation CPU cache 加速度会把 motion acceleration 与 solver delta velocity/h 合并，GPU 分支使用已经完成的值；首次参与仿真前为零。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyFeatherstoneArticulation.cpp#L346-L380">cache 实现</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h#L1253-L1270">getLinkAcceleration 阶段/COM 契约</a>。默认状态、首次有效、禁用、Direct GPU 不支持当前 getter、缺失报告应分别编码，而不是都混成零测量。</p>
+</section>
+<section id="id9">
+<h3>5.3 从经典加速度构造理想 IMU<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<p>以下是应用层数学模型，<strong>不是本 SDK 已提供的 IMU sensor 类</strong>。假设传感器刚性固定在 body、使用 world 经典 COM 加速度 <span class="math notranslate nohighlight">\(a_C\)</span>、角速度 <span class="math notranslate nohighlight">\(\omega\)</span>、角加速度 <span class="math notranslate nohighlight">\(\alpha\)</span>，世界偏移 <span class="math notranslate nohighlight">\(r=p_S-p_C\)</span>：</p>
+<div class="math notranslate nohighlight">
+\[
+a_S^W=a_C^W+\alpha^W\times r+\omega^W\times(\omega^W\times r),
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+f_S=R_{WS}^{T}(a_S^W-g_W),\qquad
+\omega_S=R_{WS}^{T}\omega_W.
+\]</div>
+<p><span class="math notranslate nohighlight">\(f_S\)</span> 是理想加速度计的 specific force，单位长度/时间²；静止支撑且 <span class="math notranslate nohighlight">\(a=0\)</span> 时为 <span class="math notranslate nohighlight">\(-R^Tg\)</span>，自由落体 <span class="math notranslate nohighlight">\(a=g\)</span> 时为 0。不能把“经典 world acceleration”直接贴上“IMU 三轴读数”。若模型禁用重力、存在额外 fictitious force 或外参时变，需重新定义模型。偏置、噪声、带宽、采样保持、积分/抗混叠、饱和、延迟和时间戳都由应用提供，本章没有仿真这些特性。</p>
+<p>“触觉图”同样需要接触点到 taxel/软层的映射、面积/压力定义和时间滤波；SDK contact point/anchor 数量随接触流变化，不是固定 H×W 触觉阵列。E3 的 reported impulse completeness 标记必须随数据保留。</p>
+</section>
+</section>
+<section id="rgb-depth-segmentation">
+<h2>6. 几何测距与 RGB/depth/segmentation<a class="headerlink" href="#rgb-depth-segmentation" title="Link to this heading">#</a></h2>
+<section id="depth">
+<h3>6.1 射线距离不等于相机轴向 depth<a class="headerlink" href="#depth" title="Link to this heading">#</a></h3>
+<p>为便于推导，此处<strong>自行约定</strong>光学坐标 x 向右、y 向下、z 向前，像素中心 <span class="math notranslate nohighlight">\((u+0.5,v+0.5)\)</span>，针孔模型无畸变、全局快门。这个约定不是 SDK 的强制相机坐标系。内参 <span class="math notranslate nohighlight">\(f_x,f_y,c_x,c_y\)</span> 用像素单位：</p>
+<div class="math notranslate nohighlight">
+\[
+a=\left(\frac{u+0.5-c_x}{f_x},\frac{v+0.5-c_y}{f_y},1\right)^T,
+\qquad d_S=a/\|a\|.
+\]</div>
+<p>将 <span class="math notranslate nohighlight">\(d_S\)</span> 转到 world 后，raycast 给 range <span class="math notranslate nohighlight">\(\rho\)</span>，轴向深度为：</p>
+<div class="math notranslate nohighlight">
+\[
+z=\rho(d_S)_z,\qquad p_S=\rho d_S.
+\]</div>
+<p>离主光轴越远，<span class="math notranslate nohighlight">\(z\)</span> 与 <span class="math notranslate nohighlight">\(\rho\)</span> 的差别越大；仅在中心方向重合。未命中应有 invalid mask，不能无声填 0 让算法理解为物体贴在镜头上。近远裁剪、背面、透明度、视觉/碰撞网格差异也会使几何测距不同于宿主深度产品。</p>
+<p>原生 flags <code class="docutils literal notranslate"><span class="pre">eMESH_BOTH_SIDES</span></code>、<code class="docutils literal notranslate"><span class="pre">eMESH_MULTIPLE</span></code> 等控制几何求交；材质 restitution/friction 不会自动变成光学反射率或透射率。SDK raycast 的一个布尔/距离结果不含 LiDAR 强度、多回波、RGB radiance 或光学散射模型。</p>
+</section>
+<section id="id10">
+<h3>6.2 宿主必须给出的图像契约<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>下表是<strong>设计/验收时应固定的契约示例</strong>，不是声称 PhysX 某 API 已按该 tensor 返回：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>产品</p></th>
+<th class="head"><p>推荐明确的结构</p></th>
+<th class="head"><p>必须记录</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RGB</p></td>
+<td><p>H×W×3 或明确的 RGBA/BGRA、dtype</p></td>
+<td><p>色彩空间/线性或编码值、通道序、行 pitch、曝光/色调映射、视觉材质/光照</p></td>
+</tr>
+<tr class="row-odd"><td><p>depth</p></td>
+<td><p>H×W float + valid mask</p></td>
+<td><p>轴向 z 或 ray range、长度单位、near/far、无效值、投影/畸变定义</p></td>
+</tr>
+<tr class="row-even"><td><p>instance/semantic segmentation</p></td>
+<td><p>H×W 整数标签 + ID 映射表</p></td>
+<td><p>instance 与 class 的区别、背景/未知 ID、透明/遮挡/抗锯齿策略、稳定标签版本</p></td>
+</tr>
+<tr class="row-odd"><td><p>ray scan</p></td>
+<td><p>B 束 range/valid，可选位置/法向</p></td>
+<td><p>每束方向、时间/pose、可见性 mask、返回数量规则、query geometry 版本</p></td>
+</tr>
+<tr class="row-even"><td><p>force/IMU</p></td>
+<td><p>明确分量顺序的定长向量 + validity</p></td>
+<td><p>frame/作用点、单位、区间或瞬时定义、滤波/延迟、物理步与采样时刻</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>接入 Isaac/UniSim 等宿主时逐一核实这些字段属于哪个 renderer/sensor 扩展、用哪个视觉资产以及何时从 PhysX 状态同步；没有查明版本和实现，就标未知。不要从某张 viewer 截图推断像素缓冲、标签或 depth 已可导出。将宿主图像帧和物理状态配对也需要显式同步/完成信号；GPU 提交完成不等于 CPU 已拿到本帧像素。</p>
+</section>
+</section>
+<section id="pvd-omnipvd">
+<h2>7. 调试绘制和 PVD/OmniPVD<a class="headerlink" href="#pvd-omnipvd" title="Link to this heading">#</a></h2>
+<section id="pxrenderbuffer-framebuffer">
+<h3>7.1 PxRenderBuffer 不是 framebuffer<a class="headerlink" href="#pxrenderbuffer-framebuffer" title="Link to this heading">#</a></h3>
+<p>本版 <code class="docutils literal notranslate"><span class="pre">PxRenderBuffer</span></code> 暴露 points、lines、triangles 的数量和指针。<code class="docutils literal notranslate"><span class="pre">PxDebugPoint/Line/Triangle</span></code> 保存 world 位置和 32-bit ARGB debug color；不是彩色相机像素或光照材质。虽然同一头文件还定义 <code class="docutils literal notranslate"><span class="pre">PxDebugText</span></code>，这个 buffer 接口没有相应 getTexts；PVD scene client 另外有 <code class="docutils literal notranslate"><span class="pre">drawText</span></code>。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/common/PxRenderBuffer.h#L23-L133">实际结构/接口</a>。</p>
+<p>可视化要同时考虑 master <code class="docutils literal notranslate"><span class="pre">eSCALE</span></code>、具体参数的非零值，以及 actor/shape 的 eVISUALIZATION 标志；<code class="docutils literal notranslate"><span class="pre">setVisualizationCullingBox</span></code> 是 world 裁剪。长度为 1 的法向线经过显示 scale 后不再表示“1 单位力”。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxVisualizationParameter.h#L39-L64">master/对象标志</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxScene.h#L1288-L1341">scene 接口</a>。<code class="docutils literal notranslate"><span class="pre">eCONTACT_FORCE</span></code> 已 deprecated 且等于 <code class="docutils literal notranslate"><span class="pre">eCONTACT_IMPULSE</span></code>；箭头源码直接把 impulse 乘显示 scale，没有自动除 dt。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxVisualizationParameter.h#L105-L131">枚举</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScVisualize.cpp#L43-L99">实际 contact 绘制</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">getRenderBuffer()</span></code> 禁止在 simulation running 时调用。完成 fetch 后读取/复制值，不能保留内部数组指针跨下一次更新，更不能在另一个线程边模拟边读它。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxScene.h#L1330-L1341">公开限制</a>。图元的采样还存在阶段差异：step 入口调用 <code class="docutils literal notranslate"><span class="pre">visualize()</span></code>，清空上帧并生成对象图示；finalization 在接触/CCD 冲量完成后 <code class="docutils literal notranslate"><span class="pre">visualizeContacts()</span></code>，fetch 再把 scene 图元 append 进公开 buffer。因此“fetch 后安全可读”不等于“所有图元在一个后积分时刻采样”。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpScene.cpp#L2926-L2931">step 入口</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpDebugViz.cpp#L1012-L1043">清理/生成</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/simulationcontroller/src/ScPipeline.cpp#L2810-L2818">contact 时机</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpSceneFetchResults.cpp#L153-L158">fetch 合并</a>。</p>
+</section>
+<section id="snippet">
+<h3>7.2 官方 snippet 的窗口也属于应用<a class="headerlink" href="#snippet" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">SnippetRender.cpp</span></code> 创建 GLUT/OpenGL 窗口，<code class="docutils literal notranslate"><span class="pre">startRender</span></code> 配置 <code class="docutils literal notranslate"><span class="pre">gluPerspective/gluLookAt</span></code>，<code class="docutils literal notranslate"><span class="pre">finishRender</span></code> swap buffers。这是官方示例 renderer，不是 PhysX 核心解算器在 <code class="docutils literal notranslate"><span class="pre">simulate()</span></code> 内输出 RGB。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetrender/SnippetRender.cpp#L483-L508">窗口</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetrender/SnippetRender.cpp#L698-L732">投影与交换</a>。SnippetCamera 的矩阵含 <code class="docutils literal notranslate"><span class="pre">-mDir</span></code>，不能把这个显示约定与上节选择的 +Z 光学坐标混用。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetrender/SnippetCamera.cpp#L71-L81">相机 transform</a>。</p>
+<p>如果目标只是碰撞几何是否合理，调试图元/示例绘制就有价值；若目标是光学传感训练数据，需另有像素输出、视觉材质和传感时间模型。本章没有构建或启动窗口，也没有验证 offscreen renderer。</p>
+</section>
+<section id="pvd">
+<h3>7.3 PVD：调试连接不是传感器总线<a class="headerlink" href="#pvd" title="Link to this heading">#</a></h3>
+<p>原生 <code class="docutils literal notranslate"><span class="pre">PxPvd</span></code> 由应用创建/持有，以 <code class="docutils literal notranslate"><span class="pre">connect(transport,flags)</span></code> 连接；transport 可以是默认 socket 或文件实现。Instrumentation 的 DEBUG/PROFILE/MEMORY 控制不同数据，DEBUG 有明确开销，不能一边全量调试一边宣称测到未扰动性能。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/pvd/PxPvd.h#L20-L115">PVD 顶层接口</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/pvd/PxPvdTransport.h#L82-L95">transport factory</a>。</p>
+<p>Scene client 的 <code class="docutils literal notranslate"><span class="pre">eTRANSMIT_CONTACTS/SCENEQUERIES/CONSTRAINTS</span></code> 默认关闭，且依赖 instrumentation DEBUG。<code class="docutils literal notranslate"><span class="pre">updateCamera</span></code> 指的是 PVD 应用的显示窗口，不是创建一个物理相机。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/pvd/PxPvdSceneClient.h#L34-L104">flags 与显示方法</a>。<code class="docutils literal notranslate"><span class="pre">isConnected</span></code> 的 cached 与底层状态有不同检查成本/延迟；“连上了”也不证明目标 scene 数据、所有流和 viewer 图形都已经正确显示。当前构建是否启用 <code class="docutils literal notranslate"><span class="pre">PX_SUPPORT_PVD</span></code>、接收端与版本兼容均须实际核实。</p>
+</section>
+<section id="omnipvd-writer-transport">
+<h3>7.4 OmniPVD：录制状态、writer 与 transport 分开<a class="headerlink" href="#omnipvd-writer-transport" title="Link to this heading">#</a></h3>
+<p>当前 <code class="docutils literal notranslate"><span class="pre">PxOmniPvd</span></code> 的 OVD integration 版本为 3.1，它描述流中对象/属性的集成 schema，不是 SDK 版本。<code class="docutils literal notranslate"><span class="pre">getWriter()</span></code> 归 <code class="docutils literal notranslate"><span class="pre">PxOmniPvd</span></code> 所有，不能由应用交给 destroyOmniPvdWriter；裸 writer 访问不是线程安全。需要并发写时用 exclusive access 或 <code class="docutils literal notranslate"><span class="pre">ScopedExclusiveWriter</span></code>；注册/注销 event callback 仍有单线程要求。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/omnipvd/PxOmniPvd.h#L13-L134">版本与 writer 契约</a>。</p>
+<p>正确理解录制生命周期：绑定 write stream → 在合法 scene 边界 <code class="docutils literal notranslate"><span class="pre">startSampling()</span></code> → 先记录现有状态再记录后续变化 → <code class="docutils literal notranslate"><span class="pre">stopSampling()</span></code>。重新 start 是新快照，不是 resume；stop 不替应用 flush/close transport。重新绑定 stream 会重置 writer session，但已打开 transport 可继续追加 versioned segment；若要可从 byte 0 独立读取的录制文件，应用必须管理新/reset transport 和文件边界。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/omnipvd/PxOmniPvd.h#L137-L198">完整契约</a>。</p>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/omnipvd/NpOmniPvd.cpp#L108-L147"><code class="docutils literal notranslate"><span class="pre">NpOmniPvd::startSampling</span></code></a>检查 sampler 和重复 start，调用 <code class="docutils literal notranslate"><span class="pre">snapshotAll</span></code> 后再给模块回调；<code class="docutils literal notranslate"><span class="pre">PX_SUPPORT_OMNI_PVD</span></code> 未启用时 writer/start 可返回 NULL/false。拥有 API 对象不证明成功录制，更不证明显示兼容。官方 snippet 展示 writer/stream 与 <code class="docutils literal notranslate"><span class="pre">PxCreatePhysics(...,omniPvd)</span></code> 的连接，不能把它当作已执行结果。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetomnipvd/SnippetOmniPvd.cpp#L76-L140">snippet 设置</a>。</p>
+<p>OmniPVD 记录对象状态/属性及变化；它不是相机视频编码器，也不保证可直接恢复 solver 的所有内部缓存。录制可读、viewer 可显示、状态可重放、精确恢复仿真是不同验收问题，后者延续 E1 的快照边界。</p>
+</section>
+</section>
+<section id="headless">
+<h2>8. Headless 与多速率观测的应用契约<a class="headerlink" href="#headless" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>路径</p></th>
+<th class="head"><p>是否需要显示窗口</p></th>
+<th class="head"><p>核心责任</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Native physics + query/state export</p></td>
+<td><p>不需要窗口</p></td>
+<td><p>scene 生命周期、物理完成与值复制；本章未执行</p></td>
+</tr>
+<tr class="row-odd"><td><p>Debug primitives + 应用 viewer</p></td>
+<td><p>由 viewer 决定</p></td>
+<td><p>SDK 生成图元，应用投影/绘制；不同阶段图元不可冒充统一传感帧</p></td>
+</tr>
+<tr class="row-even"><td><p>PVD/OmniPVD file/socket capture</p></td>
+<td><p>录制端不必开 viewer 窗口</p></td>
+<td><p>stream、flush/close、schema 与 reader 边界</p></td>
+</tr>
+<tr class="row-odd"><td><p>Headless RGB/depth renderer</p></td>
+<td><p>不开交互窗口，不代表不需要图形设备/上下文</p></td>
+<td><p>宿主的 offscreen backend、像素格式与 GPU 同步仍要单独配置/验收</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>官方 OmniPVD snippet 的 <code class="docutils literal notranslate"><span class="pre">RENDER_SNIPPET</span></code> 条件区分 render loop 与非窗口循环，说明绘制是可拆开的应用路径；本文只阅读，不执行该循环。<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippetomnipvd/SnippetOmniPvd.cpp#L225-L259">编译条件</a>。</p>
+<p>对于 <span class="math notranslate nohighlight">\(h=1\)</span> ms 的物理时钟和 10 ms 的理想 query sensor 周期，可每 10 个已完成步取一次状态；这是调度例子，没有实测。若周期比值不是整数，记录实际采样步/time 与策略，不默默用取整后频率代替目标频率。相机曝光覆盖一个区间、ray scan 可能每束不同时间、contact impulse 则对应物理步区间；一个全局“frameId”不能自动使这些数据时间一致。</p>
+<p>reset 后应同时管理 sensor 历史：清空差分/滤波历史、失效 query cache、更新稳定标签映射与 epoch、重新定义第一帧有效性。跨线程/设备交付要复制值并注明所有权；需要零拷贝时则显式提供 buffer 有效期与完成同步，不从 <code class="docutils literal notranslate"><span class="pre">const</span></code> 或一个指针推断安全。</p>
+</section>
+<section id="id11">
+<h2>9. 原生示例与易错点<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/examples/e4_scene_query.cpp"><code class="docutils literal notranslate"><span class="pre">e4_scene_query.cpp</span></code></a>是一个单束几何 range 的原创阅读函数：明确世界变换、有限正 range、按原生 preFilter 排除提供的自身 actors、使用最近 BLOCK、检查 hit 有效位并复制数值。没有 <code class="docutils literal notranslate"><span class="pre">main</span></code>、没有 SDK 初始化/链接/运行，既不合成 RGB 也不模拟噪声/时间扫描。原生 filter callback 的继承用于 SDK 既有接口，没有新封装框架。<a class="reference internal" href="validation/e4.html"><span class="std std-doc">语法检查与限制</span></a>。</p>
+<p>排查时按数据来源顺序检查：</p>
+<ul class="simple">
+<li><p><strong>射线穿过模型</strong>：核对 query flag/mask、shape 是否参与 SQ、碰撞与视觉几何是否一致、方向/距离、背面/初始内部命中、pruner 同步；不要先怀疑 renderer。</p></li>
+<li><p><strong>测距偶尔不是最近</strong>：查 QueryFlag/HitFlag 的 ANY_HIT、cache 跳过滤、touch buffer/default hit type；bool true 并不总给有效 block。</p></li>
+<li><p><strong>多命中数量总等于容量</strong>：保留可能截断标记，使用分块 callback 或适当容量协议；不要称“所有障碍物”。</p></li>
+<li><p><strong>IMU 永远零</strong>：检查 RigidDynamic 的 creation flag、Direct GPU getter 边界、第一步/reset；再区分 world 经典 acceleration 与 specific force。</p></li>
+<li><p><strong>关节力坐标对不上</strong>：检查 child joint frame、root 零的契约、作用点力矩平移和 low-level link index；不要换成 cache.jointForce 猜数值。</p></li>
+<li><p><strong>调试箭头长短像力大小</strong>：实际可能是 scaled impulse；需回到 E3 的冲量单位和 interval，不从截图读牛顿。</p></li>
+<li><p><strong>headless 没窗口但拿不到 RGB</strong>：物理、debug recording 与宿主 offscreen 图形管线分别验证；一个 <code class="docutils literal notranslate"><span class="pre">simulate/fetchResults</span></code> 成功不是相机输出完成。</p></li>
+</ul>
+</section>
+<section id="id12">
+<h2>10. 阅读练习与答案<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<p><strong>题 1</strong>：对 30° 离轴射线，hit.distance=2 m，按本章 +Z 光学约定，轴向 depth 是多少？</p>
+<p><strong>答案</strong>：<span class="math notranslate nohighlight">\(z=2\cos30^\circ\approx1.732\)</span> m；2 m 是 ray range。除非产品明确采用 range，否则不能原样写 depth。</p>
+<p><strong>题 2</strong>：为最近距离打开 <code class="docutils literal notranslate"><span class="pre">PxQueryFlag::eANY_HIT</span></code> 后得到某个 hit，能否保证它比其他目标近？</p>
+<p><strong>答案</strong>：不能。它提前返回任意被接受命中；用于遮挡布尔判定有意义，不能充当 closest 的加速开关。</p>
+<p><strong>题 3</strong>：应用提供 preFilter，为什么目标完全没有进入回调？</p>
+<p><strong>答案</strong>：先检查 PREFILTER 是否启用及 callback 是否非空，再查 Shape SQ flag、静/动态筛选和更早的硬编码 query mask；后者可在 callback 前排除目标。simulation mask 是另一套数据。</p>
+<p><strong>题 4</strong>：固定 touch buffer 容量 16，返回 16 个 hit，是否表示世界中恰好有 16 个？</p>
+<p><strong>答案</strong>：不是。可能刚好装满，也可能截断，且丢弃不保证按距离。需要另有完整性协议或分块 callback。</p>
+<p><strong>题 5</strong>：旧 query cache 命中的 shape 已被新 mask 排除，这次仍可能报告它吗？</p>
+<p><strong>答案</strong>：会有这种风险：cache 跳过滤且按 BLOCK 处理。策略变化要失效缓存，删除对象还必须使缓存指针失效。</p>
+<p><strong>题 6</strong>：桌上静止的理想 IMU，world 经典加速度为 0；为什么理想 accelerometer 不为 0？</p>
+<p><strong>答案</strong>：specific force 是 <span class="math notranslate nohighlight">\(R^T(a-g)\)</span>，静止支撑下为 <span class="math notranslate nohighlight">\(-R^Tg\)</span>。若实际 SDK getter 是因 flag 未开而返回零，则连有效的 <span class="math notranslate nohighlight">\(a\)</span> 也尚未取得。</p>
+<p><strong>题 7</strong>：root 的 linkIncomingJointForce 返回零，是否能证明机器人底座没有外力？</p>
+<p><strong>答案</strong>：不能。root 没有 incoming joint，本字段按契约为零；应选取与观测目标一致的其他数据，不能将缺少父关节当平衡证明。</p>
+<p><strong>题 8</strong>：fetch 后复制了 debug buffer，能否作为严格同步的 RGB、深度和接触力帧？</p>
+<p><strong>答案</strong>：不能。它是点/线/三角形，而且对象图示和 contact 图元有不同生成阶段；RGB/depth 另需 renderer，力观测应读取带单位/时段的数值。</p>
+<p><strong>题 9</strong>：OmniPVD stop 后再次 start 是否继续原录制？是不是自动生成一个独立文件？</p>
+<p><strong>答案</strong>：再次 start 生成新的当前状态快照；writer/transport 边界分开。旧 stream 可追加 segment，stop 不替应用 flush/close，也不自动创建独立文件。</p>
+</section>
+<section id="id13">
+<h2>后续边界<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<p>A6 的核心能力、原生数据契约和宿主责任已作为源码课程交付。宿主 RGB/depth/segmentation API、实际 GPU 导出、图像与物理同步误差、窗口/headless 可运行性、传感噪声和标定均未验收。E5 可在 E2/E4 实际合入后继续学习/数据接口，E6 深入后端与扩展，E7 再结合 DexLab 整理已有实验；没有新建传感实验或独立评分系统。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/docs/sensors-rendering.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/4674bb969c22a363edccb8c82fb50ded/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="contact-solvers.html"><small>Previous</small>E3：接触、求解器与力观测</a>
+        
+        
+        <a class="next" href="batch-learning-data.html"><small>Next</small>E5：批量场景、学习接口与数据 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E4：传感、场景查询与调试显示</a><ul>
+<li><a class="reference internal" href="#id1">1. 先问观测来自哪一层</a></li>
+<li><a class="reference internal" href="#id2">2. 三类几何查询的输入与结果</a><ul>
+<li><a class="reference internal" href="#raycastsweepoverlap">2.1 Raycast、sweep、overlap 不是三个传感器</a></li>
+<li><a class="reference internal" href="#hit">2.2 Hit 字段是带有效位的数据</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">3. 过滤、最近命中与多命中完整性</a><ul>
+<li><a class="reference internal" href="#id4">3.1 三层过滤不要串用</a></li>
+<li><a class="reference internal" href="#any-closest-bool-hasblock">3.2 ANY 不等于 closest，bool 不等于 hasBlock</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">4. 更新时间、调用链与线程边界</a><ul>
+<li><a class="reference internal" href="#scene-query-c">4.1 Scene query 并非直接扫描最新 C++ 对象</a></li>
+<li><a class="reference internal" href="#id6">4.2 建议采用一个明确的采样边界</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#imu">5. 力、加速度与理想 IMU 的边界</a><ul>
+<li><a class="reference internal" href="#id7">5.1 哪个数组才是观测</a></li>
+<li><a class="reference internal" href="#id8">5.2 “返回零”可能只是未启用</a></li>
+<li><a class="reference internal" href="#id9">5.3 从经典加速度构造理想 IMU</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#rgb-depth-segmentation">6. 几何测距与 RGB/depth/segmentation</a><ul>
+<li><a class="reference internal" href="#depth">6.1 射线距离不等于相机轴向 depth</a></li>
+<li><a class="reference internal" href="#id10">6.2 宿主必须给出的图像契约</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#pvd-omnipvd">7. 调试绘制和 PVD/OmniPVD</a><ul>
+<li><a class="reference internal" href="#pxrenderbuffer-framebuffer">7.1 PxRenderBuffer 不是 framebuffer</a></li>
+<li><a class="reference internal" href="#snippet">7.2 官方 snippet 的窗口也属于应用</a></li>
+<li><a class="reference internal" href="#pvd">7.3 PVD：调试连接不是传感器总线</a></li>
+<li><a class="reference internal" href="#omnipvd-writer-transport">7.4 OmniPVD：录制状态、writer 与 transport 分开</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#headless">8. Headless 与多速率观测的应用契约</a></li>
+<li><a class="reference internal" href="#id11">9. 原生示例与易错点</a></li>
+<li><a class="reference internal" href="#id12">10. 阅读练习与答案</a></li>
+<li><a class="reference internal" href="#id13">后续边界</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

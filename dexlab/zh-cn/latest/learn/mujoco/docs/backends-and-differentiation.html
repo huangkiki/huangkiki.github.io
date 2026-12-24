@@ -1,0 +1,384 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>后端内部与可微边界：同一模型字段，不同执行程序 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/backends-and-differentiation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/backends-and-differentiation">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/mujoco/docs/backends-and-differentiation.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>后端内部与可微边界：同一模型字段，不同执行程序<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo 目录</span></a></p>
+<p>本课完成B6后端/导数主线，并连接B7源码追踪。先读<a class="reference internal" href="solvers-and-integration.html"><span class="std std-doc">E3原生求解</span></a>与<a class="reference internal" href="mjx-and-device-data.html"><span class="std std-doc">E5设备数据</span></a>。MuJoCo/MJX固定3.15.0树；JAX语义另以0.7.2固定树阅读，均见两份source manifest。没有import、JIT、梯度计算、模型编译、数值对照或GPU运行；这些来源不构成依赖兼容性锁。</p>
+<section id="id2">
+<h2>1. 分清四个“导数”问题<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>问题</p></th>
+<th class="head"><p>典型入口/实现</p></th>
+<th class="head"><p>实际含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>运动学局部映射</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mj_jac*</span></code>、配置积分/差分</p></td>
+<td><p>已知状态下的Jacobian，不是整步仿真梯度</p></td>
+</tr>
+<tr class="row-odd"><td><p>内部动力学导数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engine_derivative.c</span></code>等</p></td>
+<td><p>为隐式积分/metric构造需要的局部偏导与近似</p></td>
+</tr>
+<tr class="row-even"><td><p>离散转移线性化</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mjd_transitionFD</span></code></p></td>
+<td><p>多次原生推进后的有限差分，依赖所选算法/状态恢复</p></td>
+</tr>
+<tr class="row-odd"><td><p>自动微分</p></td>
+<td><p>JAX/Warp具体程序的变换规则</p></td>
+<td><p>对执行的计算图求导；支持和数学光滑性需另审</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>有Newton Hessian不等于对模型参数提供autograd；有某些解析速度导数也不等于整个碰撞流水线是光滑函数。所谓“可微”必须附对象、方向、状态空间、后端和变换类型。</p>
+</section>
+<section id="id3">
+<h2>2. 原生有限差分的输入/输出空间<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mjd_transitionFD</span></code>计算局部离散状态和sensor对当前状态/控制的线性化。配置q含四元数时，扰动在速度维数nv的切空间中，线性化状态宽度为：</p>
+<div class="math notranslate nohighlight">
+\[
+n_x=2n_v+n_a,
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\delta x_{t+1}=A\delta x_t+B\delta u_t,\qquad
+\delta y_t=C\delta x_t+D\delta u_t.
+\]</div>
+<p>A形状(nx,nx)，B为(nx,nu)，C为(nsensordata,nx)，D为(nsensordata,nu)。y沿该步sensor执行时序产生，不能默认等于积分后完整刷新的一组观测。qpos原始数组长度nq不是姿态扰动维数；plugin_state/history/任务控制器也不是自动加到nx中。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative_fd.c#L540-L560">FD入口与维数</a>。</p>
+<p>这里nu在3.15定义为ctrl的标量宽度，nactuator才是执行器数量；ctrl限幅数组也按nu存储。B/D的列对应原始ctrl标量分量，不是每actuator一列，更不能自动解释成SO3三维旋转切空间的控制Jacobian。对多输入控制，仍需核对所选ctrl chart、归一化、限幅与扰动方向的意义。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjmodel.h#L242-L250">尺寸定义</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjmodel.h#L778-L810">输入布局</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative_fd.c#L331-L365">逐标量差分</a>。</p>
+<p>中心差分概念上是：</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial F}{\partial x_i}\approx
+\frac{F(x\oplus\epsilon e_i,u)-F(x\ominus\epsilon e_i,u)}{2\epsilon},
+\]</div>
+<p>其中输出的配置差也要用原生流形差分，不能普通相减四元数。有限ε需要在截断误差、舍入误差和接触/限幅分支变化之间取舍；不同输入分量还有不同物理单位，不存在一个ε自动保证全部列准确。</p>
+<p>实际实现保存FULLPHYSICS|CTRL，并在需要时加WARMSTART，反复恢复后做扰动；它没有保存全部应用状态，也没有对plugin_state逐列求导。因此plugin数值状态被恢复，不等于返回A包含该状态的动力学。若actuator插件将内态放在act，可进入该维数；仍要检查回调纯度和实际插件行为。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative_fd.c#L300-L345">保存/扰动契约</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/extension.rst#L202-L219">act插件选择</a>。</p>
+<p>本版transitionFD明确拒绝RK4、history和sleep；inverseFD另拒绝NoSlip。IPC含mask未覆盖的跨步状态，且逆动力学不支持，不能因转移API未在同一入口列出所有拒绝条件就推断它能正确差分IPC。该接口会实际反复推进模型，当前完全未执行。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative_fd.c#L547-L558">transition检查</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_derivative_fd.c#L616-L634">inverse检查</a>、<a class="reference internal" href="ipc-contact-mode.html"><span class="std std-doc">IPC边界</span></a>。</p>
+<p>模型质量/几何参数梯度也不在B中；B是控制输入导数。若要对参数做辨识，必须设计参数扰动、重新计算派生量和有效模型约束，不能把控制维数矩阵解释成任意模型参数的Jacobian。</p>
+</section>
+<section id="cpu">
+<h2>3. CPU流水线中的动态结构<a class="headerlink" href="#cpu" title="链接到此标题。">#</a></h2>
+<p>CPU <code class="docutils literal notranslate"><span class="pre">mj_forward</span></code>在当前状态下执行FK、质量矩阵、碰撞、约束装配、被动力/actuation、求解与传感；contact和constraint数量随状态变化，arena与稀疏结构为这些动态工作服务。discrete的有效metric还可通过算子应用flex/其他耦合，IPC进一步在step内部暂时发布rows并重新求解。</p>
+<p>因此同样的“Newton/CG”名称指的是算法族，不意味着不同后端有相同矩阵布局、投影、迭代细节或支持扩展。CPU轨迹与GPU轨迹也不因为相同模型和seed就有逐位等价承诺。<a class="reference internal" href="dynamics-and-pipeline.html"><span class="std std-doc">原生执行课</span></a>、<a class="reference internal" href="solvers-and-integration.html"><span class="std std-doc">原生solver课</span></a>。</p>
+</section>
+<section id="jax-masked-rows">
+<h2>4. JAX路径：静态候选结构、masked rows与数组求解<a class="headerlink" href="#jax-masked-rows" title="链接到此标题。">#</a></h2>
+<p>JAX <code class="docutils literal notranslate"><span class="pre">fwd_position</span></code>按kinematics→com_pos→camlight→tendon→CRB→factor_m→collision→make_constraint→transmission推进；velocity阶段计算com_vel/RNE等。它是JAX array实现，不是在每个设备步里调用C的<code class="docutils literal notranslate"><span class="pre">mj_forward</span></code>。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/forward.py#L70-L104">位置/速度流水线</a>。</p>
+<p>为保持编译shape稳定，碰撞按类型、mesh和condim分组，提前确定候选输出数量。limit/contact等约束通过active mask把无效行的Jacobian/位置项置零，然后拼接efc数组；因此“数组里有某行”与CPU“当前激活的constraint计数”不是同一个观察方式。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/collision_driver.py#L15-L37">分组</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/constraint.py#L460-L493">masked contact</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/constraint.py#L693-L745">装配</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">max_geom_pairs</span></code>是每碰撞分组中按包围距离选候选的限制；<code class="docutils literal notranslate"><span class="pre">max_contact_points</span></code>在生成后按深度为每condim组选择接触。它们是改变保留候选/接触的策略，不只是预分配内存。调小这些值可能改变物理问题，不能在结果不合意后仅称“无损优化”。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/collision_driver.py#L346-L392">数量推导</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/collision_driver.py#L405-L458">top_k选择</a>。</p>
+<p>该JAX solver同时有CG与Newton分支：CG以M解预条件梯度，使用非负Polak–Ribière系数；Newton显式组装每世界Hessian，加入接触锥曲率，做对称化后Cholesky求方向。不能被函数docstring的“conjugate gradient”概述误导成只有CG。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/solver.py#L374-L420">梯度/Hessian</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/solver.py#L557-L602">方向/终止</a>。</p>
+<p>warmstart比较qacc_warmstart与qacc_smooth对应的代价选较优者；终止看改善、梯度与iterations。它不自动复现CPU本版discrete/flex metric/IPC的所有算子。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/solver.py#L589-L610">初始化与循环</a>。</p>
+</section>
+<section id="jaxjitad">
+<h2>5. JAX可JIT不等于整条路径可反向AD<a class="headerlink" href="#jaxjitad" title="链接到此标题。">#</a></h2>
+<p>线搜索用固定长度scan包装条件推进，源码注明这一局部循环支持reverse-mode；但最外层solver在iterations≠1时实际调用<code class="docutils literal notranslate"><span class="pre">jax.lax.while_loop</span></code>。固定JAX0.7.2的while_loop接口明确说明不支持reverse-mode，因为其内存需求没有静态迭代上界。不能只看到内部scan或外层<code class="docutils literal notranslate"><span class="pre">jax.jit</span></code>就宣称默认带接触step可直接<code class="docutils literal notranslate"><span class="pre">jax.grad</span></code>。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/solver.py#L239-L253">线搜索scan</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/solver.py#L599-L602">外层while</a>、<a class="reference external" href="https://github.com/jax-ml/jax/blob/94233144f5469af28c065aa4263a6849338eeaa1/jax/_src/lax/control_flow/loops.py#L1606-L1645">JAX规则</a>。</p>
+<p>这个结论沿公开调用链限定：<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/__init__.py#L14-L40">包入口直接导出step</a>，JAX分支的step调用forward，forward有约束时直接调用solver.solve；其named_scope装饰只添加名称作用域。这条链没有custom_jvp/custom_vjp或隐式求导包装替代外层while的反向规则。因此限制的是<strong>该版本JAX后端进入约束solver、iterations≠1并对其求普通reverse-mode导数的路径</strong>，不是所有MuJoCo模型/后端/导数接口都不可用。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/forward.py#L488-L530">调用链</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/forward.py#L59-L67">名称装饰</a>。</p>
+<p>无约束分支可能不进入solver，iterations=1也走不同分支，但这些条件不等于整个模型的所有操作已有梯度规则；把迭代数改成1还会改变物理求解。forward-mode、固定迭代展开或自定义隐式导数应分别审查，不能用一种路径的支持外推另一种。</p>
+<p>即使变换能运行，得到的仍是当前数值程序的局部导数。top_k候选切换、碰撞特征变化、摩擦锥区域、限位与控制clamp会改变分支；接触边界可能不光滑。有限迭代梯度与完全收敛解的隐式梯度也不是同一个对象。读者需要先声明要优化哪个量，才能解释梯度。</p>
+</section>
+<section id="warp">
+<h2>6. Warp路径：世界数组、内核归约与条件图循环<a class="headerlink" href="#warp" title="链接到此标题。">#</a></h2>
+<p>MJX Warp经custom-vmap/FFI进入树内vendored Warp；它的forward/step使用Warp kernels和原地设备数组，不是把JAX solver简单换一个device参数。原生C回调注册表不会自动迁移；vendored model自己的<code class="docutils literal notranslate"><span class="pre">callback.control</span></code>是另一接口，执行位置在actuation前。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/forward.py#L1793-L1835">Warp执行链</a>。</p>
+<p>solver维护逐世界context、done与迭代计数；CG通过tiled归约构造方向，Newton还有对非elliptic约束状态变化的增量Hessian更新。elliptic区域依赖当前Jaref的曲率，不能复用同一增量快捷分支。sleep启用时压缩active DOF再求解，与普通每世界路径不同。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/solver.py#L3490-L3548">增量条件</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/solver.py#L3653-L3669">solve/压缩分派</a>。</p>
+<p>启用graph_conditional且iterations非零时，<code class="docutils literal notranslate"><span class="pre">nsolving</span></code>统计未结束世界，用<code class="docutils literal notranslate"><span class="pre">wp.capture_while</span></code>重复内核；否则用固定Python迭代次数调度，内核仍按各world的done处理。batch里一个世界收敛不表示整批都完成，也不表示每世界计数都等于总launch次数。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/solver.py#L3671-L3715">循环</a>。</p>
+<p>Warp runtime有AD能力不代表这个vendored物理实现已提供反向链；本树forward模块及大量solver kernels显式关闭backward。学习策略的梯度可以只经过策略网络，也可以来自无模型RL估计，两者都不要求物理step可微；应把训练算法与物理梯度分开。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/forward.py#L50-L55">forward开关</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/solver.py#L3367-L3380">solver kernel开关</a>。</p>
+</section>
+<section id="id4">
+<h2>7. 固定版本能力矩阵<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>下表是源码支持边界，不是安装/运行验收或性能排名。MJX/Warp包与依赖身份沿<a class="reference internal" href="mjx-and-device-data.html"><span class="std std-doc">E5</span></a>，这里不引用未分析的独立最新发行版。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>能力</p></th>
+<th class="head"><p>原生CPU</p></th>
+<th class="head"><p>MJX JAX</p></th>
+<th class="head"><p>树内vendored Warp路径</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>solver</p></td>
+<td><p>PGS/CG/Newton及相应组合检查</p></td>
+<td><p>CG/Newton；无PGS分支</p></td>
+<td><p>CG/Newton；拒绝PGS/NoSlip</p></td>
+</tr>
+<tr class="row-odd"><td><p>integrator</p></td>
+<td><p>Euler/RK4/implicit/implicitfast/discrete，受扩展组合限制</p></td>
+<td><p>step分派Euler/RK4/implicitfast</p></td>
+<td><p>Euler/RK4/implicit/implicitfast，无discrete</p></td>
+</tr>
+<tr class="row-even"><td><p>flex</p></td>
+<td><p>full与插值、StVK/SNH等本课范围</p></td>
+<td><p>put_model遇nflex明确拒绝</p></td>
+<td><p>有部分flex路径；拒绝quadratic、rigid flex、flex–SDF/HField/internal碰撞</p></td>
+</tr>
+<tr class="row-odd"><td><p>IPC</p></td>
+<td><p>本课所述AL+CCD</p></td>
+<td><p>枚举有IPC，不构成实现；缺discrete step/flex</p></td>
+<td><p>enable flag列表不含IPC、integrator不含discrete</p></td>
+</tr>
+<tr class="row-even"><td><p>native plugins</p></td>
+<td><p>CPU注册/实例生命周期</p></td>
+<td><p>不自动执行C插件；USER执行器类型被拒绝</p></td>
+<td><p>body/actuator/sensor plugins明确拒绝</p></td>
+</tr>
+<tr class="row-odd"><td><p>history/采样</p></td>
+<td><p>CPU3.15原生逻辑</p></td>
+<td><p>同名history存储不等于delay/interval已实现</p></td>
+<td><p>有delay/interval执行；MJX包装初始化另有差异，见下文</p></td>
+</tr>
+<tr class="row-even"><td><p>导数</p></td>
+<td><p>Jacobian/内部局部导数/有限差分各有范围</p></td>
+<td><p>AD由实际程序/循环规则决定</p></td>
+<td><p>本树主要forward/solver kernels关闭反向</p></td>
+</tr>
+<tr class="row-odd"><td><p>图像/显示</p></td>
+<td><p>E4 classic/Filament各自接口</p></td>
+<td><p>物理step本身不等于图像管线</p></td>
+<td><p>设备物理和渲染/读回仍需独立配置</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>JAX拒绝条件见<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/io.py#L310-L386">put_model</a>和<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/forward.py#L515-L530">step</a>。Warp见<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/io.py#L240-L310">输入/插件/插值检查</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/io.py#L401-L410">flex碰撞拒绝</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/types.py#L303-L316">flag</a>及<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/types.py#L484-L499">积分器</a>。数组转换成功也不能填补执行分支缺失。</p>
+<p>Warp上传还会针对插值壳bending damping发出未支持警告，dense模式有当前实现的nv上限；这是具体组合边界，不能因“支持flex”就在这些模型上宣称与CPU同义。JAX的history、CPP I/O枚举、device copy和容量差异继续见<a class="reference internal" href="mjx-and-device-data.html"><span class="std std-doc">E5设备课</span></a>。</p>
+</section>
+<section id="history">
+<h2>8. history要分别检查后端执行与包装初始化<a class="headerlink" href="#history" title="链接到此标题。">#</a></h2>
+<p>本树vendored Warp实际实现了actuator history：actuation读取延迟ctrl，advance在time增加前插入ctrl。传感器在POS/VEL/ACC各阶段末尾执行delay/interval处理；它先保留新sensor值，再读历史覆盖公开sensordata，最后把新值插入buffer。因此不能把JAX分支没有history推进的结论复制到Warp。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/forward.py#L1606-L1617">延迟ctrl</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/forward.py#L332-L347">advance插入</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/history.py#L746-L794">sensor顺序</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/sensor.py#L2840-L2842">ACC接入</a>。这一顺序还意味着单独forward可能修改后端history，不能只按CPU推进次数推断缓存演化。</p>
+<p>直接vendored make_data会复制原生Data的history；reset kernels设置cursor、负时间戳、interval相位及四元数控制初值。反之，本版MJX公共<code class="docutils literal notranslate"><span class="pre">_make_data_warp</span></code>先建立零history，再显式跳过从vendored Data复制该字段；FFI shim又确实将传入history接到Warp Data。这是<strong>源码可见的初始化差异</strong>，未做运行重现，不宣称所有delay情形都失败或自动等价CPU。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/io.py#L1825-L1829">直接初始化</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/third_party/mujoco_warp/_src/history.py#L558-L659">reset内容</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/io.py#L583-L598">公共零字段</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/_src/io.py#L778-L808">跳过复制</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/mjx/mujoco/mjx/warp/forward.py#L1164-L1177">FFI接入</a>。</p>
+<p>学习任务若依赖延迟/采样记忆，需要声明准确入口、初始化来源、forward/step次数和恢复内容；“支持history字段”远不足以证明时序一致。E5原生CPU例子没有使用这些设备分支，本轮也没有执行它们。</p>
+</section>
+<section id="id5">
+<h2>9. 带答案阅读练习<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>A矩阵宽度为什么不是2nq+na？</strong> 配置扰动在nv维切空间里，特别是free/ball的四元数冗余不作为独立扰动。</p></li>
+<li><p><strong>transitionFD恢复plugin_state，说明A包含它吗？</strong> 不说明；A状态宽度是2nv+na，没有plugin_state列。</p></li>
+<li><p><strong>B能作为质量参数梯度吗？</strong> 不能；B对ctrl输入求导，参数辨识另需定义扰动及派生量更新。</p></li>
+<li><p><strong>JAX线搜索用scan，整个solver就支持reverse-mode吗？</strong> 不一定；外层默认是while_loop，必须逐层检查。</p></li>
+<li><p><strong>减少max_contact_points只是省内存吗？</strong> 还按深度选择保留接触，可改变约束问题。</p></li>
+<li><p><strong>Warp有AD，为什么此处不能直接宣称可微物理？</strong> 实际forward/solver kernels关闭反向，而且FFI链也有各自规则。</p></li>
+<li><p><strong>两后端同叫Newton就应逐位一致吗？</strong> 不应；矩阵、锥、dtype、迭代和扩展支持都可能不同。</p></li>
+<li><p><strong>把CPU插件model上传设备就会调用同一个C插件吗？</strong> 不会自动发生；需后端自己的实现/支持，Warp明确拒绝多类native plugins。</p></li>
+</ol>
+<p>继续：<a class="reference internal" href="multiphysics-and-source-trace.html"><span class="std std-doc">多物理与综合源码追踪</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/backends-and-differentiation.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="ipc-contact-mode.html"><small>上一篇</small>IPC接触模式：增广拉格朗日、CCD与有限推进</a>
+        
+        
+        <a class="next" href="multiphysics-and-source-trace.html"><small>下一篇</small>多物理与综合源码追踪：先确定力、状态与执行路径 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">后端内部与可微边界：同一模型字段，不同执行程序</a><ul>
+<li><a class="reference internal" href="#id2">1. 分清四个“导数”问题</a></li>
+<li><a class="reference internal" href="#id3">2. 原生有限差分的输入/输出空间</a></li>
+<li><a class="reference internal" href="#cpu">3. CPU流水线中的动态结构</a></li>
+<li><a class="reference internal" href="#jax-masked-rows">4. JAX路径：静态候选结构、masked rows与数组求解</a></li>
+<li><a class="reference internal" href="#jaxjitad">5. JAX可JIT不等于整条路径可反向AD</a></li>
+<li><a class="reference internal" href="#warp">6. Warp路径：世界数组、内核归约与条件图循环</a></li>
+<li><a class="reference internal" href="#id4">7. 固定版本能力矩阵</a></li>
+<li><a class="reference internal" href="#history">8. history要分别检查后端执行与包装初始化</a></li>
+<li><a class="reference internal" href="#id5">9. 带答案阅读练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

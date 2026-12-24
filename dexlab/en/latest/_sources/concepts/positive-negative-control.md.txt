@@ -1,0 +1,36 @@
+# Positive and negative controls
+
+<p class="concept-page-summary">The positive control should pass and the negative should be rejected when the tested condition is disabled or replaced.</p>
+<p class="concept-page-meta">Validation and evidence · Core · Also: negative control / counterexample</p>
+
+A negative control that unexpectedly passes invalidates the evidence because the scorer still admits a shortcut.
+
+## A concrete distinction
+
+Open fingers, disabled contact and zero friction should prevent hand support.
+
+## Common confusion
+
+- More positive cases do not replace missing negatives.
+
+## Relations
+
+- **Related** · [Task success](task-success.md)
+- **Related** · [Evidence boundary](evidence-boundary.md)
+- **Related** · [Visual goal masks in DexLab: prove the progress signal before training GCRL](../mask-conditioned-gcrl.md)
+- **Related** · [Can a DONIC tracking score tell whether a handoff succeeded?](../donic-bimanual-tracking.md)
+- **Related** · [How does DMA use one controller to turn unfamiliar tools in hand?](../dexmimicanything-in-hand.md)
+- **Related** · [Can an EmbodiVerse agent finish the job in a new body?](../embodiverse-evaluation.md)
+- **Related** · [DexRetargetBench: when the robot hand tracks, does the object follow?](../dexretargetbench.md)
+- **Related** · [Where does mjbench’s 9.34× MuJoCo speedup come from?](../mjbench-step-timing.md)
+- **Related** · [RoboSimStudio: trace scene edits to contact outcomes](../robosimstudio-real2sim.md)
+- **Related** · [Real2Worlds2Real: verify collision geometry before scaling training worlds](../real2worlds2real-collision-geometry.md)
+- **Related** · [RoboAgentLab: can you trace an agent's command to the robot's outcome?](../roboagentlab-episode-evidence.md)
+- **Related** · [Held-out set](held-out.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+
+[← Back to concept atlas](index.md)

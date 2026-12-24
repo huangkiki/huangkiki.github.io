@@ -1,0 +1,37 @@
+# Collision filtering
+
+<p class="concept-page-summary">Collision filtering determines which geometry pairs may generate contacts.</p>
+<p class="concept-page-meta">Contact and constraints · Advanced · Also: contype / conaffinity / collision mask / contact exclusion</p>
+
+Parent-child exclusions, collision layers, explicit pairs and importer inference must be retained separately.
+
+## How contype and conaffinity select collision pairs
+
+`contype` declares the geom's collision categories and `conaffinity` declares which categories it accepts. A dynamically generated pair passes the mask check if either geom's `contype` has a bit in common with the other's `conaffinity`. Also check contact flags, body exclusions and parent filtering. An explicit `contact/pair` follows a separate pairing path.
+
+If a pad approaching an object never produces a contact for the intended pair, hold a pose with verified overlap between the collision surfaces and look for the two geoms in `data.contact`. If the record is still missing, check collision filtering first. If records go missing only at speed, compare separation and first-contact time at a smaller timestep.
+
+{ref}`Find contact parameters by symptom <contact-tuning>`
+
+## A concrete distinction
+
+Importing an MJCF scene into PhysX materialized 267 native exclusion pairs, including implied parent-child exclusions.
+
+## Common confusion
+
+- No missing pairs after conversion does not mean every filter semantic can be read in both directions.
+
+## Relations
+
+- **Related** · [Contact](contact.md)
+- **Related** · [Self-collision](self-collision.md)
+- **Related** · [gap](gap.md)
+- **Related** · [Broadphase SAP (Sweep-and-Prune) vs. Drake SAP](broadphase-sap.md)
+
+## Sources and further reading
+
+- [MuJoCo contact selection](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#selection)
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

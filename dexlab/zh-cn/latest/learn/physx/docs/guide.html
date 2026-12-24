@@ -1,0 +1,250 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhysX 从 C++ SDK 到求解器 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/physx/docs/guide';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/physx/docs/guide">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/physx/docs/guide.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="physx-c-sdk">
+<h1>PhysX 从 C++ SDK 到求解器<a class="headerlink" href="#physx-c-sdk" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">PhysX 目录</span></a></p>
+<p>阅读基线：<code class="docutils literal notranslate"><span class="pre">da950a3537927784951853c66618036f332ca0ce</span></code>，来源为官方固定源码。本篇是对象与关键机制导读，E1–E6 源码专题已展开；A0 安装与 E7 全路线审校仍待完成。交付只做源码/文档和片段语法核对，没有运行 SDK 或仿真实验。</p>
+<section id="id1">
+<h2>1. 三个版本身份<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>本导读使用固定源码标签 ovphysx-0.6.3；其中 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/foundation/PxPhysicsVersion.h">PxPhysicsVersion.h</a> 定义 SDK 头文件版本 5.11.0。标签名称、SDK 头文件和 Isaac Sim/其他宿主版本是不同身份。本轮没有构建和读回原生运行版本，不能从头文件推断 DexLab 历史宿主使用的核心版本。</p>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/snippets/snippethelloworld/SnippetHelloWorld.cpp">HelloWorld</a> 展示原生 C++ 初始化与资源释放；<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/documentation/fetchcontent/FetchContent.md">FetchContent 文档</a> 是当前源码构建入口。Python requirements 文件不安装 PhysX C++ SDK。</p>
+</section>
+<section id="id2">
+<h2>2. 对象关系与生命周期<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>按 Foundation/Physics → Scene → Actor → Shape/Material 理解场景。刚体位姿、形状局部位姿、质心与惯性坐标有不同职责。静态 actor、动态 actor 与 articulation 也不能仅靠同一位置接口视为等价对象。</p>
+<p>阅读 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidBody.h">PxRigidBody</a>、<a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxRigidDynamic.h">PxRigidDynamic</a> 与 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxArticulationReducedCoordinate.h">PxArticulationReducedCoordinate</a>。记录对象的拥有关系、释放顺序、质量惯量、力的施加方式与关节驱动接口。</p>
+</section>
+<section id="simulate-fetchresults">
+<h2>3. simulate 与 fetchResults 成对<a class="headerlink" href="#simulate-fetchresults" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxScene.h">PxScene</a> 描述 simulate/fetchResults 协议；两者负责启动推进与取回/完成结果，不是两个独立物理步。异步运行期间访问或释放数据受 API 限制，不能把任意读写插在二者之间。</p>
+<p>状态、接触回调和显示帧的时间关系需按调用顺序解释。沿 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/physx/src/NpScene.cpp">NpScene</a> 追踪入口，标出任务调度、同步和回调所在阶段。应用的 wall time 与 simulate 输入的物理时间也应分开。</p>
+</section>
+<section id="pgs-tgs">
+<h2>4. PGS/TGS 与接触建模<a class="headerlink" href="#pgs-tgs" title="链接到此标题。">#</a></h2>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/include/PxSceneDesc.h">PxSceneDesc</a> 中 ePGS 与 eTGS 是求解器选择；该源码的默认 solverType 是 ePGS。宿主可以覆盖它，不能根据宿主名称推断实际选择。</p>
+<p><a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyDynamics.cpp">DyDynamics</a> 与 <a class="reference external" href="https://github.com/NVIDIA-Omniverse/PhysX/blob/da950a3537927784951853c66618036f332ca0ce/physx/source/lowleveldynamics/src/DyTGSDynamics.cpp">DyTGSDynamics</a> 提供不同执行入口。position/velocity iterations、关节/接触约束、warm start、摩擦及接触偏移需拆开理解。算法的迭代次数不能直接和另一个引擎的非线性迭代次数比较。</p>
+<p>材料摩擦组合、恢复系数、接触生成、接触/静止偏移和求解器是不同环节，<a class="reference internal" href="contact-solvers.html"><span class="std std-doc">E3 接触专题</span></a>已沿原生声明与分支展开。本篇不从 SDK 导读推出已完成历史接触实验溯源。</p>
+</section>
+<section id="id3">
+<h2>5. 机器人、传感器与宿主<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>关节驱动与 reduced-coordinate articulation 对机器人建模尤为重要。阅读时检查自由基座、关节轴、限位、驱动增益、力限制及外部控制循环的实际接口。</p>
+<p>PhysX 核心物理 SDK 与宿主渲染不是同一层：raycast/overlap 等几何查询、接触报告、相机图像和触觉模型应分别归属。Isaac Sim/UniSim 的相机、资产工具或任务 API 不应写成独立 SDK 自带能力。</p>
+</section>
+<section id="gpu">
+<h2>6. GPU、扩展与阅读练习<a class="headerlink" href="#gpu" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="batch-learning-data.html"><span class="std std-doc">E5</span></a>解释 GPU/Direct GPU 的数据、初始化与同步，<a class="reference internal" href="extensions-boundaries.html"><span class="std std-doc">E6</span></a>继续解释公开 CUDA 实现、CPU fallback、自定义几何/约束/回调以及 FEM/PBD 状态和数值边界。源码中的 Jacobian 或 GPU arrays 不自动构成端到端可微仿真接口；原生能力与宿主职责分别归属。本阶段不构建/运行 SDK，不做性能或接触实验。</p>
+<p>自查：能否正确区分三个版本身份，画出 actor/shape/scene 关系，说明 simulate/fetchResults 的访问限制，并找到实际 solver 的选择点？建模与时间的深入课已在 <a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1</span></a> 展开，驱动、机器人与任务调度见 <a class="reference internal" href="control-robotics.html"><span class="std std-doc">E2</span></a>；<a class="reference internal" href="contact-solvers.html"><span class="std std-doc">E3</span></a>贯通接触/求解/力读回，<a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">E4</span></a>解释传感与显示，<a class="reference internal" href="batch-learning-data.html"><span class="std std-doc">E5</span></a>组织学习与数据，<a class="reference internal" href="extensions-boundaries.html"><span class="std std-doc">E6</span></a>连接扩展和综合源码追踪。完整先修与剩余 A0/E7 见<a class="reference internal" href="curriculum.html"><span class="std std-doc">课程路线</span></a>。</p>
+<p>实验最终复用 <a class="reference internal" href="../../../index.html"><span class="std std-doc">DexLab</span></a> 并保留原版本、配置和工况；当前不另建实验批次或评分器。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/9d6b9eab35e79eb813a2494f9591d6e7e0789804/docs/guide.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/4674bb969c22a363edccb8c82fb50ded/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="curriculum.html"><small>上一篇</small>PhysX 两条学习路线</a>
+        
+        
+        <a class="next" href="source-map.html"><small>下一篇</small>physx-atlas 固定版本源码入口 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">PhysX 从 C++ SDK 到求解器</a><ul>
+<li><a class="reference internal" href="#id1">1. 三个版本身份</a></li>
+<li><a class="reference internal" href="#id2">2. 对象关系与生命周期</a></li>
+<li><a class="reference internal" href="#simulate-fetchresults">3. simulate 与 fetchResults 成对</a></li>
+<li><a class="reference internal" href="#pgs-tgs">4. PGS/TGS 与接触建模</a></li>
+<li><a class="reference internal" href="#id3">5. 机器人、传感器与宿主</a></li>
+<li><a class="reference internal" href="#gpu">6. GPU、扩展与阅读练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

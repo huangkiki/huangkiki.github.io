@@ -1,0 +1,374 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E6：原生 System 扩展、依赖与标量转换 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/systems-extensions';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/systems-extensions">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/drake/docs/systems-extensions.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e6-system">
+<h1>E6：原生 System 扩展、依赖与标量转换<a class="headerlink" href="#e6-system" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · <a class="reference internal" href="scalar-capabilities.html"><span class="std std-doc">可微与标量边界</span></a> · <a class="reference internal" href="engine-boundaries.html"><span class="std std-doc">特色能力与综合源码链</span></a></p>
+<p>先修 E1 的 Context、E2 的事件状态机和 E5 的环境隔离。固定阅读版本 Drake 1.57.0，commit <code class="docutils literal notranslate"><span class="pre">1e1466ba466e7ce8fa9fcca4e086ce1383e5427d</span></code>。本篇补齐 B6 原生扩展契约，解释一个用户系统如何正确接入缓存、事件、Diagram 与标量转换。代码均为未执行阅读材料；没有 import、模型构建、仿真或 AD 运行。</p>
+<section id="id1">
+<h2>1. 扩展入口首先由行为决定<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>Drake 的主要扩展单元是 System，而不是给一个全局物理 step 安装任意回调。输入端口描述依赖，Context 保存运行数据，System 声明计算和事件；Diagram 把它们连接成图。新增模块应选择实际改变行为的最小入口。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>需要的行为</p></th>
+<th class="head"><p>原生入口</p></th>
+<th class="head"><p>必须维持的契约</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>代数控制律、信号变换、观测计算</p></td>
+<td><p>LeafSystem 的向量/abstract 输入输出</p></td>
+<td><p>输出由当前 Context 与输入决定；声明真实依赖，不在 Eval 中推进隐藏状态</p></td>
+</tr>
+<tr class="row-odd"><td><p>连续控制器、滤波器或辅助动力学</p></td>
+<td><p>DeclareContinuousState + DoCalcTimeDerivatives</p></td>
+<td><p>填导数对象，不就地改 Context；导数单位是状态单位/s</p></td>
+</tr>
+<tr class="row-even"><td><p>采样控制器、任务阶段、随机过程</p></td>
+<td><p>DeclareDiscreteState / DeclareAbstractState + update events</p></td>
+<td><p>将下一状态写到回调输出；周期/offset、事件前后语义按 E1/E5 解释</p></td>
+</tr>
+<tr class="row-odd"><td><p>记录、消息、显示</p></td>
+<td><p>publish event</p></td>
+<td><p>不改系统物理状态；外部 I/O 副作用要显式拥有并管理</p></td>
+</tr>
+<tr class="row-even"><td><p>多个原生模块组合</p></td>
+<td><p>DiagramBuilder.AddSystem / Connect / ExportInput / ExportOutput / Build</p></td>
+<td><p>保留每个子 System 的端口类型、Context 与生命周期；不能把建图当运行</p></td>
+</tr>
+<tr class="row-odd"><td><p>给刚体施加外力</p></td>
+<td><p>applied spatial/generalized force 输入，或原生 ForceElement 子类</p></td>
+<td><p>明确作用点、表达坐标、N/N·m；内部 force element 还需能量、功率和克隆合同</p></td>
+</tr>
+<tr class="row-even"><td><p>给 FEM 体施加体积力场</p></td>
+<td><p>ForceDensityField</p></td>
+<td><p>N/m³、当前/参考体积约定及 Context 依赖；不是刚体 wrench 的同名替代物</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>LeafSystem 的输出需要 allocator 和 calculator；向量使用 BasicVector 或派生类型，abstract 值需可复制/克隆。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/leaf_system.h#L1150-L1188">输出类型和分配</a>。连续、离散、非受限和 publish 回调是不同原生接口，不应以统一 <code class="docutils literal notranslate"><span class="pre">on_step</span></code> 藏掉它们的状态写入时机。</p>
+</section>
+<section id="id2">
+<h2>2. 依赖声明既关乎速度，也关乎正确性<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>输出端口值是 Context 中的缓存计算结果。默认依赖所有 sources 是保守正确的做法，但可能增加失效和重算；精确 prerequisites 能减少不必要计算，也帮助判断输入到输出的 direct feedthrough。默认 LeafSystem 保守假设所有输入直通输出，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/leaf_system.h#L1178-L1235">依赖与直通</a>。</p>
+<p>例如连续一阶滞后：</p>
+<div class="math notranslate nohighlight">
+\[
+\tau\dot x=u-x,\qquad y=x,\qquad \tau&gt;0.
+\]</div>
+<p>若 u、x、y 单位为 m，则 tau 为 s、xdot 为 m/s。虽然未来的 x 会受 u 影响，同一时刻的 y 只取当前状态，所以 <code class="docutils literal notranslate"><span class="pre">y=x</span></code> <strong>没有 u→y 的代数直通</strong>。声明输出依赖 <code class="docutils literal notranslate"><span class="pre">all_state_ticket()</span></code> 正确；导数仍读取 u。相反，<code class="docutils literal notranslate"><span class="pre">y=2u+x</span></code> 必须包含输入依赖，不能为了绕开代数环检测而谎报只有 state。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>声明</p></th>
+<th class="head"><p>对应读取</p></th>
+<th class="head"><p>错误用法的后果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">all_state_ticket()</span></code></p></td>
+<td><p>仅状态决定输出</p></td>
+<td><p>输出还读输入却漏报，会留下旧缓存并错误隐藏直通</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">input_port_ticket(index)</span></code></p></td>
+<td><p>对应输入决定输出</p></td>
+<td><p>不能借此代表所有参数/时间依赖</p></td>
+</tr>
+<tr class="row-even"><td><p>默认 <code class="docutils literal notranslate"><span class="pre">all_sources_ticket()</span></code></p></td>
+<td><p>保守地依赖所有源</p></td>
+<td><p>可能比实际更宽；先保证正确，再精化</p></td>
+</tr>
+<tr class="row-odd"><td><p>自建 CacheEntry</p></td>
+<td><p>明确 allocator、calculator、prerequisites</p></td>
+<td><p>缓存不得替代影响未来的动力学状态；E5 logger 的观察用途另有专门合同</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>不要依赖“我每次都调用 Eval，所以每次都运行 callback”。缓存命中可以跳过 calculator；状态/输入失效后又可能重算。随机抽样、策略隐藏状态更新、累计奖励和 episode step 等改变未来的行为，应放在更新事件或每环境拥有的外部执行合同中。E2 的 TaskSequencer 和 E5 的 RandomSource 分别给出离散状态和 abstract RNG 的例子。</p>
+</section>
+<section id="python-leafsystem-python">
+<h2>3. Python LeafSystem 不是任意 Python 对象的复制器<a class="headerlink" href="#python-leafsystem-python" title="Link to this heading">#</a></h2>
+<p>Python 导数回调通过 trampoline 到 <code class="docutils literal notranslate"><span class="pre">DoCalcTimeDerivatives(context,</span> <span class="pre">derivatives)</span></code>，输出 calculator 通过绑定包装，回调执行时取得 GIL。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/framework_py_systems.cc#L306-L318">导数 trampoline</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/framework_py_systems.cc#L165-L178">calculator 包装</a>。因此 native AdvanceTo 释放 GIL 不意味着 Python callback 能自由并行；E5 的 Context 隔离仍然适用。</p>
+<p>构造器中的固定配置，例如端口维度和明确不可变的时间常数，可以是成员；每次运行的 x、积分项、滤波历史必须是 Context 状态。可调且需要按环境或求导的参数，应声明 numeric parameter，而不是偷偷修改共享 System 成员。Context 复制与 default/random reset 的范围见 E5；外部模型、文件和网络连接的克隆不能从 Python <code class="docutils literal notranslate"><span class="pre">self</span></code> 属性推断。</p>
+<p>如果扩展输出 abstract 类型，应确认 allocator 每次产生适当的新存储、calculator 写入正确类型、可复制对象中的引用是否仍共享外部资源。<code class="docutils literal notranslate"><span class="pre">OutputPort.Eval</span></code> 的 vector/abstract 返回所有权不同，见 E5；不要在下游长期保存一个会被后续求值更新的借用对象，再将其称作快照。</p>
+</section>
+<section id="system-scalar-conversion">
+<h2>4. System scalar conversion 做了什么<a class="headerlink" href="#system-scalar-conversion" title="Link to this heading">#</a></h2>
+<p>scalar conversion 克隆的是 <strong>System 的计算结构与配置</strong>，将 <code class="docutils literal notranslate"><span class="pre">System&lt;double&gt;</span></code> 变成 <code class="docutils literal notranslate"><span class="pre">System&lt;AutoDiffXd&gt;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">System&lt;Expression&gt;</span></code>。它不是把一个已运行 Context 的所有值自动变成独立变量，也不保存 Simulator 的积分历史。官方示例分开执行系统转换、新 Context 创建、状态/参数拷贝、固定输入拷贝以及导数播种，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/system_scalar_conversion_doxygen.h#L8-L61">原生完整转换顺序</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>原生 API</p></th>
+<th class="head"><p>合同</p></th>
+<th class="head"><p>仍需另外处理</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ToAutoDiffXd()</span></code> / <code class="docutils literal notranslate"><span class="pre">ToSymbolic()</span></code></p></td>
+<td><p>产生新 System，不支持则抛异常</p></td>
+<td><p>为新 System 创建匹配 Context，重新连接需要的几何/控制图</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ToAutoDiffXdMaybe()</span></code> / <code class="docutils literal notranslate"><span class="pre">ToSymbolicMaybe()</span></code></p></td>
+<td><p>不支持时返回空指针，Python 对应 None</p></td>
+<td><p>返回非空也不保证每个运行方法支持该标量</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">new_context.SetTimeStateAndParametersFrom(old)</span></code></p></td>
+<td><p>复制时间/精度、state/parameter 数值</p></td>
+<td><p>不复制 fixed inputs，不自动设置对哪些变量求导</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">new_system.FixInputPortsFrom(old_system,</span> <span class="pre">old_context,</span> <span class="pre">new_context)</span></code></p></td>
+<td><p>将旧输入当前值固定到新 Context，忽略断开的输入</p></td>
+<td><p>不是复制动态连接；含 scalar-dependent abstract 类型的输入跨标量有显式限制</p></td>
+</tr>
+<tr class="row-even"><td><p>InitializeAutoDiff / symbolic Variable</p></td>
+<td><p>显式定义独立变量及导数方向/符号</p></td>
+<td><p>不会替应用选择变量顺序、坐标、物理单位或合法配置</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>System API 的失败合同和 abstract 输入限制见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/system.h#L1271-L1362">转换及输入拷贝</a>。例如 QueryObject 或空间力容器是标量相关的 abstract 数据时，不能假定 FixInputPortsFrom 能把任意 double 对象转成 AD 对象；转换整体 Diagram 并保留正确的原生连接通常更符合模型结构，但整图每个子系统都必须支持转换。</p>
+<p>Diagram 的转换能力取各子 System 支持的交集；一个仅 double 的 renderer、用户 callback 或物理模型即可使整图不支持目标转换。其构造最终调用 converter 的 <code class="docutils literal notranslate"><span class="pre">RemoveUnlessAlsoSupportedBy</span></code>，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/diagram.cc#L1634-L1641">Diagram 能力交集</a>。若只需刚体运动学或局部动力学的导数，可建立契约明确的分析图；不能简单丢掉会影响该导数的接触、外力或控制环，再把结果称为原系统梯度。</p>
+</section>
+<section id="id3">
+<h2>5. 如何声明真正支持标量转换的扩展<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>C++ 常见模式是 <code class="docutils literal notranslate"><span class="pre">template&lt;typename</span> <span class="pre">T&gt;</span> <span class="pre">class</span> <span class="pre">...</span> <span class="pre">final</span></code>，构造时给 LeafSystem 传 <code class="docutils literal notranslate"><span class="pre">SystemTypeTag&lt;MySystem&gt;{}</span></code>，并实现接受 <code class="docutils literal notranslate"><span class="pre">MySystem&lt;U&gt;</span></code> 的 scalar-converting copy constructor。复制构造应委托到普通构造器，并带过固定配置；一般用户调用 ToAutoDiffXd/ToSymbolic，不直接调用这个内部转换构造。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/system_scalar_conversion_doxygen.h#L79-L161">C++ 原生模式</a>。</p>
+<p>若实现仅支持非 symbolic 标量，明确使用 <code class="docutils literal notranslate"><span class="pre">NonSymbolicTraits</span></code>；若只允许从 double 转换，使用 <code class="docutils literal notranslate"><span class="pre">FromDoubleTraits</span></code>。这描述 converter 合法的有向类型组合，不是“所有成员值都可无损互转”，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/scalar_conversion_traits.h#L46-L90">转换 traits</a>。转换到 double 可能丢掉导数；含未绑定变量的 symbolic 表达式不能总是转成数值。</p>
+<p>Python 原生工具是 <code class="docutils literal notranslate"><span class="pre">pydrake.systems.scalar_conversion.TemplateSystem</span></code>：通过 <code class="docutils literal notranslate"><span class="pre">&#64;TemplateSystem.define</span></code> 声明支持的 T，内部类继承 <code class="docutils literal notranslate"><span class="pre">LeafSystem_[T]</span></code>，实现 <code class="docutils literal notranslate"><span class="pre">_construct(...,</span> <span class="pre">converter=None)</span></code> 和 <code class="docutils literal notranslate"><span class="pre">_construct_copy(other,</span> <span class="pre">converter=None)</span></code>，不要自定义 <code class="docutils literal notranslate"><span class="pre">__init__</span></code>。必须把 converter 交给父类，并用 <code class="docutils literal notranslate"><span class="pre">Impl._construct</span></code> 明确委托，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/scalar_conversion.py#L29-L110">TemplateSystem 合同</a>。只写了 <code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">Foo(LeafSystem)</span></code> 不会自动获得完整 scalar conversion。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/scalar_lag.py">scalar_lag.py</a> 是原创一阶滞后例子：输入/输出一维，状态 x，固定 tau=0.05 s，输出只依赖 state，导数保留 T 运算；复制构造保留 tau。它附有未调用的局部 AD 读取函数，展示如何只对 x 播种导数，常量 u 不播种。文件没有构造实例的顶层调用，但若被 import，装饰器仍会注册 Python 模板；<strong>本轮连 import 也未做</strong>，仅解析整个文件 AST。端口的 size 重载和 prerequisites 参数已对照<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/framework_py_systems.cc#L846-L910">Python 原生输出绑定</a>；导数对象的 CopyToVector 见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/framework_py_semantics.cc#L1215-L1223">ContinuousState 绑定</a>。</p>
+<p>构造器要求 tau 有限且严格为正，拒绝 NaN/Inf。代码中的 tau 是明确固定的普通数值配置，不能据此得到对 tau 的导数。若研究参数辨识，应把 tau 放入 Context 的 numeric parameter 并播种它的导数；同样要声明参数依赖。不要在 scalar-aware calculator 中调用 <code class="docutils literal notranslate"><span class="pre">.value()</span></code>、ExtractValue 或强制 <code class="docutils literal notranslate"><span class="pre">dtype=float</span></code> 来“方便计算”：这会丢掉所需信息或拒绝该类型。需要输出数值报告时才从计算链末端显式提取 value/gradient。</p>
+</section>
+<section id="id4">
+<h2>6. 刚体力和体积力的扩展要保留物理接口<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>原生 <code class="docutils literal notranslate"><span class="pre">ForceElement</span></code> 不只“返回一股力”：计算力贡献、势能、保守功率、非保守功率各有方法，并须支持与多体树对象对应的 scalar clone。若自定义阻尼给出负耗散符号或把力施在错误 body origin，即使代码可以调用也会违背物理合同。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/force_element.h#L21-L35">力元素接口</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/force_element.h#L70-L146">力与能量方法</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/force_element.h#L208-L247">标量克隆责任</a>。</p>
+<p>FEM <code class="docutils literal notranslate"><span class="pre">ForceDensityField</span></code> 可声明依赖 Context 的输入和 cache，在 Plant Finalize 时挂接这些系统资源。它输出体积力密度；均匀重力为 <span class="math notranslate nohighlight">\(f_v=\rho g\)</span>，单位 <span class="math notranslate nohighlight">\((kg/m^3)(m/s^2)=N/m^3\)</span>，应区分按参考体积和当前体积定义。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/force_density_field.h#L21-L95">力密度扩展与重力</a>及<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/tree/force_density_field.h#L118-L147">重力体积约定</a>。这类 C++ extension seam 不等于所有虚方法都存在 Python trampoline；选择 Python 实现前必须核对具体绑定，不能凭 C++ header 想象 Python override。</p>
+</section>
+<section id="id5">
+<h2>7. 易错点与带答案练习<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>输出依赖、Context 状态位置、生命周期和标量注册是四项独立责任。接口可实例化只说明某一层满足类型合同；它不证明动态正确、并行安全或可微，下一篇继续检查实际方法路径。</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">xdot=(u-x)/tau,</span> <span class="pre">y=x</span></code> 是否有 u→y direct feedthrough？</strong> 答：没有；导数依赖 u 不等于当前输出依赖 u。y 声明 state ticket，导数仍读输入。</p></li>
+<li><p><strong>把 <code class="docutils literal notranslate"><span class="pre">y=u+x</span></code> 也声明为 state-only，能消除代数环吗？</strong> 答：只是谎报依赖，会错误使用旧缓存并漏检环；应按真实方程声明。</p></li>
+<li><p><strong>ToAutoDiffXd 后直接使用旧 double Context 是否正确？</strong> 答：不正确；要创建匹配新 System 的 Context，按需要拷贝数值和输入，再播种独立变量。</p></li>
+<li><p><strong>含一个 double-only 用户系统的 Diagram 能自动忽略它后转换吗？</strong> 答：不能；能力取交集。分析图的拆分必须明确改变了哪些模型依赖。</p></li>
+<li><p><strong>为何 Python <code class="docutils literal notranslate"><span class="pre">_construct_copy</span></code> 需要传 converter 并保留 tau？</strong> 答：converter 注册目标标量转换，tau 决定实际方程；漏掉任一项会失去类型支持或改变模型。</p></li>
+<li><p><strong>在 calculator 中取 <code class="docutils literal notranslate"><span class="pre">.value()</span></code> 后继续计算有什么风险？</strong> 答：AD 导数被移出链，symbolic 也可能无法转数值；只在报告边界显式提取。</p></li>
+<li><p><strong>给柔性体一个 10 N 向量可直接作为 force density 吗？</strong> 答：不可以，力密度单位 N/m³，还须明确积分体积与表达坐标；集中 wrench 是另一接口。</p></li>
+</ol>
+<p><a class="reference internal" href="evidence/e6-validation.html"><span class="std std-doc">静态验收</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/systems-extensions.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="contact-observation.html"><small>Previous</small>E3 · 力读回：对象、作用点、表达系和采样</a>
+        
+        
+        <a class="next" href="scalar-capabilities.html"><small>Next</small>E6：AutoDiff、symbolic 与物理路径的支持边界 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E6：原生 System 扩展、依赖与标量转换</a><ul>
+<li><a class="reference internal" href="#id1">1. 扩展入口首先由行为决定</a></li>
+<li><a class="reference internal" href="#id2">2. 依赖声明既关乎速度，也关乎正确性</a></li>
+<li><a class="reference internal" href="#python-leafsystem-python">3. Python LeafSystem 不是任意 Python 对象的复制器</a></li>
+<li><a class="reference internal" href="#system-scalar-conversion">4. System scalar conversion 做了什么</a></li>
+<li><a class="reference internal" href="#id3">5. 如何声明真正支持标量转换的扩展</a></li>
+<li><a class="reference internal" href="#id4">6. 刚体力和体积力的扩展要保留物理接口</a></li>
+<li><a class="reference internal" href="#id5">7. 易错点与带答案练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

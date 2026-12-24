@@ -1,0 +1,25 @@
+# Degrees of freedom
+
+<p class="concept-page-summary">Degrees of freedom are the independent dimensions needed to describe system motion.</p>
+<p class="concept-page-meta">Motion and time · Advanced · Also: DOF / nv</p>
+
+Position dimension nq need not equal velocity dimension nv, as in free joints represented by quaternions.
+
+## A concrete distinction
+
+Treating qpos and qvel as one-to-one breaks velocity mapping for quaternion free bodies.
+
+## Common confusion
+
+- Joint count, DOF count and qpos length are not the same count.
+
+## Relations
+
+- **Related** · [State](model-state.md)
+- **Related** · [Mass matrix](mass-matrix.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

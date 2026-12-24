@@ -1,0 +1,249 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Render recorded experiments · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'studio-rendering';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="studio-rendering">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/studio-rendering.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="render-recorded-experiments">
+<h1>Render recorded experiments<a class="headerlink" href="#render-recorded-experiments" title="Link to this heading">#</a></h1>
+<p>Studio replays make contact, material surfaces and object motion easier to see. They reuse saved states: rendering never advances a physics engine, changes a task score or repairs a failed grasp.</p>
+<p>The homepage gathers the experiments in one preview table. Cut-push uses repaired linked-volume surfaces with RTX path tracing, and cloth uses the recorded mesh studio views. Rigid scenes use the official MuJoCo USD exporter and OVRTX path tracing. RSS uses its separately pinned upstream RTX replay. These are different presentation paths with explicit source records, not a claim of one unified physical model.</p>
+<section id="actual-replay-gallery">
+<h2>Actual replay gallery<a class="headerlink" href="#actual-replay-gallery" title="Link to this heading">#</a></h2>
+<p>These 13 complete replays retain the source times and scale. Apple uses two independently verified 14 s regression records; the other scenes retain the published historical records. The six incline panels use the same body-follow camera, with world position printed below to retain the motion reference.</p>
+<table><tr><th>Experiment</th><th>Replay</th><th>File</th></tr>
+<tr><td>Apple grasp: MuJoCo / SuperDex</td><td><a href="_static/studio/apple.gif"><img src="_static/studio/apple.gif" width="500" alt="Apple grasp: MuJoCo / SuperDex"></a></td><td><a href="_static/studio/apple.gif">GIF</a></td></tr>
+<tr><td>Genesis: 0.4 N / 0.8 N limits</td><td><a href="_static/studio/pinch.gif"><img src="_static/studio/pinch.gif" width="500" alt="Genesis: 0.4 N / 0.8 N limits"></a></td><td><a href="_static/studio/pinch.gif">GIF</a></td></tr>
+<tr><td>LIBERO demo 0</td><td><a href="_static/studio/libero.gif"><img src="_static/studio/libero.gif" width="500" alt="LIBERO demo 0"></a></td><td><a href="_static/studio/libero.gif">GIF</a></td></tr>
+<tr><td>Six-engine incline</td><td><a href="_static/studio/incline.gif"><img src="_static/studio/incline.gif" width="500" alt="Six-engine incline"></a></td><td><a href="_static/studio/incline.gif">GIF</a></td></tr>
+<tr><td>Initial / calibrated normal response</td><td><a href="_static/studio/normal.gif"><img src="_static/studio/normal.gif" width="500" alt="Initial / calibrated normal response"></a></td><td><a href="_static/studio/normal.gif">GIF</a></td></tr></table>
+<p><a href="_static/studio/manifest.json">13-scene manifest</a></p><p><a class="reference internal" href="cutting-surface.html"><span class="std std-doc">Cutting surface reconstruction</span></a> and <a class="reference internal" href="cloth-comparison.html"><span class="std std-doc">cloth studio comparisons</span></a> retain their separate geometry and provenance. <a class="reference internal" href="rss-wiping.html"><span class="std std-doc">RSS matched tiled/RTX views</span></a> remain available. The RSS homepage GIF and these appearance comparisons use the original recording with compliant latch assistance. Changing the renderer does not remove that constraint; see the <a class="reference internal" href="rss-wiping.html#latch"><span class="std std-ref">latch explanation and no-latch comparison</span></a> for contact-only outcomes.</p>
+</section>
+<section id="replay-a-rigid-scene">
+<h2>Replay a rigid scene<a class="headerlink" href="#replay-a-rigid-scene" title="Link to this heading">#</a></h2>
+<p>Use the optional render environment with Python 3.12, MuJoCo 3.12.0, OpenUSD, NumPy, Pillow, imageio/FFmpeg and OVRTX <code class="docutils literal notranslate"><span class="pre">0.4.0.346409</span></code>, plus an RTX-capable NVIDIA GPU/driver. These are display dependencies; each source record retains its original physics engine version. The first render includes shader and renderer startup costs.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>scripts/prepare_studio_replays.py<span class="w"> </span>apple<span class="w"> </span>PATH_TO_VERIFIED_RUN<span class="w"> </span>OUTPUT
+<span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>scripts/prepare_studio_replays.py<span class="w"> </span>pinch<span class="w"> </span>dev-cap-0.4<span class="w"> </span>OUTPUT
+<span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>scripts/prepare_studio_replays.py<span class="w"> </span>incline<span class="w"> </span>INPUT_MAP_JSON<span class="w"> </span>OUTPUT
+<span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>scripts/prepare_studio_replays.py<span class="w"> </span>normal<span class="w"> </span>INPUT_MAP_JSON<span class="w"> </span>OUTPUT
+</pre></div>
+</div>
+<p>The apple run contains <code class="docutils literal notranslate"><span class="pre">trajectory.npz</span></code>, <code class="docutils literal notranslate"><span class="pre">display.xml</span></code>, engine identity, a passing independent summary and its referenced assets. The input map resolves the immutable release records listed in the existing visual-comparison source manifest. Existing loaders check record hashes and published scores. Outputs must be new directories; add <code class="docutils literal notranslate"><span class="pre">--pilot</span></code> for beginning/middle/end frames.</p>
+<p>LIBERO keeps an additional compatibility check. In its original MuJoCo 2.3.7 environment, freeze every recorded frame’s native geometry:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/studio_libero_reference.py<span class="w"> </span>RAW_DIRECTORY<span class="w"> </span>REFERENCE.npz
+</pre></div>
+</div>
+<p>Then, in the RTX environment:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">PYTHONPATH</span><span class="o">=</span>src<span class="w"> </span>python<span class="w"> </span>scripts/prepare_studio_replays.py<span class="w"> </span>libero<span class="w"> </span>RAW_DIRECTORY<span class="w"> </span>OUTPUT<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--reference<span class="w"> </span>REFERENCE.npz
+</pre></div>
+</div>
+<p>The adapter checks every mesh vertex in world coordinates at every source frame against the original runtime, with a 10 µm maximum tolerance. A mismatch stops rendering. The original robosuite collision group remains hidden as in the historical display.</p>
+</section>
+<section id="what-changes-in-the-picture">
+<h2>What changes in the picture<a class="headerlink" href="#what-changes-in-the-picture" title="Link to this heading">#</a></h2>
+<p>Three large area lights and ambient illumination replace the display lights. Geometry, textures and dimensions come from the saved scene; cameras follow the existing close-up or body-follow conventions. Frames select existing timestamps without interpolating motion. Shader materials describe appearance, not measured friction or compliance.</p>
+<p>Each output includes <code class="docutils literal notranslate"><span class="pre">replay.mp4</span></code>, three stills, a USD stage and <code class="docutils literal notranslate"><span class="pre">provenance.json</span></code>: input and output hashes, frame indices/native timestamps, camera transforms, renderer settings, measured wall time and runtime transform readback. All exported object and camera matrices are checked at every rendered frame. Float normalization of quaternions is limited to <code class="docutils literal notranslate"><span class="pre">1e-14</span></code> during kinematics; original state arrays and source files remain unchanged. Path-tracing history resets for every frame and motion blur is disabled.</p>
+<p>The reconstruction, lighting, denoising and 20 fps sampling are presentation choices. Fine penetration, force timing and task validity must be read from the original full-rate records and reports. Render time is not physics throughput or a real-time benchmark.</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="contributing.html"><small>Previous</small>Add experiments and maintain reports</a>
+        
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Render recorded experiments</a><ul>
+<li><a class="reference internal" href="#actual-replay-gallery">Actual replay gallery</a></li>
+<li><a class="reference internal" href="#replay-a-rigid-scene">Replay a rigid scene</a></li>
+<li><a class="reference internal" href="#what-changes-in-the-picture">What changes in the picture</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

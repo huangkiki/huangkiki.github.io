@@ -1,0 +1,28 @@
+# 阻尼
+
+<p class="concept-page-summary">阻尼产生与速度相反、通常耗散能量的一般化力。</p>
+<p class="concept-page-meta">动力学与守恒 · 核心 · 别名：黏性阻尼 / kd</p>
+
+阻尼可改善稳定性，但过强会让接触、跟踪和控制响应显得粘滞或迟钝。
+
+## 看一个具体差别
+
+执行器出力饱和时，饱和平台可能不再提供原有隐含阻尼。
+
+## 容易混淆
+
+- 数值阻尼不等于真实材料阻尼，也不一定写进能量账的同一项。
+
+## 概念关系
+
+- **相关** · [人工阻尼](artificial-damping.md)
+- **相关** · [刚度](stiffness.md)
+- **相关** · [软约束](soft-constraint.md)
+- **相关** · [恢复系数](restitution.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 执行器力限幅](https://mujoco.readthedocs.io/en/stable/modeling.html#force-limits)
+- [DexLab 接触响应](../contact-response.md)
+
+[← 返回概念星图](index.md)

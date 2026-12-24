@@ -1,0 +1,28 @@
+# Compliance
+
+<p class="concept-page-summary">Compliance describes how readily a constraint or contact deforms under load.</p>
+<p class="concept-page-meta">Dynamics and conservation · Advanced · Also: contact compliance</p>
+
+Compliance sits between ignoring overlap and freezing penetration; interpret it with load, geometry scale and time constant.
+
+## A concrete distinction
+
+MuJoCo soft contact can enter millimetre overlap with finite force; native contact depth is not therefore an independent surface error.
+
+## Common confusion
+
+- A compliance parameter is not a calibrated real-material stiffness.
+
+## Relations
+
+- **Depends on** · [Stiffness](stiffness.md)
+- **Related** · [Soft constraint](soft-constraint.md)
+- **Related** · [Contact depth](contact-depth.md)
+- **Related** · [Stiffness](stiffness.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [DexLab contact response](../contact-response.md)
+
+[← Back to concept atlas](index.md)

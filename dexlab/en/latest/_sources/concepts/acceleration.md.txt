@@ -1,0 +1,26 @@
+# Acceleration
+
+<p class="concept-page-summary">Acceleration describes how velocity changes in time.</p>
+<p class="concept-page-meta">Motion and time · Core · Also: qacc</p>
+
+Under the discrete integrator, qacc may be a velocity difference over one step rather than continuous-time acceleration.
+
+## A concrete distinction
+
+The same state can produce different qacc values at 4 ms and 2 ms even when the continuous interpretation matches.
+
+## Common confusion
+
+- A shared field name does not give every integrator the same time semantics.
+
+## Relations
+
+- **Depends on** · [Velocity](velocity.md)
+- **Related** · [Integrator](integrator.md)
+- **Related** · [Velocity](velocity.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

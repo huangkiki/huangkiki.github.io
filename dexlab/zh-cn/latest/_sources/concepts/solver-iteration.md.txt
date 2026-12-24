@@ -1,0 +1,60 @@
+# 求解迭代
+
+<p class="concept-page-summary">迭代是求解器逐步减小残差或更新约束变量的过程。</p>
+<p class="concept-page-meta">数值推进 · 进阶 · 别名：迭代次数</p>
+
+更多迭代可以提供更多求解预算，但不修复错误几何、错误控制或不等价接触模型。
+
+## 看一个具体差别
+
+SuperDex 从 100 提到 400 次迭代仍未消除某个边缘接触失败。
+
+## 容易混淆
+
+- 迭代上限不是实际执行次数，AUTO 也不是运行分支遥测。
+
+## 概念关系
+
+- **相关** · [容差](tolerance.md)
+- **相关** · [残差](residual.md)
+- **相关** · [投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验](../pd-soft-materials.md)
+- **相关** · [DAT：没有穿透，为什么布料还会被卡住？](../dat-geometric-safety.md)
+- **相关** · [NeDO 锐评：它加速了迭代步，但离“解决物理仿真”还有多远？](../nedo-learned-cloth-solver.md)
+- **相关** · [求解状态](solver-status.md)
+- **相关** · [投影动力学](projective-dynamics.md)
+- **相关** · [可微仿真](differentiable-simulation.md)
+- **相关** · [B-IPC 锐评：把批量 IPC 提速一个数量级，但它解决了哪一层瓶颈？](../bipc-batched-ipc.md)
+- **相关** · [Newton](solver-newton.md)
+- **相关** · [CG](solver-cg.md)
+- **相关** · [BFGS](solver-bfgs.md)
+- **相关** · [SR1](solver-sr1.md)
+- **相关** · [GMRES](solver-gmres.md)
+- **相关** · [LDLT](solver-ldlt.md)
+- **相关** · [LU](solver-lu.md)
+- **相关** · [MINRES](solver-minres.md)
+- **相关** · [ASYNC_CG](solver-async-cg.md)
+- **相关** · [AUGMENTED_CG](solver-augmented-cg.md)
+- **相关** · [PARALLEL_CG](solver-parallel-cg.md)
+- **相关** · [CUDA_CG](solver-cuda-cg.md)
+- **相关** · [CUDA_GMRES](solver-cuda-gmres.md)
+- **相关** · [EXPERIMENTAL_CUDA_SPARSE_CHOLESKY](solver-experimental-cuda-sparse-cholesky.md)
+- **相关** · [EXPERIMENTAL_CUDA_SPARSE_LDLT](solver-experimental-cuda-sparse-ldlt.md)
+- **相关** · [EXPERIMENTAL_CUDA_SPARSE_LU](solver-experimental-cuda-sparse-lu.md)
+- **相关** · [AUTO](solver-auto.md)
+- **相关** · [XPBD](solver-xpbd.md)
+- **相关** · [VBD](solver-vbd.md)
+- **相关** · [VBD legacy](solver-vbd-legacy.md)
+- **相关** · [VBD compliant](solver-vbd-compliant.md)
+- **相关** · [SemiImplicit](solver-semiimplicit.md)
+- **相关** · [Featherstone](solver-featherstone.md)
+- **相关** · [Kamino](solver-kamino.md)
+- **相关** · [100 sweeps](solver-100-sweeps.md)
+- **相关** · [external forces every iteration](solver-external-forces-every-iteration.md)
+- **相关** · [friction every iteration](solver-friction-every-iteration.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+- [DexLab 求解配置分层](../solver-taxonomy.md)
+
+[← 返回概念星图](index.md)

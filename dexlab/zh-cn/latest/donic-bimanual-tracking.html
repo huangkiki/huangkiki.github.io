@@ -1,0 +1,437 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DONIC 的双手跟踪分，能看出交接成功吗？ · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'donic-bimanual-tracking';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="donic-bimanual-tracking">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/donic-bimanual-tracking.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">最新更新 <time datetime="2026-11-24">2026-11-24</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="donic">
+<h1>DONIC 的双手跟踪分，能看出交接成功吗？<a class="headerlink" href="#donic" title="链接到此标题。">#</a></h1>
+<blockquote>
+<div><p><strong>一页速览</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>维度</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>涉及工作</strong></p></td>
+<td><p><em>DONIC: Generalist Dexterous Bimanual Tracking Control from Human Demonstrations</em>（Ropedia，<a class="reference external" href="https://arxiv.org/abs/2610.29997v1">arXiv:2610.29997v1</a>，2026-10-21）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>固定源码</strong></p></td>
+<td><p>官方仓库 <a class="reference external" href="https://github.com/Ropedia/DONIC/tree/62ba0e977696f976eba8fdc6ca05b325b5c67f56"><code class="docutils literal notranslate"><span class="pre">Ropedia/DONIC&#64;62ba0e9</span></code></a>（仅含 BiHOI 数据处理流水线，策略与数据未发） · <a class="reference external" href="https://ropedia.github.io/DONIC/">项目页</a></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>核心问题</strong></p></td>
+<td><p>现有灵巧参考跟踪策略大多针对单手或单条轨迹：双手操作中左右手接触角色随时切换、不同示范难度悬殊，单靠手部姿态对齐或统一 PPO 优势更新，很难在一个共享策略里同时跟住双手和被操物体。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>核心做法</strong></p></td>
+<td><p>采集高比例双手同时接触数据集 <strong>BiHOI</strong>，在统一 52 维残差控制框架内加入<strong>按参考分工门控的逐手接触奖励</strong>、<strong>片段中心化 PPO 优势（CCA）<strong>以及沿用 DexTrack 的</strong>成功示教回放 + 行为克隆</strong>。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>开源现状</strong></p></td>
+<td><p>BiHOI 重建流水线代码已公开（CC BY-NC 4.0，完整手部步骤另需未分发资产）；<strong>策略训练/评估代码、权重与 BiHOI 数据均待发布</strong>。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>对 DexLab 判决</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">pilot</span></code>（优先复用逐手分工与交接反例评测思路，暂不训练策略）</strong> — 先验证评分能否区分“跟踪达标但接触对象错位 / 交接掉支撑”，再讨论多参考训练机制。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></blockquote>
+<hr class="docutils" />
+<section id="id1">
+<h2>一、这篇工作具体做了什么？<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>DONIC 研究的是<strong>基于人类示范的通用双手灵巧参考跟踪</strong>：给定一段包含双手与单个刚体运动的参考片段，训练<strong>同一套共享闭环控制策略</strong>在物理仿真（Isaac Gym）里驱动两只 20 自由度灵巧手（Wuji Hand V1，加每手 6 自由度虚拟手腕，共 52 自由度）复现整个操作过程。</p>
+<section id="id2">
+<h3>1. 问题设定与输入 / 输出<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>场景与瓶颈</strong>：在双手搬运、交接、开盖等任务中，两只手的接触角色高度异步——例如左手先托住杯子、中间双手共持、最后左手松开由右手移走。传统单手跟踪策略迁移到双手时遇到三个难点：（1）双手接触角色不断切换，全局接触奖励容易让一只手失效拖垮另一只手；（2）跨数千条示范联合训练时，简单片段与高难度片段的回报尺度差异巨大，普通 PPO 优势会被难片段的负均值淹没；（3）公开人类操作数据集中双手同时接触占比偏低（15.7%–38.6%）。</p></li>
+<li><p><strong>输入</strong>：3,016 维状态向量（2,884 维基础观测 + 132 维物体表征，含 128 维 BPS 几何特征、尺度与质心），每手包含本体感觉、物体当前位姿/速度、未来参考轨迹、当前跟踪误差、腕朝向坐标系下指尖到物体表面距离向量、手身份及固定左手权重（注：观测中的 40 个接触力通道被置零，仿真接触力仅用于训练期奖励）。</p></li>
+<li><p><strong>输出</strong>：52 维归一化残差动作 <span class="math notranslate nohighlight">\(\mathbf{a}_t \in [-1,1]^{52}\)</span>（每手 6 维手腕 + 20 维指关节），围绕下一帧参考目标叠加有界修正后送入 PD 控制器：<span class="math notranslate nohighlight">\(\mathbf{q}_{t}^{\mathrm{pd}} = \operatorname{clamp}(\hat{\mathbf{q}}_{t+1} + \mathbf{s} \odot \mathbf{a}_{t},\, \mathbf{q}_{\min},\, \mathbf{q}_{\max})\)</span>，其中腕部平移修正上限 <span class="math notranslate nohighlight">\(0.1\ \mathrm{m}\)</span>、腕部旋转上限 <span class="math notranslate nohighlight">\(1.0\ \mathrm{rad}\)</span>、指关节上限 <span class="math notranslate nohighlight">\(0.15\ \mathrm{rad}\)</span>。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>2. 系统流水线与四个核心模块<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>BiHOI 多视角采集与重定向流水线（§3、附录 B）</strong>：用 32 台标定 RGB 相机（1920×1232、30 fps）采集 1,575 段、229 个物体、14.77 小时独立交互，<strong>至少一手接触帧中有 65.91% 为双手同时接触</strong>（明显高于 GRAB 32.21%、OakInk2 24.97%、TACO 15.69%）。经 SAM3 掩码 + Depth Anything 3 米制深度 + MV-SAM3D 网格 + FoundationPose 跨视角共识跟踪物体，并用 WiLoR + MANO 拟合双手后经 3 mm 深度 SDF 联合精修（优化式无显式碰撞/穿透约束），再经 NLopt 运动学重定向到两只 Wuji Hand V1（30 fps），最后用零残差回放滤除开局即丢物或物体弹出的不可行片段。</p></li>
+<li><p><strong>共享残差控制 MLP 与四项融合奖励（§4.1–4.3、附录 C）</strong>：独立 Actor/Critic（1024-1024-1024-512 ReLU MLP）驱动 8,192 个并行 Isaac Gym 环境（每次迭代 524,288 步转移）。总奖励由手部姿态、物体运动、接近/接触、维持四项按权重 <span class="math notranslate nohighlight">\((0.25, 0.45, 0.15, 0.15)\)</span> 组合，其中物体项 <span class="math notranslate nohighlight">\(r_t^{\mathrm{obj}}\)</span> 始终以位置、测地旋转与线速度三项指数乘积监督物体轨迹。</p></li>
+<li><p><strong>参考分工门控的逐手接触监督（§4.3、附录 C.2）</strong>：根据当前参考帧中哪几根手指处于接触状态，动态确定活跃手集合 <span class="math notranslate nohighlight">\(\mathcal{E}_t\)</span> 与每手要求接触的指尖集合 <span class="math notranslate nohighlight">\(\mathcal{C}_t^h\)</span>。只有当前承担接触任务的手参与接触/维持项加权平均（左手权重 <span class="math notranslate nohighlight">\(w_L=0.5\)</span>、右手 <span class="math notranslate nohighlight">\(w_R=1\)</span>）；一旦左手完成交接并按参考松开，它自动退出接触计分，而物体运动和手部姿态监督继续生效。</p></li>
+<li><p><strong>片段中心化优势（CCA）+ 成功示教行为克隆（§4.4、附录 C.3–C.4）</strong>：在 PPO 用 GAE 算完优势后，按同一参考片段分组减去组内均值，使难易片段在策略梯度中获得同等的相对排序信号；同时沿用 DexTrack 的示教回收循环，先用专家策略（及后续共享策略）生成轨迹，<strong>经重放验证满足物体位移与抬升条件后</strong>存入示教库，每次用独立 4,096 样本批次以系数 <span class="math notranslate nohighlight">\(\lambda_{\mathrm{BC}}=50\)</span> 做行为克隆辅助更新。</p></li>
+</ol>
+<p><img alt="Figure 2: DONIC 训练流水线与核心模块" src="https://arxiv.org/html/2610.29997v1/pipeline.png" /></p>
+<p><em>图 1（原论文 <a class="reference external" href="https://arxiv.org/html/2610.29997v1#S4.F2">Figure 2</a>）：BiHOI 与公共示范池经共享残差跟踪策略与成功示教回放库闭环连接；下方展示物体奖励、按参考分工门控的逐手接触奖励、片段中心化优势（CCA）与独立 BC 批次。</em></p>
+</section>
+<section id="id4">
+<h3>3. 核心机制与关键公式<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h3>
+<p>DONIC 用来解决“双手接触分工”和“跨片段难度失衡”的两组核心数学机制如下：</p>
+<p><strong>(a) 近距接触代理与参与手加权聚合（§4.3、式 4–6）</strong></p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\alpha_{i,t}^{h} = \mathbf{1}\!\left[f_{i,t}^{h} &gt; f_{\min}\right]\,\mathbf{1}\!\left[\delta_{i,t}^{h} &lt; \delta_{\max}\right],
+\qquad
+r_{t}^{u} = \begin{cases}
+\displaystyle\frac{\sum_{h\in\mathcal{E}_{t}} w_{h} r_{t}^{u,h}}{\sum_{h\in\mathcal{E}_{t}} w_{h}}, &amp; \mathcal{E}_{t}\neq\varnothing, \\[6pt]
+0, &amp; \mathcal{E}_{t}=\varnothing.
+\end{cases}
+\end{split}\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(f_{i,t}^{h}\)</span> 与 <span class="math notranslate nohighlight">\(\delta_{i,t}^{h}\)</span>：手 <span class="math notranslate nohighlight">\(h \in \{L,R\}\)</span> 第 <span class="math notranslate nohighlight">\(i\)</span> 个指尖在仿真中的净接触力模和到物体表面的距离；阈值固定为 <span class="math notranslate nohighlight">\(f_{\min}=0.5\ \mathrm{N}\)</span>、<span class="math notranslate nohighlight">\(\delta_{\max}=0.03\ \mathrm{m}\)</span>；</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathcal{E}_t\)</span>：当前参考帧要求发生接触的手集合；<span class="math notranslate nohighlight">\(r_t^{u,h}\)</span> 为该手在目标指尖集合 <span class="math notranslate nohighlight">\(\mathcal{C}_t^h\)</span> 上的平均接近/接触分（<span class="math notranslate nohighlight">\(u\in\{\mathrm{cont},\mathrm{hold}\}\)</span>）；</p></li>
+<li><p><strong>机制直觉</strong>：按 <span class="math notranslate nohighlight">\(\mathcal{E}_t\)</span> 分别归一化，确保“左手没接稳”不会把右手正在执行的支撑信号抹平；加入 <span class="math notranslate nohighlight">\(\delta &lt; 3\ \mathrm{cm}\)</span> 门限，是为了筛掉远离物体时指尖碰桌面或自碰撞产生的假接触力——但注意它检查的仍是<strong>指尖净力 + 距离</strong>，而非真实碰撞体对。</p></li>
+</ul>
+<p><strong>(b) 片段中心化优势（Clip-Centered Advantages, CCA，§4.4、式 8）</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\widetilde{A}_{j} = A_{j}^{\mathrm{GAE}} - \frac{1}{|\mathcal{G}_{m(j)}|}\sum_{k\in\mathcal{G}_{m(j)}} A_{k}^{\mathrm{GAE}}
+\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(m(j)\)</span>：转移样本 <span class="math notranslate nohighlight">\(j\)</span> 所属的参考片段编号；<span class="math notranslate nohighlight">\(\mathcal{G}_{m}\)</span>：当前 rollout 批次内来自同一参考片段 <span class="math notranslate nohighlight">\(m\)</span> 的全部样本；</p></li>
+<li><p><strong>机制直觉</strong>：若难片段上两个动作的 GAE 优势分别为 <span class="math notranslate nohighlight">\(-5\)</span> 和 <span class="math notranslate nohighlight">\(-3\)</span>、简单片段为 <span class="math notranslate nohighlight">\(2\)</span> 和 <span class="math notranslate nohighlight">\(4\)</span>，普通 PPO 会一味抑制难片段上的所有动作；按片段去均值后两者都变成 <span class="math notranslate nohighlight">\([-1, 1]\)</span>，保留了片段内部相对优劣（差值仍为 2），同时不改 Critic 回归目标。</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>4. 主实验设置、结果汇总与自带消融<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h3>
+<p>作者在 Isaac Gym 单刚体跟踪基准上评估<strong>同一个冻结策略</strong>（评估使用确定性均值动作，从首帧起步）：公共训练池含 1,845 段（来自 GRAB、GigaHands、OakInk2、H2O、TACO），测试集含已见物体新轨迹 53 段与留出物体轨迹 164 段（共 217 段）。通过阈值：物体与手腕平均平移误差均值 <span class="math notranslate nohighlight">\(\le 10\ \mathrm{cm}\)</span>、平均旋转误差均值 <span class="math notranslate nohighlight">\(\le 60^\circ\)</span>、20 个指关节 MAE <span class="math notranslate nohighlight">\(\le 40^\circ\)</span>，且<strong>左右手须分别过线</strong>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>配置（作者报告，<a class="reference external" href="https://arxiv.org/html/2610.29997v1#S5.T2">Table 2</a>）</p></th>
+<th class="head text-right"><p>已见物体新轨迹 SR（/53）</p></th>
+<th class="head text-right"><p>已见物体 Comp（%）</p></th>
+<th class="head text-right"><p>留出物体 <span class="math notranslate nohighlight">\(T_o\)</span>（cm）</p></th>
+<th class="head text-right"><p>留出物体 SR（/164）</p></th>
+<th class="head text-right"><p>留出物体 Comp（%）</p></th>
+<th class="head"><p>实际证明了什么 / 边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>DexTrack-bi</strong>（适配基线）</p></td>
+<td class="text-right"><p>0/53（0.00%）</p></td>
+<td class="text-right"><p>1.30</p></td>
+<td class="text-right"><p>127.87</p></td>
+<td class="text-right"><p>0/164（0.00%）</p></td>
+<td class="text-right"><p>0.88</p></td>
+<td><p>项目页注明其采用独立参考转换与场景，不能直接归因给单一算法项</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dexplore-bi</strong>（适配基线）</p></td>
+<td class="text-right"><p>5/53（9.43%）</p></td>
+<td class="text-right"><p>27.87</p></td>
+<td class="text-right"><p>17.92</p></td>
+<td class="text-right"><p>19/164（11.59%）</p></td>
+<td class="text-right"><p>26.37</p></td>
+<td><p>公共池强基线；说明直接把单手探索策略扩到双手表现大幅受限</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>DONIC w/o CCA</strong>（去片段中心化）</p></td>
+<td class="text-right"><p>43/53（81.13%）</p></td>
+<td class="text-right"><p>62.72</p></td>
+<td class="text-right"><p>16.83</p></td>
+<td class="text-right"><p>79/164（48.17%）</p></td>
+<td class="text-right"><p>43.89</p></td>
+<td><p>留出物体 SR 降 9.15 个百分点，证明跨片段优势对齐是关键增益项</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DONIC w/o contact gate</strong>（去 3 cm 门限）</p></td>
+<td class="text-right"><p>43/53（81.13%）</p></td>
+<td class="text-right"><p>65.03</p></td>
+<td class="text-right"><p>17.61</p></td>
+<td class="text-right"><p>80/164（48.78%）</p></td>
+<td class="text-right"><p>49.52</p></td>
+<td><p>仅移除了距离门限（净力 &gt;0.5 N、物体奖励与逐手汇总仍保留）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>DONIC（公共池 1,845 段）</strong></p></td>
+<td class="text-right"><p><strong>46/53（86.79%）</strong></p></td>
+<td class="text-right"><p><strong>67.62</strong></p></td>
+<td class="text-right"><p><strong>15.74</strong></p></td>
+<td class="text-right"><p><strong>94/164（57.32%）</strong></p></td>
+<td class="text-right"><p><strong>54.69</strong></p></td>
+<td><p>核心可比主结果：同一冻结策略在未见物体参考上明显优于适配基线</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DONIC + BiHOI（3,420 段）</strong></p></td>
+<td class="text-right"><p><strong>47/53（88.68%）</strong></p></td>
+<td class="text-right"><p><strong>68.72</strong></p></td>
+<td class="text-right"><p><strong>13.96</strong></p></td>
+<td class="text-right"><p><strong>98/164（59.76%）</strong></p></td>
+<td class="text-right"><p><strong>55.35</strong></p></td>
+<td><p>同时增加了数据量（+85%）与分布变化，无法单独拆出“双手高接触比例”的净贡献</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>(注：分子由表 2 百分比与分组分母 53 / 164 还原；附录表 S3 给出单一种子 <code class="docutils literal notranslate"><span class="pre">seed=42</span></code>，未报告跨种子置信区间，也未提供去掉 BC 示教回收的单独消融。)</em></p>
+<p><img alt="Figure 3: 两段留出物体参考的定性跟踪对比" src="https://arxiv.org/html/2610.29997v1/figures/policy_comparison.jpg" /></p>
+<p><em>图 2（原论文 <a class="reference external" href="https://arxiv.org/html/2610.29997v1#S5.F3">Figure 3</a>）：两段留出物体上的参考轨迹与 DexTrack-bi、Dexplore-bi、DONIC 的时序对比。视觉对比能直观看到姿态偏离，但本身不提供接触力或交接承重读回。</em></p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h2>二、哪些隐藏前提与反例可能改变判断？<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>跟踪指标 SR / Comp 并不检查交接瞬间的有效支撑</strong>：SR 对<strong>整段平均误差</strong>判阈值，Comp 对单帧判阈值并允许恢复后的帧继续计分。假设左手托杯、右手接手时左手提前松开，杯子短暂失稳又被右手兜住——整段平均姿态误差仍可能过线，但<strong>真实交接阶段其实已失败</strong>。</p></li>
+<li><p><strong>接触代理 <code class="docutils literal notranslate"><span class="pre">f</span> <span class="pre">&gt;</span> <span class="pre">0.5</span> <span class="pre">N</span> <span class="pre">且</span> <span class="pre">δ</span> <span class="pre">&lt;</span> <span class="pre">3</span> <span class="pre">cm</span></code> 仍存在对象误归因盲区</strong>：<code class="docutils literal notranslate"><span class="pre">f</span></code> 取的是指尖模拟净接触力而非“指尖—杯体”碰撞体对的定向分力。当手指贴近杯壁（<span class="math notranslate nohighlight">\(\delta &lt; 3\ \mathrm{cm}\)</span>）但实际压在桌面上时，桌面反力即可让 <span class="math notranslate nohighlight">\(\alpha=1\)</span> 通过检查；另外，当参考不要求接触时，该门控也不单独惩罚误接触。</p></li>
+<li><p><strong>加数据对照混杂了规模与分布，且关键复现资产尚未公开</strong>：Ours+BiHOI 相比 Ours 在留出物体上多通过 4 条轨迹（94→98/164），但总训练量从 1,845 翻近一倍至 3,420，不能把增量单独归因于 BiHOI 的 65.91% 双手接触占比。同时，固定仓库提交 <code class="docutils literal notranslate"><span class="pre">62ba0e9</span></code> 仅公开 BiHOI 处理脚本（其中相机配置列出 31 路具名输入，论文写 32 台，默认导出截断前 500 帧），策略训练代码、权重与 BiHOI 数据集均待发布，且流水线原创代码采用非商业许可 CC BY-NC 4.0。</p></li>
+<li><p><strong>范围仍是“有参考条件的仿真单刚体跟踪”</strong>：全部定量结果均在 Isaac Gym 给定完整未来参考下完成；无参考自主规划、多物体/柔性体交互与真机闭环均不在论文已证范围内。</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="dexlab">
+<h2>三、对 DexLab 的借鉴判断与最小验证切片<a class="headerlink" href="#dexlab" title="链接到此标题。">#</a></h2>
+<p>对 DexLab 而言，DONIC 最有价值的落点不是先复刻一套双手强化学习训练栈，而是把它在交接问题上暴露的<strong>评测缺口</strong>接到 DexLab 现有的 <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/302">评分语义审查（Discussion #302）</a> 中：<strong>当一条轨迹在姿态跟踪指标上已经达标时，哪条原生证据能证明“正确的手在正确的时刻承接了物体”？</strong></p>
+<ul class="simple">
+<li><p><strong>直接借鉴</strong>：</p>
+<ol class="arabic simple">
+<li><p><strong>三轨同轴评分输出</strong>：把「手与物体参考跟踪误差」、「按参考分工核对的实际碰撞体对与传力方向/冲量」以及「阶段任务结果」并在同一时间轴输出，缺关键观测时明确标为 <code class="docutils literal notranslate"><span class="pre">indeterminate</span></code>（不可判定），不静默通过。</p></li>
+<li><p><strong>接触对象与有效承重分开验证</strong>：用真实碰撞体对识别“碰的是杯子还是桌面”，再结合法向/切向传力方向、冲量与杯体同期运动判断“是否真的托住了物体”。</p></li>
+</ol>
+</li>
+<li><p><strong>需适配验证</strong>：</p>
+<ul>
+<li><p>只有在独立评分能稳定区分上述正反例之后，再评估 <strong>CCA（片段中心化优势）</strong> 与 <strong>重放筛选式示教回收</strong> 在 DexLab 多参考训练中的实际收益与样本覆盖边界（若同批某参考仅出现 1 条样本，CCA 去均值后会归零）。</p></li>
+</ul>
+</li>
+<li><p><strong>暂不采用</strong>：</p>
+<ul>
+<li><p>不在训练代码、权重与数据均未公开的阶段复刻 DONIC 完整双手训练系统；</p></li>
+<li><p>不引入 BiHOI 的非商业许可资产或外部未分发手部模型依赖；</p></li>
+<li><p>不把参考跟踪 SR 或 Comp 等同于自主操作成功或物理交接合格。</p></li>
+</ul>
+</li>
+</ul>
+<section id="id7">
+<h3>第一步最小可证伪验证切片<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>验证问题</strong>：固定一条“左手扶持 → 双手接手 → 左手释放”的参考轨迹与阶段成功条件，离线评分逻辑能否在<strong>跟踪分同时过线</strong>的前提下，准确检出“邻近误触桌面”和“交接瞬间掉支撑”两类反例？</p></li>
+<li><p><strong>固定条件与对照</strong>：先盘点 DexLab 现有 Wuji 接触记录（<code class="docutils literal notranslate"><span class="pre">demos/wuji-contact/score.py</span></code> 与 <code class="docutils literal notranslate"><span class="pre">docs/evidence/wuji-contact/results.json</span></code>）的观测覆盖，再用明确标注的一条合格对照与两条最小合成反例核对判定逻辑：</p>
+<ol class="arabic simple">
+<li><p><strong>反例 A（邻近误触）</strong>：右指尖距物体 <span class="math notranslate nohighlight">\(&lt;3\ \mathrm{cm}\)</span> 且净力 <span class="math notranslate nohighlight">\(&gt;0.5\ \mathrm{N}\)</span>，但接触体对实际来自桌面而非目标物体；</p></li>
+<li><p><strong>反例 B（交接空窗）</strong>：左手提前松开、右手尚未建立承重冲量导致物体短暂下坠后被补救，整段平均跟踪误差仍在阈值内。</p></li>
+</ol>
+</li>
+<li><p><strong>通过与停止标准</strong>：合格对照通过全部三轨检查，反例 A 首次失效层准确定位于“接触对象归错”，反例 B 准确定位于“交接支撑阶段”，且缺测字段统一返回不可判定、不改动历史 Wuji 评分。若连离线反例都分不清，优先补齐接触读回与评分合同，不启动策略训练。</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="id8">
+<h2>四、可核查来源与证据范围<a class="headerlink" href="#id8" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p>论文：<a class="reference external" href="https://arxiv.org/abs/2610.29997v1">DONIC (arXiv:2610.29997v1)</a>（正文与附录 A–D 完整阅读） · <a class="reference external" href="https://ropedia.github.io/DONIC/">项目主页</a> · <a class="reference external" href="https://huggingface.co/papers/2610.29997">Hugging Face 论文条目</a></p></li>
+<li><p>固定源码：<a class="reference external" href="https://github.com/Ropedia/DONIC/blob/62ba0e977696f976eba8fdc6ca05b325b5c67f56/README.md"><code class="docutils literal notranslate"><span class="pre">Ropedia/DONIC&#64;62ba0e9</span></code> 发布清单</a> · <a class="reference external" href="https://github.com/Ropedia/DONIC/blob/62ba0e977696f976eba8fdc6ca05b325b5c67f56/bihoi_pipeline/provenance/stages.json">BiHOI 阶段清单</a> · <a class="reference external" href="https://github.com/Ropedia/DONIC/blob/62ba0e977696f976eba8fdc6ca05b325b5c67f56/donic/README.md">策略目录说明</a></p></li>
+<li><p>相关讨论：<a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/423">DexLab Discussion #423</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/302">评分语义讨论 #302</a> · <a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation.html#october-donic">回到灵巧操作仿真研究导读</a></p></li>
+<li><p><strong>核查范围（2026-11-26）</strong>：基于 arXiv <code class="docutils literal notranslate"><span class="pre">2610.29997v1</span></code> 全文、项目页对照说明及固定提交 <code class="docutils literal notranslate"><span class="pre">62ba0e9</span></code> 的静态核查。表 2 等所有量化数据均为作者报告；策略训练代码、权重与 BiHOI 数据集尚未公开发布，本轮未运行 Isaac Gym 训练、重定向流水线或 DexLab 新增物理实验。</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="code-as-policy.html"><small>上一篇</small>Code as Policy：从“模型写代码”到可验证的机器人技能</a>
+        
+        
+        <a class="next" href="dexmimicanything-in-hand.html"><small>下一篇</small>DMA 怎么用一套控制器转动没见过的工具？ <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">DONIC 的双手跟踪分，能看出交接成功吗？</a><ul>
+<li><a class="reference internal" href="#id1">一、这篇工作具体做了什么？</a><ul>
+<li><a class="reference internal" href="#id2">1. 问题设定与输入 / 输出</a></li>
+<li><a class="reference internal" href="#id3">2. 系统流水线与四个核心模块</a></li>
+<li><a class="reference internal" href="#id4">3. 核心机制与关键公式</a></li>
+<li><a class="reference internal" href="#id5">4. 主实验设置、结果汇总与自带消融</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">二、哪些隐藏前提与反例可能改变判断？</a></li>
+<li><a class="reference internal" href="#dexlab">三、对 DexLab 的借鉴判断与最小验证切片</a><ul>
+<li><a class="reference internal" href="#id7">第一步最小可证伪验证切片</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id8">四、可核查来源与证据范围</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

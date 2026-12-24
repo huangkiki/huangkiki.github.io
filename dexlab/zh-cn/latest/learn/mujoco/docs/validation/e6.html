@@ -1,0 +1,321 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E6 验证与交付范围 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/validation/e6';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../../_static/site-search.css">
+<script src="../../../../_static/language_data.js"></script>
+<script src="../../../../_static/searchtools.js"></script>
+<script src="../../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/validation/e6">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../../concepts/index.html">概念</a>
+  <a href="../../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../../en/latest/learn/mujoco/docs/validation/e6.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e6">
+<h1>E6 验证与交付范围<a class="headerlink" href="#e6" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="../curriculum.html"><span class="std std-doc">MuJoCo 目录</span></a></p>
+<p>任务：<a class="reference external" href="https://github.com/huangkiki/mujoco-atlas/issues/7">MuJoCo #7</a>，B6扩展机制与B7源码综合追踪。MuJoCo3.15.0固定源码<code class="docutils literal notranslate"><span class="pre">9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5</span></code>；JAX0.7.2固定源码<code class="docutils literal notranslate"><span class="pre">94233144f5469af28c065aa4263a6849338eeaa1</span></code>仅用于语言/自动微分规则阅读，不是已验证的运行依赖锁。</p>
+<p>基于干净main <code class="docutils literal notranslate"><span class="pre">f09c994f69325f0ef40dc8005572aa3ff85f91c4</span></code>建立<code class="docutils literal notranslate"><span class="pre">docs/e6-extensions-boundaries</span></code>；E3前置实际已交付，Issue开放且无未关闭PR。仅读取远端状态；本地课程/静态验收与主审发布是不同阶段，本记录不把本地提交当远端交付。</p>
+<section id="issue">
+<h2>Issue 验收映射<a class="headerlink" href="#issue" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>范围</p></th>
+<th class="head"><p>交付</p></th>
+<th class="head"><p>边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>回调/插件</p></td>
+<td><p><a class="reference internal" href="../extensions-and-callbacks.html"><span class="std std-doc">扩展生命周期</span></a>：全局注册、Python GIL、定义/实例/Data、init/reset/compute/advance/copy/destroy、PID/cable/SDF、decoder/resource</p></td>
+<td><p>不把plugin注册成功当能力/线程安全/设备支持；没有加载动态库</p></td>
+</tr>
+<tr class="row-odd"><td><p>可变形机制</p></td>
+<td><p><a class="reference internal" href="../flex-and-elasticity.html"><span class="std std-doc">flex与弹性</span></a>：顶点归属、Jacobian/虚功、边/约束/连续体、StVK/SNH、壳厚度、插值、有效metric</p></td>
+<td><p>当前mjSpec/XML与积分/solver组合分别核对；无形变或材料辨识实验</p></td>
+</tr>
+<tr class="row-even"><td><p>IPC</p></td>
+<td><p><a class="reference internal" href="../ipc-contact-mode.html"><span class="std std-doc">IPC模式</span></a>：barrier-free AL、临时rows/内层CG、merit/CCD、活动集合、尺度/限额/partial advance、日志/力/状态</p></td>
+<td><p>frictionless、2D/附着/几何覆盖限制；不宣称防穿透实测或论文复现</p></td>
+</tr>
+<tr class="row-odd"><td><p>后端与可微</p></td>
+<td><p><a class="reference internal" href="../backends-and-differentiation.html"><span class="std std-doc">后端/导数</span></a>：CPU FD、原生/JAX/Warp执行结构、mask/top_k、CG/Newton循环、公开AD调用链、history</p></td>
+<td><p>有字段/可JIT不等于整条反向链；没有JIT、设备执行、梯度或性能测量</p></td>
+</tr>
+<tr class="row-even"><td><p>多物理/B7</p></td>
+<td><p><a class="reference internal" href="../multiphysics-and-source-trace.html"><span class="std std-doc">多物理与综合追踪</span></a>：被动力账本、fluid假设/单位/frame、真实added-mass分支、自建物理记忆、flex从字段到观测/恢复</p></td>
+<td><p>自建热方程标为接口设计示例，不冒充原生求解模块；DexLab证据索引留E7</p></td>
+</tr>
+<tr class="row-odd"><td><p>原创片段与练习</p></td>
+<td><p><a class="reference internal" href="../../examples/extensions-boundaries/README.html"><span class="std std-doc">flex片段</span></a>，五篇共40道带答案练习；1段完整Python回调示意</p></td>
+<td><p>原创XML/布局读取代码仅AST/XML结构/源码核对，未编译或forward</p></td>
+</tr>
+<tr class="row-even"><td><p>课程与来源</p></td>
+<td><p>中英文入口、curriculum/roadmap、source map与两份manifest更新</p></td>
+<td><p>A0完整安装、全路线审校和DexLab复用入口明确仍为E7</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id1">
+<h2>实际静态检查<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>diff<span class="w"> </span>--check
+git<span class="w"> </span>diff<span class="w"> </span>--cached<span class="w"> </span>--check
+python<span class="w"> </span>scripts/check_docs.py
+python<span class="w"> </span>scripts/check_examples.py
+</pre></div>
+</div>
+<p>文档/语法检查在Python3.10.12与CI对应的Python3.12.12通过：全仓相对Markdown链接、<strong>7个Python文件、7个文档Python片段、6个XML文件</strong>。XML只使用ElementTree解析，未进行MJCF schema或物理语义验收。全仓Markdown无TAB及其他非换行控制字符；E6的显示公式独立双美元分隔行、代码围栏、章节编号和40道练习逐项检查通过。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/sources.json">source manifest</a>从62扩至<strong>86个MuJoCo官方文件</strong>，新增24个实际引用文件；全仓<strong>611个MuJoCo blob链接</strong>固定同一SHA、路径均入manifest，行锚有序且在实际文件范围内。另有<a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/external-sources.json">external manifest</a>的<strong>6个JAX文件、16个固定blob链接</strong>，本轮新增control_flow/loops.py。所有文件按Git blob算法计算身份，与固定官方tree/manifest核对一致；不把vendored Warp换成未读的外部最新版，也不把JAX归入MuJoCo的提交身份。身份/行号验证不替代逐段语义阅读。</p>
+<p>第一轮来源检查发现<code class="docutils literal notranslate"><span class="pre">plugin/elasticity/register.cc</span></code>与<code class="docutils literal notranslate"><span class="pre">cable.cc</span></code>的结束行各超出文件一行，已将23/319分别修正为实际22/318并重跑全部检查。早期第五篇生成时漏了docs目录前缀，已移动到与导航一致的目录；标题跳号及XML属性表初始锚点过于宽泛也在主审预读后修正。固定源码下载曾出现SSL连接中断，限定重试后重新核对Git blob身份，没有采用不明缓存或跳过验证。</p>
+<p><strong>未做</strong>：原生MuJoCo/JAX/Warp import、动态库加载、模型编译、forward/step、回调执行、形变/接触/IPC求解、JIT、图捕获、渲染、CPU/GPU传输、导数计算、训练、benchmark或任何实验。片段若以后执行将有其README声明的原生行为，本轮只解析文本。</p>
+</section>
+<section id="id2">
+<h2>审查中特别保留的结论<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>发现</p></th>
+<th class="head"><p>课程处理</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>全局callback与每Data插件状态不同</p></td>
+<td><p>shared model/Data隔离不自动隔离闭包；Python getter也不承诺保存外部裸C指针</p></td>
+</tr>
+<tr class="row-odd"><td><p>注册与生命周期</p></td>
+<td><p>header契约与实际空指针保护分别说明；旧文档resource.getdir及Solid/Membrane不能当当前可调用接口</p></td>
+</tr>
+<tr class="row-even"><td><p>材料与XML</p></td>
+<td><p>elastic3d是mjSpec-only；插值壳bending有真实编译/计算分支，旧否定句不沿用</p></td>
+</tr>
+<tr class="row-odd"><td><p>IPC的名称与算法</p></td>
+<td><p>实际是无log barrier的AL+CCD；一般附着、摩擦与初始非正gap边界逐项解释</p></td>
+</tr>
+<tr class="row-even"><td><p>partial advance</p></td>
+<td><p>运动部分接受仍time+=h；mju_warning为日志，不由rollout的Data warning检测完整覆盖</p></td>
+</tr>
+<tr class="row-odd"><td><p>回调重复评估</p></td>
+<td><p>有2D flex时sensorAcc可先free-flight再IPC重算；回调次数不能当物理步数</p></td>
+</tr>
+<tr class="row-even"><td><p>FD矩阵</p></td>
+<td><p>nx=2nv+na；nu是原始ctrl标量宽度、nactuator是数量；不自动给出SO3三维控制切空间Jacobian或plugin_state列</p></td>
+</tr>
+<tr class="row-odd"><td><p>JAX反向边界</p></td>
+<td><p>公开step→forward→solver无自定义导数包装；进入约束solver且iterations≠1时外层while限制普通reverse-mode，结论不外推全部模型/后端</p></td>
+</tr>
+<tr class="row-even"><td><p>Warp历史缓冲</p></td>
+<td><p>vendored后端有delay/interval；MJX make_data_warp跳过history复制，与直接vendored初始化不同，标为源码差异而非已复现故障</p></td>
+</tr>
+<tr class="row-odd"><td><p>fluid模型</p></td>
+<td><p>ρ和η可单独起效，frame/全长半长分别核对；常规added-mass调用传NULL加速度，不宣称完整附加惯量已进入M</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id3">
+<h2>自审、未决项与下一阶段<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>实现者按字段→编译→执行→观测→恢复→后端的链条自审了五篇课程，核对公式假设/量纲、数组地址、状态所有权、重复求值、实际终止与日志、源码文档差异。主agent已参与预读，最终独立验收与远端发布仍由主agent执行。</p>
+<p>知识主线已按本阶段范围交付，运行证据仍未生成：动态库ABI、模型编译、柔性响应、IPC可行推进/日志、后端时序差异、实际AD支持组合和物理精度均须在后续明示工况下检验。源码发现不据此改写DexLab历史配置或给引擎排名。</p>
+<p>下一项建议<strong>E7</strong>：在E2–E6经主审发布后，补齐A0完整安装/构建课程、全路线交叉审校与DexLab版本/工况证据入口。保留当前静态验收边界；不因安装专题而启动用户已推迟的实验。执行者本阶段完成本地提交后停止，等待主审另行派发。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/validation/e6.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="../multiphysics-and-source-trace.html"><small>上一篇</small>多物理与综合源码追踪：先确定力、状态与执行路径</a>
+        
+        
+        <a class="next" href="../../CONTRIBUTING.html"><small>下一篇</small>贡献与维护 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E6 验证与交付范围</a><ul>
+<li><a class="reference internal" href="#issue">Issue 验收映射</a></li>
+<li><a class="reference internal" href="#id1">实际静态检查</a></li>
+<li><a class="reference internal" href="#id2">审查中特别保留的结论</a></li>
+<li><a class="reference internal" href="#id3">自审、未决项与下一阶段</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../../index.html#experiments">实验结论</a>
+        <a href="../../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

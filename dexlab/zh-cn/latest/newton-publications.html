@@ -1,0 +1,274 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用 Newton 的研究论文 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'newton-publications';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="newton-publications">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/newton-publications.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <!-- SPDX-FileCopyrightText: Copyright (c) 2026 The Newton Developers -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+<section class="tex2jax_ignore mathjax_ignore" id="newton">
+<h1>使用 Newton 的研究论文<a class="headerlink" href="#newton" title="链接到此标题。">#</a></h1>
+<p>这里完整收录 Newton 官方 <a class="reference external" href="https://github.com/newton-physics/newton/blob/main/PUBLICATIONS.md"><code class="docutils literal notranslate"><span class="pre">PUBLICATIONS.md</span></code></a> <strong>截至 2026-11-02 核对的 35 项文献</strong>：<strong>34 项使用或开发 Newton 的研究，1 项仅将 Newton 用作对照基线的研究</strong>。可按题名查找仿真、接触、操作、学习与系统辨识相关论文。</p>
+<p>来源：<strong>The Newton Developers</strong>，<a class="reference external" href="https://github.com/newton-physics/newton/blob/a35c691fe3992477fd3db59add56b65d117cc831/PUBLICATIONS.md">固定版本 <code class="docutils literal notranslate"><span class="pre">a35c691</span></code></a>，采用 <a class="reference external" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可。DexLab 补充本页说明与双语导航，保留条目题名、作者顺序、日期、链接及上游分组，仅翻译章节标题。后续新增与更正请查看上游清单；本页是带日期的快照。</p>
+<p>分组沿用 Newton 维护者的分类。收录不表示 DexLab 已逐篇精读、核实其 Newton 配置或复现实验；外部结果不计入 DexLab 的实验覆盖或通过数量。</p>
+<p>先看<a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/newton-reading-guide.html">七类主题与推荐阅读顺序</a>，了解每篇论文在解决什么问题。</p>
+<section id="id1">
+<h2>使用或开发 Newton 的研究<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<section id="id2">
+<h3>2026<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>Gym-Anything for Robotics: Scaling physical simulations with digital agents</strong>. <em>P. Aggarwal, S. Welleck</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.40565">arXiv:2610.40565</a></p></li>
+<li><p><strong>FlashNeRD: Performance-First Contact-Rich Neural Robot Dynamics</strong>. <em>M. Ataei, M. A. Nabian, J. Xu, M. Macklin, Y. Narang, E. Heiden, O. Zhang, Y. Guo, R. D'Sa, O. Hennigh, G. State, S. Choudhry</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.09130">arXiv:2610.09130</a></p></li>
+<li><p><strong>GaP: A Graph-as-Policy Multi-Agent Self-Learning Harness For Variational Automation Tasks</strong>. <em>K. Chen, S. Xie, L. Fu, J. Yu, W. Pacini, S. Bajamahal, H. Kim, J. Drake, D. Kim, H. Xue, J. Francis, C. Juette, P. Schaldenbrand, M. Y. Seker, R. Wickramarachchi, U. Yoo, G. Wang, A. Murali, B. Sundaralingam, S. S. Sastry, Y. Zhu, L. Fan, S. Huang, K. Goldberg</em>. July 2026. <a class="reference external" href="https://arxiv.org/abs/2607.05369">arXiv:2607.05369</a></p></li>
+<li><p><strong>RoboSimStudio: An Interactive Toolkit for Rapid Real2Sim of Robot Manipulation Tasks</strong>. <em>K. Chen, S. Xie, U. Yoo, X. Zhu, C. Magner, A. Zhu, D. Kim, E. Heiden, E. Coumans, M. Macklin, S. Huang, K. Goldberg</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.18835">arXiv:2610.18835</a></p></li>
+<li><p><strong>Same Action, Different Outcome: Variability in Dynamic Cloth Manipulation</strong>. <em>M. Dadgostar, G. Alenyà, J. Borràs</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.10801">arXiv:2610.10801</a></p></li>
+<li><p><strong>Mixed Material Point Methods for Stiff Elastoplasticity</strong>. <em>G. Daviet</em>. ACM Transactions on Graphics 45(4), July 2026. <a class="reference external" href="https://doi.org/10.1145/3811345">DOI:10.1145/3811345</a></p></li>
+<li><p><strong>Backpropagating Through Simulation: Analytic Policy Gradients for Sample and Learning Efficient Differentiable Continuous Control</strong>. <em>Y. Deng</em>. June 2026. <a class="reference external" href="https://arxiv.org/abs/2606.21525">arXiv:2606.21525</a></p></li>
+<li><p><strong>RigPI: Dynamic Parameter Identification of Rigid Body via VLM-Seeded Differentiable Simulation</strong>. <em>X. He, R. Zhang, W. Jiang, W. Xu</em>. June 2026. <a class="reference external" href="https://arxiv.org/abs/2606.25212">arXiv:2606.25212</a></p></li>
+<li><p><strong>RoboMMT: Learning Stable Tracking of Modulated Expressive and Interactive Robot Motion</strong>. <em>T. Hielscher, K. O. Arras</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.26414">arXiv:2610.26414</a></p></li>
+<li><p><strong>Probabilistic Physics Digital Twin for Human-Robot Interaction</strong>. <em>Y. Hu, H. Chandirasekar, A. Kushwaha, J. King, Z.-T. Chen</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.19336">arXiv:2610.19336</a></p></li>
+<li><p><strong>GM-Loco: Terrain-Adaptive Humanoid Locomotion on Granular Media</strong>. <em>J. Kamohara, F. Wu, A. N. Zong, D. I. Goldman, Y. Nakka, S. Hutchinson, Y. Zhao</em>. September 2026. <a class="reference external" href="https://arxiv.org/abs/2609.10286">arXiv:2609.10286</a></p></li>
+<li><p><strong>LUMO: Designing Luminous Contact Morphology for Repeatable Whole-Finger Contact Observation</strong>. <em>D. H. Kang, Y. Ko, L. Sentis</em>. September 2026. <a class="reference external" href="https://arxiv.org/abs/2609.18165">arXiv:2609.18165</a></p></li>
+<li><p><strong>Ostrich: Taking Large Strides Through Stiff Contact in Differentiable Dynamics</strong>. <em>A. Kučera, K. Zimmermann</em>. September 2026. <a class="reference external" href="https://arxiv.org/abs/2609.08800">arXiv:2609.08800</a></p></li>
+<li><p><strong>PileBelief: Persistent Physical State for Interaction-Driven World Modeling</strong>. <em>H. Lin, S. Zhang, H. Liu, Y. Liu, J. Zhao, X. Qu</em>. September 2026. <a class="reference external" href="https://arxiv.org/abs/2609.22858">arXiv:2609.22858</a></p></li>
+<li><p><strong>High-Fidelity 4D Cloth Capture Pipeline with a Two-Level Pattern</strong>. <em>Z. Liu, A. Chen, S. Chen, Y. Yang, C. Yuksel, J. H. Lin</em>. ACM Transactions on Graphics 45(4), July 2026. <a class="reference external" href="https://doi.org/10.1145/3811305">DOI:10.1145/3811305</a>, <a class="reference external" href="https://graphics.cs.utah.edu/research/projects/two-level-cloth-capture-pattern/two-level-cloth-capture-pattern.pdf">author version</a></p></li>
+<li><p><strong>ForwardDLO: Model-Based Bimanual Shape Matching of Unconstrained Deformable Linear Objects</strong>. <em>T. Missal, B. Guler, L. Domingues, S. Manschitz, J. Peters, P. D. P. Costa</em>. September 2026. <a class="reference external" href="https://arxiv.org/abs/2609.18455">arXiv:2609.18455</a></p></li>
+<li><p><strong>OrchardBench: A Physically-Grounded, GPU-Parallel Apple-Orchard Simulation Benchmark for Agricultural Robotics</strong>. <em>H. Munn</em>. July 2026. <a class="reference external" href="https://arxiv.org/abs/2607.06337">arXiv:2607.06337</a></p></li>
+<li><p><strong>DetAug: Obstacle-Blind Trajectory Augmentation for Zero-shot Obstacle Avoidance</strong>. <em>R. O'Mahoney, M. Zoellner, I. Havoutis</em>. September 2026. <a class="reference external" href="https://arxiv.org/abs/2609.18395">arXiv:2609.18395</a></p></li>
+<li><p><strong>PersistGS: Differentiable Physics for Object Permanence in 4D Gaussian Splatting</strong>. <em>A. Ramlal, J. S. Zelek</em>. CVPR Workshops, 2026. <a class="reference external" href="https://arxiv.org/abs/2606.03479">arXiv:2606.03479</a></p></li>
+<li><p><strong>Informationally Decoupled Trajectory Design for Sim-to-Real System Identification</strong>. <em>S. Shin, A. Anilkumar, R. Gao, J. P. Hanna</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.10905">arXiv:2610.10905</a></p></li>
+<li><p><strong>DefFlow: Goal-Conditioned Deformable Object Manipulation using 3D Point Flows</strong>. <em>G. Singh, S. Orozco, R. Duong, M. T. Akbulut, G. Konidaris, S. Sridhar</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.22827">arXiv:2610.22827</a></p></li>
+<li><p><strong>A Splitting Architecture for Exact Reduced Coulomb Friction</strong>. <em>H. Song, Y. Fan, U. M. Ascher, D. K. Pai</em>. Computer Graphics Forum 45(8), 2026. <a class="reference external" href="https://doi.org/10.1111/cgf.70576">DOI:10.1111/cgf.70576</a>, <a class="reference external" href="https://arxiv.org/abs/2607.19599">arXiv:2607.19599</a></p></li>
+<li><p><strong>Kamino: GPU-based Massively Parallel Simulation of Multi-Body Systems with Challenging Topologies</strong>. <em>V. Tsounis, G. Maloisel, C. Schumacher, R. Grandia, A. Serifi, D. Müller, C. Amevor, T. Widmer, M. Bächer</em>. March 2026. <a class="reference external" href="https://arxiv.org/abs/2603.16536">arXiv:2603.16536</a></p></li>
+<li><p><strong>GAUGE: A Measurement-Grounded Benchmark for Physical Fidelity in Simulation Engines and Video World Models</strong>. <em>S. Wang, Y. Feng, X. Jiang, S. Tian, N. Yan, X. Shen, C. Lyu, H. Wang, Y. Zhou, H. Wang, J. Pang, Y. Xiang, X. Gao, C. Shen, W. Zhang</em>. August 2026. <a class="reference external" href="https://arxiv.org/abs/2608.05948">arXiv:2608.05948</a></p></li>
+<li><p><strong>RoboFin3D: A Sim-to-Real Platform for Robotic Surface Finishing</strong>. <em>H. Wen, S. Li, V. Sanjay, P. Huang, J. Li, C. Liu</em>. September 2026. <a class="reference external" href="https://arxiv.org/abs/2609.37560">arXiv:2609.37560</a></p></li>
+<li><p><strong>Learning Sim-Grounded Policies for Bimanual Rope Manipulation from Human Teleoperation Data</strong>. <em>G. Wigginghaus, T. Missal, B. Guler, S. Manschitz, J. Peters</em>. May 2026. <a class="reference external" href="https://arxiv.org/abs/2605.16043">arXiv:2605.16043</a></p></li>
+<li><p><strong>Learning Expressive and Compositional Motion Representation via Spectral Skills</strong>. <em>F. Wu, C. Gao, C. Yang, Y. Zhao, B. Dai, A. Wu</em>. September 2026. <a class="reference external" href="https://arxiv.org/abs/2609.37677">arXiv:2609.37677</a></p></li>
+<li><p><strong>RopeFormer: Cross-Trial Adaptation from Interaction History for Dynamic Rope Manipulation</strong>. <em>M. Wu, K. Yao, S. Luan, M. Tomizuka, Y. Chen</em>. September 2026. <a class="reference external" href="https://arxiv.org/abs/2609.23432">arXiv:2609.23432</a></p></li>
+<li><p><strong>ContactBench 1.0: A Benchmark for Everyday Contact-Rich Robotic Manipulation</strong>. <em>J. Xiang, Y. Wang, J. Bohg, W. Yuan</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.24512">arXiv:2610.24512</a></p></li>
+<li><p><strong>PointCast: One World Model for Rigid, Articulated, and Deformable Object Manipulation</strong>. <em>H. Ye, R. Worobel, Z. Xie, M. Li, H. Yu, Y. Hong, C. Choi</em>. September 2026. <a class="reference external" href="https://arxiv.org/abs/2609.28393">arXiv:2609.28393</a></p></li>
+<li><p><strong>AlphaNIST: Emergent Assembly Skills from Binary Task Rewards</strong>. <em>O. Zhang, I. Akinola, R. Scalise, M. Guaman Castro, P. Yin, T. Widmer, M. Macklin, C. Amevor, D. Turpin, D. Van Gelder, J. Carius, A. Handa, G. State, Y. Guo, Y. Narang</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.13354">arXiv:2610.13354</a></p></li>
+<li><p><strong>A Balanced Data Diet: Addressing the Exploration Bottleneck in Mega-Scale RL for Robot Control</strong>. <em>O. Zhang, M. Guaman Castro, P. Yin, I. Dagnino, A. Gupta, R. Scalise, B. Boots</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.12465">arXiv:2610.12465</a></p></li>
+<li><p><strong>SIM1: Physics-Aligned Simulator as Zero-Shot Data Scaler in Deformable Worlds</strong>. <em>Y. Zhou, H. Liu, X. Jiang, X. Shen, Y. Zhou, H. Wang, B. Fang, Y. Tian, M. Yu, Q. Yu, L. Ma, H. Li, H. Wang, J. Zeng, J. Pang</em>. April 2026. <a class="reference external" href="https://arxiv.org/abs/2604.08544">arXiv:2604.08544</a></p></li>
+<li><p><strong>SceneFactory-3D: Lifting 2D Traffic Scenes into 3D Physical Counterfactuals for Scalable Physically Grounded Safety Evaluation</strong>. <em>Y. Zhu, L. Tian, T. Zhao, Y. Chen, F. Zuo, T. Li, Z. Bian</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.02874">arXiv:2610.02874</a></p></li>
+</ul>
+</section>
+</section>
+<section id="id3">
+<h2>仅将 Newton 用作对照基线<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<section id="id4">
+<h3>2026<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h3>
+<ul class="simple">
+<li><p><strong>PhysLDM: Latent Diffusion for High-Fidelity Deformable Simulation</strong>. <em>Y. Zhang, X. Xu, X. Pan</em>. October 2026. <a class="reference external" href="https://arxiv.org/abs/2610.07609">arXiv:2610.07609</a></p></li>
+</ul>
+</section>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="newton-reading-guide.html"><small>上一篇</small>Newton 论文导读：35 篇在研究什么？</a>
+        
+        
+        <a class="next" href="manda-physics-engines.html"><small>下一篇</small>机器人仿真物理引擎对比：中文阅读导引 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">使用 Newton 的研究论文</a><ul>
+<li><a class="reference internal" href="#id1">使用或开发 Newton 的研究</a><ul>
+<li><a class="reference internal" href="#id2">2026</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">仅将 Newton 用作对照基线</a><ul>
+<li><a class="reference internal" href="#id4">2026</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

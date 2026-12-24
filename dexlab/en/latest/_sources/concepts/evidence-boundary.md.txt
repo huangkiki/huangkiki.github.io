@@ -1,0 +1,40 @@
+# Evidence boundary
+
+<p class="concept-page-summary">An evidence boundary states the covered model, configuration, conditions, metrics and denominator.</p>
+<p class="concept-page-meta">Validation and evidence · Core · Also: claim boundary</p>
+
+Numbers without boundaries are easily misread as general performance or real-world accuracy.
+
+## A concrete distinction
+
+MuJoCo 1/10 and SuperDex 10/10 describe only those two frozen configurations on that task.
+
+## Common confusion
+
+- Adding a disclaimer does not replace retaining failures and conditions.
+
+## Relations
+
+- **Related** · [Numerical consistency](numerical-consistency.md)
+- **Related** · [Held-out set](held-out.md)
+- **Related** · [SAPO under scrutiny: how much of the clipped gradient should survive?](../sapo-soft-adaptive-policy.md)
+- **Related** · [Robot world models: from action prediction to trustworthy training environments](../robot-world-models.md)
+- **Related** · [What do we mean when we discuss the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+- **Related** · [Code as Policy: from model-written programs to verified robot skills](../code-as-policy.md)
+- **Related** · [Physical captions in DexLab: measure reference coverage before claiming video truth](../physcapbench.md)
+- **Related** · [DexRetargetBench: when the robot hand tracks, does the object follow?](../dexretargetbench.md)
+- **Related** · [Where does mjbench’s 9.34× MuJoCo speedup come from?](../mjbench-step-timing.md)
+- **Related** · [CFC: how characters and fluid interact, and what the 3× and 8× speedups measure](../cfc-character-fluid-coupling.md)
+- **Related** · [RoboSimStudio: trace scene edits to contact outcomes](../robosimstudio-real2sim.md)
+- **Related** · [Real2Worlds2Real: verify collision geometry before scaling training worlds](../real2worlds2real-collision-geometry.md)
+- **Related** · [RoboAgentLab: can you trace an agent's command to the robot's outcome?](../roboagentlab-episode-evidence.md)
+- **Related** · [PhysicsNeMo: does accurate position prediction get contact events right?](../physicsnemo-contact-surrogates.md)
+- **Related** · [Positive and negative controls](positive-negative-control.md)
+- **Related** · [B-IPC under scrutiny: an order-of-magnitude speedup for batched IPC, and which bottlenecks remain untouched](../bipc-batched-ipc.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+
+[← Back to concept atlas](index.md)

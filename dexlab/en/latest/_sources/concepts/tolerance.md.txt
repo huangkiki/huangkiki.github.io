@@ -1,0 +1,30 @@
+# Tolerance
+
+<p class="concept-page-summary">Tolerance defines when a solver considers its residual sufficiently small.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: solver tolerance</p>
+
+Tighter tolerance may improve a local solve without removing model error or timestep sensitivity.
+
+## A concrete distinction
+
+After tightening SuperDex tolerances by 100 and 10,000 times, cross-timestep position difference remained about 3.206 mm.
+
+## Common confusion
+
+- Hitting tolerance does not imply hitting a high-accuracy truth.
+
+## Relations
+
+- **Related** · [Residual](residual.md)
+- **Related** · [Solver iteration](solver-iteration.md)
+- **Related** · [Convergence](convergence.md)
+- **Related** · [AUTO](solver-auto.md)
+- **Related** · [100 sweeps](solver-100-sweeps.md)
+- **Related** · [external forces every iteration](solver-external-forces-every-iteration.md)
+- **Related** · [friction every iteration](solver-friction-every-iteration.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

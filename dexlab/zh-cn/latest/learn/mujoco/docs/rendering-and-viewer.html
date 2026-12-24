@@ -1,0 +1,402 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>渲染与 viewer：从物理缓存到像素和窗口 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/rendering-and-viewer';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/rendering-and-viewer">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/mujoco/docs/rendering-and-viewer.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="viewer">
+<h1>渲染与 viewer：从物理缓存到像素和窗口<a class="headerlink" href="#viewer" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo 目录</span></a></p>
+<p>本课属于 A6，先修<a class="reference internal" href="sensors-and-sampling.html"><span class="std std-doc">传感与采样</span></a>、<a class="reference internal" href="cameras-and-geometry-queries.html"><span class="std std-doc">相机与查询</span></a>。固定 MuJoCo 3.15.0，重点是原生 classic 路径，另说明本版 Filament 的真实接口边界。本轮没有原生 import、OpenGL 初始化、渲染截图、窗口或无窗口运行验收；“源码支持”不等于当前设备已配置成功。</p>
+<section id="id1">
+<h2>1. 先画清资源与更新链<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MJCF/mjSpec -&gt; mjModel + mjData
+                  | 明确的 forward/step 阶段更新物理派生缓存
+                  v
+        mjv_updateScene(model, data, option, perturb, camera, category, scene)
+                  | mjvScene：抽象几何、灯光、相机、装饰、渲染标志
+                  v
+        mjr_render(viewport, scene, mjrContext)
+                  | 当前 OpenGL context 中的 framebuffer
+                  v
+        mjr_readPixels -&gt; RGB/raw depth -&gt; Python wrapper 转换 -&gt; CPU数组
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mjv_</span></code> 函数完成抽象可视化；<code class="docutils literal notranslate"><span class="pre">mjr_</span></code> 是 classic OpenGL 渲染，要求当前线程有可用 OpenGL context。物理库本身不要求创建窗口。其他渲染器可以消费自己的场景表示；不要把使用 OpenGL 的显示路径当成物理求解器在 GPU 上计算的证据。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/visualization.rst#L20-L40">分层</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/visualization.rst#L313-L330">OpenGL前提</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">mjv_updateScene</span></code> 从现有 data 构建场景，<strong>不替你调用 mj_forward</strong>。改 qpos 后只 update_scene 仍可能读旧 geom/site/camera pose；step返回后直接render也可能使用积分前的派生量。应用须决定采样在步前、步后重算还是保留求解阶段，然后同时固定传感器和图像的 timestamp。图像读回时的墙钟并不是物理拍摄时刻。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/classic/renderer.py#L261-L311">update_scene Python实现</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_vis_visualize.c#L3698-L3743">原生scene更新</a>。</p>
+</section>
+<section id="mjvscene-mjmodel">
+<h2>2. mjvScene 与 mjModel 不是同一份几何列表<a class="headerlink" href="#mjvscene-mjmodel" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MjvScene(model,maxgeom=...)</span></code> 为可视化对象分配容量。一个物理 geom 可对应多项装饰，接触箭头、相机、site、tendon 等也能进入列表，因而 scene.ngeom 不是 model.ngeom。<code class="docutils literal notranslate"><span class="pre">mjvOption</span></code> 的 geomgroup/sitegroup/flags 控制哪些项被加入，<code class="docutils literal notranslate"><span class="pre">mjCAT_STATIC/DYNAMIC/DECOR</span></code> 进一步筛类别；这些显示选项不会改物理 contype 或 sensor 的 ray 过滤。</p>
+<p>每次 <code class="docutils literal notranslate"><span class="pre">mjv_updateScene</span></code> 通常清空并重建列表；<code class="docutils literal notranslate"><span class="pre">mjv_addGeoms</span></code> 可追加轨迹等显示对象，<code class="docutils literal notranslate"><span class="pre">mjv_updateCamera</span></code> 只更新相机。自行 <code class="docutils literal notranslate"><span class="pre">mjv_initGeom</span></code>/connector 加入的箭头和线没有 mass、碰撞、约束或 actuator；不要把画出了夹爪力箭头当成施加了该力。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/visualization.rst#L220-L263">场景构造</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">maxgeom</span></code> 包括装饰预算。固定版本<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_vis_visualize.c#L170-L179">acquireGeom</a>在满时设置 scene.status、发出警告并返回NULL，可导致场景缺项；不是自动动态扩容，也不会扩大物理接触arena。Python Renderer 的实际默认 max_geom 是10000；若课程示例设较小值，不能将其推广为所有复杂模型的容量。原生分配/释放见 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_vis_init.c#L126-L148">mjv_makeScene / free</a>。</p>
+</section>
+<section id="python-renderer">
+<h2>3. 3.15 的 Python Renderer 到底指哪一个<a class="headerlink" href="#python-renderer" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mujoco.Renderer</span></code> 从 <code class="docutils literal notranslate"><span class="pre">mujoco.rendering.classic.renderer</span></code> 导入；旧 <code class="docutils literal notranslate"><span class="pre">python/mujoco/renderer.py</span></code> 是兼容转发文件。<code class="docutils literal notranslate"><span class="pre">__init__.py</span></code> 在 try/except ImportError 中导入渲染扩展和 Renderer，因此 <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">mujoco</span></code> 成功也不证明 classic 渲染可用。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/__init__.py#L66-L78">公开导入</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/renderer.py">旧文件</a>。</p>
+<p>classic <code class="docutils literal notranslate"><span class="pre">Renderer(model,height=240,width=320,max_geom=10000,...)</span></code> 持有该 model、MjvScene/MjvOption、像素矩形、所选 GLContext 和 MjrContext。初始化检查 width/height不超过 <code class="docutils literal notranslate"><span class="pre">model.vis.global_.offwidth/offheight</span></code>，然后选择 offscreen framebuffer；图像尺寸来自这个构造参数，而不是模型camera.resolution。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/classic/renderer.py#L29-L99">构造</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">renderer.update_scene(data,camera=&quot;top&quot;)</span></code> 选择固定模型camera；传−1选自由相机，传 MjvCamera 可指定抽象相机；命名 camera 查找失败会报错。随后 <code class="docutils literal notranslate"><span class="pre">render()</span></code> 从保存的scene读出。分别切换 depth/segmentation 模式，每次 enable会关闭另一个；需要RGB时关闭相应模式，不能期待一次调用同时给三个输出。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>classic render模式</p></th>
+<th class="head"><p>返回 shape / dtype</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RGB</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(H,W,3)</span></code> / uint8</p></td>
+<td><p>8bit颜色，不能当线性光照、物理辐照度或自动噪声相机</p></td>
+</tr>
+<tr class="row-odd"><td><p>depth</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(H,W)</span></code> / float32</p></td>
+<td><p>wrapper反投影后的轴向长度，见下一节</p></td>
+</tr>
+<tr class="row-even"><td><p>segmentation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(H,W,2)</span></code> / int32</p></td>
+<td><p>最后一维为 <code class="docutils literal notranslate"><span class="pre">(objid,objtype)</span></code>；背景<code class="docutils literal notranslate"><span class="pre">(-1,-1)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>文档字符串部分写成 width,height，但<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/classic/renderer.py#L132-L180">实际分配</a>是height,width，遵循代码。不带out时wrapper创建数组；复用out时调用者必须提供正确shape/dtype并保证可写。尤其 segmentation 的低层out是RGB uint8编码缓冲，最后生成新的int32标签数组，因此不能假设返回值总是传入out的同一对象。保存多个时刻时需要自己的快照与元数据。</p>
+</section>
+<section id="id2">
+<h2>4. 深度缓冲如何变成长度<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>low-level <code class="docutils literal notranslate"><span class="pre">mjr_readPixels</span></code> 给的是depth buffer值，不直接是米。classic Python wrapper把 <code class="docutils literal notranslate"><span class="pre">readDepthMap</span></code> 设为 <code class="docutils literal notranslate"><span class="pre">mjDEPTH_ZEROFAR</span></code>，令 b=0 表示far、b=1表示near。近平面/远平面长度为：</p>
+<div class="math notranslate nohighlight">
+\[
+n=\mathrm{vis.map.znear}\,\mathrm{stat.extent},\quad
+f=\mathrm{vis.map.zfar}\,\mathrm{stat.extent},\quad 0&lt;n&lt;f.
+\]</div>
+<p>固定场景尺度与普通透视frustum下，wrapper使用的反变换可整理为：</p>
+<div class="math notranslate nohighlight">
+\[
+z={fn\over n+b(f-n)}.
+\]</div>
+<p>所以b=1→n、b=0→f；它是相机轴向depth，range还需要像素射线。正交模式用 <code class="docutils literal notranslate"><span class="pre">z=f−b(f−n)</span></code>。内部投影系数先按float32构建，反变换用float64再转float32，目的在于配合实际GPU投影精度；不要用另一个near/far值再次“校正”已经转换过的render结果。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/classic/renderer.py#L185-L225">转换源码</a>。</p>
+<p>背景/远裁剪处通常读成far，不能照搬原生rangefinder的−1判无效。近远裁剪也会使物体虽然在物理空间里，图像却没有该表面。缩小near或拉大far改变深度缓冲精度条件，不能只为“看全场景”而假设数值不受影响。图像中有些显示项可能是site/装饰而非真实碰撞geom。</p>
+<p>低层像素缓冲采用OpenGL的行方向；classic wrapper在持有自己的GLContext时调用 <code class="docutils literal notranslate"><span class="pre">flipud</span></code>，标准EGL/OSMesa/GLFW路径结果按左上开始的数组行理解。若禁用了wrapper的context而由用户提供自己的current context，代码不走同一翻转分支，应核对输出朝向，不可再无条件套一次flip。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/classic/renderer.py#L253-L259">翻转分支</a>。</p>
+</section>
+<section id="id">
+<h2>5. 分割图的ID映射和无效值<a class="headerlink" href="#id" title="链接到此标题。">#</a></h2>
+<p>分割模式暂时打开 <code class="docutils literal notranslate"><span class="pre">mjRND_SEGMENT</span></code> 和 <code class="docutils literal notranslate"><span class="pre">mjRND_IDCOLOR</span></code>，把scene中的 <code class="docutils literal notranslate"><span class="pre">segid+1</span></code> 编到24bit RGB。wrapper重建整数 <code class="docutils literal notranslate"><span class="pre">r+256g+65536b</span></code>，再查表映射为scene geom的 <code class="docutils literal notranslate"><span class="pre">(objid,objtype)</span></code>；索引0留给背景的−1/−1。<code class="docutils literal notranslate"><span class="pre">objtype</span></code> 可是不同原生对象类型，不能把通道0全部拿去索引 model.geom_bodyid，也不是训练数据集的语义类ID。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/classic/renderer.py#L227-L251">实现</a>。</p>
+<p>若要按body合并，应先只选 <code class="docutils literal notranslate"><span class="pre">objtype==mjOBJ_GEOM</span></code> 的有效标签，再按该geom的bodyid转换；site/装饰另定策略。遮挡、显示组、透明度、scene容量和手工装饰会改变可见标签。segid是本场景的渲染编码，不是跨模型永久身份；objid也只在相同模型布局中有意义。模型重编译或资产变化后要重建映射。</p>
+</section>
+<section id="contextheadless">
+<h2>6. context、线程和headless的生命周期<a class="headerlink" href="#contextheadless" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>资源</p></th>
+<th class="head"><p>创建/使用约束</p></th>
+<th class="head"><p>何时需要重新处理</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>OpenGL context</p></td>
+<td><p>由GLFW/EGL/OSMesa等创建；调用mjr前在当前线程make_current</p></td>
+<td><p>context不能同时current于多线程；切线程需显式管理</p></td>
+</tr>
+<tr class="row-odd"><td><p>MjrContext</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mjr_makeContext</span></code>/<code class="docutils literal notranslate"><span class="pre">MjrContext(model,...)</span></code>在有效GL context中上传模型资源</p></td>
+<td><p>换model需重建；它不是操作系统GL context</p></td>
+</tr>
+<tr class="row-even"><td><p>mjvScene</p></td>
+<td><p>模型及maxgeom容量、CPU抽象几何</p></td>
+<td><p>每个物理采样/视觉更改后更新；新模型重建容量与引用</p></td>
+</tr>
+<tr class="row-odd"><td><p>framebuffer/viewport</p></td>
+<td><p>offscreen容量与实际viewport分别管理</p></td>
+<td><p>Python构造尺寸受offscreen上限；窗口缩放则重新取framebuffer尺寸</p></td>
+</tr>
+<tr class="row-even"><td><p>mesh/texture/hfield GPU副本</p></td>
+<td><p>makeContext初次上传</p></td>
+<td><p>原地修改CPU资产后要相应<code class="docutils literal notranslate"><span class="pre">mjr_uploadMesh/Texture/HField</span></code>，仅update_scene不足</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>context不是pickle状态的一部分。模型重编译、销毁或替换以后，不复用旧Renderer的资源引用。低层通常先释放mjr/scene资源再结束其宿主context；使用Python wrapper则直接 <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">mujoco.Renderer(...)</span> <span class="pre">as</span> <span class="pre">renderer:</span></code> 或显式close，遵守该封装自己的清理顺序，不手工拆其私有context。close后render报错；正常退出不要只依赖析构时机。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/visualization.rst#L334-L399">资源说明</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/classic/renderer.py#L316-L340">wrapper close</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">MUJOCO_GL</span></code> 在classic模块<strong>导入时</strong>读取。Linux下egl选EGL、osmesa选软件OSMesa，通常默认走GLFW；<code class="docutils literal notranslate"><span class="pre">disable/off/false/0</span></code>让wrapper不创建context，而不是让mjr变成无需GL的软件数组运算。环境变量应在Python启动/第一次import之前设置，修改后复用已导入模块不能视为切换成功。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/classic/gl_context.py#L17-L56">选择器</a>。</p>
+<p>Headless表示不需要显示窗口，仍需要可工作的库/驱动/context。EGL可用于无窗口硬件渲染，OSMesa是无窗口软件路径；选择EGL不是MuJoCo物理GPU加速的证明。viewer交互窗口和offscreen Renderer是独立需求，不能通过在无显示主机启动viewer来验收headless。本阶段不创建这些context，仅给出分层排查：导入是否有render扩展→选哪个context provider→make_current是否成功→framebuffer容量/资源→scene数据是否新鲜→图像方向/语义。没有当前设备的成功截图或帧率结论。</p>
+</section>
+<section id="viewer-gui">
+<h2>7. viewer：用户循环与GUI循环谁拥有状态<a class="headerlink" href="#viewer-gui" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mujoco.viewer.launch</span></code> 是托管/阻塞的交互应用路径；<code class="docutils literal notranslate"><span class="pre">launch_passive(model,data)</span></code> 返回handle，用户脚本负责推进物理和时序，窗口线程负责显示。GUI刷新率、vsync、物理timestep不是同一个参数；passive没有替你实现稳定的实时控制调度。macOS下passive要求用 <code class="docutils literal notranslate"><span class="pre">mjpython</span></code> 将UI放在所需主线程。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/python.rst#L48-L141">官方说明</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/viewer.py#L531-L597">入口检查</a>。</p>
+<p>passive的 <code class="docutils literal notranslate"><span class="pre">sync()</span></code> 不是单向“显示最新帧”：它同步模型/数据到显示副本，也处理GUI控制、选项和扰动回到用户状态。<code class="docutils literal notranslate"><span class="pre">cam/opt/pert</span></code> 等共享可视化对象的修改用 <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">handle.lock():</span></code> 保护；<code class="docutils literal notranslate"><span class="pre">sync()</span></code> 内部取锁，close/is_running有各自安全入口。用户模型/数据在非sync期间由用户管理，但若你另开线程或让多个调用者并发sync/step，就必须自行串行化，不能由GIL推断native共享内存安全。文档较早的“所有修改都加锁”概括与随后passive副本说明应结合读，不建立不必要的隐式跨线程写入假设。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/viewer.py#L224-L258">handle方法</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/simulate/simulate.cc#L2108-L2118">Sync内部锁</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>sync模式</p></th>
+<th class="head"><p>固定3.15实际处理</p></th>
+<th class="head"><p>适用边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>默认False</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mjv_copyModel</span></code> + <code class="docutils literal notranslate"><span class="pre">mjv_copyData</span></code>同步可视化所需数据</p></td>
+<td><p>能拾取geom_rgba等显示变化；不是完整持久化checkpoint API</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">state_only=True</span></code></p></td>
+<td><p>对显示副本复制<code class="docutils literal notranslate"><span class="pre">mjSTATE_INTEGRATION</span></code>，再<code class="docutils literal notranslate"><span class="pre">mj_forward</span></code></p></td>
+<td><p>有重新计算、callback等副作用/工作；不会带上任意模型变动，也不是完整sleep/IPC checkpoint</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>真实分支见 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/simulate/simulate.cc#L2350-L2395">passive sync</a>。不能为了只读显示随意开启state_only而假设完全不执行物理相关计算；本课因此连viewer.sync都未运行。默认模式复制旧派生量时也不会神奇修复用户忘记forward的问题。</p>
+<p><code class="docutils literal notranslate"><span class="pre">user_scn</span></code> 是用户持有的额外可视化场景，下次sync把其geoms/flags并入显示；修改后要sync，仍是显示装饰。CPU资产变动后，handle.update_mesh/texture/hfield会在viewer侧上传，方法内部加锁并等待；与直接改几何pose是不同更新路径。使用上下文管理器关闭窗口，结束状态以is_running/close为准；不把窗口关掉当物理任务成功。</p>
+</section>
+<section id="filament-classic">
+<h2>8. Filament 边界：本版存在，但不是classic的参数开关<a class="headerlink" href="#filament-classic" title="链接到此标题。">#</a></h2>
+<p>固定树包含 <code class="docutils literal notranslate"><span class="pre">mujoco.rendering.filament.renderer.Renderer</span></code>，其构造是 <code class="docutils literal notranslate"><span class="pre">Renderer(ctx:</span> <span class="pre">mjrf.Context)</span></code>，<strong>不是</strong> <code class="docutils literal notranslate"><span class="pre">Renderer(model,height,width)</span></code>。它管理命名scene、target、view；scene内容由调用者负责填充，target接收可写CPU buffer或可零拷贝转为CPU NumPy的DLPack对象。buffer按pixel format校验shape/dtype，例如RGB8为(H,W,3)uint8，R32F/DEPTH32F单通道float32。不要因看到DLPack就断言任意CUDA tensor都能作为此wrapper读回目标。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/filament/renderer.py#L29-L175">对象与buffer</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">render()</span></code> 生成views/reads请求，调用ctx.render并wait_for_frame，写入既有buffer、返回None；其深度格式、scene转换与相机配置须按这个后端单独理解，不能复制classic <code class="docutils literal notranslate"><span class="pre">render()</span></code>的shape/翻转/线性化逻辑。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/python/mujoco/rendering/filament/renderer.py#L176-L229">提交与等待</a>。本课给出API身份边界；完整Filament构建/资源系统和与其他后端的能力关系留E6，未声称当前wheel包含该扩展、该设备可运行或已做渲染质量比较。</p>
+</section>
+<section id="id3">
+<h2>9. 带答案阅读练习<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>只改data.qpos，然后renderer.update_scene/render，为何不能保证看到新pose？</strong></p></li>
+</ol>
+<p>答：update_scene消费派生缓存，不调用forward；应在确定的物理阶段更新pose，再保存该阶段timestamp。</p>
+<ol class="arabic simple" start="2">
+<li><p><strong>model.ngeom=100，max_geom=100为什么仍可能缺显示对象？</strong></p></li>
+</ol>
+<p>答：scene还包含site、contact箭头等装饰，数量不一一对应；容量满会警告/缺项，不会自动扩大。</p>
+<ol class="arabic simple" start="3">
+<li><p><strong>depth像素值等于far，是否距离传感器成功看到far处平面？</strong></p></li>
+</ol>
+<p>答：不能据此判断，可能是背景/裁剪；wrapper输出轴向长度而rangefinder还有独立−1哨兵和过滤。</p>
+<ol class="arabic simple" start="4">
+<li><p><strong>segmentation[...,0]=5，能直接认为body5吗？</strong></p></li>
+</ol>
+<p>答：不能，第一通道是objid，还要看objtype；若是geom才再查geom_bodyid，背景是−1。</p>
+<ol class="arabic simple" start="5">
+<li><p><strong>把camera.output加入depth会让render一次返回RGB和depth吗？</strong></p></li>
+</ol>
+<p>答：不会；它是模型元数据。classic的depth和segmentation是互斥模式，三次render才分别取得三种数组。</p>
+<ol class="arabic simple" start="6">
+<li><p><strong>MUJOCO_GL=egl能证明物理在GPU上吗？</strong></p></li>
+</ol>
+<p>答：不能，它只选择classic图形context provider；创建成功和可用图像本课也未验证。</p>
+<ol class="arabic simple" start="7">
+<li><p><strong>修改geom_rgba后只用passive sync(state_only=True)，为何可能没变化？</strong></p></li>
+</ol>
+<p>答：该路径只复制INTEGRATION状态到显示副本并forward，不复制任意模型字段；应理解默认可视化复制路径。它同时并非无计算的只读同步。</p>
+<ol class="arabic simple" start="8">
+<li><p><strong>将classic代码的Renderer(model,...)直接换为Filament类能保持行为吗？</strong></p></li>
+</ol>
+<p>答：不能，构造、scene填充、target buffer和render返回契约不同；应按后端真实接口设计，不能用统一名字掩盖差异。</p>
+<p>原创片段与未运行范围见<a class="reference internal" href="../examples/sensing-rendering/README.html"><span class="std std-doc">示例说明</span></a>，本阶段验收见<a class="reference internal" href="validation/e4.html"><span class="std std-doc">E4记录</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/rendering-and-viewer.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="cameras-and-geometry-queries.html"><small>上一篇</small>相机与几何查询：像素、射线和接触各问什么</a>
+        
+        
+        <a class="next" href="task-interfaces.html"><small>下一篇</small>E2 · 任务状态机与 MuJoCo 控制接口 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">渲染与 viewer：从物理缓存到像素和窗口</a><ul>
+<li><a class="reference internal" href="#id1">1. 先画清资源与更新链</a></li>
+<li><a class="reference internal" href="#mjvscene-mjmodel">2. mjvScene 与 mjModel 不是同一份几何列表</a></li>
+<li><a class="reference internal" href="#python-renderer">3. 3.15 的 Python Renderer 到底指哪一个</a></li>
+<li><a class="reference internal" href="#id2">4. 深度缓冲如何变成长度</a></li>
+<li><a class="reference internal" href="#id">5. 分割图的ID映射和无效值</a></li>
+<li><a class="reference internal" href="#contextheadless">6. context、线程和headless的生命周期</a></li>
+<li><a class="reference internal" href="#viewer-gui">7. viewer：用户循环与GUI循环谁拥有状态</a></li>
+<li><a class="reference internal" href="#filament-classic">8. Filament 边界：本版存在，但不是classic的参数开关</a></li>
+<li><a class="reference internal" href="#id3">9. 带答案阅读练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

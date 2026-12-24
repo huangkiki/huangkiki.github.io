@@ -1,0 +1,571 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E5：批量、学习接口与数据 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/newton/docs/batch-learning-data';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/newton/docs/batch-learning-data">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/newton/docs/batch-learning-data.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e5">
+<h1>E5：批量、学习接口与数据<a class="headerlink" href="#e5" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Newton Physics contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">课程</span></a> · <a class="reference internal" href="control-robotics-tasks.html"><span class="std std-doc">E2 控制</span></a> · <a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">E4 观测</span></a></p>
+<p>本章回答三个实际问题：如何让许多 Newton world 共用设备数组而不混淆；一个 episode 结束后究竟要重置什么；怎样把状态变成有时序、可追溯的数据。先修是 E1 的 q/qd 与所有权、E2 的控制消费者、E4 的观测 producer。本章覆盖 A8/A9 和 B6 的批量、内存、JIT/graph 与数据扩展入口；专用 solver 扩展及完整可微链留给 E6。</p>
+<p>Newton 阅读基线仍是 <strong>1.6.1 / <code class="docutils literal notranslate"><span class="pre">713fecdc41caf0c9d726f5c016939f36e66e3dff</span></code></strong>。Warp 单独固定官方 <strong>v1.18.0 / <code class="docutils literal notranslate"><span class="pre">f2eaed82d8d03b37bf1014cc975954067fefcf16</span></code></strong>，见<a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/e5-warp-sources.json">独立来源清单</a>。这是两个明确的源码阅读身份，未证明本机安装、二进制组合或运行兼容性。所有例子仅做 AST/源码检查；未导入原生引擎、JIT、运行物理、渲染或训练。</p>
+<section id="world-python">
+<h2>1. world 是实体归属，不是 Python 环境对象<a class="headerlink" href="#world-python" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ModelBuilder</span></code> 在宿主侧组织数据，<code class="docutils literal notranslate"><span class="pre">finalize</span></code> 才生成设备上的 <code class="docutils literal notranslate"><span class="pre">Model</span></code>；多个 world 可以装进同一个 Model，每个 State 又包含这个 Model <strong>全部 world</strong> 的动态数组。<code class="docutils literal notranslate"><span class="pre">model.state()</span></code> 两次通常是在申请输入/输出缓冲，不是在申请两个彼此独立的世界。Control 和 Contacts 同样可以服务整个批次。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/worlds.rst#L9-L82">world 定义</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/model.py#L1809-L1849">State 工厂</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/model.py#L1893-L1934">Control 工厂</a></p>
+<p>原生入口各有含义：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>构建操作</p></th>
+<th class="head"><p>固定实现的含义</p></th>
+<th class="head"><p>需要留意</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">begin_world()</span></code> / <code class="docutils literal notranslate"><span class="pre">end_world()</span></code></p></td>
+<td><p>接下来添加的实体归到新 local world</p></td>
+<td><p>不能嵌套打开 world</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_world(template)</span></code></p></td>
+<td><p>begin → add_builder → end</p></td>
+<td><p>适合同一机器人/场景的多份实例</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">replicate(template,</span> <span class="pre">B,</span> <span class="pre">spacing=...)</span></code></p></td>
+<td><p>一次批量合并 B 份并建立 world ID</p></td>
+<td><p>不调用子类覆写的 <code class="docutils literal notranslate"><span class="pre">add_world/add_builder</span></code>；旧 builder 列表引用可能失效</p></td>
+</tr>
+<tr class="row-odd"><td><p>world <code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>global 实体，不属于 local world <code class="docutils literal notranslate"><span class="pre">0..B-1</span></code></p></td>
+<td><p>仍受 collision group 和 solver 能力约束</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">replicate</span></code> 可共享 mesh 等对象引用；应在 template 上完成 mesh 近似，再复制。它不是每个 world 一次深拷贝整个 Python 对象图。<code class="docutils literal notranslate"><span class="pre">spacing=(0,0,0)</span></code> 允许物理世界重叠；用 viewer 的 world offsets 做显示分离，可以避免人为把大量机器人放到很远处而放大浮点误差。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L3130-L3220">replicate 实现与生命周期</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/builder.py#L4631-L4680">add_world</a></p>
+<p>碰撞隔离首先看实体的 world。不同 local world 的 shape pair 被过滤；global shape 可以参与多个 local world 的碰撞，但仍需通过其他过滤条件。因此共享地面是常见设计，共享可动 body 则可能产生耦合且受后端限制，不能把 global 理解成“完全不参与物理”。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/geometry/broad_phase_common.py#L234-L282">实际 pair 过滤</a></p>
+<p>数据结构可表达异构 world，不等于所有 solver/selection 都接受异构批次。固定 <code class="docutils literal notranslate"><span class="pre">SolverMuJoCo(separate_worlds=True)</span></code> 要求对应 body/joint/shape/约束数量和类型、关节 DOF 等一致，global 只允许静态 shape，不允许 global body/joint/约束；native MuJoCo CPU 路径持有单个 template-world <code class="docutils literal notranslate"><span class="pre">MjData</span></code>，不能仅凭 Model.world_count 宣称它执行了 B 份独立后端状态。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/worlds.rst#L16-L29">world 能力提示</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/mujoco/solver_mujoco.py#L9445-L9520">MuJoCo 验证器</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/mujoco/solver_mujoco.py#L4275-L4295">CPU reset 的 world 0 所有权</a></p>
+</section>
+<section id="flat-buffer-world">
+<h2>2. flat buffer 如何变成按 world 索引<a class="headerlink" href="#flat-buffer-world" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">body_world[i]</span></code>、<code class="docutils literal notranslate"><span class="pre">shape_world[i]</span></code> 等给出每个实体的归属。<code class="docutils literal notranslate"><span class="pre">*_world_start</span></code> 则给出连续 local 分段，长度是 <strong>B+2</strong>。对于 local world w：</p>
+<div class="math notranslate nohighlight">
+\[
+I_w=[s_w,s_{w+1}),\qquad n_w=s_{w+1}-s_w,\qquad 0\leq w&lt;B.
+\]</div>
+<p>global 可以同时位于数组前端 <code class="docutils literal notranslate"><span class="pre">[0,s_0)</span></code> 与尾端 <code class="docutils literal notranslate"><span class="pre">[s_B,s_{B+1})</span></code>。例如 shape world <code class="docutils literal notranslate"><span class="pre">[-1,0,0,1,1,-1]</span></code> 对应 starts <code class="docutils literal notranslate"><span class="pre">[1,3,5,6]</span></code>。<code class="docutils literal notranslate"><span class="pre">shape_count=6</span></code>，local 总数为 4；直接 reshape 成 <code class="docutils literal notranslate"><span class="pre">(2,3)</span></code> 会把地面塞进机器人数据。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/worlds.rst#L95-L219">布局与具体例子</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>数据</p></th>
+<th class="head"><p>索引/形状</p></th>
+<th class="head"><p>单位与含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">body_q</span></code> / <code class="docutils literal notranslate"><span class="pre">body_qd</span></code></p></td>
+<td><p>body_count 个 transform / spatial vector</p></td>
+<td><p>m、xyzw quaternion；世界轴质心线速度 m/s 在前，角速度 rad/s 在后，详见 E1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">joint_q</span></code> / <code class="docutils literal notranslate"><span class="pre">joint_qd</span></code></p></td>
+<td><p>joint_coord_count / joint_dof_count</p></td>
+<td><p>位置坐标和切空间速度，FREE 为 7/6；不能用一个 stride 同时切二者</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">joint_coord_world_start</span></code> / <code class="docutils literal notranslate"><span class="pre">joint_dof_world_start</span></code></p></td>
+<td><p>各自 B+2</p></td>
+<td><p>用对应边界分段，不从 body 数推导关节数组</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Control.joint_target_q</span></code></p></td>
+<td><p>当前 target layout 的坐标或 DOF 布局</p></td>
+<td><p>用 <code class="docutils literal notranslate"><span class="pre">joint_target_q_start</span></code> 与关节语义；本章例子显式使用 coord layout</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Model.gravity</span></code></p></td>
+<td><p>显式多 world 时 B+1 个 vec3</p></td>
+<td><p>m/s²，最后一项给 global；旧式隐式单 world 数组只有一项</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">world_mask</span></code></p></td>
+<td><p>B+1 个设备 bool</p></td>
+<td><p>前 B 项选择 local，最后选择 global；不是实体数量大小的 mask</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Contacts</span></code></p></td>
+<td><p>有容量的全局接触列表及计数</p></td>
+<td><p>没有通用的 <code class="docutils literal notranslate"><span class="pre">(B,K)</span></code> 等长接触布局；shape ID 可追溯 world</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>依据：<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/worlds.rst#L120-L150">joint 各类 starts</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/worlds.rst#L346-L388">gravity</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/worlds.rst#L324-L341">reset mask</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/contacts.py#L225-L277">Contacts 存储</a>。原生 <code class="docutils literal notranslate"><span class="pre">wp.launch(dim=(B,max_entities))</span></code> 只给线程分组；异构时仍需检查局部下标是否小于该 world 的数量，global 另处理。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/worlds.rst#L391-L444">二维线程示例</a></p>
+<p>即使机器人同构，Camera、Contact sensor 与关节数组也不必采用同一轴顺序。E4 已说明 camera 输出 B/C/H/W 与变换输入 C/B、接触 sensor 的 flat row；把它们接到策略前，分别建立实体 ID、关节名、坐标系和 batch 轴映射。</p>
+</section>
+<section id="episode-reset">
+<h2>3. episode reset 是多个所有者的协作<a class="headerlink" href="#episode-reset" title="Link to this heading">#</a></h2>
+<p>重置不能只写 <code class="docutils literal notranslate"><span class="pre">q=0</span></code>。要逐一确定权威状态、下一步要读的缓冲，以及缓存由谁维护。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>所有者</p></th>
+<th class="head"><p>重置责任</p></th>
+<th class="head"><p>不能误认的行为</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">State</span></code> 输入/输出缓冲</p></td>
+<td><p>选定世界的位置、速度、力；必要时 FK/IK 同步另一个表示</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">clear_forces()</span></code> 只清外力；<code class="docutils literal notranslate"><span class="pre">assign()</span></code> 复制数组但没有 episode/time 概念</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Control</span></code></p></td>
+<td><p>力、位置/速度目标、激活量、外部驱动器内部状态</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.control(clone_variables=False)</span></code> 与 Model 默认控制共享数组；不是独立初值备份</p></td>
+</tr>
+<tr class="row-even"><td><p>solver</p></td>
+<td><p>warm start、内部后端输入、接触/约束历史</p></td>
+<td><p>基类 <code class="docutils literal notranslate"><span class="pre">reset()</span></code> 除验证 mask 外是 no-op；各 solver 的 flags 语义不同</p></td>
+</tr>
+<tr class="row-odd"><td><p>Contacts / collision</p></td>
+<td><p>使旧集合失效，按新 pose 重建几何；之后由 solver 产生新的力</p></td>
+<td><p>清 count 不等于擦除旧数组，也不等于获得新力观测</p></td>
+</tr>
+<tr class="row-even"><td><p>sensor / policy / task</p></td>
+<td><p>传感缓存、前一动作、RNN hidden、episode step、延迟队列、累计回报</p></td>
+<td><p>引擎 reset 不知道这些应用量</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/state.py#L189-L255">State.clear_forces/assign</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/model.py#L1893-L1934">Control 复制选项</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py#L538-L569">基类 reset</a>。<code class="docutils literal notranslate"><span class="pre">Control.clear(model)</span></code> 会把 <code class="docutils literal notranslate"><span class="pre">joint_target_q</span></code> 恢复到 Model 默认目标，防止 FREE/BALL/DISTANCE 的 quaternion 被全零破坏；其他控制量清零。它没有 world mask。只结束一个 episode 时不能用全批次 clear 顺便抹掉其他 world 的动作；应按相应实体/DOF 分段写入，并处理 namespaced 控制量。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/control.py#L76-L117">真实 clear 分支</a></p>
+<p><strong>Newton 的 <code class="docutils literal notranslate"><span class="pre">SolverMuJoCo.reset</span></code></strong> 恢复选中世界的 <code class="docutils literal notranslate"><span class="pre">joint_q/joint_qd</span></code> 默认值；MuJoCo-Warp 分支清选中后端世界的 <code class="docutils literal notranslate"><span class="pre">qacc_warmstart/qfrc_applied/xfrc_applied/act/ctrl</span></code>，即使 <code class="docutils literal notranslate"><span class="pre">flags=0</span></code>。native CPU 分支只有 world 0 的一份 <code class="docutils literal notranslate"><span class="pre">MjData</span></code>，只有选中 world 0（或 mask=None）才清这份后端缓存；选择其他 world 不会产生或清除另一份 CPU <code class="docutils literal notranslate"><span class="pre">MjData</span></code>。BODY/粒子 flags 不起作用；body 状态要由 FK 派生。默认数据同步在下一步发生，稀疏同步或 sleeping 路径会即时同步/重建适用的后端数据。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/mujoco/solver_mujoco.py#L4180-L4312">完整分支</a></p>
+<p><strong>VBD</strong> 相反，以 maximal body 和 particle 状态为主；JOINT flags 被忽略。它清刚体约束历史，下一步按新输入 rebaseline；reset 不跑 collision，也不即时重建粒子自接触 BVH。大位移后可用 <code class="docutils literal notranslate"><span class="pre">rebuild_bvh</span></code> 改善结构质量。<strong>XPBD 没有覆写 reset</strong>，继承基类 no-op，不能拿同名调用当作恢复 pose 或清除上次 contact impulse 的证据。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/vbd/solver_vbd.py#L2370-L2425">VBD reset</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py">XPBD 完整类</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py#L1060-L1116">XPBD 旧 impulse 消费</a></p>
+<p>对已初始化的同构 MuJoCo 批次，下面是<strong>完整 Python 语法、依赖现有对象的阅读片段</strong>。它只处理 solver-owned joint/state 和 FK；Control、任务、观测和 contact 的重置仍按上表另外处理，没有运行它：</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># model, solver, state_0, state_1 already exist; solver is SolverMuJoCo.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">newton</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wp</span>
+
+<span class="n">mask_values</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">world_count</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">mask_values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">world_mask</span> <span class="o">=</span> <span class="n">wp</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">mask_values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">wp</span><span class="o">.</span><span class="n">bool</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+<span class="n">solver</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">state_0</span><span class="p">,</span> <span class="n">world_mask</span><span class="o">=</span><span class="n">world_mask</span><span class="p">)</span>
+<span class="n">solver</span><span class="o">.</span><span class="n">reset</span><span class="p">(</span><span class="n">state_1</span><span class="p">,</span> <span class="n">world_mask</span><span class="o">=</span><span class="n">world_mask</span><span class="p">)</span>
+<span class="n">newton</span><span class="o">.</span><span class="n">eval_fk</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">state_0</span><span class="o">.</span><span class="n">joint_q</span><span class="p">,</span> <span class="n">state_0</span><span class="o">.</span><span class="n">joint_qd</span><span class="p">,</span> <span class="n">state_0</span><span class="p">)</span>
+<span class="n">newton</span><span class="o">.</span><span class="n">eval_fk</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">state_1</span><span class="o">.</span><span class="n">joint_q</span><span class="p">,</span> <span class="n">state_1</span><span class="o">.</span><span class="n">joint_qd</span><span class="p">,</span> <span class="n">state_1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">None</span></code> 与全 true mask 选择同样的实体，但前者仍是“全 reset”形式，某些 solver 可以额外清除无 world 归属的 bookkeeping，不能保证内部效果完全相同。<code class="docutils literal notranslate"><span class="pre">Contacts.clear()</span></code> 默认只清全批次 counters 并增加 generation；<code class="docutils literal notranslate"><span class="pre">clear_buffers</span></code> 是对象配置，不是 clear 方法的参数。局部 episode reset 后若清整个 Contacts，其他 world 的接触也要重新生成/更新，不能继续读之前的 force。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/worlds.rst#L324-L341">mask 契约</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/contacts.py#L469-L514">clear 实现</a></p>
+</section>
+<section id="id1">
+<h2>4. 原生最小例子：两根独立转轴与一次选择性恢复<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/examples/e5_world_reset_snapshot.py">examples/e5_world_reset_snapshot.py</a> 直接构建一个单 revolute link，复制为两个 world，以设备 kernel 恢复 world 0 的公共 joint/control 数组并对两份 State 做 FK，最后制作拥有独立内存的 host 快照。它不构造 solver、不推进时间、不生成接触、不保存文件，也不是完整学习环境。</p>
+<p>例子刻意只用<strong>每 world 一关节、一坐标、一 DOF、无 global joint</strong>，kernel 仍通过 starts 找区间，不把这个条件偷偷推广到 FREE joint。<code class="docutils literal notranslate"><span class="pre">Control</span></code> 仅覆盖本例存在的三个字段；肌肉、软体、额外 actuator 或 namespaced 控制需要补充自身 reset。调用 <code class="docutils literal notranslate"><span class="pre">contacts.clear()</span></code> 会使整个批次接触失效；新 force 要等碰撞和求解更新，不能从清空后的旧存储取值。日后把例子接到 solver 时，必须加入第 3 节的 solver-owned reset，最大坐标后端还需确认 joint 数组已从权威 body 状态重建。</p>
+<p>例子没有 <code class="docutils literal notranslate"><span class="pre">.step()</span></code>，因此记录时间为 <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">s</span></code>，记录的是 <strong>reset 后/FK 后公共状态</strong>。它说明数据所有权，不声称物理仿真或 episode 恢复已验收。</p>
+</section>
+<section id="id2">
+<h2>5. 策略循环的时钟、动作与终止<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>对固定时长的学习循环，定义物理小步 h（秒）、一次低层调用内子步 S、每次策略动作重复 D 次。假设所有 world 每轮推进相同数量小步、没有自适应 dt，则：</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta t_{\mathrm{policy}}=DSh,\qquad
+f_{\mathrm{policy}}=\frac{1}{DSh},\qquad
+ t_{k+1}=t_k+\Delta t_{\mathrm{policy}}.
+\]</div>
+<p>这些是应用时序定义，不是 Newton 的隐式调度。Newton 的 solver 入口接收一次 <code class="docutils literal notranslate"><span class="pre">dt</span></code>；框架要自行定义动作尺度/饱和、hold 时长、控制器更新频率、观测阶段和结束条件。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/solver.py#L571-L585">step 签名</a></p>
+<p>固定官方 <code class="docutils literal notranslate"><span class="pre">example_robot_policy.py</span></code> 是很具体的实例：使用外部 <code class="docutils literal notranslate"><span class="pre">warp_nn.runtime.OnnxRuntime</span></code> 读预训练 ONNX，observation 是 <code class="docutils literal notranslate"><span class="pre">(1,12+3n)</span></code>，不是已经通用批量化的 B-world 环境。它把 base 线/角速度与单位重力方向旋转到 base frame，加入命令、相对初始关节角、关节速度和前一动作；通过 PhysX/MJWarp 关节名映射适配策略顺序。这里角度 rad、速度 rad/s，单位重力方向无量纲，不能把 <code class="docutils literal notranslate"><span class="pre">-1</span></code> 改成 <code class="docutils literal notranslate"><span class="pre">-9.81</span></code> 而仍沿用同一权重。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L20-L33">依赖与观测</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L75-L170">字段与布局</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L172-L223">名字映射校验</a></p>
+<p>对转动关节，该例的动作映射为：</p>
+<div class="math notranslate nohighlight">
+\[
+q^{\mathrm{target}}_j=q^0_j+\alpha a_{\pi(j)}.
+\]</div>
+<p>如果动作无量纲，<code class="docutils literal notranslate"><span class="pre">action_scale</span></code> 的单位是 rad；映射没有额外 clamp，是否饱和需追到控制/solver 消费者。该 kernel 在 root 的前 7 个 target 槽写零；这是其自由基座不驱动的具体用法，不能复制给需要有效 quaternion 目标的通用控制器。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L115-L131">动作 kernel</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L389-L417">调用与前一动作</a></p>
+<p><strong>这个固定示例的时钟有可见差异：</strong> <code class="docutils literal notranslate"><span class="pre">fps=200</span></code>、<code class="docutils literal notranslate"><span class="pre">frame_dt=0.005</span></code>、S=1、D=4，单次 <code class="docutils literal notranslate"><span class="pre">step()</span></code> 实际提交四次 h=0.005 s 的物理推进，即 0.020 s；末尾 <code class="docutils literal notranslate"><span class="pre">sim_time</span></code> 只加 0.005 s。另有 <code class="docutils literal notranslate"><span class="pre">cycle_time=0.020</span></code> 字段，不能因此认为 <code class="docutils literal notranslate"><span class="pre">sim_time</span></code> 已自动修正。本章由代码控制流推导这个差异，未运行测量；若采用该例采集数据，要以实际提交的 dt 计算时间并核对展示/任务时钟。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L225-L234">时间设置</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L337-L417">simulate/step</a></p>
+<p>应用应区分：任务自然结束 <code class="docutils literal notranslate"><span class="pre">terminated</span></code>（成功/失败等定义）、时间预算导致 <code class="docutils literal notranslate"><span class="pre">truncated</span></code>、求解发散/容量溢出导致 <code class="docutils literal notranslate"><span class="pre">invalid</span></code>。后者应记录原因，不把坏样本悄悄当成正常终点。自动 reset 前先保留该 episode 的最后观测和结束原因，再写新初值；否则一条 transition 会把新 episode 首帧误作旧 episode 的末帧。是否对截断做 value bootstrap 由学习算法及任务的时间建模决定，Newton 不替训练器决定。</p>
+</section>
+<section id="id3">
+<h2>6. 原生物理接口与外部学习组件的界线<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>本基线可核对内容</p></th>
+<th class="head"><p>没有由它证明的能力</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Newton Model/State/Control/solver</p></td>
+<td><p>批量物理数据、原生 step、后端 reset、设备数组</p></td>
+<td><p>完整 reward、episode manager、PPO trainer</p></td>
+</tr>
+<tr class="row-odd"><td><p>官方 ONNX policy 示例</p></td>
+<td><p>上述观测、映射、外部推理 runtime、动作写入</p></td>
+<td><p>通用 Gymnasium API、训练收敛或 B-world 策略批处理</p></td>
+</tr>
+<tr class="row-even"><td><p>Kamino RL 示例</p></td>
+<td><p>外部 Torch 策略推理，<code class="docutils literal notranslate"><span class="pre">torch.inference_mode()</span></code>，内部 sim wrapper/observation</p></td>
+<td><p>所有 solver 共用同一学习语义、梯度穿过物理</p></td>
+</tr>
+<tr class="row-odd"><td><p>Isaac Lab 集成文档</p></td>
+<td><p>固定树指向外部 experimental integration 文档</p></td>
+<td><p>本仓锁定/安装/验收了外部框架版本</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>来源：<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L133-L170">ONNX 初始化</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/kamino/examples/rl/example_rl_bipedal.py#L313-L351">Kamino 推理入口</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/lab/isaac-lab.rst#L1-L8">Isaac Lab 指针</a>。本章不引入跨引擎 wrapper；迁移到外部框架时，应逐项对齐原生数组、实体顺序、动作单位、时钟和 reset 契约。读取预训练策略不等于训练，也不等于已有 sim-to-real 成功证据。</p>
+</section>
+<section id="cpu-gpu">
+<h2>7. CPU/GPU、复制、视图与流<a class="headerlink" href="#cpu-gpu" title="Link to this heading">#</a></h2>
+<p>Warp kernel 的参数应位于 launch 目标设备；Python 标注的 kernel 会经 C++/CUDA 中间表示 JIT 到动态库/PTX。固定文档说明 CPU kernel launch 当前串行、CUDA launch 并行；不能由 Python 层 B-world 维度推断 CPU 多线程加速，也不能把整个 solver 的外部库并行行为归于这一条说明。<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/runtime.rst#L12-L65">Warp runtime</a></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>固定 Warp 1.18 行为</p></th>
+<th class="head"><p>数据管线中的后果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wp.clone(a)</span></code> / <code class="docutils literal notranslate"><span class="pre">wp.copy(dst,src)</span></code></p></td>
+<td><p>前者另有数组存储；后者覆盖已有目标</p></td>
+<td><p>覆盖不改变旧 tensor view 的地址，但会改变其值</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">a.to(device)</span></code></p></td>
+<td><p>同设备直接返回 a，跨设备 clone</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.to(a.device)</span></code> 不是快照</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a.numpy()</span></code></p></td>
+<td><p>CPU 可别名；GPU 做同步 D2H 再生成 NumPy view</p></td>
+<td><p>要保留不可变样本用 <code class="docutils literal notranslate"><span class="pre">.numpy().copy()</span></code>；CUDA 热循环里频繁调用会读回/同步</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wp.to_torch</span></code> / <code class="docutils literal notranslate"><span class="pre">wp.from_torch</span></code></p></td>
+<td><p>兼容布局时零拷贝共享数据，保留底层所有者引用</p></td>
+<td><p>不独立保存历史；State buffer 复用时 tensor 内容也会变</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wp.copy(...,</span> <span class="pre">stream=...)</span></code></p></td>
+<td><p>元素大小须匹配；默认优先目标 CUDA 当前流，否则源 CUDA 当前流</p></td>
+<td><p>“提交 copy”不是跨流消费者已经可安全读取的证明</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/_src/context.py#L10168-L10214">clone</a>、<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/_src/context.py#L14342-L14412">copy 实现</a>、<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/_src/types.py#L4521-L4559">numpy</a>、<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/_src/types.py#L4640-L4646">to</a>、<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/_src/torch.py#L189-L216">Torch 共享与引用</a> / <a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/_src/torch.py#L292-L400">实现</a>。本例 host 快照用 <code class="docutils literal notranslate"><span class="pre">.copy()</span></code>，所以即使设备是 CPU，后续数组复用也不会改写已记录数据。</p>
+<p>CUDA 异步任务还需要明确 stream 依赖。Warp/PyTorch 共享缓冲时，使用相同有效流或显式事件/同步建立 producer→consumer 顺序；只共享指针不能保证先写后读。固定 Torch/Warp 联合 capture 文档要求同一 CUDA stream，并说明 PyTorch 默认流不适合 capture，应先创建合适的新流。<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/interoperability/pytorch.rst#L44-L97">流互操作</a>、<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/_src/context.py#L12316-L12379">显式同步 API</a></p>
+<p>零拷贝也不会自动让训练 loss 穿过整个 Newton solver。可微 kernel、Tape、梯度 buffer 生命周期及 PyTorch autograd 对接需要额外契约，接触/solver 的可微限制见 E3，深入实现留 E6。固定文档特别禁止把外部 <code class="docutils literal notranslate"><span class="pre">grad_output</span></code> 直接挂到可被清零/复用的 Warp <code class="docutils literal notranslate"><span class="pre">.grad</span></code>；保留的梯度 view 也需 clone。<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/interoperability/pytorch.rst#L226-L264">梯度所有权</a></p>
+</section>
+<section id="jitgraph">
+<h2>8. JIT、graph 与双缓冲的地址不变量<a class="headerlink" href="#jitgraph" title="Link to this heading">#</a></h2>
+<p>应分开理解五类成本：构建/导入模型；finalize 和 solver 缓冲分配；首次 JIT/后端编译；重复步进；观测、D2H、序列化和渲染。Warp module hash 缓存减少重复编译，并不使这些阶段成为同一件事。这里没有计时、吞吐或 CPU/GPU 排名。<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/runtime.rst#L50-L65">JIT 缓存边界</a></p>
+<p>graph 记录受支持操作及其参数/数组，不重放任意 Python 执行。普通 <code class="docutils literal notranslate"><span class="pre">if</span></code>、Python list 追加、对象引用交换和 <code class="docutils literal notranslate"><span class="pre">sim_time</span> <span class="pre">+=</span> <span class="pre">h</span></code> 在 capture 时发生，不能指望每次 replay 重新执行。修改已捕获数组的内容通常是希望的输入更新；替换 Python 属性为一个新数组则不能假设 graph 的旧指针随之改变。<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/runtime.rst#L1536-L1606">capture 语义</a></p>
+<p>若捕获奇数次 <code class="docutils literal notranslate"><span class="pre">state_0,state_1=state_1,state_0</span></code>，Python 名称在 capture 后翻转，而记录中的读写地址没有跟着每轮 replay 翻转。Newton 的 State.assign 文档及 policy 示例使用最后一步 copy 回固定输入缓冲，或使用偶数步让地址关系恢复。capture 后须同时核对<strong>下一次 graph 读谁</strong>与<strong>观测从谁读</strong>，不能只看变量名。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/state.py#L202-L233">State.assign 原生说明</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L325-L352">policy 的奇数步分支</a></p>
+<p><strong>Warp 1.18 不只支持 CUDA graph。</strong> CPU APIC graph 已提供实验性记录/重放：支持的 kernel/copy/zero/refit 等被延后到 <code class="docutils literal notranslate"><span class="pre">capture_launch</span></code>，C++ 循环减少 Python dispatch；操作集合、文件格式和 API 仍可变化。非连续 copy/fill 等有独立限制，不能由支持 CPU 就推导任意 Newton/宿主调用都可捕获。<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/runtime.rst#L1850-L1952">CPU graph 支持与限制</a></p>
+<p>Newton 固定 policy 示例的 capture 条件是 <code class="docutils literal notranslate"><span class="pre">device.is_cpu</span> <span class="pre">or</span> <span class="pre">device.is_mempool_enabled</span></code>；实际只捕获 <code class="docutils literal notranslate"><span class="pre">simulate()</span></code>。ONNX 推理、观测组装与 action target kernel 在 <code class="docutils literal notranslate"><span class="pre">step()</span></code> 的 capture 外调用。因而不能称它捕获了整个策略循环，也不能拿捕获成功替代数值或控制正确性验收。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L325-L335">capture</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/robot/example_robot_policy.py#L378-L417">策略调用顺序</a></p>
+</section>
+<section id="rng">
+<h2>9. 随机化：参数、索引和 RNG 都要有身份<a class="headerlink" href="#rng" title="Link to this heading">#</a></h2>
+<p>随机化至少分三层：初始 State（pose/velocity）；Model 参数（质量、惯量、材料、重力、驱动）；观测/动作/延迟等应用数据。修改其中一层不会自动同步其他层。质量/惯量还必须保持正值、逆量和物理一致性；改几何不能假设缓存惯量、AABB、后端常数都已自动更新。</p>
+<p><code class="docutils literal notranslate"><span class="pre">notify_model_changed(flags)</span></code> 是通知入口，不是所有后端统一支持任意修改的承诺。XPBD 对 BODY/BODY_INERTIAL 刷新有效质量/惯量，对开启 restitution 的 SHAPE 更新相应缓存，其他 flags 被忽略；MuJoCo 按类别更新后端属性，失效 contact fast path，并重算相关常数。随机化要沿实际消费者确认：写入了哪些 Model 数组、对应什么 flag、是否重新建立 collision/图结构、是否影响 graph 中地址。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/xpbd/solver_xpbd.py#L231-L252">XPBD</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/solvers/mujoco/solver_mujoco.py#L4766-L4832">MuJoCo</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/sim/enums.py#L8-L53">ModelFlags</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">Model.set_gravity(g,</span> <span class="pre">world=w)</span></code> 支持显式 world，但后端镜像/缓存是否也需通知要按所用 solver 检查。改变质量后只更新 <code class="docutils literal notranslate"><span class="pre">body_mass</span></code> 而保留旧 <code class="docutils literal notranslate"><span class="pre">body_inv_mass</span></code> 是不一致的数据；改变 world 数量、拓扑或数组容量通常需要重建 Model/solver/graph，不能用一个 PROPERTY flag 冒充结构编辑。</p>
+<p>RNG 也没有一个能支配全系统的“Newton seed”。官方 recording 示例显式建立 NumPy <code class="docutils literal notranslate"><span class="pre">default_rng(123)</span></code>，用于资产初始姿态和每份关节值；这不设置 Warp 或外部策略框架的 RNG。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/basic/example_recording.py#L33-L65">官方初始化</a></p>
+<p>Warp 的 <code class="docutils literal notranslate"><span class="pre">wp.rand_init(seed,</span> <span class="pre">offset)</span></code> 用 PCG 混合 seed/offset 得到 uint32 状态，后续随机调用更新该局部状态。每次 launch 若用同样 seed/offset 重新初始化，就会重放同一序列。不同 kernel 用同一组合也会引入相关性。<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/warp/native/rand.h#L29-L81">原生 RNG 实现</a>、<a class="reference external" href="https://github.com/NVIDIA/warp/blob/f2eaed82d8d03b37bf1014cc975954067fefcf16/docs/user_guide/runtime.rst#L3388-L3454">跨 kernel/launch 相关性说明</a></p>
+<p>学习任务可把 master seed、episode ID、稳定 world ID、随机量类别组合成可记录的 stream 标识，再映射到所用 RNG 的有限位宽输入；这是一项应用设计，应明确碰撞/溢出策略，不承诺 32-bit hash 永无碰撞。world 重新排序或仅部分 reset 时，不能用“本次 reset 列表里的第几个”代替稳定 world ID。保存采样后的参数值比只写一个 seed 更利于重放；即使 RNG 相同，也没有由这些源码推导跨设备/求解顺序的整条轨迹逐位相同。</p>
+</section>
+<section id="id4">
+<h2>10. 状态记录、观察数据与继续仿真是三种交付<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>Newton <code class="docutils literal notranslate"><span class="pre">ViewerFile</span></code> 是原生记录入口，<code class="docutils literal notranslate"><span class="pre">set_model</span></code> 保存 Model <strong>引用</strong>，<code class="docutils literal notranslate"><span class="pre">log_state</span></code> 每次克隆 State 直接属性里的 <code class="docutils literal notranslate"><span class="pre">wp.array</span></code> 到 history；<code class="docutils literal notranslate"><span class="pre">.json</span></code> 或 <code class="docutils literal notranslate"><span class="pre">.bin</span></code>（CBOR2）保存 model 与 states。它既没有遍历 namespaced State 容器，也没有自动记录 Control、Contacts、solver warm start、RNG、policy hidden 或每帧时间戳。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/viewer/viewer_file.py#L1163-L1233">记录实现</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/viewer/viewer_file.py#L1251-L1297">Model 引用与文件 payload</a></p>
+<p>这产生三个容易忽略的结果：</p>
+<ol class="arabic simple">
+<li><p>State 的直接数组快照独立，但 Model 后续修改会反映到最终序列化的 Model 引用，无法自动表达每个历史帧的随机化参数；应单列参数事件或逐 episode 元数据。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">playback(state,</span> <span class="pre">frame_id)</span></code> 用 <code class="docutils literal notranslate"><span class="pre">setattr</span></code> 将历史数组放进 State，而不是复制进独立 destination；对回放 State 做原地仿真可能修改 history，或令既有 graph 继续使用旧地址。显示回放不要混同继续求解。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_history_size=None</span></code> 时 history 无上限且 clone 保留设备存储；设定容量则只留最近 N 项。<code class="docutils literal notranslate"><span class="pre">_save_recording</span></code> 捕获异常，只在 <code class="docutils literal notranslate"><span class="pre">verbose=True</span></code> 时打印；公开 <code class="docutils literal notranslate"><span class="pre">save_recording</span></code> 默认 <code class="docutils literal notranslate"><span class="pre">verbose=False</span></code>，失败可能没有提示，自动 log_state 保存则沿用内部默认 True。调用返回不等于文件写入已验证。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/viewer/viewer_file.py#L1125-L1161">构造参数</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/_src/viewer/viewer_file.py#L1201-L1249">save/record/playback</a></p></li>
+</ol>
+<p>官方 replay viewer 新建 State、load frame 后调用 viewer.log_state 做显示，没有调用 solver 验证可从中恢复同一后续轨迹。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/newton/examples/basic/example_replay_viewer.py#L174-L180">回放消费者</a></p>
+<p>设计采集格式时至少区分以下字段；这是本课程的数据契约建议，不声称 ViewerFile 已实现：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>类别</p></th>
+<th class="head"><p>建议保存的内容</p></th>
+<th class="head"><p>为什么不能省略</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>身份</p></td>
+<td><p>Newton/Warp/后端/宿主版本、资产和配置哈希、joint/body/shape 名称映射</p></td>
+<td><p>相同数组长度不证明语义相同</p></td>
+</tr>
+<tr class="row-odd"><td><p>时间</p></td>
+<td><p>累计物理 dt、episode ID、world ID、episode step、采样阶段、必要的墙钟</p></td>
+<td><p>viewer frame index 不等于物理时间；wall clock 用于延迟，不代替 dt</p></td>
+</tr>
+<tr class="row-even"><td><p>动作</p></td>
+<td><p>策略原值、限幅/缩放后的 target/effort、重复次数、控制器状态</p></td>
+<td><p>输入命令不等于实际力/力矩</p></td>
+</tr>
+<tr class="row-odd"><td><p>观测</p></td>
+<td><p>值、单位、坐标、producer、valid 标志、hit/overflow 状态</p></td>
+<td><p>空/旧 buffer 不等于有效零观测</p></td>
+</tr>
+<tr class="row-even"><td><p>随机化</p></td>
+<td><p>RNG 身份、实际采样参数、应用时刻、后端刷新动作</p></td>
+<td><p>seed 不能恢复未记录的采样顺序</p></td>
+</tr>
+<tr class="row-odd"><td><p>结束</p></td>
+<td><p>terminated/truncated/invalid 及原因、reset 前 final observation</p></td>
+<td><p>防止跨 episode 接错 transition</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>接触集合通常采在步前几何，力可能对应该步冲量/平均力，camera 或 IMU 又有各自更新时间。需要在一行样本里保存各量的时间/阶段或明确已对齐协议，不能因为在同一次 Python loop 读出就称“同一时刻”。细节沿 E3/E4 的 producer 契约。记录的数据可支持后续系统辨识、延迟/噪声建模；随机化本身不能证明已缩小真实差距。正式 sim-to-real/抓取实验最终复用 DexLab 的版本和协议。</p>
+</section>
+<section id="id5">
+<h2>11. 扩展数据的原生入口<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ModelBuilder.add_custom_attribute(CustomAttribute(...))</span></code> 提供 <code class="docutils literal notranslate"><span class="pre">frequency</span></code>、<code class="docutils literal notranslate"><span class="pre">dtype</span></code>、<code class="docutils literal notranslate"><span class="pre">assignment</span></code>、默认值和 namespace。frequency 决定按 BODY/SHAPE/JOINT/JOINT_DOF/JOINT_COORD 等分配，assignment 决定归 Model/State/Control/Contacts；二者不能互换。默认 namespace 下字段直接在对象上，命名空间则位于 <code class="docutils literal notranslate"><span class="pre">state.my_namespace.field</span></code> 等容器中。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/custom_attributes.rst#L25-L55">声明契约</a></p>
+<p>批量合并时，存储 shape/body 等 ID 的自定义字段需声明 <code class="docutils literal notranslate"><span class="pre">references</span></code>；<code class="docutils literal notranslate"><span class="pre">references=&quot;world&quot;</span></code> 会由 builder 按当前归属重映射，而不是保留模板 world 编号。普通浮点 observation 不应误标成实体引用。扩展字段申请只负责存储，不提供生产、重置或观测语义；例如 contact force/body acceleration 仍需特定 solver 写入。<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/custom_attributes.rst#L858-L923">多 world 重映射</a>、<a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/extended_attributes.rst#L10-L24">按需扩展字段</a> / <a class="reference external" href="https://github.com/newton-physics/newton/blob/713fecdc41caf0c9d726f5c016939f36e66e3dff/docs/concepts/extended_attributes.rst#L80-L125">State 扩展</a></p>
+<p><code class="docutils literal notranslate"><span class="pre">State.assign()</span></code> 能处理 <code class="docutils literal notranslate"><span class="pre">Model.AttributeNamespace</span></code> 中的数组，但 ViewerFile.record 只看顶层数组，所以新增 namespaced 状态时还需检查记录消费者；不能因前者支持就推断后者保存完整。自定义 attribute 是现有数据机制，通常比另建通用 wrapper 更直接；更深层 solver/coupling 扩展由 E6 继续解释。</p>
+</section>
+<section id="id6">
+<h2>12. 易错点与阅读练习<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>易错点集中在边界：把多个 State 当成多 world；把全局地面计入每世界 stride；partial reset 清掉全批次 Control；只 reset q 忘记后端历史；CPU NumPy view 当快照；replay 只改 Python 引用；照搬官方示例时钟；把 ViewerFile 当完整 checkpoint；把 ONNX inference/zero-copy 当训练和可微物理。这些错误都可能在数组形状“看起来正确”时发生。</p>
+<ol class="arabic simple">
+<li><p>两个 local world 各有两个 shape，另有前后各一个 global shape，starts 是什么？为什么 reshape <code class="docutils literal notranslate"><span class="pre">(2,3)</span></code> 不成立？</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">world_mask=[True,False,False]</span></code> 对 B=2 选择谁？它与 None 有何差别？</p></li>
+<li><p>为什么 <code class="docutils literal notranslate"><span class="pre">solver.reset(...,flags=0)</span></code> 在 MuJoCo 仍有作用，在基类却不能恢复状态？</p></li>
+<li><p>为何 quaternion target 不可统一全零？partial reset 能否直接 <code class="docutils literal notranslate"><span class="pre">control.clear(model)</span></code>？</p></li>
+<li><p>同设备 <code class="docutils literal notranslate"><span class="pre">.to()</span></code>、CPU <code class="docutils literal notranslate"><span class="pre">.numpy()</span></code>、<code class="docutils literal notranslate"><span class="pre">.numpy().copy()</span></code>，哪个适合保留值快照？</p></li>
+<li><p>一次动作 D=4，S=1，h=5 ms，策略动作覆盖多少秒？固定官方 policy 的 <code class="docutils literal notranslate"><span class="pre">sim_time</span></code> 每轮加多少？</p></li>
+<li><p>graph 捕获奇数次 State 交换后，只把 Python 属性重新赋给新 State，是否足以改变 replay 输入？</p></li>
+<li><p>同样 seed/offset 每轮 <code class="docutils literal notranslate"><span class="pre">rand_init</span></code> 是否得到新的 episode 随机数？如何避免 reset 次序影响 world 身份？</p></li>
+<li><p>为什么 ViewerFile 的状态 clone 不足以成为严格续算 checkpoint？回放后原地修改又有什么风险？</p></li>
+<li><p>自定义字段位于 <code class="docutils literal notranslate"><span class="pre">State.my_data</span></code> namespace；<code class="docutils literal notranslate"><span class="pre">assign</span></code> 与 ViewerFile.record 对它有何不同？</p></li>
+</ol>
+<section id="id7">
+<h3>参考答案<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">[1,3,5,6]</span></code>；每 world 两项，global 位于两端。reshape 把 global 混进局部数据，应该按 starts/实体 ID 选择。</p></li>
+<li><p>只重置 local 0，不选择 local 1 或 global。None 选择全部实体，并允许 solver 处理没有 per-world 归属的全局 bookkeeping。</p></li>
+<li><p>Newton 的 SolverMuJoCo 在 Warp 分支清选定后端 world 的 warm start/外加力/激活/控制缓存，flags 只控制公共 joint 状态恢复；native CPU 仅在选中 world 0 时清唯一 MjData。基类仅规范/验证 mask，没有恢复实现。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">(0,0,0,0)</span></code> 不是旋转。clear(model) 保留有效默认目标，但会清所有世界；局部 reset 要按 target/DOF 布局选段，并处理其他控制状态。</p></li>
+<li><p>前两种可能别名；<code class="docutils literal notranslate"><span class="pre">.numpy().copy()</span></code> 给独立 host 值快照，GPU 情况还包含同步读回成本。快照仍不包括未选择的元数据/缓存。</p></li>
+<li><p>0.020 s，即理想策略频率 50 Hz；源码 <code class="docutils literal notranslate"><span class="pre">sim_time</span></code> 只加 0.005 s。采集时必须修正/独立累计真实提交的物理时间，不能用展示字段代替。</p></li>
+<li><p>不足。graph 引用 capture 时的数组；需维持固定读写地址、正确 copy 回，或按新地址重建/合法更新图，并核对观察缓冲。</p></li>
+<li><p>不会，相同初始化重放同一序列。使用稳定 world ID、episode ID 和随机量类别构造记录过的 RNG 输入，处理有限位宽映射并保存实际参数。</p></li>
+<li><p>缺少控制/后端历史/随机与应用状态/时间，Model 只是最终引用。playback 直接挂历史数组，继续修改可能污染 history；显示回放与精确续算应分开。</p></li>
+<li><p>assign 会下探 AttributeNamespace 数组；record 只克隆顶层 wp.array。必须显式设计该字段的记录与重置，不能由存储扩展推断完整 lifecycle。</p></li>
+</ol>
+</section>
+</section>
+<section id="id8">
+<h2>13. 本章验收与后续<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="e5-validation.html"><span class="std std-doc">静态验收记录</span></a>逐项记录来源身份、行号、AST、源码语义审查和保留限制。没有把这些结果称为 runtime、训练或性能验收。下一阶段 E6 承接专用 solver、耦合/扩展和完整可微机制；E7 再审校双路线并整理 DexLab 复用入口。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/7e31bbab6225a28605c69d2c782f2f1f14d6e3d4/docs/batch-learning-data.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/26aae62858685706eaa427163e75e551/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="sensors-rendering.html"><small>Previous</small>E4：传感器、渲染与可视化</a>
+        
+        
+        <a class="next" href="extensions-boundaries.html"><small>Next</small>E6：特色求解、可微路径与原生扩展 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E5：批量、学习接口与数据</a><ul>
+<li><a class="reference internal" href="#world-python">1. world 是实体归属，不是 Python 环境对象</a></li>
+<li><a class="reference internal" href="#flat-buffer-world">2. flat buffer 如何变成按 world 索引</a></li>
+<li><a class="reference internal" href="#episode-reset">3. episode reset 是多个所有者的协作</a></li>
+<li><a class="reference internal" href="#id1">4. 原生最小例子：两根独立转轴与一次选择性恢复</a></li>
+<li><a class="reference internal" href="#id2">5. 策略循环的时钟、动作与终止</a></li>
+<li><a class="reference internal" href="#id3">6. 原生物理接口与外部学习组件的界线</a></li>
+<li><a class="reference internal" href="#cpu-gpu">7. CPU/GPU、复制、视图与流</a></li>
+<li><a class="reference internal" href="#jitgraph">8. JIT、graph 与双缓冲的地址不变量</a></li>
+<li><a class="reference internal" href="#rng">9. 随机化：参数、索引和 RNG 都要有身份</a></li>
+<li><a class="reference internal" href="#id4">10. 状态记录、观察数据与继续仿真是三种交付</a></li>
+<li><a class="reference internal" href="#id5">11. 扩展数据的原生入口</a></li>
+<li><a class="reference internal" href="#id6">12. 易错点与阅读练习</a><ul>
+<li><a class="reference internal" href="#id7">参考答案</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id8">13. 本章验收与后续</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

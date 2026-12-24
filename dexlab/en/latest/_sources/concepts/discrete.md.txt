@@ -1,0 +1,28 @@
+# discrete integration
+
+<p class="concept-page-summary">MuJoCo discrete combines constraint solving and implicit velocity updates in one effective-inertia metric.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: discrete integrator</p>
+
+It includes damping and positive position stiffness in M + hD + h²K, and qacc represents a one-step velocity difference.
+
+## A concrete distinction
+
+The G1 ankle remained stable with discrete when position actuators drove the closed chain.
+
+## Common confusion
+
+- Stability is not a proof of energy conservation or universal correctness.
+
+## Relations
+
+- **Part of** · [Integrator](integrator.md)
+- **Related** · [Effective inertia](effective-inertia.md)
+- **Contrasts with** · [implicitfast](implicitfast.md)
+- **Related** · [Integrator](integrator.md)
+
+## Sources and further reading
+
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+
+[← Back to concept atlas](index.md)

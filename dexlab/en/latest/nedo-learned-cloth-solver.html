@@ -1,0 +1,469 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeDO under scrutiny: a clever learned update step, not a solved physics engine · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'nedo-learned-cloth-solver';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="nedo-learned-cloth-solver">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/nedo-learned-cloth-solver.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <p class="reader-updated">Last updated <time datetime="2026-12-09">2026-12-09</time></p>
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="nedo-under-scrutiny-a-clever-learned-update-step-not-a-solved-physics-engine">
+<h1>NeDO under scrutiny: a clever learned update step, not a solved physics engine<a class="headerlink" href="#nedo-under-scrutiny-a-clever-learned-update-step-not-a-solved-physics-engine" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><p><strong>Sharp verdict</strong>: Calling NeDO “simulation is solved” is pure marketing hype. NeDO is genuinely clever, cleanly engineered, and pointed in the right direction for AI-assisted physics—learning only the iterative update step inside implicit Euler rather than predicting whole frames. From a rigorous computational-physics and engine perspective, however, it has not solved simulation, and it has not even cracked the hardest parts of deformable simulation (collision handling, penetration safety, stiff ill-conditioning, provable stability, or differentiability). <strong>The newly released training code (<a class="reference external" href="https://github.com/zhojyu/nedo/commit/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4"><code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code></a>, 2026-12-08) reinforces rather than refutes these boundaries: training is hard-coded to a single <span class="math notranslate nohighlight">\(1/300\text{ s}\)</span> step and narrow soft-cloth ranges, forbids DAT, relies on one-step myopic resets and gradient normalization, and requires manual upper/lower scale clamps at inference to prevent resting drift and DAT runaway feedback.</strong></p>
+</div></blockquote>
+<blockquote>
+<div><p><strong>At a Glance</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Details</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Full Title</strong></p></td>
+<td><p>Neural Deformable Optimizer (NeDO)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Org &amp; Pinned Versions</strong></p></td>
+<td><p>Dalian University of Technology, NVIDIA · <a class="reference external" href="https://zhoujingyu.com/nedo.pdf">Paper PDF (2026-12-04)</a> · <a class="reference external" href="https://zhoujingyu.com/nedo/">Project page</a> · <a class="reference external" href="https://github.com/zhojyu/nedo/tree/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4">Pinned source <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code></a> · <a class="reference external" href="https://zhoujingyu.com/nedo/#simulation-heading">WebGPU demo</a> · <a class="reference external" href="https://github.com/newton-physics/newton-neural/pull/8">Newton PR #8</a></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Core Problem</strong></p></td>
+<td><p>One-shot learned cloth simulators cannot trade extra compute for lower residuals and accumulate penetrations; local classical solvers converge slowly on fine meshes while global Newton steps are expensive</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Core Approach</strong></p></td>
+<td><p>Keep the implicit-Euler incremental-potential loop; train a 113,574-parameter graph network on current gradients and short history to predict one vertex update, followed by DAT truncation</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Open-Source Status</strong></p></td>
+<td><p>Code: full inference + self-supervised training released (Apache-2.0, ~48m47s on one RTX 4090; still fixed <span class="math notranslate nohighlight">\(k_{\rm his}=1\)</span>, no configurable history or Fig. 24/29 scripts) · Weights: <code class="docutils literal notranslate"><span class="pre">2026-12-05.pt</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">2026-12-08.pt</span></code> (confirmed non-commercial / research-only in <a class="reference external" href="https://github.com/zhojyu/nedo/issues/3">Issue #3</a> due to AMASS/SMPL)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>DexLab Verdict</strong></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">watch</span></code></strong> — Strong paradigm and clean training engineering, with directly transferable profiling discipline; training source further confirms single-timestep narrow distribution, train/test mismatch, and empirical stability limits, so keep it out of unrelated pipelines and reserve a bounded checkpoint trial for cloth manipulation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></blockquote>
+<p><img alt="Figure 1. NeDO trains on single-layer garments and generalizes to layered clothing, soft bodies and a robot scene" src="_images/nedo-teaser.jpg" /></p>
+<p><em>The authors’ Figure 1. Left: the 15 single-layer garment templates used in training. Right: unseen multi-layer garments, volumetric soft bodies, plasticity, and a kinematic Franka folding sequence (not a closed-loop manipulation success rate).</em> <a class="reference external" href="https://zhoujingyu.com/nedo.pdf">Original paper</a></p>
+<hr class="docutils" />
+<section id="what-this-work-actually-does">
+<h2>1. What this work actually does<a class="headerlink" href="#what-this-work-actually-does" title="Link to this heading">#</a></h2>
+<section id="problem-setup-and-i-o">
+<h3>Problem setup and I/O<a class="headerlink" href="#problem-setup-and-i-o" title="Link to this heading">#</a></h3>
+<p>Most learned cloth simulators map the current state directly to the next frame in one forward pass. Once inference finishes, there is no residual left to drive down with extra compute, and violent contact quickly accumulates self- and body-intersections.</p>
+<p>NeDO changes where learning enters: <strong>it keeps the implicit-Euler incremental-potential loop and replaces only the per-iteration update rule</strong>. Each time step starts from the inertial prediction <span class="math notranslate nohighlight">\(Y = X^t + h V^t + h^2 \mathbf a_g\)</span> and minimizes:</p>
+<div class="math notranslate nohighlight">
+\[
+X^{t+1}
+= \operatorname*{arg\,min}_X G(X)
+= \operatorname*{arg\,min}_X
+\left[
+\frac{1}{2h^2}\lVert X - Y\rVert_{\mathbf M}^2 + E(X)
+\right],
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(h\)</span> is the time step, <span class="math notranslate nohighlight">\(\mathbf M\)</span> is the mass matrix, and <span class="math notranslate nohighlight">\(E(X)\)</span> combines stable Neo-Hookean membrane/volumetric elasticity, hinge bending, contact, and smooth Coulomb friction.</p>
+<p>At optimization iteration <span class="math notranslate nohighlight">\(k\)</span>, the network sees a deliberately narrow input:</p>
+<ul class="simple">
+<li><p>the current incremental-potential gradient <span class="math notranslate nohighlight">\(\mathbf g_i^{t,(k)}\)</span>;</p></li>
+<li><p>the past <span class="math notranslate nohighlight">\(k_{\rm his}\)</span> gradients and the past <span class="math notranslate nohighlight">\(k_{\rm his}\)</span> <strong>actually applied displacements</strong> (the paper’s main setup cites <span class="math notranslate nohighlight">\(k_{\rm his}=3\)</span>, yet inspecting <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/nn/network.py"><code class="docutils literal notranslate"><span class="pre">nedo/nn/network.py</span></code></a> <code class="docutils literal notranslate"><span class="pre">Linear(9,</span> <span class="pre">96)</span></code> and both released checkpoints <code class="docutils literal notranslate"><span class="pre">2026-12-05.pt</span></code> / <code class="docutils literal notranslate"><span class="pre">2026-12-08.pt</span></code> verifies that the exact <strong>113,574-parameter</strong> model uses fixed <span class="math notranslate nohighlight">\(k_{\rm his}=1\)</span> with 9 input channels; configurable history remains unimplemented).</p></li>
+</ul>
+<p>Vertex positions, velocities, masses, material parameters, contact forces, and Hessians are all omitted. Because the network depends only on gradients and local update history, one 113,574-parameter checkpoint transfers across mesh resolutions, triangular cloth, tetrahedral solids, and unseen energies (stitching, plasticity) as long as their gradients are supplied.</p>
+</section>
+<section id="core-modules-dat-truncation-and-unsupervised-training">
+<h3>Core modules, DAT truncation, and unsupervised training<a class="headerlink" href="#core-modules-dat-truncation-and-unsupervised-training" title="Link to this heading">#</a></h3>
+<p>A shared node MLP encodes vertex features, followed by a single 1-hop neighbor mean aggregation and two heads—a per-vertex direction <span class="math notranslate nohighlight">\(\mathbf d\)</span> and a global step scale <span class="math notranslate nohighlight">\(s\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\Delta X^{t,(k)} = s^{t,(k)} \mathbf d^{t,(k)},
+\qquad
+s^{t,(k)} = s^{t,(k-1)} \exp\!\left(\operatorname{MLP}_{v\to l}\!\left(\frac{1}{|\mathcal V|}\sum_{i\in\mathcal V}\mathbf v_i^{t,(k)}\right)\right).
+\]</div>
+<p>In the authors’ ablation, making the scale global is critical: per-node scales diverge, whereas a pooled global scale stays stable.</p>
+<p><img alt="Figure 2. One NeDO iteration" src="_images/nedo-architecture.jpg" /></p>
+<p><em>The authors’ Figure 4. Inputs at upper left (current gradient and short history) flow through a shared encoder and 1-hop aggregation into direction and global-scale heads; the proposed displacement passes through DAT truncation before committing the state and writing actual displacement back to history.</em> <a class="reference external" href="https://zhoujingyu.com/nedo.pdf#page=4">Original paper</a></p>
+<p>Contact uses a cubic penalty <span class="math notranslate nohighlight">\(E_p = k_c \max(r_c - d_p, 0)^3\)</span>, which alone cannot enforce zero penetration. After every learned step, the loop applies Planar <a class="reference internal" href="dat-geometric-safety.html"><span class="std std-doc">Divide and Truncate</span></a> (<span class="math notranslate nohighlight">\(\mathcal T\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[
+X^{t,(k+1)} = X^{t,(k)} + \mathcal T\!\left(\Delta X^{t,(k)}\right).
+\]</div>
+<p>Feeding the <strong>post-truncation displacement</strong> back into history lets later iterations recover from clipped motion instead of locking up as one-shot predictors do. Training is unsupervised—no teacher solver trajectories are required—and directly minimizes the post-update incremental potential:</p>
+<div class="math notranslate nohighlight">
+\[
+\mathcal L_{\rm train} = \frac{1}{|\mathcal B|}\sum_{b\in\mathcal B} G_b\!\left(X_b + \Delta X_b(\theta)\right),
+\]</div>
+<p>with one critical asymmetry: <strong>DAT is hard-forbidden during training</strong> (<a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/train/runner.py"><code class="docutils literal notranslate"><span class="pre">nedo/train/runner.py</span></code></a> raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> if <code class="docutils literal notranslate"><span class="pre">dat=True</span></code>) and inserted only at inference time. Inspecting commit <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code> also surfaces four key training details under-emphasized in the paper:</p>
+<ul class="simple">
+<li><p><strong>One-step myopic supervision (not BPTT)</strong>: each step samples <code class="docutils literal notranslate"><span class="pre">batch_size=8</span></code> episodes from a <code class="docutils literal notranslate"><span class="pre">pool_size=12</span></code> pool, evaluates <span class="math notranslate nohighlight">\(G(X^{(k+1)})\)</span> for a single optimizer iteration, and immediately calls <code class="docutils literal notranslate"><span class="pre">detach()</span></code> before advancing state.</p></li>
+<li><p><strong>Analytical gradient reuse instead of Warp AD</strong>: <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/train/batch.py"><code class="docutils literal notranslate"><span class="pre">nedo/train/batch.py</span></code></a> disables Warp backward passes and passes hand-derived analytical physical gradients through a custom <code class="docutils literal notranslate"><span class="pre">_TotalEnergy</span></code> autograd function, caching the post-step gradient as the next iteration’s input.</p></li>
+<li><p><strong>Per-episode backward normalization</strong>: <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/nn/network.py"><code class="docutils literal notranslate"><span class="pre">nedo/nn/network.py</span></code></a> wraps both direction and scale heads in <code class="docutils literal notranslate"><span class="pre">NormalizeBackward</span></code> / <code class="docutils literal notranslate"><span class="pre">NormalizePackedBackward</span></code>, L2-normalizing each episode’s upstream gradient to suppress order-of-magnitude stiffness variance across samples.</p></li>
+<li><p><strong>Bucketed CUDA-graphed training</strong>: padding variable-size meshes into 4096-vertex static CUDA Graph buckets (<code class="docutils literal notranslate"><span class="pre">_StaticGraphBucket</span></code>) with a graphed hybrid <code class="docutils literal notranslate"><span class="pre">Muon</span> <span class="pre">+</span> <span class="pre">AdamW</span></code> step (<code class="docutils literal notranslate"><span class="pre">GraphedOptimizers</span></code>) cuts 500K-step training on one RTX 4090 from 98 minutes down to <strong>48 min 47 s</strong> (~9–10 GB VRAM).</p></li>
+</ul>
+</section>
+<section id="main-results-and-section-5-dissection">
+<h3>Main results and Section 5 dissection<a class="headerlink" href="#main-results-and-section-5-dissection" title="Link to this heading">#</a></h3>
+<p>Section 5 is the most candid and valuable part of the paper: instead of treating the network as magic, the authors probe what the trained weights compute. Without ever receiving a Hessian, NeDO learns three classic numerical ingredients from gradient/displacement history:</p>
+<ol class="arabic simple">
+<li><p><strong>Approximate Jacobi preconditioning</strong>: fitting <span class="math notranslate nohighlight">\(\lVert\Delta\mathbf x_i\rVert = a\lVert\mathbf g_i\rVert / c_i^q\)</span> yields <span class="math notranslate nohighlight">\(q \approx 1\)</span> within four iterations;</p></li>
+<li><p><strong>Conjugate-gradient-like momentum</strong>;</p></li>
+<li><p><strong>Near-optimal global line-search scaling</strong>: median best-to-taken step ratio of 0.97 on a hanging sheet (0.71 on a garment with body contact).</p></li>
+</ol>
+<p>On a hanging sheet with condition number 709, 30 iterations leave <span class="math notranslate nohighlight">\(9.7\times10^{-6}\)</span> of the initial energy gap (PCG: <span class="math notranslate nohighlight">\(8.0\times10^{-6}\)</span>), and the total displacement cosine against PCG reaches 0.9996 after 20 iterations. At equal wall-clock time (Figure 24), NeDO takes ~0.37 ms/iter vs. 2.43 ms/iter for VBD and reaches roughly two orders of magnitude lower residual than VBD and four orders lower than Newton-CG.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Source</p></th>
+<th class="head"><p>Setup</p></th>
+<th class="head text-right"><p>Author-reported result</p></th>
+<th class="head"><p>What it actually proves</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Table 1 (Two layers, 45.4K tris)</p></td>
+<td><p><span class="math notranslate nohighlight">\(h=1/300\text{ s}\)</span>, 5 / 20 iters</p></td>
+<td class="text-right"><p>64.98 / 28.40 effective FPS, 0 intersections across all 3 metrics</p></td>
+<td><p>Iteration budget trades speed vs. accuracy while DAT preserves safety</p></td>
+</tr>
+<tr class="row-odd"><td><p>Table 1 (Breakdancing, 27.4K tris)</p></td>
+<td><p><span class="math notranslate nohighlight">\(h=1/300\text{ s}\)</span>, 5 / 20 iters</p></td>
+<td class="text-right"><p><strong>NaN</strong> at ~11.63 s (5 iters); 21.55 FPS, 0 intersections (20 iters)</p></td>
+<td><p>Insufficient budget blows up under violent motion</p></td>
+</tr>
+<tr class="row-even"><td><p>Table 2 (Main ablation)</p></td>
+<td><p>No current gradient / one-shot</p></td>
+<td class="text-right"><p>Diverges without gradient; final/initial grad ratio worsens <strong>0.046 → 0.634</strong></p></td>
+<td><p>Iterative residual feedback—not single-pass regression—drives accuracy</p></td>
+</tr>
+<tr class="row-odd"><td><p>Figure 32 (Step profiling)</p></td>
+<td><p>10 iters, single RTX 4090</p></td>
+<td class="text-right"><p>Detection <strong>53.5%</strong>, DAT <strong>11.4%</strong>, NN forward <strong>15.8%</strong>, grad <strong>8.5%</strong></p></td>
+<td><p>Geometry and collision dominate wall time, not the neural network</p></td>
+</tr>
+<tr class="row-even"><td><p>Section 4.2 (400 MPa glass shatter)</p></td>
+<td><p>39.1K tets, 30 iters/step</p></td>
+<td class="text-right"><p>Time step shrunk to <strong><span class="math notranslate nohighlight">\(25\,\mu\text{s}\)</span> (40,000 Hz)</strong></p></td>
+<td><p>Stiff engineering materials still require 1.2M NN inferences per simulated second</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="sharp-critical-dissection-what-it-solved-vs-what-it-didn-t">
+<h2>2. Sharp critical dissection: what it solved vs. what it didn’t<a class="headerlink" href="#sharp-critical-dissection-what-it-solved-vs-what-it-didn-t" title="Link to this heading">#</a></h2>
+<p>Strip away the headline hype and read the paper’s own numbers alongside pinned source <a class="reference external" href="https://github.com/zhojyu/nedo/tree/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4"><code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code></a> (including the released training code) and community issues. Six hard limitations bound what NeDO can and cannot do:</p>
+<section id="it-speeds-up-one-matrix-free-step-classical-geometry-still-carries-the-hardest-costliest-work">
+<h3>1. It speeds up one matrix-free step; classical geometry still carries the hardest, costliest work<a class="headerlink" href="#it-speeds-up-one-matrix-free-step-classical-geometry-still-carries-the-hardest-costliest-work" title="Link to this heading">#</a></h3>
+<p>Section 5 makes clear that NeDO did not invent a beyond-physics shortcut—it learned a <strong>matrix-free Jacobi-PCG + adaptive step size + 1-ring smoothing</strong> updater. Consequently, the dirtiest and most expensive parts of physical simulation remain untouched by the network:</p>
+<ul class="simple">
+<li><p><strong>Nearly two-thirds of wall time sits outside the network</strong>: Figure 32 attributes <strong>53.5%</strong> to collision detection and <strong>11.4%</strong> to DAT truncation (<strong>64.9% combined</strong>), versus <strong>15.8%</strong> for network inference. Broad/narrow-phase collision detection, penetration-free truncation, active-set switching, and untangling are all handled by traditional Warp collision kernels and DAT. Remove DAT, and NeDO cannot maintain zero penetration on its own.</p></li>
+<li><p><strong>Global optimization cost is not uniquely solved by neural updaters</strong>: Mature numerical alternatives—geometric/algebraic multigrid, subspace reduction, GPU-friendly Chebyshev or block-Jacobi PCG, domain decomposition, and Projective Dynamics / ADMM / tuned VBD variants—already attack large-mesh solve time without introducing out-of-distribution failure risk.</p></li>
+</ul>
+</section>
+<section id="a-small-timestep-comfort-zone-and-a-narrow-single-step-training-distribution">
+<h3>2. A small-timestep comfort zone and a narrow single-step training distribution<a class="headerlink" href="#a-small-timestep-comfort-zone-and-a-narrow-single-step-training-distribution" title="Link to this heading">#</a></h3>
+<p>Every standard benchmark in Table 4 defaults to <strong><span class="math notranslate nohighlight">\(h = 1/300\text{ s}\)</span></strong>. At <span class="math notranslate nohighlight">\(h = 1/300\text{ s}\)</span>, the implicit-Euler inertial term <span class="math notranslate nohighlight">\(\frac{1}{2h^2}\mathbf M\)</span> carries a weight of <strong><span class="math notranslate nohighlight">\(45{,}000\,\mathbf M\)</span></strong>, making the system matrix strongly diagonally dominant and locally near-linear—the exact comfort zone where any local or first-order iterative scheme looks strong.</p>
+<p>Inspecting <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/train.yaml"><code class="docutils literal notranslate"><span class="pre">train.yaml</span></code></a> confirms this at the source: <strong><code class="docutils literal notranslate"><span class="pre">dt_subdivisions:</span> <span class="pre">[10]</span></code> hard-codes all 500,000 training steps to the single time step <span class="math notranslate nohighlight">\(h = 1/300\text{ s}\)</span></strong>, paired with narrow soft-cloth material ranges (<code class="docutils literal notranslate"><span class="pre">tri_ke:</span> <span class="pre">[5,</span> <span class="pre">25]</span></code>, <code class="docutils literal notranslate"><span class="pre">tri_ka:</span> <span class="pre">[10,</span> <span class="pre">50]</span></code>, <code class="docutils literal notranslate"><span class="pre">edge_ke:</span> <span class="pre">[1e-6,</span> <span class="pre">5e-3]</span></code>, base contact stiffness <code class="docutils literal notranslate"><span class="pre">1000</span></code> ramped linearly from <code class="docutils literal notranslate"><span class="pre">1/300</span></code> over the first 100K steps) and only 15 single-layer garments (zero tetrahedra, layers, or rigid bodies).</p>
+<p>Push stiffness to real engineering materials and that comfort zone collapses. For the <strong>400 MPa glass cup shatter</strong> in Section 4.2 (Figure 12), the authors shrink the time step to <strong><span class="math notranslate nohighlight">\(25\,\mu\text{s}\)</span> (40,000 Hz)</strong> with <strong>30 iterations per step</strong>—<strong>1.2 million network inferences per simulated second</strong>. Upstream integration in <a class="reference external" href="https://github.com/newton-physics/newton-neural/pull/8">newton-physics/newton-neural#8</a> (<code class="docutils literal notranslate"><span class="pre">SolverNeDO</span></code>) reinforces the point: extending to rigid bodies and joints cannot reuse cloth weights and instead trains a separate experimental 1.8 MB <code class="docutils literal notranslate"><span class="pre">NeDORigid</span></code> checkpoint (1–20 ms steps) with a different <code class="docutils literal notranslate"><span class="pre">log_reciprocal</span></code> scale mapping on Newton’s deprecated plain-penalty <code class="docutils literal notranslate"><span class="pre">rigid_compliant_alm=False</span></code> objective.</p>
+</section>
+<section id="stability-is-purely-empirical-dual-manual-clamps-at-inference-reset-guards-in-training">
+<h3>3. Stability is purely empirical: dual manual clamps at inference, reset guards in training<a class="headerlink" href="#stability-is-purely-empirical-dual-manual-clamps-at-inference-reset-guards-in-training" title="Link to this heading">#</a></h3>
+<p>NeDO performs well empirically inside its training-like energy landscape, yet it offers <strong>no mathematical global convergence guarantee or Lyapunov stability bound</strong>. The paper, community issues, and commit <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code> expose four concrete fragility layers:</p>
+<ul class="simple">
+<li><p><strong>High-energy blowup and non-monotonic spikes</strong>: on Breakdancing (Table 1), 5 iterations blow up to NaN around <span class="math notranslate nohighlight">\(t = 11.63\text{ s}\)</span>; Figure 30 shows raw NeDO without line search exhibits <strong>non-monotonic residual increases</strong> in early iterations (while forcing monotone line search causes stagnation after ~25 iterations).</p></li>
+<li><p><strong>Dual manual clamps hold the scale controller together</strong>: <a class="reference external" href="https://github.com/zhojyu/nedo/issues/1">Issue #1</a> reproduced a resting cloth on a static box spontaneously sliding <strong>773 mm</strong> after 10 s due to unbounded <code class="docutils literal notranslate"><span class="pre">log_scale</span></code> FP32 underflow coupled with GPU atomic rounding, fixed in <code class="docutils literal notranslate"><span class="pre">d858433</span></code> via a lower clamp <code class="docutils literal notranslate"><span class="pre">MIN_LOG_SCALE</span> <span class="pre">=</span> <span class="pre">-20.0</span></code>. In <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code>, <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/solver/solver.py"><code class="docutils literal notranslate"><span class="pre">nedo/solver/solver.py</span></code></a> adds an upper clamp <code class="docutils literal notranslate"><span class="pre">max_log_scale</span> <span class="pre">=</span> <span class="pre">log(0.5</span> <span class="pre">*</span> <span class="pre">gamma</span> <span class="pre">*</span> <span class="pre">query_radius)</span></code> specifically <em>to prevent runaway scale feedback</em> whenever DAT clips displacement.</p></li>
+<li><p><strong>Training stays alive through myopic resets</strong>: beyond one-step <code class="docutils literal notranslate"><span class="pre">detach()</span></code> and <code class="docutils literal notranslate"><span class="pre">NormalizeBackward</span></code>, <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/train/pool.py"><code class="docutils literal notranslate"><span class="pre">nedo/train/pool.py</span></code></a> drops NaN samples, resets any episode whose end-of-frame edge stretch ratio exceeds <code class="docutils literal notranslate"><span class="pre">4.0</span></code> on more than 5% of edges, and caps long rollout slots via <code class="docutils literal notranslate"><span class="pre">horizon_caps:</span> <span class="pre">{32:</span> <span class="pre">2,</span> <span class="pre">64:</span> <span class="pre">2,</span> <span class="pre">128:</span> <span class="pre">2}</span></code>.</p></li>
+<li><p><strong>Inherent long-horizon non-determinism</strong>: heavy <code class="docutils literal notranslate"><span class="pre">wp.atomic_add</span></code> gradient assembly introduces run-to-run drift that authors confirmed in <a class="reference external" href="https://github.com/zhojyu/nedo/issues/4">Issue #4</a> accumulates and magnifies over long sequences—a real risk for deterministic regression audits.</p></li>
+</ul>
+<p>For serious physics-engine deployment, you cannot expect theoretical guarantees from raw NeDO. The realistic engineering path is a <strong>Safeguarded Hybrid Solver</strong>: wrap NeDO in an external non-monotonic energy/residual guard with automatic fallback to a classical solver step (e.g., PCG/Newton/VBD) so the outer loop enforces a strict Lyapunov-style stability bound.</p>
+</section>
+<section id="dat-truncates-gradients-and-training-bypasses-ad-clashing-with-differentiable-simulation">
+<h3>4. DAT truncates gradients and training bypasses AD, clashing with differentiable simulation<a class="headerlink" href="#dat-truncates-gradients-and-training-bypasses-ad-clashing-with-differentiable-simulation" title="Link to this heading">#</a></h3>
+<p>If a downstream workflow requires <strong>differentiable simulation</strong> (system identification, gradient-based trajectory optimization, or differentiable policy training), NeDO + DAT is a poor fit:</p>
+<ul class="simple">
+<li><p>Planar-DAT applies a hard piecewise geometric projection to clip proposed displacements against separation planes. Clipped directions lose their derivatives or hit non-smooth kinks, so stacking DAT across iterations truncates or corrupts backpropagated gradients.</p></li>
+<li><p>In pinned source <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code>, <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/collision/dat.py"><code class="docutils literal notranslate"><span class="pre">nedo/collision/dat.py</span></code></a>, <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/train/batch.py"><code class="docutils literal notranslate"><span class="pre">nedo/train/batch.py</span></code></a>, <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/energy/kernels.py"><code class="docutils literal notranslate"><span class="pre">nedo/energy/kernels.py</span></code></a>, and <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/energy/contact.py"><code class="docutils literal notranslate"><span class="pre">nedo/energy/contact.py</span></code></a> all set <code class="docutils literal notranslate"><span class="pre">enable_backward=False</span></code>. Training differentiates only across one update step via hand-coded analytical gradients in <code class="docutils literal notranslate"><span class="pre">_TotalEnergy</span></code>—there is no multi-step/multi-iteration adjoint and no end-to-end gradient to materials or controls. Moreover, <code class="docutils literal notranslate"><span class="pre">contact.py</span></code> freezes normal load and contact normal in <code class="docutils literal notranslate"><span class="pre">friction_work</span></code>, making the friction term a lagged semi-implicit pseudo-gradient rather than the exact variational derivative of the reported energy.</p></li>
+</ul>
+</section>
+<section id="the-paradigm-is-innovative-but-suitability-depends-on-the-physicsfracture-favors-peridynamics">
+<h3>5. The paradigm is innovative, but suitability depends on the physics—fracture favors Peridynamics<a class="headerlink" href="#the-paradigm-is-innovative-but-suitability-depends-on-the-physicsfracture-favors-peridynamics" title="Link to this heading">#</a></h3>
+<p>Learning only the optimizer update inside a variational energy loop is a real conceptual contribution, yet <strong>whether it is the right solver depends on what is being simulated</strong>:</p>
+<ul class="simple">
+<li><p>The cloth tearing and glass shattering demos (Figures 11–12) rely on thresholded mesh splitting along pre-existing edges or tetrahedron faces, which introduces mesh-topology dependence and forces <span class="math notranslate nohighlight">\(25\,\mu\text{s}\)</span> substeps on brittle stiff solids.</p></li>
+<li><p>When realistic <strong>fracture, crack branching, and fragmentation</strong> are the primary targets, nonlocal integral formulations such as <strong>Peridynamics</strong> (which avoid spatial-derivative singularities across cracks) or dedicated mesh-free/MPM fracture methods hold structural advantages over edge/face-splitting meshes.</p></li>
+</ul>
+</section>
+<section id="real-speed-depends-on-gpu-tensor-core-vs-fp32-cuda-core-scheduling">
+<h3>6. Real speed depends on GPU Tensor Core vs. FP32 CUDA Core scheduling<a class="headerlink" href="#real-speed-depends-on-gpu-tensor-core-vs-fp32-cuda-core-scheduling" title="Link to this heading">#</a></h3>
+<p>A “0.37 ms neural step” does not automatically translate into an end-to-end hardware win once heterogeneous GPU utilization is accounted for:</p>
+<ul class="simple">
+<li><p>In pinned <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/nn/fused.py"><code class="docutils literal notranslate"><span class="pre">nedo/nn/fused.py</span></code></a>, weights are packed in FP16 and Triton kernels execute <code class="docutils literal notranslate"><span class="pre">tl.dot(...,</span> <span class="pre">out_dtype=tl.float32)</span></code> on <strong>Tensor Cores</strong>, while collision detection, physics gradients, and DAT run in FP32 Warp kernels on <strong>FP32 CUDA Cores</strong>.</p></li>
+<li><p>In <a class="reference external" href="https://github.com/zhojyu/nedo/blob/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4/nedo/solver/solver.py"><code class="docutils literal notranslate"><span class="pre">nedo/solver/solver.py</span></code></a>, each single-environment inference iteration runs strictly sequentially on one stream: <code class="docutils literal notranslate"><span class="pre">gradient</span> <span class="pre">(FP32)</span> <span class="pre">→</span> <span class="pre">fused</span> <span class="pre">NN</span> <span class="pre">(FP16</span> <span class="pre">Tensor</span> <span class="pre">Core)</span> <span class="pre">→</span> <span class="pre">DAT</span> <span class="pre">(FP32)</span></code>. Training reaches <strong>48 min 47 s</strong> precisely because it disables DAT, runs broad-phase once per frame, and saturates the GPU with <code class="docutils literal notranslate"><span class="pre">batch=8</span></code> bucketed CUDA Graphs and gradient caching—none of which removes single-environment inference stalls where Tensor Cores sit idle through ~65% collision/DAT time and FP32 units wait during neural inference. End-to-end production speedup depends on overlapping both units across batched environments or streams.</p></li>
+</ul>
+</section>
+<section id="additional-engineering-boundaries">
+<h3>7. Additional engineering boundaries<a class="headerlink" href="#additional-engineering-boundaries" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Broad train/test mismatch</strong>: beyond forbidding DAT in training (<code class="docutils literal notranslate"><span class="pre">runner.py:119</span></code>) and capping <code class="docutils literal notranslate"><span class="pre">max_log_scale</span></code> at inference, training (<code class="docutils literal notranslate"><span class="pre">train.yaml</span></code>) runs <code class="docutils literal notranslate"><span class="pre">initialization:</span> <span class="pre">inertial</span></code> and <code class="docutils literal notranslate"><span class="pre">reuse_contacts:</span> <span class="pre">false</span></code>, whereas inference (<code class="docutils literal notranslate"><span class="pre">config.yaml</span></code>) runs <code class="docutils literal notranslate"><span class="pre">initialization:</span> <span class="pre">adaptive</span></code> and <code class="docutils literal notranslate"><span class="pre">reuse_contacts:</span> <span class="pre">true</span></code>.</p></li>
+<li><p><strong>Prescribed body drift</strong>: Treating kinematic bodies as stiff deformable surfaces truncated jointly with cloth causes bodies to deviate from their prescribed animation whenever truncation blocks motion.</p></li>
+<li><p><strong>No manipulation evidence</strong>: The Franka folding clip is an open-loop kinematic script with no closed-loop policy, force readout, task success rate, or hardware trial.</p></li>
+<li><p><strong>Prototype-stage licensing, replication, and device gaps</strong>: public weights and example meshes are non-commercial / research-only (<a class="reference external" href="https://github.com/zhojyu/nedo/issues/3">Issue #3</a>); Figure 24/29 scripts and configurable history are still absent; and <a class="reference external" href="https://github.com/zhojyu/nedo/issues/6">Issue #6</a> exposed that <code class="docutils literal notranslate"><span class="pre">nedo/energy/physical.py:91</span></code> sets <code class="docutils literal notranslate"><span class="pre">contact_launch_size</span> <span class="pre">=</span> <span class="pre">0</span></code> on CPU (<code class="docutils literal notranslate"><span class="pre">sm_count</span> <span class="pre">==</span> <span class="pre">0</span></code>), silently dropping self-contact gradients.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="task-driven-adoption-what-dexlab-should-try-vs-skip">
+<h2>3. Task-driven adoption: what DexLab should try vs. skip<a class="headerlink" href="#task-driven-adoption-what-dexlab-should-try-vs-skip" title="Link to this heading">#</a></h2>
+<p>Solver integration follows <strong>current training and manipulation needs</strong>. If an active training pipeline does not require a new deformable solver, DexLab does not bolt it on—avoiding unnecessary OOD failure modes, non-differentiable barriers, and maintenance burden.</p>
+<ul class="simple">
+<li><p><strong>Adopt directly</strong>: NeDO’s <strong>evidence-accounting protocol</strong>—freeze physical time, contact radius, energy definition, and total wall-clock budget, and log residuals, intersection counts, truncation rates, and per-stage timings (collision / gradient / update / projection) together instead of ranking solvers by headline FPS alone.</p></li>
+<li><p><strong>Bounded trial for active manipulation needs</strong>: Because deformable and cloth manipulation is relevant to upcoming manipulation tasks, trying the public inference checkpoint on one concrete DexLab cloth manipulation scene is worthwhile—specifically to measure real wall-clock speed, contact stability, and hardware balance rather than taking paper clips at face value.</p></li>
+<li><p><strong>Defer or skip</strong>:</p>
+<ul>
+<li><p>Do not add NeDO to RL training tasks that do not require cloth/deformable simulation;</p></li>
+<li><p>Do not adopt NeDO + DAT as a differentiable-simulation backbone;</p></li>
+<li><p>Do not use it to replace rigid-contact solvers or dedicated fracture formulations such as Peridynamics.</p></li>
+</ul>
+</li>
+</ul>
+<section id="first-minimal-falsifiable-trial-slice">
+<h3>First minimal falsifiable trial slice<a class="headerlink" href="#first-minimal-falsifiable-trial-slice" title="Link to this heading">#</a></h3>
+<p>Trigger only when a cloth/deformable manipulation task needs it: pick one existing DexLab cloth scene and one native baseline, freeze initial mesh, time step, material parameters, contact radius, and total wall-clock budget, and evaluate the latest released checkpoint <code class="docutils literal notranslate"><span class="pre">checkpoints/2026-12-08.pt</span></code> first (no retraining yet):</p>
+<ul class="simple">
+<li><p><strong>Measurements</strong>: (1) residual, intersection count, and grasp-region displacement error at equal wall-clock time; (2) real GPU breakdown across collision, DAT (FP32), and neural forward (FP16 Tensor Core) utilization; (3) non-monotonic energy spikes, safeguarded classical fallback rate, and <code class="docutils literal notranslate"><span class="pre">max_log_scale</span></code> clamping frequency during tight grasps; (4) long-horizon resting drift (Issue #1 class) and repeated-run non-deterministic spread.</p></li>
+<li><p><strong>Pass criteria</strong>: At least two of residual, intersections, and displacement error improve at equal wall-clock time with zero resting drift, bounded run-to-run variance, no instability, and verified end-to-end hardware speedup.</p></li>
+<li><p><strong>Stop criteria</strong>: Non-commercial weight licensing, energy definitions, or CUDA/Warp/Triton runtime cannot be aligned, or end-to-end time remains dominated by collision/DAT with no net gain. Retraining NeDO, differentiable policy training, and hardware deployment remain out of scope.</p></li>
+</ul>
+<p><strong>Decision remains <code class="docutils literal notranslate"><span class="pre">watch</span></code>.</strong> The iterative-updater paradigm, 48-minute training pipeline engineering, and profiling discipline are valuable; keep it out of unrelated training pipelines and test the public checkpoint only on a concrete manipulation slice. <a class="reference internal" href="cloth-comparison.html"><span class="std std-doc">DexLab cloth entry</span></a> · <a class="reference internal" href="contributing.html"><span class="std std-doc">DexLab research loop</span></a></p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="sources-and-inspection-scope">
+<h2>4. Sources and inspection scope<a class="headerlink" href="#sources-and-inspection-scope" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Checked</strong>: December 9, 2026 (extended with an audit of the <code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code> training-code release and community issues on top of the December 7 reading and earlier December 9 critical rewrite).</p></li>
+<li><p><strong>Primary sources</strong>: Full 22-page paper PDF (2026-12-04 version, re-verified Section 4.2 fracture parameters, Section 5 optimizer analysis, Section 6 limitations, Figures 30/32, Tables 1/2/4); static inspection of pinned commit <a class="reference external" href="https://github.com/zhojyu/nedo/tree/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4"><code class="docutils literal notranslate"><span class="pre">5f9e94f</span></code></a> across <code class="docutils literal notranslate"><span class="pre">train.yaml</span></code>, <code class="docutils literal notranslate"><span class="pre">nedo/train/{batch,pool,runner,dataset,config}.py</span></code>, <code class="docutils literal notranslate"><span class="pre">nedo/nn/{network,fused}.py</span></code>, <code class="docutils literal notranslate"><span class="pre">nedo/energy/{physical,kernels,contact}.py</span></code>, <code class="docutils literal notranslate"><span class="pre">nedo/solver/solver.py</span></code>, <code class="docutils literal notranslate"><span class="pre">nedo/collision/dat.py</span></code>, and both public checkpoints (<code class="docutils literal notranslate"><span class="pre">2026-12-05.pt</span></code>, <code class="docutils literal notranslate"><span class="pre">2026-12-08.pt</span></code>), plus <code class="docutils literal notranslate"><span class="pre">zhojyu/nedo</span></code> Issues #1/#3/#4/#6 and <code class="docutils literal notranslate"><span class="pre">newton-physics/newton-neural#8</span></code>.</p></li>
+<li><p><strong>Not run in this turn</strong>: Local execution of the training/inference checkpoint and GPU hardware profiling; Tensor Core vs. FP32 utilization, resting-drift checks, and safeguarded-fallback assessments are static-code, checkpoint-binary, and community-issue analyses to be confirmed empirically in the trial slice.</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="dat-geometric-safety.html"><small>Previous</small>DAT: if nothing penetrates, why is the cloth still stuck?</a>
+        
+        
+        <a class="next" href="sapo-soft-adaptive-policy.html"><small>Next</small>SAPO under scrutiny: how much of the clipped gradient should survive? <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">NeDO under scrutiny: a clever learned update step, not a solved physics engine</a><ul>
+<li><a class="reference internal" href="#what-this-work-actually-does">1. What this work actually does</a><ul>
+<li><a class="reference internal" href="#problem-setup-and-i-o">Problem setup and I/O</a></li>
+<li><a class="reference internal" href="#core-modules-dat-truncation-and-unsupervised-training">Core modules, DAT truncation, and unsupervised training</a></li>
+<li><a class="reference internal" href="#main-results-and-section-5-dissection">Main results and Section 5 dissection</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sharp-critical-dissection-what-it-solved-vs-what-it-didn-t">2. Sharp critical dissection: what it solved vs. what it didn’t</a><ul>
+<li><a class="reference internal" href="#it-speeds-up-one-matrix-free-step-classical-geometry-still-carries-the-hardest-costliest-work">1. It speeds up one matrix-free step; classical geometry still carries the hardest, costliest work</a></li>
+<li><a class="reference internal" href="#a-small-timestep-comfort-zone-and-a-narrow-single-step-training-distribution">2. A small-timestep comfort zone and a narrow single-step training distribution</a></li>
+<li><a class="reference internal" href="#stability-is-purely-empirical-dual-manual-clamps-at-inference-reset-guards-in-training">3. Stability is purely empirical: dual manual clamps at inference, reset guards in training</a></li>
+<li><a class="reference internal" href="#dat-truncates-gradients-and-training-bypasses-ad-clashing-with-differentiable-simulation">4. DAT truncates gradients and training bypasses AD, clashing with differentiable simulation</a></li>
+<li><a class="reference internal" href="#the-paradigm-is-innovative-but-suitability-depends-on-the-physicsfracture-favors-peridynamics">5. The paradigm is innovative, but suitability depends on the physics—fracture favors Peridynamics</a></li>
+<li><a class="reference internal" href="#real-speed-depends-on-gpu-tensor-core-vs-fp32-cuda-core-scheduling">6. Real speed depends on GPU Tensor Core vs. FP32 CUDA Core scheduling</a></li>
+<li><a class="reference internal" href="#additional-engineering-boundaries">7. Additional engineering boundaries</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#task-driven-adoption-what-dexlab-should-try-vs-skip">3. Task-driven adoption: what DexLab should try vs. skip</a><ul>
+<li><a class="reference internal" href="#first-minimal-falsifiable-trial-slice">First minimal falsifiable trial slice</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sources-and-inspection-scope">4. Sources and inspection scope</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

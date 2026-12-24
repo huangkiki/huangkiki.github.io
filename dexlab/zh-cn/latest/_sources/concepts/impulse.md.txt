@@ -1,0 +1,29 @@
+# 冲量
+
+<p class="concept-page-summary">冲量是力在一段时间上的积分，直接对应动量变化。</p>
+<p class="concept-page-meta">动力学与守恒 · 核心 · 别名：接触冲量</p>
+
+瞬时峰值力和有限步长内的冲量不能互换。
+
+## 看一个具体差别
+
+切割评分检查刀面净冲量，而不只检查某一帧的接触力。
+
+## 容易混淆
+
+- 峰值更高不代表总动量交换更大。
+
+## 概念关系
+
+- **依赖** · [力](force.md)
+- **相关** · [动量](momentum.md)
+- **相关** · [仿真里，怎么知道豆腐和香蕉真的切开了？](../cut-push.md)
+- **相关** · [力](force.md)
+- **相关** · [接触力](contact-force.md)
+
+## 依据与继续阅读
+
+- [DexLab 结果与诊断](../results.md)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)

@@ -1,0 +1,369 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sponge wiping: reproduction and grasp-assistance comparison · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'rss-wiping';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="rss-wiping">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/rss-wiping.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="sponge-wiping-reproduction-and-grasp-assistance-comparison">
+<h1>Sponge wiping: reproduction and grasp-assistance comparison<a class="headerlink" href="#sponge-wiping-reproduction-and-grasp-assistance-comparison" title="Link to this heading">#</a></h1>
+<p>The unchanged RoboSimStudio wiping test passed <strong>all nine assertions</strong>. Its independent execution cleaned <strong>95.5%</strong> of the stripe, with <strong>4.93 N</strong> peak bar contact force and <strong>0.061 mm</strong> maximum held material-patch centroid displacement in the measured hand frame. <strong>The original uses a latch to assist retention: this reproduces assisted wiping, not friction-only grasping.</strong> In-hand rotation remains a separate task.</p>
+<section id="what-the-latch-does-and-why-it-matters">
+<span id="latch"></span><h2>What the latch does and why it matters<a class="headerlink" href="#what-the-latch-does-and-why-it-matters" title="Link to this heading">#</a></h2>
+<p>The latch is an auxiliary retention mechanism in the simulation. The jaws first squeeze the sponge through contact. Once grasp readiness is met, compliant position constraints are added to sponge nodes near the contact region, with targets that move with the hand; an open command releases them. The sponge can still deform, and constrained nodes can deviate slightly from their targets. The whole sponge is not rigidly welded to the hand.</p>
+<p>The pinned version creates these constraints with <code class="docutils literal notranslate"><span class="pre">pin_nodes</span></code>, using stiffness <strong>4000 N/m</strong> and damping <strong>20 N·s/m</strong>. <code class="docutils literal notranslate"><span class="pre">ride</span></code> updates their moving targets at every soft-body substep. This supplies holding action beyond contact friction; it is neither a physical glue model nor an increased friction coefficient. <a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/23417de77edf59d614531a833334ed4e2206fc2c/examples/08_demos/wipe_the_bar/bar.py#L425-L559">Upstream latch implementation</a>.</p>
+<p>A successful latched run shows that the assisted configuration completes wiping; it does not establish retention by contact and friction alone. The no-latch comparison below keeps the same grasp-readiness conditions and contact settings while removing the assistance. <strong>Slipping without the latch does not by itself establish a solver error:</strong> actual loads, control, material behavior, friction modeling and coupling error still need separate checks.</p>
+</section>
+<section id="controlled-repetitions">
+<h2>Controlled repetitions<a class="headerlink" href="#controlled-repetitions" title="Link to this heading">#</a></h2>
+<!-- rss-results:start -->
+<p><strong>Original: 3/3 task passes; no latch: 0/3.</strong> All six records passed independent consistency checks. Compiled geometry, initial and settled particles, and tracked material-node indices are identical across the six runs.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head text-right"><p>Cleaned (%)</p></th>
+<th class="head text-right"><p>Held patch centroid (mm)</p></th>
+<th class="head text-right"><p>Max. node motion (mm)</p></th>
+<th class="head text-right"><p>Peak bar force (N)</p></th>
+<th class="head text-right"><p>Return XY error (mm)</p></th>
+<th class="head"><p>Task</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Original 1</p></td>
+<td class="text-right"><p>95.473</p></td>
+<td class="text-right"><p>0.0606</p></td>
+<td class="text-right"><p>0.764</p></td>
+<td class="text-right"><p>4.910</p></td>
+<td class="text-right"><p>0.046</p></td>
+<td><p>Pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>No latch 1</p></td>
+<td class="text-right"><p>39.918</p></td>
+<td class="text-right"><p>449.9811</p></td>
+<td class="text-right"><p>479.305</p></td>
+<td class="text-right"><p>11.886</p></td>
+<td class="text-right"><p>435.806</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>Original 2</p></td>
+<td class="text-right"><p>95.885</p></td>
+<td class="text-right"><p>0.0606</p></td>
+<td class="text-right"><p>0.760</p></td>
+<td class="text-right"><p>4.895</p></td>
+<td class="text-right"><p>0.059</p></td>
+<td><p>Pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>No latch 2</p></td>
+<td class="text-right"><p>41.152</p></td>
+<td class="text-right"><p>444.9449</p></td>
+<td class="text-right"><p>467.222</p></td>
+<td class="text-right"><p>12.261</p></td>
+<td class="text-right"><p>430.553</p></td>
+<td><p>Fail</p></td>
+</tr>
+<tr class="row-even"><td><p>Original 3</p></td>
+<td class="text-right"><p>95.473</p></td>
+<td class="text-right"><p>0.0608</p></td>
+<td class="text-right"><p>0.764</p></td>
+<td class="text-right"><p>4.932</p></td>
+<td class="text-right"><p>0.044</p></td>
+<td><p>Pass</p></td>
+</tr>
+<tr class="row-odd"><td><p>No latch 3</p></td>
+<td class="text-right"><p>40.329</p></td>
+<td class="text-right"><p>440.4694</p></td>
+<td class="text-right"><p>466.125</p></td>
+<td class="text-right"><p>12.359</p></td>
+<td class="text-right"><p>425.927</p></td>
+<td><p>Fail</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The no-latch sponge slips out during wiping. The controller later detects a failed press, leaves the wiping loop and returns home; its <code class="docutils literal notranslate"><span class="pre">done</span></code> message marks routine completion, while cleaning and sponge-return criteria fail. All no-latch pin counts remain zero.</p>
+<p>The original cleaning range agrees with the author’s reported 95.5–95.9%. This no-latch cohort performs worse than the reported 68.7–76.1%; the cross-cohort cause has not been isolated. The causal comparison here is between the two modes sharing our frozen geometry. <a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/23417de77edf59d614531a833334ed4e2206fc2c/examples/08_demos/wipe_the_bar/README.md">Author reference</a>.</p>
+<!-- rss-results:end -->
+<p>The first repetition of each mode is the predetermined GIF pair. Both show the entire recorded task at five frames per simulation second, using RSS’s native tiled collision view.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+<section><h3>Original: compliant latch assistance</h3><img src="_static/rss-wiping/original.gif" alt="DexLab recorded replay" width="100%" loading="lazy"></section>
+<section><h3>No latch: contact alone</h3><img src="_static/rss-wiping/no-latch.gif" alt="DexLab recorded replay" width="100%" loading="lazy"></section>
+</div><p><img alt="All six trajectories: cleaned fraction, material-patch motion and measured contact force" src="_images/comparison.png" /></p>
+</section>
+<section id="rtx-appearance-replay-of-the-same-trajectory">
+<h2>RTX appearance replay of the same trajectory<a class="headerlink" href="#rtx-appearance-replay-of-the-same-trajectory" title="Link to this heading">#</a></h2>
+<p>The original latched condition’s first recording now has a <strong>continuous 10–20 s replay</strong>: 100 frames at 10 fps and 960×544 per view. Left is the tiled collision view; right is OVRTX path tracing. <strong>Both views retain latch assistance</strong>, using the same camera, timestamps and recorded state. Metal reflections, mat texture, robot-shell highlights and soft shadows come from the pinned RSS materials, room and lighting.</p>
+<p><img alt="Same state and camera: tiled left, RTX right; simulation 10–20 s as a GIF" src="_images/comparison1.gif" /></p>
+<p><a class="reference download internal" download="" href="_downloads/a26e2d6a57ef6632bdffb1ce8944c618/comparison.gif"><span class="xref download myst">Full comparison GIF</span></a> · <a class="reference download internal" download="" href="_downloads/0e46dc00b864ce14bd4f5d48a93cc359/render.json"><span class="xref download myst">Frame map, input hashes and state checks</span></a> · <a class="reference download internal" download="" href="_downloads/f02381401c829eea86875007ee95215d/media.json"><span class="xref download myst">Media processing record</span></a></p>
+<p>Replay executed <strong>zero physics steps</strong>. Maximum absolute loading error was zero for rigid poses, joints, sponge material points and ink; state and live colors remained unchanged after all 100 paired renders. Input file hashes also remained unchanged. The recorded ground-visibility toggle is restored before the complete compiled model is checked array by array and by hash; collision-bit changes are rejected. Replay neither interpolates nor smooths material points and produces no new task-success result.</p>
+<p>In this bounded RTX 4090 job with four CPU equivalents, RTX calls at 12 passes averaged <strong>81.75 ms/frame</strong>, versus <strong>3.61 ms/frame</strong> for tiled; scene construction and warm-up took <strong>9.80 s</strong>. These are this job’s rendering costs, excluding video encoding, not exclusive-hardware or end-to-end simulation throughput. The first pilot was rejected because the saved ground visibility had not been restored. After correction, the two-frame pilot and continuous segment passed; the failed attempt remains retained.</p>
+<p>Reproduction requires complete raw <code class="docutils literal notranslate"><span class="pre">states/*.npz</span></code> and the pinned upstream RTX environment. The <a class="reference internal" href="#offline-evidence">bundle</a> supplies the first pair; summaries/CSV alone still cannot substitute for soft-body vertices. See the <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/rss-wiping/README.md#render-a-saved-trajectory--%E9%87%8D%E6%B8%B2%E6%9F%93%E5%B7%B2%E6%9C%89%E8%BD%A8%E8%BF%B9">replay command</a> and <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/229">rendering task #229</a>.</p>
+</section>
+<section id="what-was-held-fixed">
+<h2>What was held fixed<a class="headerlink" href="#what-was-held-fixed" title="Link to this heading">#</a></h2>
+<p>RSS commit <a class="reference external" href="https://github.com/robosimstudio/robosimstudio/tree/23417de77edf59d614531a833334ed4e2206fc2c"><code class="docutils literal notranslate"><span class="pre">23417de</span></code></a> supplies the two YAM arms, sponge, bar, materials and scripted controller. The locked combination is Newton 1.6.0, Warp 1.18.0, MuJoCo/MJWarp 3.12.0 and SuperDex 1.0.0. Native readback confirms single-precision SuperDex. The control rate is 60 Hz, with 16 rigid substeps and two SuperDex steps per control period. The authored foam has Young’s modulus 80 kPa, Poisson ratio 0.3, density 110 kg/m³, friction 0.9 and friction falloff 0.1 mm/s. These are upstream example parameters, not measured sponge properties.</p>
+<p>Repeated official CoACD preprocessing produced different compiled collision models: 499 versus 505 shapes. We retained the first instrumented run as an <strong>unpaired reference</strong>, then captured the official method’s outputs once. Both controlled modes reuse the exact 49/48-piece decompositions. Input hashes, call order, cached-array hashes and the complete compiled-model hash agree. The source checkout and engine binaries are unchanged.</p>
+<p>The no-latch variant preserves grasp readiness: 12 settled control steps, jaw variation at most 0.3 mm, at least 2 N normal force on each pad, and at least 2 mm squeeze. It tracks the same selected material patch but removes <code class="docutils literal notranslate"><span class="pre">pin_nodes</span></code> and <code class="docutils literal notranslate"><span class="pre">ride</span></code>; the routine proceeds on readiness rather than waiting for a constraint that was deliberately removed. Every recorded step checks the actual bridge pin count.</p>
+<p>The displayed pin count is the number of registered constraint groups: the original has one group covering 106 material nodes; no-latch has zero groups.</p>
+</section>
+<section id="how-to-interpret-the-measurements">
+<h2>How to interpret the measurements<a class="headerlink" href="#how-to-interpret-the-measurements" title="Link to this heading">#</a></h2>
+<p>Independent NumPy scoring reconstructs material-point motion in the measured hand frame, normalizing the native quaternion before forming a rotation. Patch centroid displacement and maximum node displacement are separate: deformation can contribute to both, and opposing deformations can cancel in the centroid. Motion after deliberate opening is excluded from the holding maximum.</p>
+<p>Cleaned fraction is recomputed from saved stripe ink; return and home errors are checked against saved positions. The task thresholds remain upstream’s: at least 90% clean, bar force above 1 N, pressure above 5 kPa, sponge return within 20 mm horizontally and 3 mm vertically, arms within 6 mm of home, finite states and a completed routine. Missing pins are not themselves a failed no-latch task.</p>
+<p>Cleaning is the upstream simulated wear metric, not measured removal of real ink. These are three development repetitions per mode, not held-out validation or a statistical estimate of deployment reliability. The comparison isolates grasp assistance for this geometry/configuration; it does not identify friction-law error, coupling-delay causality, material accuracy or engine superiority.</p>
+</section>
+<section id="download-raw-records-and-rescore-offline">
+<span id="offline-evidence"></span><h2>Download raw records and rescore offline<a class="headerlink" href="#download-raw-records-and-rescore-offline" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://github.com/huangkiki/Dexlab/releases/tag/rss-wiping-evidence-v1">evidence bundle</a> contains <code class="docutils literal notranslate"><span class="pre">controlled-original-01</span></code> and <code class="docutils literal notranslate"><span class="pre">controlled-no-latch-01</span></code> from the same frozen-geometry cohort. Its 159 files occupy about 126 MiB compressed / 349 MiB extracted, including observations, contacts, state arrays, continuous videos, effective parameters, historical sources, the current independent scorer and licenses. Each file has provenance, size, SHA-256, purpose and attempt ownership. Inputs remain unchanged; curves and reports go into a new output directory.</p>
+<p>Follow the <a class="reference internal" href="about.html#quickstart"><span class="std std-ref">homepage CPU quickstart</span></a>. The isolated environment was checked to contain no MuJoCo, SuperDex, Newton or Genesis. This pair was rescored offline with Python 3.12.12, NumPy 2.5.2 and Matplotlib 3.11.2. The curves below derive from saved particle and ink arrays; holding displacement excludes intentional release.</p>
+<p><img alt="Independent raw-state rescore of one pair: cleaning above, holding displacement below" src="_images/comparison1.png" /></p>
+<p>The <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/rss-wiping/bundle-v1/rescore-report.json">rescore report</a> gives original / no-latch maximum holding-patch centroid displacement of <strong>0.060631 / 449.981051 mm</strong>, and final cleaning of <strong>95.473251% / 39.917695%</strong>. Both records pass integrity checks; task results are pass / fail. File hashes and compiled-model array identity are checked separately. Missing files, wrong hashes, mixed attempts, summary-only substitutes and overwriting inputs are rejected.</p>
+<p><code class="docutils literal notranslate"><span class="pre">attempt-index.json</span></code> retains all <strong>12 execution entries</strong>: four probes (one interrupted during startup, three intentionally truncated at 3 s), the unchanged native test, one unpaired reference and six controlled runs. Preparation failure, three postprocessing attempts and the quaternion-scoring correction are listed separately. Only the first pair has complete raw data here; other records and cross-cohort interpretation remain in <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/247">#247</a>. This is not full RSS public reproduction. Three derived bytecode caches that can embed host paths are omitted; their source, excluded-file hashes and original local files are preserved.</p>
+<section id="then-rerun-the-native-simulation">
+<h3>Then rerun the native simulation<a class="headerlink" href="#then-rerun-the-native-simulation" title="Link to this heading">#</a></h3>
+<p>The native path uses RSS commit <code class="docutils literal notranslate"><span class="pre">23417de77edf59d614531a833334ed4e2206fc2c</span></code>, its lockfile and the SuperDex extra. Recorded versions are SuperDex Physics 1.0.0 (single precision), Newton 1.6.0, MuJoCo / MuJoCo Warp 3.12.0, Warp 1.18.0 and CoACD 1.0.11; the bundled manifests retain the full package and physics settings. Use the <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/rss-wiping/README.md#frozen-upstream--%E5%9B%BA%E5%AE%9A%E4%B8%8A%E6%B8%B8">pinned-source rerun commands</a> in a separate environment. The apple-grasp environment, a CPU fallback or newer dependencies are not automatically the same cohort.</p>
+<p>Historical physics recording used NVIDIA CUDA and tiled rendering; native reproduction requires a matching GPU, driver and upstream dependencies. RTX appearance replay additionally needs RT cores and <a class="reference external" href="https://pypi.org/project/ovrtx/0.4.0.346409/">OVRTX 0.4.0.346409, under NVIDIA’s proprietary software license</a>. <a class="reference external" href="https://pypi.org/project/superdex-physics/1.0.0/">SuperDex Physics 1.0.0</a> declares Apache-2.0 for first-party code, with separate third-party terms; do not conflate it with OVRTX licensing. No engine binaries are distributed in the bundle. The new download/rescore path was executed this round; native rerun instructions preserve the existing reproduction path, with no new RSS physics collection.</p>
+</section>
+</section>
+<section id="attempts-costs-and-reproduction">
+<h2>Attempts, costs and reproduction<a class="headerlink" href="#attempts-costs-and-reproduction" title="Link to this heading">#</a></h2>
+<!-- rss-attempts:start -->
+<p>The finite budget used <strong>4 short probes, 1 unchanged upstream test and 7 full instrumented attempts</strong>: one unpaired reference plus six controlled runs. The unpaired reference also cleaned 95.47% and passed task/record checks; it is excluded from the controlled denominator. Three probes deliberately ended at 3 simulated seconds; the first was interrupted during startup.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head text-right"><p>Simulated duration (s)</p></th>
+<th class="head text-right"><p>Bounded wall cost (s)</p></th>
+<th class="head text-right"><p>Peak memory (MiB)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>original</p></td>
+<td class="text-right"><p>59.82–59.82</p></td>
+<td class="text-right"><p>161.3–164.7</p></td>
+<td class="text-right"><p>1441.9–1454.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>no-latch</p></td>
+<td class="text-right"><p>41.68–41.70</p></td>
+<td class="text-right"><p>106.5–109.4</p></td>
+<td class="text-right"><p>1306.4–1312.5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The isolated installation cost 1072.2 s, separately from physics. The complete first controlled pair is now published in the bundle above; remaining raw records are retained, and existing per-step curves, summaries, manifests and hashes remain available.</p>
+<!-- rss-attempts:end -->
+<p>The initial RTX diagnostic was manually stopped after 539.8 wall seconds; its first frame completed immediately before termination. That supports a high initialization cost, not a deadlock claim. Subsequent recordings use the upstream tiled renderer, which displays collision geometry without RTX room materials. An earlier scoring discrepancy from unnormalized float32 quaternions was corrected and regression-tested; the rejected score is retained.</p>
+<p>The controlled resource envelope is 8 GiB memory, four CPU equivalents, 128 tasks, zero swap and 8 GiB desktop reserve. Limits are enforced by the existing cgroup runner. Other host work was observed, so wall costs are workload costs, not exclusive throughput measurements.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/tree/autoresearch/issue-223/docs/evidence/rss-wiping">Per-run summaries, curve data, manifests and raw-file hashes</a>.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/tree/autoresearch/issue-223/demos/rss-wiping">Code, frozen geometry and reproduction commands</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/223">Issue #223</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/discussions/220">Discussion #220</a> · <a class="reference external" href="https://github.com/robosimstudio/robosimstudio/blob/23417de77edf59d614531a833334ed4e2206fc2c/tests/test_demo_wipe_the_bar.py">Upstream unchanged test</a>.</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="wuji-contact.html"><small>Previous</small>Why does the ball still spin between two gripping fingers?</a>
+        
+        
+        <a class="next" href="robodojo-bread-slip.html"><small>Next</small>RoboDojo toast: bread loss and slot-contact escape <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Sponge wiping: reproduction and grasp-assistance comparison</a><ul>
+<li><a class="reference internal" href="#what-the-latch-does-and-why-it-matters">What the latch does and why it matters</a></li>
+<li><a class="reference internal" href="#controlled-repetitions">Controlled repetitions</a></li>
+<li><a class="reference internal" href="#rtx-appearance-replay-of-the-same-trajectory">RTX appearance replay of the same trajectory</a></li>
+<li><a class="reference internal" href="#what-was-held-fixed">What was held fixed</a></li>
+<li><a class="reference internal" href="#how-to-interpret-the-measurements">How to interpret the measurements</a></li>
+<li><a class="reference internal" href="#download-raw-records-and-rescore-offline">Download raw records and rescore offline</a><ul>
+<li><a class="reference internal" href="#then-rerun-the-native-simulation">Then rerun the native simulation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#attempts-costs-and-reproduction">Attempts, costs and reproduction</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

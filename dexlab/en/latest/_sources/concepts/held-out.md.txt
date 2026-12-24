@@ -1,0 +1,26 @@
+# Held-out set
+
+<p class="concept-page-summary">A held-out set contains evaluation conditions not used for tuning.</p>
+<p class="concept-page-meta">Validation and evidence · Advanced · Also: heldout</p>
+
+Once held-out outcomes feed tuning, the data become development data.
+
+## A concrete distinction
+
+Ten frozen apple scenarios and cloth held-out profiles are evaluated without post hoc retuning.
+
+## Common confusion
+
+- Passing a held-out set is not a random-population success probability.
+
+## Relations
+
+- **Related** · [Positive and negative controls](positive-negative-control.md)
+- **Related** · [Task success](task-success.md)
+- **Related** · [Evidence boundary](evidence-boundary.md)
+
+## Sources and further reading
+
+- [DexLab results and diagnosis](../results.md)
+
+[← Back to concept atlas](index.md)

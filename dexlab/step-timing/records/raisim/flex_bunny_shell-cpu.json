@@ -1,0 +1,56 @@
+{
+  "engine": "raisim",
+  "version": "2.19.0",
+  "backend": "cpu",
+  "scene": "flex_bunny_shell",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 600,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "18cad49448345e7ec15e2f2e743301bf58164e1914664908de2a6c033e6cd369",
+    "required_counts": {
+      "nbody": 58,
+      "ngeom": 2,
+      "nv": 169,
+      "nu": 1,
+      "nq": 169,
+      "nsensor": 0,
+      "nflex": 1,
+      "nflexvert": 2503,
+      "ntendon": 0,
+      "neq": 54
+    },
+    "control": "targets",
+    "initial_keyframe": null,
+    "reader": "RaiSim World XML",
+    "exit_code": 0,
+    "native_output": "[2026:12:02:15:08:56 World.cpp:945] MJCF <option integrator=\"discrete\"> is not supported; RaiSim's own integrator is used instead.\nnative_objects=2,nv=1,actuators=0,sensors=0",
+    "readback": {
+      "world_objects": 2,
+      "nv": 1,
+      "actuators": 0,
+      "sensor_set_entries": 0
+    },
+    "next_check": "Rebuild flex_bunny_shell in this SDK and compare 1 flexible objects, 2503 vertices and 54 coupled constraints against the frozen inputs.",
+    "resource": {
+      "receipt_sha256": "4644026294b3b5737bcd4ed2869ab12d4eff8cf58e4f17a4d9963764c726aa3f",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 55967744,
+      "service_wall_s": 0.7886923590267543,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    }
+  },
+  "reason_en": "The native reader constructed 2 objects (1/169 velocity DOFs, 0/1 actuator entries). The native state or actuator dimension differs before the first step.",
+  "reason_zh": "原生读取器创建 2 个对象。速度自由度 1/169，执行器条目 0/1（导入值/源值）。仍需核准控制回放。"
+}

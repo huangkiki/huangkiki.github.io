@@ -1,0 +1,40 @@
+# SAP
+
+<p class="concept-page-summary">SAP formulates non-penetration and friction as cone constraints.</p>
+<p class="concept-page-meta">Solver and numerical options · Advanced · Also: sap</p>
+
+This concept treats `SAP` as an independent token. It is currently registered in Drake (Constraint method); shared naming does not imply shared semantics, implementation, precision or computational budget.
+
+## Acronym Disambiguation (Important)
+
+In this solver entry, **`SAP`** specifically refers to **Drake's Semi-Analytic Primal contact-and-friction solver** (Castro et al., IEEE TRO 2022), which formulates compliant contact and regularized Coulomb friction as an unconstrained strictly convex minimization $\min_v \ell(v)$ in generalized velocity space and solves it via Newton's method with exact line search.
+
+- **Do not confuse with PhysX CPU `SAP` (Sweep-and-Prune)**: `PxBroadPhaseType::eSAP` in PhysX is a **broad-phase collision culling algorithm** (sorting AABB endpoints to emit overlapping pairs) that computes no contact forces; PhysX solves contact forces with PGS / TGS.
+- For the full side-by-side pipeline comparison see [Broadphase SAP (Sweep-and-Prune) vs. Drake SAP](broadphase-sap.md), and for how SAP compares to PGS/TGS, XPBD/VBD, and IPC see [Four Contact Solver Families](contact-solver-families.md).
+
+## Registered contexts
+
+- **Drake** · Constraint method
+
+## A concrete distinction
+
+Read the full profile, actual runtime path and role before claiming that `SAP` executed or that two occurrences are equivalent.
+
+## Common confusion
+
+- Equal token names do not guarantee equal semantics, and an engine registration does not define the token by itself.
+
+## Relations
+
+- **Related** · [Equality constraint](equality-constraint.md)
+- **Related** · [Contact](contact.md)
+- **Contrasts with** · [Broadphase SAP (Sweep-and-Prune) vs. Drake SAP](broadphase-sap.md)
+- **Related** · [Four Contact Solver Families (Convex Newton / PGS-TGS / XPBD-VBD / IPC)](contact-solver-families.md)
+
+## Sources and further reading
+
+- [DexLab Drake record](https://github.com/huangkiki/Dexlab/blob/main/docs/drake-contact-paths-results.md)
+- [DexLab Drake record](https://github.com/huangkiki/Dexlab/blob/main/docs/drake-incline-results.md)
+- [DexLab solver taxonomy](../solver-taxonomy.md)
+
+[← Back to concept atlas](index.md)

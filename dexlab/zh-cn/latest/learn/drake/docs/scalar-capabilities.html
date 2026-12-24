@@ -1,0 +1,332 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E6：AutoDiff、symbolic 与物理路径的支持边界 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/scalar-capabilities';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/scalar-capabilities">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/drake/docs/scalar-capabilities.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e6-autodiffsymbolic">
+<h1>E6：AutoDiff、symbolic 与物理路径的支持边界<a class="headerlink" href="#e6-autodiffsymbolic" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake 目录</span></a></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · <a class="reference internal" href="systems-extensions.html"><span class="std std-doc">原生系统扩展</span></a> · <a class="reference internal" href="engine-boundaries.html"><span class="std std-doc">特色与综合追踪</span></a></p>
+<p>固定基线 Drake 1.57.0 / <code class="docutils literal notranslate"><span class="pre">1e1466ba466e7ce8fa9fcca4e086ce1383e5427d</span></code>。先修 E3 接触/SAP 和 E6 原生转换。本篇把“能转换”“能调用”“导数有正确物理含义”分开，属于 B6/B7；没有运行 AD、symbolic 求值、优化或梯度检查。</p>
+<section id="id1">
+<h2>1. 先确定求的究竟是什么导数<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>设 <span class="math notranslate nohighlight">\(y=f(z)\)</span>，<span class="math notranslate nohighlight">\(z\in\mathbb R^m\)</span>，<span class="math notranslate nohighlight">\(y\in\mathbb R^n\)</span>，在一个合法状态和固定计算分支附近，AutoDiff 标量保存数值与一组方向导数。若播种矩阵 <span class="math notranslate nohighlight">\(S\in\mathbb R^{m\times p}\)</span>，输出导数为：</p>
+<div class="math notranslate nohighlight">
+\[
+D_y=J_f(z)S,\qquad J_f\in\mathbb R^{n\times m}.
+\]</div>
+<p>播种单位阵得到完整 Jacobian；只播种一个方向得到方向导数。输入变成 AutoDiff 而没有非零 seed，不会凭空得到对所有模型参数的导数。若 y 单位 m、z 单位 rad，则对应列量纲 m/rad；不能把混合量纲的列直接相加当物理敏感度。</p>
+<p>本版本 <code class="docutils literal notranslate"><span class="pre">AutoDiffXd</span></code> 已别名到 Drake 自己的 <code class="docutils literal notranslate"><span class="pre">drake::ad::AutoDiff</span></code>，不是直接的 Eigen AutoDiffScalar typedef；它保持 double 数值及动态长度的 double 偏导，某些 API 名称为了兼容 Eigen 保留。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/common/autodiff.h#L12-L19">当前别名</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/common/ad/auto_diff.h#L12-L72">值与导数存储合同</a>。这是前向局部数值导数，不是自动构建跨任意外部库的反向训练图。</p>
+<p><code class="docutils literal notranslate"><span class="pre">InitializeAutoDiff</span></code> 设置独立变量导数；对矩阵需注意储存展开顺序和导数列编号，不能只看二维数组外形。<code class="docutils literal notranslate"><span class="pre">ExtractValue</span></code> / <code class="docutils literal notranslate"><span class="pre">ExtractGradient</span></code> 是计算末端的提取接口，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/math/autodiff.h#L105-L151">播种约定</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/autodiffutils/autodiffutils_py_everything.cc#L105-L136">Python 辅助绑定</a>。</p>
+<p>在<a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/examples/scalar_lag.py">一阶滞后例子</a>中，tau=0.05 s、u=0.5 m、x=0.2 m，解析式给出 xdot=6 m/s；只对 x 播种时偏导为 −20 s⁻¹。它是教学算式，不是引擎输出。若想求对 u 的导数，必须给输入的导数方向，不能把常量 FixValue 自动当优化变量。</p>
+</section>
+<section id="symbolic">
+<h2>2. symbolic 是表达式，不是所有分支都能符号执行<a class="headerlink" href="#symbolic" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">symbolic::Expression</span></code> 可以保存未绑定变量和代数关系；具体方法必须能处理这些表达式。涉及比较决定拓扑、碰撞对、整数索引、迭代停止或外部数值求解器的路径，不能因类模板存在便推断支持符号执行。转换 traits 明确说明：未绑定 Expression 降为数值可能抛错，向低信息标量转换也可能丢掉导数，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/framework/scalar_conversion_traits.h#L87-L98">值转换限制</a>。</p>
+<p>对于一个仅依赖代数运动学的查询，表达式可以保留；对于“是否接触”和滑动/黏着分支，则需读具体函数的标量支持表。symbolic 与 AutoDiff 也不同：前者保留关系，后者在当前数值分支上传播局部导数；二者都不自动处理任意事件时间的跳变敏感度或非光滑优化目标。</p>
+</section>
+<section id="id2">
+<h2>3. 按实际路径列支持矩阵<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>以下是固定源码支持边界，不是本仓运行矩阵。double 本身也有模型/几何/配置前置条件，“支持”不代表任意输入合法。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>路径</p></th>
+<th class="head"><p>double</p></th>
+<th class="head"><p>AutoDiffXd</p></th>
+<th class="head"><p>symbolic::Expression</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>兼容 System 的 scalar conversion</p></td>
+<td><p>原型/原生数值</p></td>
+<td><p>需 converter 支持；Diagram 为子系统交集</p></td>
+<td><p>同左；成功转换不保证所有方法</p></td>
+</tr>
+<tr class="row-odd"><td><p>刚体运动学与其他明确支持查询</p></td>
+<td><p>按 API</p></td>
+<td><p>可用对应 AD 方法，需匹配 Context/seed</p></td>
+<td><p>可查询明确支持的运动学/结构，不能据此推断接触更新</p></td>
+</tr>
+<tr class="row-even"><td><p>连续 Plant 接触力</p></td>
+<td><p>按 point/hydro 及几何支持</p></td>
+<td><p>仍受具体几何查询和局部分支限制</p></td>
+<td><p>注册了 collision geometry 后，连续接触装配路径显式抛错；并不等待确认该时刻已碰撞</p></td>
+</tr>
+<tr class="row-odd"><td><p>离散 SAP 接触更新</p></td>
+<td><p>原生路径</p></td>
+<td><p>内部存在当前隐式导数实现，仍需整个模型链支持</p></td>
+<td><p>manager 可以保留 symbolic 对象供其他查询，但 SAP 离散更新显式拒绝</p></td>
+</tr>
+<tr class="row-even"><td><p>hydro contact surface</p></td>
+<td><p>支持的形状/表示</p></td>
+<td><p>double/AD 查询支持，导数由 pose 引入</p></td>
+<td><p>不支持</p></td>
+</tr>
+<tr class="row-odd"><td><p>DeformableModel 含 body 或外部力密度</p></td>
+<td><p>离散 Plant、SAP 路径</p></td>
+<td><p>非空 model 不支持转换；Finalize 移除该 converter</p></td>
+<td><p>同样不支持；空 model 是特例</p></td>
+</tr>
+<tr class="row-even"><td><p>任意 renderer / Python / 第三方库</p></td>
+<td><p>查该模块</p></td>
+<td><p>不能从 Plant AD 推断它支持</p></td>
+<td><p>不能从 System 泛型推断它支持</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>连续接触入口先判断 collision geometry 数量，为零即返回；否则 symbolic 分支抛错，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.cc#L3407-L3447">连续接触的实际拒绝点</a>。这与“把物体摆远就能在 symbolic 下推进接触模型”不同。</p>
+<p>离散 manager 在 symbolic 时不构造 SapDriver，让 introspection/kinematics 可以使用转换后的对象；但求离散接触结果、更新力和 actuation 的相关路径会抛错。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/compliant_contact_manager.cc#L245-L265">允许转换与推迟拒绝</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/compliant_contact_manager.cc#L191-L203">求解结果拒绝</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/compliant_contact_manager.cc#L291-L318">其他更新拒绝</a>。无接触的特殊构型不能绕过这些显式 symbolic update 分支。</p>
+<p>DeformableModel 的 <code class="docutils literal notranslate"><span class="pre">is_empty</span></code> 同时检查 body 数和 force_densities；只删掉 body、留下登记的外力场，并不满足空模型的 AD 条件。Plant Finalize 会据 physical model 的能力移除转换对，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/deformable_model.h#L499-L511">柔性模型转换判定</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.cc#L1638-L1646">Finalize 移除不支持类型</a>及<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.cc#L4663-L4676">converter 过滤实现</a>。FEM 某些配置/内部材料模板支持 AD，不等于整个柔性 Plant 支持 AD。</p>
+</section>
+<section id="unsupported">
+<h2>4. 几何：unsupported 有时抛错，有时直接忽略<a class="headerlink" href="#unsupported" title="链接到此标题。">#</a></h2>
+<p>QueryObject 明确以 query、shape/shape pair 和 scalar 的组合报告支持；不同查询的行为不一致。点对穿透查询的固定表中，AD sphere–sphere 和 sphere–box 有支持，而 AD box–box 不支持；需要接触时会按函数合同抛错。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/query_object.h#L275-L311">point penetration AD 表</a>。表内精度数字是官方特定几何尺寸/工况下的观测，不是本仓实测或任意模型误差界。</p>
+<p><code class="docutils literal notranslate"><span class="pre">ComputeSignedDistanceToPoint</span></code> 则对不支持的形状/标量组合<strong>忽略该几何，不返回对应结果</strong>。固定表中 AD 的 Convex/Cylinder/Ellipsoid/Mesh 标作不支持，Expression 全部标作不支持。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/query_object.h#L758-L775">点到形状距离的忽略合同</a>。空结果不能统一解释为“离所有物体都很远”，还可能是该查询/标量没有覆盖它们。</p>
+<p>hydro <code class="docutils literal notranslate"><span class="pre">ComputeContactSurfaces</span></code> 支持 double 与 AutoDiff，但导数只能由几何 pose 引入，不能对半径/长度等 shape 参数求导；fallback 还需同时满足 point 和 hydro 组成查询的能力。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/query_object.h#L391-L396">hydro 导数范围</a>及<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/query_object.h#L420-L444">fallback 组合</a>。非凸网格、几何滤除、接触生灭和表面剖分还带来不同分支；不能把一个 pose 的局部导数升级为 mesh topology 的全局导数。</p>
+<p>柔性几何接触 <code class="docutils literal notranslate"><span class="pre">ComputeDeformableContact</span></code> 明确仅 double，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/geometry/query_object.h#L455-L466">柔性接触标量限制</a>。此限制与上层 DeformableModel 的双精度/离散限制一致，不应拿刚体 hydro AD 证明柔性 FEM 的端到端可微。</p>
+</section>
+<section id="sap-ad">
+<h2>5. SAP 的当前 AD 路径与数学条件<a class="headerlink" href="#sap-ad" title="链接到此标题。">#</a></h2>
+<p>E3 已给出 SAP 的最优性方程 <span class="math notranslate nohighlight">\(g(v;\theta)=0\)</span>，<span class="math notranslate nohighlight">\(θ\)</span> 表示进入该固定离散问题的参数。若在当前有效分支上可微，且 <span class="math notranslate nohighlight">\(H=\partial g/\partial v\)</span> 可逆，隐函数关系给出：</p>
+<div class="math notranslate nohighlight">
+\[
+H\frac{\partial v^*}{\partial\theta}
+=-\frac{\partial g(v^*;\theta)}{\partial\theta}.
+\]</div>
+<p>当前 <code class="docutils literal notranslate"><span class="pre">SapSolver&lt;AutoDiffXd&gt;::SolveWithGuess</span></code> 先建立/解 double 问题，再设置对参数的偏导并解隐式线性系统；不是把 Newton 全部迭代展开为反向图。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/contact_solvers/sap/sap_solver.cc#L133-L232">实际 SAP AD 实现</a>。Plant header 仍有“有约束不支持 AutoDiff”的旧注释，不能仅据它否定现存实现；也不能仅据这一个实现把所有上游参数、几何和求解模式都判为可微。</p>
+<p>该公式描述<strong>所选接触/正则化模型的离散解导数</strong>，不自动等于连续理想刚性接触或真实物体轨迹的导数。接触 active set 改变、max/锥投影的分段点、接触对生灭、退化几何、非光滑代价、未收敛求解都会影响解释。即使某分支输出了有限梯度，也不能把“返回值非 NaN”当作端到端梯度已验证。本轮没有有限差分、AD 对照或优化运行。</p>
+<p>完整链要逐项回答：theta 怎样进入 Context 或固定模型；几何查询是否传播这些导数；材料组合/约束装配是否保留标量；SAP 该约束分支是否支持转换/导数；输出是否仍是期望时刻/坐标的数值；最后评价函数是否连续。任一段提取 double 或转到外部不可微模块，都会改变链的含义。</p>
+</section>
+<section id="id3">
+<h2>6. 把可微系统送给优化器还有一层合同<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">DirectCollocation</span></code> 只优化连续状态，要求 System 支持 ToAutoDiffXd；它克隆给定 Context 的参数和相关固定输入，之后修改原 Context 不会更新已建立的问题。<code class="docutils literal notranslate"><span class="pre">assume_non_continuous_states_are_fixed=True</span></code> 只是让调用者承担“其他状态的变化不影响连续动力学”的假设，不会优化离散事件。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/planning/trajectory_optimization/direct_collocation.h#L18-L75">直接配点前置条件</a>以及<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/planning/trajectory_optimization/direct_collocation.cc#L120-L134">运行构造检查</a>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">DirectTranscription</span></code> 的离散入口要求简单单周期更新和仅离散状态；连续入口采用显式 Forward Euler 约束。它不是让一个含多频传感器、abstract task、renderer、外部 I/O 的任意 Diagram 自动成为可优化轨迹模型。见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/planning/trajectory_optimization/direct_transcription.h#L27-L64">离散 transcription 合同</a>和<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/planning/trajectory_optimization/direct_transcription.h#L102-L122">连续离散化入口</a>。</p>
+<p>离散 Plant 的 sampled 输出会引入记忆状态；原生文档对运动规划/优化建议连续 Plant 或 <code class="docutils literal notranslate"><span class="pre">use_sampled_output_ports=false</span></code> 获得更小状态表示，见<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L519-L533">原生分析模式提示</a>。这只是前置建模选择，不解决上面所有几何、solver 或 optimizer 限制，更不是把仿真模式静默更改后仍声称优化同一任务。</p>
+</section>
+<section id="id4">
+<h2>7. 易错点与带答案练习<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>“泛型类存在 → 转换注册 → 方法有实现 → 当前分支可微 → 完整任务梯度正确”是逐层增加的要求，任何一层都不能代替下一层。</p>
+<ol class="arabic simple">
+<li><p><strong>把 x 包成 AutoDiff(0.2) 而不播种，能得到对 x 的导数吗？</strong> 答：只是一个常量值，导数为空/零；需显式独立变量方向。</p></li>
+<li><p><strong>一阶滞后只播种 x，tau 固定为 0.05 s，xdot 对 x 的偏导是多少？</strong> 答：−1/tau=−20 s⁻¹；对 tau 的导数没有在这个设置中计算。</p></li>
+<li><p><strong>symbolic Plant 能成功转换，是否可调用 SAP 更新？</strong> 答：不能据此推断；manager 特意允许其他查询，而 SAP 更新显式拒绝 Expression。</p></li>
+<li><p><strong>symbolic 连续 Plant 的碰撞物体当前不相交，接触装配会自动跳过吗？</strong> 答：源码先看已注册 collision geometry 数量，非零时会进入 symbolic 拒绝分支，不先证实实际碰撞。</p></li>
+<li><p><strong>AD 点距离查询返回空列表是否证明无障碍？</strong> 答：不一定；不支持的几何/标量组合会被忽略，必须核对支持表与几何覆盖。</p></li>
+<li><p><strong>SAP 的隐式导数能直接求球半径到成功率的导数吗？</strong> 答：不能；hydro 几何导数只由 pose 引入，成功率也可能不连续，完整链未因此成立。</p></li>
+<li><p><strong>没有 deformable body 但登记了力密度场，是否算空 DeformableModel？</strong> 答：不是；is_empty 同时要求 force_densities 为空，AD/symbolic 转换条件不满足。</p></li>
+</ol>
+<p><a class="reference internal" href="evidence/e6-validation.html"><span class="std std-doc">静态验收</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/scalar-capabilities.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="systems-extensions.html"><small>上一篇</small>E6：原生 System 扩展、依赖与标量转换</a>
+        
+        
+        <a class="next" href="engine-boundaries.html"><small>下一篇</small>E6：优化、柔性体与多物理边界的综合源码地图 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E6：AutoDiff、symbolic 与物理路径的支持边界</a><ul>
+<li><a class="reference internal" href="#id1">1. 先确定求的究竟是什么导数</a></li>
+<li><a class="reference internal" href="#symbolic">2. symbolic 是表达式，不是所有分支都能符号执行</a></li>
+<li><a class="reference internal" href="#id2">3. 按实际路径列支持矩阵</a></li>
+<li><a class="reference internal" href="#unsupported">4. 几何：unsupported 有时抛错，有时直接忽略</a></li>
+<li><a class="reference internal" href="#sap-ad">5. SAP 的当前 AD 路径与数学条件</a></li>
+<li><a class="reference internal" href="#id3">6. 把可微系统送给优化器还有一层合同</a></li>
+<li><a class="reference internal" href="#id4">7. 易错点与带答案练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

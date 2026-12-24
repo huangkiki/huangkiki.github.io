@@ -1,0 +1,354 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E4：惯性、编码器与力观测 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/drake/docs/inertial-force-sensing';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/drake/docs/inertial-force-sensing">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../concepts/index.html">Concepts</a>
+  <a href="../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../zh-cn/latest/learn/drake/docs/inertial-force-sensing.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e4">
+<h1>E4：惯性、编码器与力观测<a class="headerlink" href="#e4" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">Drake contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas 学习首页</a> · <a class="reference internal" href="sensors-rendering.html"><span class="std std-doc">相机与渲染</span></a> · <a class="reference internal" href="sensor-timing.html"><span class="std std-doc">采样与延迟</span></a> · <a class="reference internal" href="contact-observation.html"><span class="std std-doc">E3 力观测</span></a></p>
+<p>本篇完成 A6 中理想惯性传感器、编码器及力/触觉观测的边界。仍固定 Drake v1.57.0 源码；不执行 native 模型、动力学或传感器回调。先理解 <a class="reference internal" href="modeling-state-time.html"><span class="std std-doc">E1 空间向量</span></a>和 <a class="reference internal" href="contact-observation.html"><span class="std std-doc">E3 sampled/live 输出</span></a>。</p>
+<section id="id1">
+<h2>1. 原生系统与端口合同<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>对象</p></th>
+<th class="head"><p>输入</p></th>
+<th class="head"><p>输出与单位</p></th>
+<th class="head"><p>内置模型</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Accelerometer</span></code></p></td>
+<td><p>body poses、spatial velocities、spatial accelerations</p></td>
+<td><p>长度 3，S 中比力，m/s²</p></td>
+<td><p>刚体上指定位置、方向、给定恒定重力；无噪声/偏置</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Gyroscope</span></code></p></td>
+<td><p>body poses、spatial velocities</p></td>
+<td><p>长度 3，S 中相对世界的角速度，rad/s</p></td>
+<td><p>固定安装方向；平移不影响角速度；无噪声/偏置</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RotaryEncoders</span></code></p></td>
+<td><p>选定输入位置分量，假设为 rad</p></td>
+<td><p>各编码器角度，rad</p></td>
+<td><p>标定 offset 和可选量化，不自动采样</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">plant.get_reaction_forces_output_port()</span></code></p></td>
+<td><p>plant Context 与动力学输入</p></td>
+<td><p>JointIndex 顺序的 SpatialForce</p></td>
+<td><p>关节 child 侧、Jc 原点、Jc 表达的反力</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plant.get_contact_results_output_port()</span></code></p></td>
+<td><p>plant 的接触/动力学输出</p></td>
+<td><p>point/hydro 的力和接触几何</p></td>
+<td><p>求解器读回，不是带阵列、带宽、噪声的触觉硬件</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/accelerometer.h#L17-L63">Accelerometer 合同</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/gyroscope.h#L17-L37">Gyroscope 合同</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rotary_encoders.h#L14-L51">编码器</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L1280-L1305">关节反力</a>。IMU 的 body 索引来自传入 RigidBody，输入数组来自同一个 plant 的 BodyIndex 顺序；不能把多个 plant 的同名 body、ModelInstanceIndex 或 GeometryId 混接。</p>
+</section>
+<section id="accelerometer">
+<h2>2. Accelerometer：为什么静止时不应为零<a class="headerlink" href="#accelerometer" title="Link to this heading">#</a></h2>
+<p>设传感器 S 刚性固定在 body B，安装位姿 X_BS，世界 W 为惯性参考。R_SW 将世界向量转到 S，<code class="docutils literal notranslate"><span class="pre">r_W=R_WB</span> <span class="pre">p_BS_B</span></code> 是 Bo→So。理想刚体下：</p>
+<div class="math notranslate nohighlight">
+\[
+a_{WSo}=a_{WBo}+\alpha_{WB}\times r_W
+ +\omega_{WB}\times(\omega_{WB}\times r_W),
+\qquad f_S=R_{SW}(a_{WSo}-g_W).
+\]</div>
+<p>假设 S 相对 B 固定，所以没有相对运动导致的 Coriolis 项；所有叉乘分量均以 W 表达。a 与 g 单位 m/s²，ω 为 rad/s，α 为 rad/s²，r 为 m。<code class="docutils literal notranslate"><span class="pre">SpatialAcceleration</span></code> 上半部是角加速度、下半部是线加速度，不能把六维数组直接当 accelerometer 输出。</p>
+<p>实现先按 BodyIndex 取 X_WB、V_WB、A_WB，计算 r_W，然后 <code class="docutils literal notranslate"><span class="pre">A_WB.Shift(r_W,V_WB.rotational())</span></code>，最后 <code class="docutils literal notranslate"><span class="pre">R_SW*(A_WS.translational()-gravity_vector)</span></code>；Shift 实现明确包含 α×r 与 ω×(ω×r)。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/accelerometer.cc#L42-L70">测量实现</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/math/spatial_acceleration.h#L115-L159">空间加速度平移</a>。</p>
+<p>设 S 与 W 对齐、g_W=(0,0,−9.81)：静止支撑时 a=0，输出 (0,0,+9.81)；理想无旋转自由落体 a=g，输出零。若绕 z 轴以 ω=2 rad/s 匀速旋转、S 在 x=0.1 m，向心项为 (−0.4,0,0) m/s²。把传感器放在不同位置会改变 accelerometer，但不会改变同一刚体上的理想 gyro 角速度。</p>
+<p><strong>默认重力是零向量。</strong> 构造 <code class="docutils literal notranslate"><span class="pre">Accelerometer(body,X_BS)</span></code> 不会自己向 plant 查询 g；要模拟 proper acceleration 必须显式传入与 plant 一致的世界重力。若漏传，静止时读零、自由落体时读 g，含义变成坐标加速度而非期望的比力。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/accelerometer.h#L56-L63">构造默认值</a>。C++ 的 <code class="docutils literal notranslate"><span class="pre">AddToDiagram(body,X_BS,g_W,plant,builder)</span></code> 会添加系统并连接三组 body 输出，但仍由调用者提供 g_W。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/accelerometer.cc#L73-L87">接线实现</a>。</p>
+<p>固定版 Python 绑定尚未导出两个 IMU 类的 <code class="docutils literal notranslate"><span class="pre">AddToDiagram</span></code>，不能把 C++ helper 原样抄到 Python。下面是完整、未执行的原生接线函数；plant 已 Finalize，body 必须来自该 plant，X_BS 与 g_W 的单位和坐标如上。它只返回两个系统供下游读取，采样需另行设计。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/sensors_py_accelerometer.cc#L25-L46">Accelerometer 绑定</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/bindings/pydrake/systems/sensors_py_gyroscope.cc#L25-L38">Gyroscope 绑定</a>。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pydrake.systems.sensors</span><span class="w"> </span><span class="kn">import</span> <span class="n">Accelerometer</span><span class="p">,</span> <span class="n">Gyroscope</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">connect_ideal_imu</span><span class="p">(</span><span class="n">builder</span><span class="p">,</span> <span class="n">plant</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">X_BS</span><span class="p">,</span> <span class="n">g_W</span><span class="p">):</span>
+    <span class="n">accelerometer</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">AddSystem</span><span class="p">(</span><span class="n">Accelerometer</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">X_BS</span><span class="p">,</span> <span class="n">g_W</span><span class="p">))</span>
+    <span class="n">gyroscope</span> <span class="o">=</span> <span class="n">builder</span><span class="o">.</span><span class="n">AddSystem</span><span class="p">(</span><span class="n">Gyroscope</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">X_BS</span><span class="p">))</span>
+    <span class="n">builder</span><span class="o">.</span><span class="n">Connect</span><span class="p">(</span>
+        <span class="n">plant</span><span class="o">.</span><span class="n">get_body_poses_output_port</span><span class="p">(),</span>
+        <span class="n">accelerometer</span><span class="o">.</span><span class="n">get_body_poses_input_port</span><span class="p">(),</span>
+    <span class="p">)</span>
+    <span class="n">builder</span><span class="o">.</span><span class="n">Connect</span><span class="p">(</span>
+        <span class="n">plant</span><span class="o">.</span><span class="n">get_body_spatial_velocities_output_port</span><span class="p">(),</span>
+        <span class="n">accelerometer</span><span class="o">.</span><span class="n">get_body_velocities_input_port</span><span class="p">(),</span>
+    <span class="p">)</span>
+    <span class="n">builder</span><span class="o">.</span><span class="n">Connect</span><span class="p">(</span>
+        <span class="n">plant</span><span class="o">.</span><span class="n">get_body_spatial_accelerations_output_port</span><span class="p">(),</span>
+        <span class="n">accelerometer</span><span class="o">.</span><span class="n">get_body_accelerations_input_port</span><span class="p">(),</span>
+    <span class="p">)</span>
+    <span class="n">builder</span><span class="o">.</span><span class="n">Connect</span><span class="p">(</span>
+        <span class="n">plant</span><span class="o">.</span><span class="n">get_body_poses_output_port</span><span class="p">(),</span> <span class="n">gyroscope</span><span class="o">.</span><span class="n">get_body_poses_input_port</span><span class="p">()</span>
+    <span class="p">)</span>
+    <span class="n">builder</span><span class="o">.</span><span class="n">Connect</span><span class="p">(</span>
+        <span class="n">plant</span><span class="o">.</span><span class="n">get_body_spatial_velocities_output_port</span><span class="p">(),</span>
+        <span class="n">gyroscope</span><span class="o">.</span><span class="n">get_body_velocities_input_port</span><span class="p">(),</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">accelerometer</span><span class="p">,</span> <span class="n">gyroscope</span>
+</pre></div>
+</div>
+</section>
+<section id="plant">
+<h2>3. 离散 plant 下“理想公式”也要查输入年龄<a class="headerlink" href="#plant" title="Link to this heading">#</a></h2>
+<p>plant 的 body poses、velocities 始终是当前状态的 kinematic 输出；body accelerations 是 dynamic 输出，默认 sampled 模式保持上一步计算所得加速度。Accelerometer 并不携带自己的统一采样历史，它会直接使用当前接进来的三组数值。因此步后 Eval 可能把新 pose/ω 与保存的旧 dynamics A 组合起来；不能仅凭测量端口名给它贴“同一时刻真实 IMU”标签。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L420-L447">plant 输出类别与时序</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.cc#L4387-L4400">加速度输出读缓存</a>。</p>
+<p>在尚未步进时 sampled acceleration 全零，经过减重力后 accelerometer 仍可能出现非零输出；这不是已经求出静态平衡的证据。<code class="docutils literal notranslate"><span class="pre">SetUseSampledOutputPorts(False)</span></code> 可让 plant 以当前输入重算动态输出，代价与离散求解语义见 E3；它也不会自动建立真实 IMU 的采样/带宽/噪声模型。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L1023-L1046">初始全零合同</a>。</p>
+<p>正确的分析顺序是先标记 plant 输出是 continuous、sampled discrete 还是 live discrete，再决定传感器如何采样和保持。若要求整组运动学/动力学量同龄，需要在明确定义的事件边界保存它们或采用与目标含义一致的 live 计算；仅给 accelerometer 外面再套 ZOH，会保持已经计算出的值，却无法修复上游混龄。与相机合并日志时还需分别保存 capture/available/consume 时间，不以统一日志行替代时间对齐。</p>
+</section>
+<section id="gyroscope-rotaryencoders">
+<h2>4. Gyroscope 与 RotaryEncoders<a class="headerlink" href="#gyroscope-rotaryencoders" title="Link to this heading">#</a></h2>
+<p>Gyroscope 实现为 <code class="docutils literal notranslate"><span class="pre">ω_S=R_BSᵀ</span> <span class="pre">R_WBᵀ</span> <span class="pre">ω_WB_W</span></code>，输出相对世界的角速度在 S 中的分量。它不是 RollPitchYaw 导数，也不是 quaternion 导数；只有特定姿态和约定下才能把某个分量等同欧拉角速度。平移 X_BS 不进入该公式。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/gyroscope.cc#L33-L62">实现</a>。</p>
+<p>两个惯性传感器都只声明输入和 measurement 输出，无周期状态更新；噪声、偏置随机游走、饱和、低通带宽、交轴误差和采样应由明确模型另行构造。它们也不是自动输出姿态估计的融合 IMU。源码的理想输出不得写成实机精度、稳定性或 sim-to-real 验证。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/accelerometer.cc#L20-L38">Accelerometer 端口构造</a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/gyroscope.cc#L17-L30">Gyroscope 端口构造</a>。</p>
+<p>编码器先做 <code class="docutils literal notranslate"><span class="pre">q̃_i=input[index_i]−offset_i</span></code>；若给出正的每圈 ticks 数 N，则实现：</p>
+<div class="math notranslate nohighlight">
+\[
+y_i=\frac{2\pi}{N}\left\lfloor\frac{N\tilde q_i}{2\pi}\right\rfloor.
+\]</div>
+<p>输出仍是 rad，不是整数 ticks；使用 floor 而非四舍五入，没有自动取模到 [0,2π)。负的小角度可落到一个负 tick，例如 N=4、q̃=−0.1 rad 输出 −π/2。<code class="docutils literal notranslate"><span class="pre">set_calibration_offsets(context,...)</span></code> 写该 encoder 的参数，输入索引应按实际 q 布局选择，尤其不要把浮动体 quaternion 分量当旋转编码器角度。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/systems/sensors/rotary_encoders.cc#L71-L105">计算与参数</a>。要省去量化用 selector-only 构造；不要传 N=0 模拟“无量化”，公式分母为零。采样仍另接 ZOH。</p>
+</section>
+<section id="id2">
+<h2>5. 力传感：先选截面和受力侧<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>关节 reaction 输出在 child 侧 Jc 原点，以 Jc 表达，顺序是 <code class="docutils literal notranslate"><span class="pre">[τx,τy,τz,fx,fy,fz]</span></code>，单位分别 N·m、N。它回答“在该机械连接截面上，为达到系统运动所需的反力”，不是只包含手指接触物体的那一部分。重力、惯性、驱动和其他外力可共同影响该结果；不能把它直接命名为 fingertip contact force。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L1280-L1300">反力定义</a>。</p>
+<p>源码调用链是 <code class="docutils literal notranslate"><span class="pre">CalcReactionForcesOutput&lt;sampled&gt;</span></code>：sampled 时复制 <code class="docutils literal notranslate"><span class="pre">DiscreteStepMemory.reaction_forces</span></code>，无历史则全零；live 时调用 <code class="docutils literal notranslate"><span class="pre">CalcReactionForces</span></code>，结合外加力与对应加速度进行反力计算。它不是测量噪声或硬件标定过程。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.cc#L4466-L4503">sampled/live 实现</a>。</p>
+<p>假设要把在 Jc 原点、Jc 表达的 wrench 改到传感器 So、S 表达：</p>
+<div class="math notranslate nohighlight">
+\[
+f_S=R_{S Jc}f_{Jc},\qquad
+\tau_S=R_{S Jc}\left(\tau_{Jc}+p_{So,Jco}^{Jc}\times f_{Jc}\right).
+\]</div>
+<p>这里 <code class="docutils literal notranslate"><span class="pre">p_{So,Jco}</span></code> <strong>从新的力矩参考点 So 指向旧点 Jco</strong>。若使用 Drake <code class="docutils literal notranslate"><span class="pre">SpatialForce.Shift(p_JcoSo)</span></code>，参数反过来是旧点指向新点，方法内部会减该向量叉乘 f；旋转和平移缺一不可。翻换 child/parent 受力侧还需先在同一点同一表达坐标中做作用反作用，不是随便取各分量绝对值。<a class="reference internal" href="contact-observation.html"><span class="std std-doc">E3 完整符号与例子</span></a>、<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/math/spatial_force.h#L72-L101">Shift 实现</a>。</p>
+<p>固定 tree 只有 <code class="docutils literal notranslate"><span class="pre">lcmt_force_torque</span></code> 消息定义并不能证明存在完整六轴硬件传感器系统。本课从上述原生反力和 E3 ContactResults 说明可观察量；没有伪造 <code class="docutils literal notranslate"><span class="pre">ForceTorqueSensor</span></code> API。若以 weld 作为传感器截面，必须先确认最终拓扑保留该 joint 并能提供相应反力，不能忽略 fused/unmodeled joint 的限制。<a class="reference external" href="https://github.com/RobotLocomotion/drake/blob/1e1466ba466e7ce8fa9fcca4e086ce1383e5427d/multibody/plant/multibody_plant.h#L1273-L1282">相关反力限制</a>。</p>
+</section>
+<section id="id3">
+<h2>6. 接触压力不等于触觉图像<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>PointPairContactInfo 提供离散接触点合力，HydroelasticContactInfo 提供接触面和合力矩；它们没有自动给出 taxel 排布、传感层厚度、局部响应核、剪切饱和、带宽或相机式触觉成像。E3 中 hydro pressure field 是接触几何/材料模型的一部分，不能简单把压力场截图称为真实触觉相机。</p>
+<p>对一个已经定义的传感面区域 A_i，理想法向 taxel 力可形式化为 <code class="docutils literal notranslate"><span class="pre">F_i=∫_(A_i∩contact)</span> <span class="pre">p(x)n(x)·n_i</span> <span class="pre">dA</span></code>，单位 N；面积平均压力才是 <code class="docutils literal notranslate"><span class="pre">F_i/area(A_i)</span></code>，单位 Pa。这只是说明<strong>还需指定</strong>传感面、坐标、正方向、积分方式与传递模型，不是本仓已实现的传感器。求解器的离散等效平均接触力也不提供任意亚步瞬时峰值。<a class="reference internal" href="contact-observation.html"><span class="std std-doc">原生 contact 读回与边界</span></a>。</p>
+</section>
+<section id="id4">
+<h2>7. 阅读练习与答案<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>传感器静置、与世界同向、g_z=−9.81，为什么读 +9.81？</strong> 答：测的是比力 a−g，支撑下 a=0。若读零先查是否遗漏 gravity_vector。</p></li>
+<li><p><strong>偏置 0.1 m、ω_z=2、无角加速度，额外的 x 加速度是多少？</strong> 答：ω×(ω×r)=−0.4 m/s²；它不能通过纯旋转 body 原点加速度得到。</p></li>
+<li><p><strong>四元数位置导数的后三维能当 gyro 吗？</strong> 答：不能，gyro 是空间角速度经坐标旋转；qdot 与 v 的映射已在 E1/E2 区分。</p></li>
+<li><p><strong>初次 Eval 加速度非零，能证明已经计算接触支撑力吗？</strong> 答：不能，sampled A 可以尚为零，减 g 本身就非零；需知道是否已有动态采样历史。</p></li>
+<li><p><strong>给 accelerometer 加 ZOH 是否解决 mixed-age 输入？</strong> 答：不会，只保持现有组合输出。要处理 plant 各输入的采样合同。</p></li>
+<li><p><strong>N=4、校准后角度 −0.1 rad，编码器输出是什么？</strong> 答：−π/2 rad，floor 有方向性；不是 0，也不是整数 −1 tick。</p></li>
+<li><p><strong>把关节 reaction 的力除面积就得到触觉图了吗？</strong> 答：不行，reaction 是机械截面合力，不给局部分布；还缺接触面映射、面积、方向与传感器响应。</p></li>
+</ol>
+<p>本篇解析数值只做标准库代数核对，未运行 Drake 测量、动力学或传感器。完整静态验收见 <a class="reference internal" href="evidence/e4-validation.html"><span class="std std-doc">E4 证据</span></a>。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/f3e069ace46b4d6a83ca132528a206c993550e77/docs/inertial-force-sensing.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/2740426e2998a16e83e25fedbe1ff06e/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="sensor-timing.html"><small>Previous</small>E4：传感器的采样、延迟与 Context 所有权</a>
+        
+        
+        <a class="next" href="task-interfaces.html"><small>Next</small>E2 · 任务状态如何进入 Drake 控制图 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">E4：惯性、编码器与力观测</a><ul>
+<li><a class="reference internal" href="#id1">1. 原生系统与端口合同</a></li>
+<li><a class="reference internal" href="#accelerometer">2. Accelerometer：为什么静止时不应为零</a></li>
+<li><a class="reference internal" href="#plant">3. 离散 plant 下“理想公式”也要查输入年龄</a></li>
+<li><a class="reference internal" href="#gyroscope-rotaryencoders">4. Gyroscope 与 RotaryEncoders</a></li>
+<li><a class="reference internal" href="#id2">5. 力传感：先选截面和受力侧</a></li>
+<li><a class="reference internal" href="#id3">6. 接触压力不等于触觉图像</a></li>
+<li><a class="reference internal" href="#id4">7. 阅读练习与答案</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../index.html#experiments">Findings</a>
+        <a href="../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

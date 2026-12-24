@@ -1,0 +1,299 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Single-cut banana force: sampling, sensitivity and 64× particles · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'banana-force';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="banana-force">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/banana-force.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="single-cut-banana-force-sampling-sensitivity-and-64-particles">
+<h1>Single-cut banana force: sampling, sensitivity and 64× particles<a class="headerlink" href="#single-cut-banana-force-sampling-sensitivity-and-64-particles" title="Link to this heading">#</a></h1>
+<p>This experiment reproduces the <strong>published structure</strong> of BladeMaster Fig. 9: a vertical knife cut through a banana, shown as one sampling, the pointwise mean of 20 different particle samplings, and a refined run with one-quarter grid spacing and 64 times as many particles. The authors do not publish the raw robot-force trace, banana geometry, base grid, sampling distribution, complete end-effector trajectory or contact scales. These results therefore assess numerical integrity, dispersion and sensitivity of the frozen DexLab model; they are not an author-code or real-banana accuracy reproduction.</p>
+<p><img alt="Banana single-cut forces, channel accounting and sensitivity" src="_images/force-protocol.svg" /></p>
+<section id="findings-first">
+<h2>Findings first<a class="headerlink" href="#findings-first" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Check</p></th>
+<th class="head text-right"><p>Qualified result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>20 samplings: individual pre-support material peak</p></td>
+<td class="text-right"><p><strong>0.8469 ± 0.1511 N</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pointwise mean of 20 curves: pre-support peak</p></td>
+<td class="text-right"><p><strong>0.6661 N</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Maximum pointwise standard deviation before support</p></td>
+<td class="text-right"><p><strong>0.2767 N</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Pre-support material impulse</p></td>
+<td class="text-right"><p><strong>0.07341 ± 0.01249 N·s</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>64× particles: material peak over the complete trajectory</p></td>
+<td class="text-right"><p><strong>4.3059 N</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>64× particles: material impulse over the complete trajectory</p></td>
+<td class="text-right"><p><strong>0.60183 N·s</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>64× curve vs 20-run mean, normalized RMSE</p></td>
+<td class="text-right"><p><strong>2.051</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Frozen 64× acceptance</p></td>
+<td class="text-right"><p><strong>Failed: no support contact within 0.5 s</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All 20 samplings pass force-channel identity, momentum balance, positive-Jacobian, material-before-support, support-contact and cut-progress checks. One-factor sensitivity around <code class="docutils literal notranslate"><span class="pre">dt=0.125</span> <span class="pre">ms</span></code> remains substantial: the pre-support normalized RMSE against seed 0 is <strong>0.621, 0.219, 0.153 and 0.387</strong> for <code class="docutils literal notranslate"><span class="pre">dt/2</span></code>, <code class="docutils literal notranslate"><span class="pre">dt×2</span></code>, normal scale <code class="docutils literal notranslate"><span class="pre">/2</span></code> and normal scale <code class="docutils literal notranslate"><span class="pre">×2</span></code>. The 64× run also passes finite-state, momentum, positive-Jacobian, material-contact and cut-progress checks, but fails the frozen support-contact requirement. Baseline accounting qualifies and refinement is a negative result; robust timestep, contact and particle-refinement convergence are unestablished. It cannot support a real-force accuracy claim.</p>
+</section>
+<section id="force-accounting">
+<h2>Force accounting<a class="headerlink" href="#force-accounting" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Channel</p></th>
+<th class="head"><p>Definition and use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Material resistance</p></td>
+<td><p>Material reaction on the knife along <code class="docutils literal notranslate"><span class="pre">+z</span></code>; used for the material-only epoch.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rigid-support resistance</p></td>
+<td><p>Knife–board impulse divided by the timestep; the late peaks in paper Fig. 9 also include this channel.</p></td>
+</tr>
+<tr class="row-even"><td><p>Total resistance</p></td>
+<td><p>Material resistance + rigid-support resistance.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Actuator</p></td>
+<td><p>PD drive input, recorded separately and excluded from resistance. Guide torque is separate too.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Large peaks beginning around <code class="docutils literal notranslate"><span class="pre">0.445</span> <span class="pre">s</span></code> are rigid-support contact, not banana material strength. The figure’s second panel uses a symmetric log scale so the roughly 1 N material response remains visible beside support peaks of tens of newtons.</p>
+</section>
+<section id="matched-fields-and-independent-choices">
+<h2>Matched fields and independent choices<a class="headerlink" href="#matched-fields-and-independent-choices" title="Link to this heading">#</a></h2>
+<p>The published values are used directly: E=0.4 MPa, ν=0.45, ρ=1,100 kg/m³, 30 kPa yield stress, 0.1 kg knife, friction 0.2, Gc=700 J/m² and sharpness 0.9. The 20 distinct samplings, quarter grid spacing and exact 64× particle count are also acceptance requirements.</p>
+<p>DexLab independently chooses an authored curved banana (120 × 60 × 30 mm bounding size), stratified jitter sampling, 7.5 mm base grid, 0.125 ms base timestep, a vertical PD trajectory for a translating knife and contact scales. Plasticity uses an independent perfect-J2 radial return in principal logarithmic strain because the paper does not publish its projection. The knife remains a guided translating rigid body rather than the paper’s full six-degree-of-freedom rigid-tool interface.</p>
+<p>The cutting-band half-width follows the published <code class="docutils literal notranslate"><span class="pre">6Δx</span></code>. The paper does not publish the particle contact-radius scale <code class="docutils literal notranslate"><span class="pre">s_R</span></code>, cut-band rear/lead extents, minimum cut-advance speed, or the exact exclusion distance for intact reference neighbors. Source frozen before these runs fixes them at <code class="docutils literal notranslate"><span class="pre">s_R=1</span></code>, <code class="docutils literal notranslate"><span class="pre">b_back=2Δx</span></code>, <code class="docutils literal notranslate"><span class="pre">b_lead=2R_p</span></code>, <code class="docutils literal notranslate"><span class="pre">u_min=0</span></code> and a <code class="docutils literal notranslate"><span class="pre">2Δx</span></code> neighbor threshold, and the source hash binds those choices. The frozen JSON did not enumerate them separately, however, and this study does not sweep them. That remains a protocol boundary rather than an alignment claim.</p>
+<p>The displayed surface still rebuilds planar seams from recorded blade paths. It does not implement the linked-volume, Hermite-data and local dual-contouring method in paper III-F. Mechanical outcomes, visible surface quality and real calibration remain separate claims.</p>
+</section>
+<section id="reproduction">
+<h2>Reproduction<a class="headerlink" href="#reproduction" title="Link to this heading">#</a></h2>
+<p>The frozen protocol and public result are <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/banana-force/force-protocol.json"><code class="docutils literal notranslate"><span class="pre">demos/banana-force/force-protocol.json</span></code></a> and <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/banana-force/evidence.json"><code class="docutils literal notranslate"><span class="pre">demos/banana-force/evidence.json</span></code></a>. Qualified execution requires effective cgroup CPU, memory, zero-swap, task, runtime and I/O limits. Raw <code class="docutils literal notranslate"><span class="pre">runs/</span></code> traces stay in local experiment storage instead of Git.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>dexlab.banana_force<span class="w"> </span>--output<span class="w"> </span>&lt;run-dir&gt;<span class="w"> </span>--suite<span class="w"> </span>baseline
+python<span class="w"> </span>-m<span class="w"> </span>dexlab.banana_force<span class="w"> </span>--output<span class="w"> </span>&lt;run-dir&gt;<span class="w"> </span>--suite<span class="w"> </span>sensitivity
+python<span class="w"> </span>-m<span class="w"> </span>dexlab.banana_force<span class="w"> </span>--output<span class="w"> </span>&lt;run-dir&gt;<span class="w"> </span>--suite<span class="w"> </span>refined<span class="w"> </span>--segment-wall-s<span class="w"> </span><span class="m">3300</span>
+python<span class="w"> </span>scripts/build_banana_force_report.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--baseline<span class="w"> </span>&lt;baseline-dir&gt;<span class="w"> </span>--sensitivity<span class="w"> </span>&lt;sensitivity-dir&gt;<span class="w"> </span>--refined<span class="w"> </span>&lt;refined-dir&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--receipt<span class="w"> </span>&lt;bounded-receipt&gt;<span class="w"> </span>--evidence<span class="w"> </span>demos/banana-force/evidence.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--figure<span class="w"> </span>docs/evidence/cutting/banana-force/force-protocol.svg
+</pre></div>
+</div>
+<p><a class="reference internal" href="cutting-fidelity.html"><span class="std std-doc">Material and plasticity details</span></a> · <a class="reference internal" href="banana-cutting.html"><span class="std std-doc">Historical three-cut banana replay</span></a> · <a class="reference internal" href="cut-push.html"><span class="std std-doc">Continuous cutting and blade pushing</span></a> · <a class="reference external" href="https://arxiv.org/html/2609.27342v2#S4.SS3">BladeMaster paper</a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="cut-push.html"><small>Previous</small>How can we tell if a simulated cut fully separates tofu or banana?</a>
+        
+        
+        <a class="next" href="cutting-fidelity.html"><small>Next</small>Cutting fidelity and measured replay <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Single-cut banana force: sampling, sensitivity and 64× particles</a><ul>
+<li><a class="reference internal" href="#findings-first">Findings first</a></li>
+<li><a class="reference internal" href="#force-accounting">Force accounting</a></li>
+<li><a class="reference internal" href="#matched-fields-and-independent-choices">Matched fields and independent choices</a></li>
+<li><a class="reference internal" href="#reproduction">Reproduction</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

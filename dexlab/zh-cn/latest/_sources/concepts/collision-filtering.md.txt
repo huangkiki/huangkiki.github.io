@@ -1,0 +1,37 @@
+# 碰撞过滤
+
+<p class="concept-page-summary">碰撞过滤决定哪些几何对可以产生接触。</p>
+<p class="concept-page-meta">接触与约束 · 进阶 · 别名：contype / conaffinity / 碰撞掩码 / 接触排除</p>
+
+父子体排除、碰撞层、显式 pair 和导入器推断必须分开保存。
+
+## contype 和 conaffinity 决定哪些几何可以碰撞
+
+`contype` 表示几何属于哪些碰撞类别，`conaffinity` 表示它接受哪些类别。自动配对时，只要一侧 `contype` 和对侧 `conaffinity` 按位与非零，就过了掩码这一关。还要核对碰撞开关、body 排除和父子过滤。显式 `contact/pair` 走单独的配对路径。
+
+如果指腹接近物体却始终找不到目标接触，固定一个两碰撞表面确实相交的姿态，在 `data.contact` 里查这对 geom。仍无记录时，优先查碰撞过滤。如果只有高速运动时漏掉，比较更小步长下的几何距离和首次接触时刻。
+
+{ref}`按现象查接触参数 <contact-tuning>`
+
+## 看一个具体差别
+
+MJCF 导入 PhysX 时，源模型隐式父子排除被展开为 267 对原生读回。
+
+## 容易混淆
+
+- 转换后没有缺对不等于所有过滤语义均可双向读取。
+
+## 概念关系
+
+- **相关** · [接触](contact.md)
+- **相关** · [自碰撞](self-collision.md)
+- **相关** · [gap](gap.md)
+- **相关** · [Broadphase SAP（Sweep-and-Prune）与 Drake SAP 辨析](broadphase-sap.md)
+
+## 依据与继续阅读
+
+- [MuJoCo 碰撞选择](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#selection)
+- [DexLab：当我们在讨论 Sim-to-Real Gap 时](../failure-root-cause-atlas.md)
+- [DexLab 结果与诊断](../results.md)
+
+[← 返回概念星图](index.md)

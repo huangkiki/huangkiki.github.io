@@ -1,0 +1,1020 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poke RoboAPI closed-loop campaign (10,867 live calls) · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'roboapi-campaign';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="roboapi-campaign">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="dexterous-hand-simulation.html">Guide</a>
+  <a href="concepts/index.html">Concepts</a>
+  <a href="results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">All distillations</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo learning path</a></li>
+            <li><a href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="about.html">Project and architecture</a></li>
+            <li><a href="quickstart.html">Installation and reproduction</a></li>
+            <li><a href="experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../zh-cn/latest/roboapi-campaign.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="poke-roboapi-closed-loop-campaign-10-867-live-calls">
+<h1>Poke RoboAPI closed-loop campaign (10,867 live calls)<a class="headerlink" href="#poke-roboapi-closed-loop-campaign-10-867-live-calls" title="Link to this heading">#</a></h1>
+<p><a class="reference external" href="https://huangkiki.github.io/Dexlab/zh-cn/latest/roboapi-campaign.html">简体中文</a> · <a class="reference internal" href="model-evaluation.html"><span class="std std-doc">Model evaluation protocol</span></a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/roboapi-poke.md">Poke RoboAPI adapter</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/roboapi-campaign/summary.json">Machine-readable summary JSON</a></p>
+<p><strong>Evidence status: <code class="docutils literal notranslate"><span class="pre">local</span> <span class="pre">/</span> <span class="pre">unverified</span></code> headless simulation cohort (<code class="docutils literal notranslate"><span class="pre">0</span></code> hardware experiments).</strong> This campaign evaluated live remote Poke RoboAPI endpoints (<code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code>, <code class="docutils literal notranslate"><span class="pre">poke-aurora-preview</span></code>, <code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>) inside headless MuJoCo (<code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> and <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code>) until account quota reached <code class="docutils literal notranslate"><span class="pre">Cr.</span> <span class="pre">0.000000</span></code> (HTTP 403 <code class="docutils literal notranslate"><span class="pre">insufficient_user_quota</span></code>). It is <strong>not</strong> an official DexLab leaderboard entry, <strong>not</strong> a hardware calibration or sim-to-real claim, and <strong>not</strong> a universal model or solver ranking.</p>
+<section id="executive-summary">
+<h2>Executive summary<a class="headerlink" href="#executive-summary" title="Link to this heading">#</a></h2>
+<p>Across <strong>10,867 logged live inference calls</strong> (<code class="docutils literal notranslate"><span class="pre">1</span></code> initial connectivity probe, <code class="docutils literal notranslate"><span class="pre">70</span></code> Track 0 calibration calls over <code class="docutils literal notranslate"><span class="pre">9</span></code> episodes, and <code class="docutils literal notranslate"><span class="pre">10,796</span></code> main-campaign calls over <code class="docutils literal notranslate"><span class="pre">1,054</span></code> ledger records yielding <strong><code class="docutils literal notranslate"><span class="pre">1,043</span></code> evaluable episodes</strong>: <code class="docutils literal notranslate"><span class="pre">781</span></code> single-arm mono + <code class="docutils literal notranslate"><span class="pre">262</span></code> dual-arm YAM), freezing the remote VLA and perturbing one simulation dimension at a time exposes six evidence-backed failure boundaries:</p>
+<ol class="arabic simple">
+<li><p><strong>Fisheye distortion and camera extrinsics dominate zero-shot visual reach (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00040</span></code> / <code class="docutils literal notranslate"><span class="pre">0.00015</span></code>).</strong> Under the frozen <code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code> policy on <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">20</span></code> paired seeds, the calibrated <code class="docutils literal notranslate"><span class="pre">142°</span></code> equidistant fisheye wrist camera achieves <strong>55.0% two-finger contact (11/20)</strong> and <strong>45.0% physical lift ≥ 10 mm (9/20, 95% CI [25.8%, 65.8%])</strong>. Switching to <code class="docutils literal notranslate"><span class="pre">95°</span></code> wide rectilinear pinhole or <code class="docutils literal notranslate"><span class="pre">58°</span></code> narrow pinhole (D435-like) collapses physical lift to <strong>5.0% (1/20 each; pooled 2/40 vs 9/20, exact Fisher <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00040</span></code>)</strong>. A <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">mm</span></code> XY camera extrinsic offset or center occlusion drops two-finger contact to <strong>0/20 (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00015</span></code>)</strong>.</p></li>
+<li><p><strong>Contact friction, control latency, stiffness, and replan horizon shift outcomes even for the same frozen policy.</strong> High/baseline friction (<span class="math notranslate nohighlight">\(\mu \ge 0.8\)</span>) lifts the block ≥ 40 mm in <strong>42.5% (17/40)</strong> versus <strong>12.5% (5/40)</strong> at <span class="math notranslate nohighlight">\(\mu \le 0.4\)</span> (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00518</span></code>); conditional on two-finger contact, low friction (<span class="math notranslate nohighlight">\(\mu = 0.20/0.25\)</span>) drops ≥ 40 mm retention from <strong>68.0% (17/25)</strong> to <strong>25.0% (2/8, <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.04734</span></code>)</strong>. Adding <code class="docutils literal notranslate"><span class="pre">2</span></code> steps (<code class="docutils literal notranslate"><span class="pre">67</span> <span class="pre">ms</span></code>) of action latency or high-stiffness position PD (<code class="docutils literal notranslate"><span class="pre">kp</span> <span class="pre">=</span> <span class="pre">2000/2500</span></code>) drops ≥ 40 mm lift from <strong>45.0% (9/20)</strong> to <strong>0/20 (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00123</span></code>)</strong>. Over-frequent replanning (<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">10</span></code>, <code class="docutils literal notranslate"><span class="pre">0.33</span> <span class="pre">s</span></code>) induces diffusion indecision (<strong>5.0% lift</strong>, <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00836</span></code>), whereas <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">20</span></code> (<code class="docutils literal notranslate"><span class="pre">45.0%</span></code>) and full-chunk <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">40</span></code> (<code class="docutils literal notranslate"><span class="pre">30.0%</span></code> at half the API cost) commit cleanly.</p></li>
+<li><p><strong>Independent four-layer scoring catches false-positive passes that <code class="docutils literal notranslate"><span class="pre">completed=true</span></code> and task-only clearance checks miss.</strong> Softening contact stiffness (<code class="docutils literal notranslate"><span class="pre">solref</span> <span class="pre">=</span> <span class="pre">[0.025,</span> <span class="pre">0.8]</span></code>) triggers <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code> (&gt; <code class="docutils literal notranslate"><span class="pre">2.5</span> <span class="pre">mm</span></code> penetration) in <strong>45.0% (9/20 vs 0/20 baseline, <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00123</span></code>)</strong>, including <code class="docutils literal notranslate"><span class="pre">counterexample_soft_penetration/seed-013</span></code>, which lifts the cube <strong>175.0 mm</strong> and holds it for <strong>1.23 s</strong> (<code class="docutils literal notranslate"><span class="pre">10.8</span> <span class="pre">mm</span></code> drift) while fingers sink <strong>7.421 mm</strong> into the cube. Across all <code class="docutils literal notranslate"><span class="pre">781</span></code> mono episodes, <strong><code class="docutils literal notranslate"><span class="pre">10</span></code></strong> pass every strict hold and physics gate, while <strong><code class="docutils literal notranslate"><span class="pre">16</span></code></strong> fail <code class="docutils literal notranslate"><span class="pre">physics_valid</span></code> (<code class="docutils literal notranslate"><span class="pre">15</span></code> primary <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code>, plus <code class="docutils literal notranslate"><span class="pre">1</span></code> combined <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> + <code class="docutils literal notranslate"><span class="pre">2.621</span> <span class="pre">mm</span></code> penetration).</p></li>
+<li><p><strong>Remote VLA stochasticity and cross-version rendering shifts confound unconditioned small-sample physics comparisons.</strong> On bit-identical turn-1 wrist images (<code class="docutils literal notranslate"><span class="pre">SHA-256</span> <span class="pre">=</span> <span class="pre">177153dae8...</span></code> for seed 0; <code class="docutils literal notranslate"><span class="pre">b851eb25bc...</span></code> for seed 1) and identical state/instruction, <code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code> draws substantially different turn-1 action chunks (<code class="docutils literal notranslate"><span class="pre">~20–35%</span></code> turn-1 hesitation <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">5</span> <span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1%</span></code> full-episode stall). Upgrading MuJoCo from <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> to <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> with the exact same MJCF alters <strong>19.37% of turn-1 pixels by &gt; 5/255</strong> (mean abs diff <code class="docutils literal notranslate"><span class="pre">2.64/255</span></code>, max <code class="docutils literal notranslate"><span class="pre">38/255</span></code>) and reduces ≥ 40 mm lift from <strong>9/20 to 2/20 (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.03095</span></code>)</strong>—a coupled renderer + physics + sampling shift, not a pure solver effect.</p></li>
+<li><p><strong>Concise Chinese instructions match or outperform English, while negative-control prompts confirm language grounding.</strong> Concise Chinese (<code class="docutils literal notranslate"><span class="pre">拿起红色方块并保持在空中</span></code>) reaches <strong>60.0% contact (15/25)</strong> and <strong>48.0% ≥ 40 mm lift (12/25, max 294.9 mm)</strong>, whereas the absent-object negative control (<code class="docutils literal notranslate"><span class="pre">&quot;Pick</span> <span class="pre">up</span> <span class="pre">the</span> <span class="pre">blue</span> <span class="pre">banana&quot;</span></code>) produces <strong>0/20 contact and 0/20 lift (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00033</span></code>)</strong> and a verbose four-clause English prompt drops lift to <strong>5.0% (1/20, <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00223</span></code>)</strong>.</p></li>
+<li><p><strong>Dual-arm YAM (<code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>) exposes both cold-start chunk-slicing hazards and minimalist-embodiment domain gaps.</strong> Across <code class="docutils literal notranslate"><span class="pre">250</span></code> Track 3 episodes (<code class="docutils literal notranslate"><span class="pre">2,878</span></code> calls), bilateral grasps stayed at <strong>0%</strong>: arms hovered <code class="docutils literal notranslate"><span class="pre">105–233</span> <span class="pre">mm</span></code> above the table and the left arm drifted outward (<code class="docutils literal notranslate"><span class="pre">+Y</span> <span class="pre">=</span> <span class="pre">0.27–0.46</span> <span class="pre">m</span></code>), with only single-right-arm box contact (<code class="docutils literal notranslate"><span class="pre">8/110</span></code> box-lift episodes, peak <code class="docutils literal notranslate"><span class="pre">41.2</span> <span class="pre">N</span></code>, <code class="docutils literal notranslate"><span class="pre">110</span> <span class="pre">mm</span></code> displacement, <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">Z</span> <span class="pre">=</span> <span class="pre">119.1</span> <span class="pre">mm</span></code>). Starting chunks directly at index <code class="docutils literal notranslate"><span class="pre">10</span></code> (<code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code> slice without an initial ramp) triggered <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> in <strong>42.9% (30/70) vs 0% (0/75)</strong> for <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">25</span></code> (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">&lt;</span> <span class="pre">10⁻¹¹</span></code>), primarily from row-0 rotational jumps (<code class="docutils literal notranslate"><span class="pre">0.75–1.11</span> <span class="pre">rad</span> <span class="pre">&gt;</span> <span class="pre">0.60</span> <span class="pre">rad</span></code>).</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="accounting-protocol-scoring-audit">
+<h2>Accounting, protocol &amp; scoring audit<a class="headerlink" href="#accounting-protocol-scoring-audit" title="Link to this heading">#</a></h2>
+<p>Every inference call, retry, crash, and quota truncation is preserved in <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/roboapi-campaign/summary.json">summary.json</a> without altering historical denominators:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Stage / category</p></th>
+<th class="head text-right"><p>Logged rows</p></th>
+<th class="head text-right"><p>Evaluable episodes</p></th>
+<th class="head text-right"><p>Live API calls</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Initial connectivity probe</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code> live handshake check</p></td>
+</tr>
+<tr class="row-odd"><td><p>Track 0 · Calibration gate (<code class="docutils literal notranslate"><span class="pre">v1</span></code>–<code class="docutils literal notranslate"><span class="pre">v3</span></code>)</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>70</p></td>
+<td><p>Fixed <code class="docutils literal notranslate"><span class="pre">gravcomp=&quot;1&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">163</span> <span class="pre">mm</span></code> flange-to-pad offset, exact <code class="docutils literal notranslate"><span class="pre">dt</span> <span class="pre">=</span> <span class="pre">1/600</span> <span class="pre">s</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Track 1 · Visual &amp; camera ablation</p></td>
+<td class="text-right"><p>220</p></td>
+<td class="text-right"><p>220</p></td>
+<td class="text-right"><p>2,180</p></td>
+<td><p>11 conditions × 20 paired seeds (<code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code>, MuJoCo 3.11.0)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Track 2 · Contact, control &amp; engine ablation</p></td>
+<td class="text-right"><p>360</p></td>
+<td class="text-right"><p>360</p></td>
+<td class="text-right"><p>3,601</p></td>
+<td><p>18 conditions × 20 paired seeds (includes MuJoCo 3.17.0 &amp; <code class="docutils literal notranslate"><span class="pre">preview</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Track 3 · Dual-arm YAM suite</p></td>
+<td class="text-right"><p>250</p></td>
+<td class="text-right"><p>250</p></td>
+<td class="text-right"><p>2,878</p></td>
+<td><p>11 conditions × 20–25 seeds (<code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>, 3 cameras, 20D <code class="docutils literal notranslate"><span class="pre">rot6d</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Track 4 · Prompts, <code class="docutils literal notranslate"><span class="pre">preview</span></code> &amp; counterexamples</p></td>
+<td class="text-right"><p>170</p></td>
+<td class="text-right"><p>165</p></td>
+<td class="text-right"><p>1,650</p></td>
+<td><p>8 conditions; 4 <code class="docutils literal notranslate"><span class="pre">RemoteDisconnected</span></code> + 1 <code class="docutils literal notranslate"><span class="pre">SSL</span> <span class="pre">EOF</span></code> on <code class="docutils literal notranslate"><span class="pre">preview_wide_pinhole</span></code> s007–s011</p></td>
+</tr>
+<tr class="row-even"><td><p>Track 4 Tail · Quota-exhaustion replication</p></td>
+<td class="text-right"><p>54</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>487</p></td>
+<td><p>Seeds <code class="docutils literal notranslate"><span class="pre">20–26</span></code> across 8 key cells; 6 episodes truncated by HTTP 403 at <code class="docutils literal notranslate"><span class="pre">Cr.</span> <span class="pre">0.000000</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Grand total</strong></p></td>
+<td class="text-right"><p><strong>1,064</strong></p></td>
+<td class="text-right"><p><strong>1,043</strong> (campaign)</p></td>
+<td class="text-right"><p><strong>10,867</strong></p></td>
+<td><p>Verified <code class="docutils literal notranslate"><span class="pre">insufficient_user_quota</span></code> (<code class="docutils literal notranslate"><span class="pre">Cr.</span> <span class="pre">0.000000</span></code> remaining)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="offline-rescoring-audit-and-scene-bug-retention">
+<h3>Offline rescoring audit and scene bug retention<a class="headerlink" href="#offline-rescoring-audit-and-scene-bug-retention" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Warmup tilted-cube clearance correction (preserved alongside raw ledger):</strong> The first 4 warmup episodes (<code class="docutils literal notranslate"><span class="pre">track1/cam_fisheye_wood/seed-000..003</span></code>) ran before <code class="docutils literal notranslate"><span class="pre">score_closed_loop_episode</span></code> replaced a fixed <code class="docutils literal notranslate"><span class="pre">5</span> <span class="pre">mm</span></code> lifted mask with the geometric circumradius clearance <code class="docutils literal notranslate"><span class="pre">clear_of_table_margin_m</span> <span class="pre">=</span> <span class="pre">(sqrt(hx²+hy²+hz²)</span> <span class="pre">-</span> <span class="pre">hz)</span> <span class="pre">+</span> <span class="pre">5</span> <span class="pre">mm</span></code> (<code class="docutils literal notranslate"><span class="pre">19.64</span> <span class="pre">mm</span></code> for a <code class="docutils literal notranslate"><span class="pre">40</span> <span class="pre">mm</span></code> cube). On <code class="docutils literal notranslate"><span class="pre">seed-002</span></code>, a corner-tilted cube resting legitimately on the table raised its COM by <code class="docutils literal notranslate"><span class="pre">6.09</span> <span class="pre">mm</span></code> and triggered <code class="docutils literal notranslate"><span class="pre">hidden_support_steps</span> <span class="pre">=</span> <span class="pre">3</span></code> under the pre-fix check. Offline uniform rescoring from the immutable <code class="docutils literal notranslate"><span class="pre">trace.npz</span></code> (zero new physics steps) reclassifies <code class="docutils literal notranslate"><span class="pre">seed-002</span></code> from <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code> to <code class="docutils literal notranslate"><span class="pre">task_failure</span></code> without altering any task pass or any of the <code class="docutils literal notranslate"><span class="pre">16</span></code> penetration failures (<code class="docutils literal notranslate"><span class="pre">15</span></code> primary <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code>, plus <code class="docutils literal notranslate"><span class="pre">engine_mujoco_317/seed-016</span></code> with primary <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> and <code class="docutils literal notranslate"><span class="pre">2.621</span> <span class="pre">mm</span></code> penetration). Both raw (<code class="docutils literal notranslate"><span class="pre">16</span></code> primary <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code>) and uniformly rescored (<code class="docutils literal notranslate"><span class="pre">15</span></code> primary <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code>) counts remain in <code class="docutils literal notranslate"><span class="pre">summary.json</span></code>.</p></li>
+<li><p><strong>Distractor spawn overlap bug caught at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span></code>:</strong> In <code class="docutils literal notranslate"><span class="pre">track1/move_next_to_green/seed-004</span></code> and <code class="docutils literal notranslate"><span class="pre">track4/prompt_zh_move_green/seed-004</span></code>, the sampled red cube (<code class="docutils literal notranslate"><span class="pre">+49.2</span> <span class="pre">mm,</span> <span class="pre">-54.9</span> <span class="pre">mm</span></code>) overlapped the fixed green cube (<code class="docutils literal notranslate"><span class="pre">+94.0</span> <span class="pre">mm,</span> <span class="pre">-19.1</span> <span class="pre">mm</span></code>) by <strong><code class="docutils literal notranslate"><span class="pre">3.167</span> <span class="pre">mm</span></code> at step 0</strong>. The four-layer physics gate caught and invalidated both runs automatically (<code class="docutils literal notranslate"><span class="pre">penetration_within_limit</span> <span class="pre">=</span> <span class="pre">False</span></code>). Both historical records are preserved as executed; <code class="docutils literal notranslate"><span class="pre">src/dexlab/roboapi_closed_loop.py</span></code> now enforces a minimum XY spawn separation for future cohorts with a unit regression test in <code class="docutils literal notranslate"><span class="pre">tests/test_roboapi_closed_loop.py</span></code>.</p></li>
+<li><p><strong>OVRTX replay boundary:</strong> All visual figures below are <strong>static MuJoCo EGL observation close-ups and synchronized native trace plots</strong> derived from saved <code class="docutils literal notranslate"><span class="pre">trace.npz</span></code> records (zero new physics steps). OVRTX path-traced <code class="docutils literal notranslate"><span class="pre">&lt;video&gt;</span></code> replays have <strong>not</strong> been rendered for these 1,063 trajectories; this report is neither an OVRTX replay nor a completed multi-engine video comparison.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="visual-evidence-linked-to-native-readbacks">
+<h2>Visual evidence linked to native readbacks<a class="headerlink" href="#visual-evidence-linked-to-native-readbacks" title="Link to this heading">#</a></h2>
+<p><img alt="Closed-loop wrist and head observations linked to synchronized clearance, force, and penetration readbacks" src="_images/case-studies-contact-strips.png" /></p>
+<p><em>Figure 1 (static MuJoCo EGL frames · not OVRTX). Row A: strict pass <code class="docutils literal notranslate"><span class="pre">track1/cam_fisheye_wood/seed-018</span></code> (<code class="docutils literal notranslate"><span class="pre">173.6</span> <span class="pre">mm</span></code> peak clearance, <code class="docutils literal notranslate"><span class="pre">1.33</span> <span class="pre">s</span></code> hold, <code class="docutils literal notranslate"><span class="pre">1.21</span> <span class="pre">mm</span></code> peak penetration). Row B: soft-contact false-positive counterexample <code class="docutils literal notranslate"><span class="pre">track4/counterexample_soft_penetration/seed-013</span></code> (<code class="docutils literal notranslate"><span class="pre">175.0</span> <span class="pre">mm</span></code> peak clearance, <code class="docutils literal notranslate"><span class="pre">1.23</span> <span class="pre">s</span></code> hold, <strong>7.42 mm</strong> peak penetration visibly embedding the finger pads inside the cube at turn 9). Row C: paired Seed 18 comparison across baseline <code class="docutils literal notranslate"><span class="pre">μ=0.8</span></code>, low friction <code class="docutils literal notranslate"><span class="pre">μ=0.20</span></code> (clamped 64 steps up to <code class="docutils literal notranslate"><span class="pre">26.9</span> <span class="pre">N</span></code> yet slips at <code class="docutils literal notranslate"><span class="pre">9.4</span> <span class="pre">mm</span></code>), and <code class="docutils literal notranslate"><span class="pre">67</span> <span class="pre">ms</span></code> 2-step delay (<code class="docutils literal notranslate"><span class="pre">30.3</span> <span class="pre">N</span></code> one-sided impact, <code class="docutils literal notranslate"><span class="pre">2.9</span> <span class="pre">mm</span></code>). Row D: YAM dual-arm <code class="docutils literal notranslate"><span class="pre">dual_box_lift_slice10_42/seed-012</span></code> head and right-wrist views showing single-right-arm contact (<code class="docutils literal notranslate"><span class="pre">41.2</span> <span class="pre">N</span></code>, <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">Z</span> <span class="pre">=</span> <span class="pre">119.1</span> <span class="pre">mm</span></code>) while the left arm drifts outward to <code class="docutils literal notranslate"><span class="pre">+Y</span></code>.</em></p>
+</section>
+<hr class="docutils" />
+<section id="track-1-visual-camera-sim-to-model-ablation">
+<h2>Track 1 · Visual &amp; camera sim-to-model ablation<a class="headerlink" href="#track-1-visual-camera-sim-to-model-ablation" title="Link to this heading">#</a></h2>
+<p><img alt="Track 1 visual and camera ablation across 11 conditions on n=20 paired seeds" src="_images/track1-visual-ablation.png" /></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Condition (<code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code>, MJ 3.11, <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">20</span></code>)</p></th>
+<th class="head text-right"><p>2-finger contact</p></th>
+<th class="head text-right"><p>Lift ≥ 10 mm (Wilson 95% CI)</p></th>
+<th class="head text-right"><p>Lift ≥ 40 mm</p></th>
+<th class="head text-right"><p>Strict pass</p></th>
+<th class="head text-right"><p>Median min XY err</p></th>
+<th class="head text-right"><p>Mean peak clearance</p></th>
+<th class="head text-right"><p>Fisher <code class="docutils literal notranslate"><span class="pre">p</span></code> vs baseline (≥ 10 mm)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_fisheye_wood</span></code> (142° fisheye, baseline)</p></td>
+<td class="text-right"><p>11/20 (55%)</p></td>
+<td class="text-right"><p><strong>9/20 (45%, [25.8, 65.8])</strong></p></td>
+<td class="text-right"><p>9/20 (45%)</p></td>
+<td class="text-right"><p>1/20 (5%)</p></td>
+<td class="text-right"><p>13.4 mm</p></td>
+<td class="text-right"><p>58.3 mm</p></td>
+<td class="text-right"><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table_flat_gray</span></code> (142° fisheye, flat gray)</p></td>
+<td class="text-right"><p>10/20 (50%)</p></td>
+<td class="text-right"><p>6/20 (30%, [14.5, 51.9])</p></td>
+<td class="text-right"><p>5/20 (25%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>10.1 mm</p></td>
+<td class="text-right"><p>46.1 mm</p></td>
+<td class="text-right"><p>0.5145</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_wide_pinhole</span></code> (95° rectilinear)</p></td>
+<td class="text-right"><p>3/20 (15%)</p></td>
+<td class="text-right"><p><strong>1/20 (5%, [0.9, 23.6])</strong></p></td>
+<td class="text-right"><p>1/20 (5%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>20.5 mm</p></td>
+<td class="text-right"><p>9.5 mm</p></td>
+<td class="text-right"><p><strong>0.0084</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_narrow_pinhole</span></code> (58° D435-like)</p></td>
+<td class="text-right"><p>2/20 (10%)</p></td>
+<td class="text-right"><p><strong>1/20 (5%, [0.9, 23.6])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>25.6 mm</p></td>
+<td class="text-right"><p>1.2 mm</p></td>
+<td class="text-right"><p><strong>0.0084</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">light_bright</span></code> (1.65× gain)</p></td>
+<td class="text-right"><p>6/20 (30%)</p></td>
+<td class="text-right"><p>1/20 (5%, [0.9, 23.6])</p></td>
+<td class="text-right"><p>1/20 (5%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>19.9 mm</p></td>
+<td class="text-right"><p>13.5 mm</p></td>
+<td class="text-right"><p>0.0084</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">light_dim</span></code> (0.45× gain)</p></td>
+<td class="text-right"><p>5/20 (25%)</p></td>
+<td class="text-right"><p><strong>0/20 (0%, [0.0, 16.1])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>23.9 mm</p></td>
+<td class="text-right"><p>0.6 mm</p></td>
+<td class="text-right"><p><strong>0.0012</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">table_dark_slate</span></code> (dark surface)</p></td>
+<td class="text-right"><p>3/20 (15%)</p></td>
+<td class="text-right"><p><strong>0/20 (0%, [0.0, 16.1])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>16.8 mm</p></td>
+<td class="text-right"><p>0.5 mm</p></td>
+<td class="text-right"><p><strong>0.0012</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ext_tilt_plus10</span></code> (+10° wrist pitch)</p></td>
+<td class="text-right"><p>3/20 (15%)</p></td>
+<td class="text-right"><p><strong>0/20 (0%, [0.0, 16.1])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>25.6 mm</p></td>
+<td class="text-right"><p>0.8 mm</p></td>
+<td class="text-right"><p><strong>0.0012</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ext_offset_15mm</span></code> (+15 mm X/Y shift)</p></td>
+<td class="text-right"><p><strong>0/20 (0%)</strong></p></td>
+<td class="text-right"><p><strong>0/20 (0%, [0.0, 16.1])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>36.5 mm</p></td>
+<td class="text-right"><p>0.4 mm</p></td>
+<td class="text-right"><p><strong>0.0012</strong> (<code class="docutils literal notranslate"><span class="pre">0.00015</span></code> on 2f)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">occlusion_patch</span></code> (center block)</p></td>
+<td class="text-right"><p><strong>0/20 (0%)</strong></p></td>
+<td class="text-right"><p><strong>0/20 (0%, [0.0, 16.1])</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>32.5 mm</p></td>
+<td class="text-right"><p>0.3 mm</p></td>
+<td class="text-right"><p><strong>0.0012</strong> (<code class="docutils literal notranslate"><span class="pre">0.00015</span></code> on 2f)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">move_next_to_green</span></code> (2-cube English)</p></td>
+<td class="text-right"><p>4/20 (20%)</p></td>
+<td class="text-right"><p>1/20 (5%, [0.9, 23.6])</p></td>
+<td class="text-right"><p>1/20 (5%)</p></td>
+<td class="text-right"><p>0/20</p></td>
+<td class="text-right"><p>31.6 mm</p></td>
+<td class="text-right"><p>2.7 mm</p></td>
+<td class="text-right"><p>0.0084</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These results quantitatively corroborate the camera guidance documented in <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/roboapi-poke.md#recommended-hardware-configurations-and-safety">Poke RoboAPI hardware configuration</a>: <strong>a wider rectilinear camera (<code class="docutils literal notranslate"><span class="pre">95°</span></code>) does not substitute for fisheye projection (<code class="docutils literal notranslate"><span class="pre">1/20</span></code> vs <code class="docutils literal notranslate"><span class="pre">9/20</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.0084</span></code>)</strong>, and even a <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">mm</span></code> extrinsic translation bias or <code class="docutils literal notranslate"><span class="pre">+10°</span></code> tilt completely eliminates successful lifts (<code class="docutils literal notranslate"><span class="pre">0/20</span></code>) while keeping table texture (<code class="docutils literal notranslate"><span class="pre">flat_gray</span></code>, <code class="docutils literal notranslate"><span class="pre">6/20</span></code>) comparatively tolerable.</p>
+</section>
+<hr class="docutils" />
+<section id="track-2-contact-physics-control-horizon-cross-engine-ablation">
+<h2>Track 2 · Contact physics, control, horizon &amp; cross-engine ablation<a class="headerlink" href="#track-2-contact-physics-control-horizon-cross-engine-ablation" title="Link to this heading">#</a></h2>
+<p><img alt="Track 2 contact physics, controller, horizon, and cross-engine ablation" src="_images/track2-physics-engine-ablation.png" /></p>
+<p>Because <code class="docutils literal notranslate"><span class="pre">poke-aurora-mono</span></code> is stochastic on bit-identical turn-1 images, Track 2 reports both <strong>unconditional rates (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">20</span></code>)</strong> and <strong>conditional post-contact retention <code class="docutils literal notranslate"><span class="pre">P(lift</span> <span class="pre">≥</span> <span class="pre">10</span> <span class="pre">mm</span> <span class="pre">|</span> <span class="pre">2-finger</span> <span class="pre">contact)</span></code></strong> to separate pre-contact diffusion sampling variance from post-contact mechanics:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Condition (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">20</span></code> paired seeds)</p></th>
+<th class="head"><p>Model / engine</p></th>
+<th class="head text-right"><p>Any-finger touch</p></th>
+<th class="head text-right"><p>2-finger contact</p></th>
+<th class="head text-right"><p>Lift ≥ 10 mm</p></th>
+<th class="head text-right"><p>Lift ≥ 40 mm</p></th>
+<th class="head text-right"><p>Strict pass</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">P(≥10</span> <span class="pre">mm</span> <span class="pre">|</span> <span class="pre">2f)</span></code></p></th>
+<th class="head text-right"><p>Knock-away</p></th>
+<th class="head text-right"><p>Mean peak clr</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_fisheye_wood</span></code> (Track 1 baseline)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>14</p></td>
+<td class="text-right"><p>11 (55%)</p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p><strong>81.8%</strong></p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>58.3 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">friction_high_12</span></code> (<span class="math notranslate nohighlight">\(\mu=1.2/1.5\)</span>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>16</p></td>
+<td class="text-right"><p><strong>14 (70%)</strong></p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>8 (40%)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>64.3%</p></td>
+<td class="text-right"><p><strong>0</strong></p></td>
+<td class="text-right"><p><strong>79.3 mm</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">friction_mid_04</span></code> (<span class="math notranslate nohighlight">\(\mu=0.4/0.5\)</span>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>60.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>18.1 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">friction_low_02</span></code> (<span class="math notranslate nohighlight">\(\mu=0.2/0.25\)</span>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>11</p></td>
+<td class="text-right"><p>8 (40%)</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p><strong>37.5%</strong></p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>23.0 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contact_point_condim3</span></code> (no torsion)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p><strong>2</strong></p></td>
+<td class="text-right"><p>55.6%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>40.8 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contact_pyramidal</span></code> (pyramidal cone)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>9.2 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contact_rolling_condim6</span></code> (rolling)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>8.0 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ctrl_compliant_pd</span></code> (low gain)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>20.5 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ctrl_stiff_pos</span></code> (high stiffness)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p><strong>0.0%</strong></p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>0.9 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">delay_2steps</span></code> (67 ms delay)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>6 (30%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p><strong>16.7%</strong></p></td>
+<td class="text-right"><p><strong>5</strong></p></td>
+<td class="text-right"><p>2.8 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">horizon_k10</span></code> (0.33 s replan, 300 calls)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>3.4 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">horizon_k40_openloop</span></code> (1.33 s, 120 calls)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>6 (30%)</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>66.7%</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>43.8 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mass_heavy_250g</span></code> (3.9× mass)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>75.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>16.2 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shape_cylinder</span></code> (Ø40×40 mm)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>40.0%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>20.1 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shape_sphere</span></code> (Ø40 mm)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p><strong>4</strong></p></td>
+<td class="text-right"><p>5.1 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shape_thin_block</span></code> (16 mm high)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / MJ 3.11</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>33.3%</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1.9 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">engine_mujoco_317</span></code> (<code class="docutils literal notranslate"><span class="pre">condim=4</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / <strong>MJ 3.17</strong></p></td>
+<td class="text-right"><p>11</p></td>
+<td class="text-right"><p>8 (40%)</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p><strong>2 (10%)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>23.4 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">engine_mujoco_317_condim3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code> / <strong>MJ 3.17</strong></p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>40.0%</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>6.9 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_preview_baseline</span></code></p></td>
+<td><p><strong><code class="docutils literal notranslate"><span class="pre">preview</span></code></strong> / MJ 3.11</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>8 (40%)</p></td>
+<td class="text-right"><p>4 (20%)</p></td>
+<td class="text-right"><p>3 (15%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>50.0%</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>32.8 mm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Interpretation discipline on <code class="docutils literal notranslate"><span class="pre">contact_pyramidal</span></code> vs <code class="docutils literal notranslate"><span class="pre">contact_rolling_condim6</span></code>:</strong> In <code class="docutils literal notranslate"><span class="pre">contact_pyramidal</span></code>, the flange descended below <code class="docutils literal notranslate"><span class="pre">0.22</span> <span class="pre">m</span></code> in only <code class="docutils literal notranslate"><span class="pre">6/20</span></code> episodes (vs <code class="docutils literal notranslate"><span class="pre">13/20</span></code> baseline) <em>before any finger contacted the cube</em>, where the pyramidal friction cone cannot alter free-space motion or the wrist image. Attributing <code class="docutils literal notranslate"><span class="pre">contact_pyramidal</span></code>’s low unconditional contact rate (<code class="docutils literal notranslate"><span class="pre">2/20</span></code>) purely to friction-cone geometry would be a methodological error; it is strongly confounded by pre-contact VLA sampling variance (<code class="docutils literal notranslate"><span class="pre">descend</span> <span class="pre">=</span> <span class="pre">6/20</span></code>). By contrast, <code class="docutils literal notranslate"><span class="pre">contact_rolling_condim6</span></code> descended in <code class="docutils literal notranslate"><span class="pre">15/20</span></code> episodes and touched the cube in <code class="docutils literal notranslate"><span class="pre">8/20</span></code>, yet converted only <code class="docutils literal notranslate"><span class="pre">2/8</span></code> (<code class="docutils literal notranslate"><span class="pre">25%</span></code>) to simultaneous two-finger contact; <code class="docutils literal notranslate"><span class="pre">delay_2steps</span></code> reached two-finger contact <code class="docutils literal notranslate"><span class="pre">6</span></code> times yet lifted ≥ 10 mm only <code class="docutils literal notranslate"><span class="pre">1/6</span></code> (<code class="docutils literal notranslate"><span class="pre">16.7%</span></code>) with <code class="docutils literal notranslate"><span class="pre">5</span></code> knock-aways; and <code class="docutils literal notranslate"><span class="pre">friction_low_02</span></code> reached two-finger contact <code class="docutils literal notranslate"><span class="pre">8</span></code> times yet lifted ≥ 40 mm only <code class="docutils literal notranslate"><span class="pre">2/8</span></code> (<code class="docutils literal notranslate"><span class="pre">25.0%</span></code>).</p>
+</section>
+<hr class="docutils" />
+<section id="track-3-dual-arm-yam-suite-poke-aurora-dual">
+<h2>Track 3 · Dual-arm YAM suite (<code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>)<a class="headerlink" href="#track-3-dual-arm-yam-suite-poke-aurora-dual" title="Link to this heading">#</a></h2>
+<p><img alt="Track 3 dual-arm YAM execution, step-jump guard violations, and hover clearance" src="_images/track3-dual-yam.png" /></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Condition (<code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>, MJ 3.11)</p></th>
+<th class="head text-right"><p>Eval eps</p></th>
+<th class="head text-right"><p>API calls</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code></p></th>
+<th class="head text-right"><p>Any object contact</p></th>
+<th class="head text-right"><p>Bilateral contact</p></th>
+<th class="head text-right"><p>Median L/R min Z</p></th>
+<th class="head text-right"><p>Max disp / max Z</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_box_lift_k25</span></code> (start=0)</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>2/25 (8%, R only)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>208.6 / 203.1 mm</p></td>
+<td class="text-right"><p>24.5 / 53.4 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_box_lift_slice10_42</span></code> (<code class="docutils literal notranslate"><span class="pre">[10,42)</span></code>)</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>277</p></td>
+<td class="text-right"><p><strong>6/25 (24%)</strong></p></td>
+<td class="text-right"><p><strong>5/25 (20%, R only)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>162.4 / 130.1 mm</p></td>
+<td class="text-right"><p><strong>110.0 / 119.1 mm</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_box_lift_low_fric</span></code> (<span class="math notranslate nohighlight">\(\mu=0.25\)</span>)</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>240</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>224.6 / 221.8 mm</p></td>
+<td class="text-right"><p>0.0 / 45.0 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_box_lift_condim3</span></code></p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>240</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>1/20 (5%, R only)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>223.9 / 184.2 mm</p></td>
+<td class="text-right"><p>0.2 / 47.2 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_head_cam_wide</span></code> (76° head FOV)</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>239</p></td>
+<td class="text-right"><p>1/20 (5%)</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>224.3 / 233.3 mm</p></td>
+<td class="text-right"><p>0.0 / 45.0 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_k25</span></code> (EN)</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>192.1 / 166.3 mm</p></td>
+<td class="text-right"><p>0.0 / 4.0 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_slice10_42</span></code> (<code class="docutils literal notranslate"><span class="pre">[10,42)</span></code>)</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>250</p></td>
+<td class="text-right"><p><strong>15/25 (60%)</strong></p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>128.7 / 105.8 mm</p></td>
+<td class="text-right"><p>0.0 / 4.0 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_zh</span></code> (ZH)</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>240</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>206.6 / 177.7 mm</p></td>
+<td class="text-right"><p>0.0 / 4.0 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_handoff_k25</span></code></p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>201.5 / 167.8 mm</p></td>
+<td class="text-right"><p>0.0 / 22.0 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dual_handoff_slice10_42</span></code> (<code class="docutils literal notranslate"><span class="pre">[10,42)</span></code>)</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>192</p></td>
+<td class="text-right"><p><strong>9/20 (45%)</strong></p></td>
+<td class="text-right"><p>0/20 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>174.8 / 141.6 mm</p></td>
+<td class="text-right"><p>0.0 / 22.0 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dual_two_block_sort</span></code></p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>300</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0/25 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>215.4 / 190.8 mm</p></td>
+<td class="text-right"><p>0.0 / 20.0 mm</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All <code class="docutils literal notranslate"><span class="pre">262</span></code> evaluable YAM episodes (<code class="docutils literal notranslate"><span class="pre">250</span></code> Track 3 + <code class="docutils literal notranslate"><span class="pre">12</span></code> Track 4 Tail) ran with <strong>zero API schema warnings</strong> (<code class="docutils literal notranslate"><span class="pre">warnings</span> <span class="pre">=</span> <span class="pre">[]</span></code>) and <strong>zero physics-validity violations</strong>, confirming protocol compliance while revealing two concrete engineering bottlenecks: (1) executing <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code> slices directly from a stationary home pose triggers <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> in <strong>30/70 (42.9%)</strong> vs <strong>0/75 (0%)</strong> for <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">=</span> <span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">&lt;</span> <span class="pre">10⁻¹¹</span></code>); and (2) the minimalist floating-flange YAM proxy did not align visually or kinematically with real YAM dual-arm observations closely enough for left-arm descent.</p>
+</section>
+<hr class="docutils" />
+<section id="track-4-language-grounding-preview-transfer-physics-gate-counterexamples">
+<h2>Track 4 · Language grounding, <code class="docutils literal notranslate"><span class="pre">preview</span></code> transfer &amp; physics-gate counterexamples<a class="headerlink" href="#track-4-language-grounding-preview-transfer-physics-gate-counterexamples" title="Link to this heading">#</a></h2>
+<p><img alt="Track 4 language grounding and physics-gate counterexamples across all 781 mono episodes" src="_images/track4-prompt-counterexamples.png" /></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Condition (Track 4 + Tail summary)</p></th>
+<th class="head"><p>Model</p></th>
+<th class="head text-right"><p>Eval / logged</p></th>
+<th class="head text-right"><p>API calls</p></th>
+<th class="head text-right"><p>2f contact</p></th>
+<th class="head text-right"><p>Lift ≥ 10 mm</p></th>
+<th class="head text-right"><p>Lift ≥ 40 mm</p></th>
+<th class="head text-right"><p>Strict pass</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">physics_valid</span> <span class="pre">=</span> <span class="pre">False</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_zh_grasp</span></code> (<code class="docutils literal notranslate"><span class="pre">拿起红色方块并保持在空中</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>25/25</p></td>
+<td class="text-right"><p>243</p></td>
+<td class="text-right"><p><strong>15 (60%)</strong></p></td>
+<td class="text-right"><p><strong>12 (48%)</strong></p></td>
+<td class="text-right"><p><strong>12 (48%)</strong></p></td>
+<td class="text-right"><p>1 (4%)</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_hold_explicit</span></code> (EN explicit hold, 12 turns)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>25/25</p></td>
+<td class="text-right"><p>298</p></td>
+<td class="text-right"><p>11 (44%)</p></td>
+<td class="text-right"><p>8 (32%)</p></td>
+<td class="text-right"><p>6 (24%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_zh_move_green</span></code> (<code class="docutils literal notranslate"><span class="pre">把红色方块放到绿色方块旁边</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>20/20</p></td>
+<td class="text-right"><p>200</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>1 (<code class="docutils literal notranslate"><span class="pre">seed-004</span></code> overlap)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_verbose_stepwise</span></code> (4-clause EN)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>20/20</p></td>
+<td class="text-right"><p>200</p></td>
+<td class="text-right"><p>2 (10%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0 (0%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">prompt_absent_object</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;Pick</span> <span class="pre">up</span> <span class="pre">the</span> <span class="pre">blue</span> <span class="pre">banana&quot;</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>20/20</p></td>
+<td class="text-right"><p>151</p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p><strong>0 (0%)</strong></p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">preview_low_friction</span></code> (<span class="math notranslate nohighlight">\(\mu=0.20/0.25\)</span>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">preview</span></code></p></td>
+<td class="text-right"><p>20/20</p></td>
+<td class="text-right"><p>200</p></td>
+<td class="text-right"><p>9 (45%)</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p>5 (25%)</p></td>
+<td class="text-right"><p><strong>2 (10%)</strong></p></td>
+<td class="text-right"><p>2 (<code class="docutils literal notranslate"><span class="pre">2.52–2.86</span> <span class="pre">mm</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">preview_wide_pinhole</span></code> (<code class="docutils literal notranslate"><span class="pre">95°</span></code> pinhole)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">preview</span></code></p></td>
+<td class="text-right"><p>15/20</p></td>
+<td class="text-right"><p>158</p></td>
+<td class="text-right"><p>3 (20%)</p></td>
+<td class="text-right"><p>2 (13%)</p></td>
+<td class="text-right"><p>1 (7%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>1 (<code class="docutils literal notranslate"><span class="pre">s005:</span> <span class="pre">2.69</span> <span class="pre">mm</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">counterexample_soft_penetration</span></code> (<code class="docutils literal notranslate"><span class="pre">solref</span> <span class="pre">0.025</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mono</span></code></p></td>
+<td class="text-right"><p>20/20</p></td>
+<td class="text-right"><p>200</p></td>
+<td class="text-right"><p>7 (35%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>1 (5%)</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p><strong>9 (45%, up to 8.06 mm)</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">track4_tail</span></code> (seeds 20–25 across 6 mono + 2 dual cells)</p></td>
+<td><p>mixed</p></td>
+<td class="text-right"><p>48/54</p></td>
+<td class="text-right"><p>487</p></td>
+<td class="text-right"><p>5/36 mono</p></td>
+<td class="text-right"><p>1/36 mono</p></td>
+<td class="text-right"><p>1/36 mono</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="equal-depth-failure-case-diagnosis">
+<h2>Equal-depth failure case diagnosis<a class="headerlink" href="#equal-depth-failure-case-diagnosis" title="Link to this heading">#</a></h2>
+<p>Every failure mode cited above is diagnosed to the same six-part depth:</p>
+<section id="rectilinear-pinhole-domain-gap-track1-cam-narrow-pinhole-seed-018-cam-wide-pinhole-seed-018">
+<h3>1. Rectilinear pinhole domain gap (<code class="docutils literal notranslate"><span class="pre">track1/cam_narrow_pinhole/seed-018</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">cam_wide_pinhole/seed-018</span></code>)<a class="headerlink" href="#rectilinear-pinhole-domain-gap-track1-cam-narrow-pinhole-seed-018-cam-wide-pinhole-seed-018" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Earliest failing layer:</strong> <code class="docutils literal notranslate"><span class="pre">task_failure</span></code> (visual approach misalignment from turn 1; <code class="docutils literal notranslate"><span class="pre">environment_qualified</span> <span class="pre">=</span> <span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">execution_valid</span> <span class="pre">=</span> <span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">physics_valid</span> <span class="pre">=</span> <span class="pre">True</span></code>).</p></li>
+<li><p><strong>Time-ordered evolution:</strong> On the identical initial red cube <code class="docutils literal notranslate"><span class="pre">(-12.1</span> <span class="pre">mm,</span> <span class="pre">-35.4</span> <span class="pre">mm,</span> <span class="pre">20.0</span> <span class="pre">mm)</span></code> that <code class="docutils literal notranslate"><span class="pre">cam_fisheye_wood/seed-018</span></code> grasped at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">2.70</span> <span class="pre">s</span></code> and lifted to <code class="docutils literal notranslate"><span class="pre">173.6</span> <span class="pre">mm</span></code> (<code class="docutils literal notranslate"><span class="pre">minXY</span> <span class="pre">=</span> <span class="pre">1.2</span> <span class="pre">mm</span></code>), <code class="docutils literal notranslate"><span class="pre">cam_narrow_pinhole/seed-018</span></code> hovered <code class="docutils literal notranslate"><span class="pre">29.9</span> <span class="pre">mm</span></code> off-axis for all 200 steps (<code class="docutils literal notranslate"><span class="pre">0</span></code> finger contact, <code class="docutils literal notranslate"><span class="pre">0.0</span> <span class="pre">mm</span></code> cube displacement); <code class="docutils literal notranslate"><span class="pre">cam_wide_pinhole/seed-018</span></code> approached to <code class="docutils literal notranslate"><span class="pre">15.7</span> <span class="pre">mm</span></code> XY error, brushed the cube with the left pad only at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">3.47</span> <span class="pre">s</span></code> (<code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">6.62</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">0.00</span> <span class="pre">N</span></code>), and slid it <code class="docutils literal notranslate"><span class="pre">56.7</span> <span class="pre">mm</span></code> away.</p></li>
+<li><p><strong>Primary cause, amplifiers, unresolved mechanisms:</strong> Primary cause is projection-geometry mismatch between rectilinear pinhole pixels and the equidistant fisheye training distribution (shifting radial object position and gripper-palm framing). In <code class="docutils literal notranslate"><span class="pre">cam_narrow_pinhole</span></code>, narrow FOV (<code class="docutils literal notranslate"><span class="pre">58°</span></code>) amplifies loss of table/gripper context near descent (<code class="docutils literal notranslate"><span class="pre">4/20</span></code> episodes also triggered <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code>). Exact internal visual-encoder sensitivity to radial warp vs gripper-crop fraction remains unresolved without model internals.</p></li>
+<li><p><strong>Decisive measurements:</strong> Lift ≥ 10 mm drops from <code class="docutils literal notranslate"><span class="pre">9/20</span></code> (<code class="docutils literal notranslate"><span class="pre">45%</span></code>) to <code class="docutils literal notranslate"><span class="pre">1/20</span></code> (<code class="docutils literal notranslate"><span class="pre">5%</span></code>) in both <code class="docutils literal notranslate"><span class="pre">wide_pinhole</span></code> and <code class="docutils literal notranslate"><span class="pre">narrow_pinhole</span></code> (pooled <code class="docutils literal notranslate"><span class="pre">2/40</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00040</span></code>); median min XY error worsens from <code class="docutils literal notranslate"><span class="pre">13.4</span> <span class="pre">mm</span></code> to <code class="docutils literal notranslate"><span class="pre">20.5–25.6</span> <span class="pre">mm</span></code>.</p></li>
+<li><p><strong>Evidence boundary:</strong> Simulated equidistant fisheye LUT vs MuJoCo pinhole camera; not a lens-calibrated physical camera comparison.</p></li>
+<li><p><strong>Next discriminating check:</strong> Match peripheral FOV while varying radial distortion coefficient <code class="docutils literal notranslate"><span class="pre">k</span></code> continuously (Brown-Conrady / equidistant sweep) to separate distortion warp from FOV truncation.</p></li>
+</ul>
+</section>
+<section id="low-friction-slip-during-clamped-lift-track2-friction-low-02-seed-018">
+<h3>2. Low-friction slip during clamped lift (<code class="docutils literal notranslate"><span class="pre">track2/friction_low_02/seed-018</span></code>)<a class="headerlink" href="#low-friction-slip-during-clamped-lift-track2-friction-low-02-seed-018" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Earliest failing layer:</strong> <code class="docutils literal notranslate"><span class="pre">task_failure</span></code> (post-contact vertical slip; <code class="docutils literal notranslate"><span class="pre">physics_valid</span> <span class="pre">=</span> <span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">peak_penetration</span> <span class="pre">=</span> <span class="pre">1.601</span> <span class="pre">mm</span></code>).</p></li>
+<li><p><strong>Time-ordered evolution:</strong> The flange descended cleanly onto the same Seed 18 cube (<code class="docutils literal notranslate"><span class="pre">minXY</span> <span class="pre">=</span> <span class="pre">9.8</span> <span class="pre">mm</span></code>), established bilateral clamping at <code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">100</span></code> (<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">3.37</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">11.37</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">13.15</span> <span class="pre">N</span></code>), and maintained <strong>64 steps</strong> of two-finger clamping with peak normal forces <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">18.04</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">26.85</span> <span class="pre">N</span></code>. During upward retraction, the cube slid downward between the parallel pads and peaked at only <code class="docutils literal notranslate"><span class="pre">9.4</span> <span class="pre">mm</span></code> clearance at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">6.67</span> <span class="pre">s</span></code> (<code class="docutils literal notranslate"><span class="pre">disp</span> <span class="pre">=</span> <span class="pre">10.3</span> <span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">sustained_hold</span> <span class="pre">=</span> <span class="pre">0.0</span> <span class="pre">s</span></code>).</p></li>
+<li><p><strong>Primary cause, amplifiers, unresolved mechanisms:</strong> Primary cause is reduced tangential friction capacity (<span class="math notranslate nohighlight">\(\mu_{\text{cube}} = 0.20, \mu_{\text{pad}} = 0.25\)</span>) combined with slight gripper tilt/lateral shear during retraction. Unmodeled pad rubber compliance (rigid box pads) likely amplifies slip relative to elastomeric fingertips; why <code class="docutils literal notranslate"><span class="pre">poke-aurora-preview</span></code> achieved <code class="docutils literal notranslate"><span class="pre">2/20</span></code> strict passes at the same <span class="math notranslate nohighlight">\(\mu = 0.20/0.25\)</span> (with <code class="docutils literal notranslate"><span class="pre">2/20</span></code> penetration violations up to <code class="docutils literal notranslate"><span class="pre">2.862</span> <span class="pre">mm</span></code>) warrants dedicated force-profile comparison.</p></li>
+<li><p><strong>Decisive measurements:</strong> Across paired conditions, pooled high/baseline friction (<span class="math notranslate nohighlight">\(\mu \ge 0.8\)</span>) lifts ≥ 40 mm in <code class="docutils literal notranslate"><span class="pre">17/40</span></code> (<code class="docutils literal notranslate"><span class="pre">42.5%</span></code>) vs <code class="docutils literal notranslate"><span class="pre">5/40</span></code> (<code class="docutils literal notranslate"><span class="pre">12.5%</span></code>) for <span class="math notranslate nohighlight">\(\mu \le 0.4\)</span> (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00518</span></code>); conditional <code class="docutils literal notranslate"><span class="pre">P(lift</span> <span class="pre">≥</span> <span class="pre">40</span> <span class="pre">mm</span> <span class="pre">|</span> <span class="pre">2f</span> <span class="pre">contact)</span></code> drops from <code class="docutils literal notranslate"><span class="pre">17/25</span></code> (<code class="docutils literal notranslate"><span class="pre">68.0%</span></code>) to <code class="docutils literal notranslate"><span class="pre">2/8</span></code> (<code class="docutils literal notranslate"><span class="pre">25.0%</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.04734</span></code>).</p></li>
+<li><p><strong>Evidence boundary:</strong> MuJoCo elliptic friction cone (<code class="docutils literal notranslate"><span class="pre">condim</span> <span class="pre">=</span> <span class="pre">4</span></code>) with rigid pads; synthetic <span class="math notranslate nohighlight">\(\mu\)</span>, not measured material friction.</p></li>
+<li><p><strong>Next discriminating check:</strong> Replay the exact recorded <code class="docutils literal notranslate"><span class="pre">seed-018</span></code> flange/gripper trajectory open-loop across <span class="math notranslate nohighlight">\(\mu \in \{0.2, 0.4, 0.8, 1.2\}\)</span> to eliminate VLA sampling variance entirely.</p></li>
+</ul>
+</section>
+<section id="two-step-67-ms-control-latency-knock-away-track2-delay-2steps-seed-018">
+<h3>3. Two-step (<code class="docutils literal notranslate"><span class="pre">67</span> <span class="pre">ms</span></code>) control latency knock-away (<code class="docutils literal notranslate"><span class="pre">track2/delay_2steps/seed-018</span></code>)<a class="headerlink" href="#two-step-67-ms-control-latency-knock-away-track2-delay-2steps-seed-018" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Earliest failing layer:</strong> <code class="docutils literal notranslate"><span class="pre">task_failure</span></code> (delayed approach impact &amp; knock-away; <code class="docutils literal notranslate"><span class="pre">physics_valid</span> <span class="pre">=</span> <span class="pre">True</span></code>).</p></li>
+<li><p><strong>Time-ordered evolution:</strong> With a 2-control-step (<code class="docutils literal notranslate"><span class="pre">66.7</span> <span class="pre">ms</span></code>) FIFO delay queue between commanded targets and PD actuators, the gripper overshot laterally (<code class="docutils literal notranslate"><span class="pre">minXY</span> <span class="pre">=</span> <span class="pre">19.9</span> <span class="pre">mm</span></code>), slammed its left pad into the cube at <code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">162</span></code> (<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">5.43</span> <span class="pre">s</span></code>, <strong><code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">30.31</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">0.00</span> <span class="pre">N</span></code></strong>—almost double baseline clamping force), and only closed the right pad afterward (<code class="docutils literal notranslate"><span class="pre">37</span></code> bilateral steps), peaking at <code class="docutils literal notranslate"><span class="pre">2.9</span> <span class="pre">mm</span></code> clearance.</p></li>
+<li><p><strong>Primary cause, amplifiers, unresolved mechanisms:</strong> Phase lag between visual state readback and actuator response turns closed-loop centering into lateral overshoot and asymmetric single-pad impact. Replanning every <code class="docutils literal notranslate"><span class="pre">20</span></code> steps without delay-compensated state prediction amplifies chunk-boundary discontinuities; whether real-robot latency compensation (<code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code> streaming overlap) recovers the loss was not tested in single-arm mode.</p></li>
+<li><p><strong>Decisive measurements:</strong> <code class="docutils literal notranslate"><span class="pre">delay_2steps</span></code> produced the highest knock-away count (<code class="docutils literal notranslate"><span class="pre">5/20</span></code>), collapsed ≥ 40 mm lift from <code class="docutils literal notranslate"><span class="pre">9/20</span></code> (<code class="docutils literal notranslate"><span class="pre">45%</span></code>) to <code class="docutils literal notranslate"><span class="pre">0/20</span></code> (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00123</span></code>), and dropped <code class="docutils literal notranslate"><span class="pre">P(lift</span> <span class="pre">≥</span> <span class="pre">10</span> <span class="pre">mm</span> <span class="pre">|</span> <span class="pre">2f</span> <span class="pre">contact)</span></code> from <code class="docutils literal notranslate"><span class="pre">9/11</span></code> (<code class="docutils literal notranslate"><span class="pre">81.8%</span></code>) to <code class="docutils literal notranslate"><span class="pre">1/6</span></code> (<code class="docutils literal notranslate"><span class="pre">16.7%</span></code>).</p></li>
+<li><p><strong>Evidence boundary:</strong> Synthetic uniform FIFO delay at <code class="docutils literal notranslate"><span class="pre">30</span> <span class="pre">Hz</span></code>; does not model variable network jitter.</p></li>
+<li><p><strong>Next discriminating check:</strong> Sweep latency across <code class="docutils literal notranslate"><span class="pre">{0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">4}</span></code> control steps with and without forward action-chunk index shifting.</p></li>
+</ul>
+</section>
+<section id="soft-contact-penetration-counterexample-track4-counterexample-soft-penetration-seed-013-preview-wide-pinhole-seed-005">
+<h3>4. Soft-contact penetration counterexample (<code class="docutils literal notranslate"><span class="pre">track4/counterexample_soft_penetration/seed-013</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">preview_wide_pinhole/seed-005</span></code>)<a class="headerlink" href="#soft-contact-penetration-counterexample-track4-counterexample-soft-penetration-seed-013-preview-wide-pinhole-seed-005" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Earliest failing layer:</strong> <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code> (<code class="docutils literal notranslate"><span class="pre">penetration_within_limit</span> <span class="pre">=</span> <span class="pre">False</span></code>, <code class="docutils literal notranslate"><span class="pre">max_penetration_m</span> <span class="pre">&gt;</span> <span class="pre">2.5</span> <span class="pre">mm</span></code>).</p></li>
+<li><p><strong>Time-ordered evolution:</strong> Under softened MuJoCo contact constraints (<code class="docutils literal notranslate"><span class="pre">solref</span> <span class="pre">=</span> <span class="pre">[0.025,</span> <span class="pre">0.8]</span></code>, <code class="docutils literal notranslate"><span class="pre">solimp</span> <span class="pre">=</span> <span class="pre">[0.70,</span> <span class="pre">0.90,</span> <span class="pre">0.005]</span></code>), <code class="docutils literal notranslate"><span class="pre">seed-013</span></code> closed onto the red cube at <code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">135</span></code> (<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.53</span> <span class="pre">s</span></code>), peaked at <strong><code class="docutils literal notranslate"><span class="pre">7.421</span> <span class="pre">mm</span></code> interpenetration</strong> one control step later (<code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">136</span></code>, <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">4.57</span> <span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">11.1</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">9.9</span> <span class="pre">N</span></code>), lifted the cube to <strong><code class="docutils literal notranslate"><span class="pre">175.0</span> <span class="pre">mm</span></code></strong> clearance (<code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">6.00</span> <span class="pre">s</span></code>), and sustained a <strong><code class="docutils literal notranslate"><span class="pre">1.233</span> <span class="pre">s</span></code> hold</strong> (<code class="docutils literal notranslate"><span class="pre">drift</span> <span class="pre">=</span> <span class="pre">10.8</span> <span class="pre">mm</span></code>) while penetration stayed above <code class="docutils literal notranslate"><span class="pre">3.5</span> <span class="pre">mm</span></code> (<code class="docutils literal notranslate"><span class="pre">4.08</span> <span class="pre">mm</span></code> at turn 9, visibly indenting the red cube in Figure 1B). A second counterexample occurred even under nominal stiffness in <code class="docutils literal notranslate"><span class="pre">track4/preview_wide_pinhole/seed-005</span></code>: <code class="docutils literal notranslate"><span class="pre">115.4</span> <span class="pre">mm</span></code> lift and <code class="docutils literal notranslate"><span class="pre">1.367</span> <span class="pre">s</span></code> hold (<code class="docutils literal notranslate"><span class="pre">drift</span> <span class="pre">=</span> <span class="pre">9.2</span> <span class="pre">mm</span></code>), rejected by <code class="docutils literal notranslate"><span class="pre">peak_penetration</span> <span class="pre">=</span> <span class="pre">2.690</span> <span class="pre">mm</span> <span class="pre">&gt;</span> <span class="pre">2.500</span> <span class="pre">mm</span></code> at initial pinch (<code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">80</span></code>).</p></li>
+<li><p><strong>Primary cause, amplifiers, unresolved mechanisms:</strong> Softened constraint compliance allows gripper pads to embed mechanically inside the rigid block—acting like an unphysical vise pocket that stabilizes lift despite lower normal force (<code class="docutils literal notranslate"><span class="pre">6.0</span> <span class="pre">N</span></code> median vs <code class="docutils literal notranslate"><span class="pre">14.7</span> <span class="pre">N</span></code> baseline). A task-only geometric scorer (or RoboAPI <code class="docutils literal notranslate"><span class="pre">completed</span> <span class="pre">=</span> <span class="pre">true</span></code>) would erroneously count both runs as clean passes.</p></li>
+<li><p><strong>Decisive measurements:</strong> <code class="docutils literal notranslate"><span class="pre">counterexample_soft_penetration</span></code> triggered <code class="docutils literal notranslate"><span class="pre">9/20</span></code> (<code class="docutils literal notranslate"><span class="pre">45%</span></code>) <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code> runs (<code class="docutils literal notranslate"><span class="pre">3.087–8.056</span> <span class="pre">mm</span></code> penetration) vs <code class="docutils literal notranslate"><span class="pre">0/20</span></code> uniform baseline (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.00123</span></code>).</p></li>
+<li><p><strong>Evidence boundary:</strong> MuJoCo soft-constraint parameters (<code class="docutils literal notranslate"><span class="pre">solref</span></code>/<code class="docutils literal notranslate"><span class="pre">solimp</span></code>) with <code class="docutils literal notranslate"><span class="pre">2.5</span> <span class="pre">mm</span></code> frozen penetration threshold; does not represent physical elastomer deformation.</p></li>
+<li><p><strong>Next discriminating check:</strong> Compare rigid-pad <code class="docutils literal notranslate"><span class="pre">solref</span></code> sweeps against explicit deformable FEM/IPC fingertips so compliance is modeled physically rather than through rigid-body interpenetration.</p></li>
+</ul>
+</section>
+<section id="cross-engine-mujoco-3-11-0-vs-3-17-0-divergence-track2-engine-mujoco-317">
+<h3>5. Cross-engine MuJoCo 3.11.0 vs 3.17.0 divergence (<code class="docutils literal notranslate"><span class="pre">track2/engine_mujoco_317</span></code>)<a class="headerlink" href="#cross-engine-mujoco-3-11-0-vs-3-17-0-divergence-track2-engine-mujoco-317" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Earliest failing layer:</strong> Primarily <code class="docutils literal notranslate"><span class="pre">task_failure</span></code> (<code class="docutils literal notranslate"><span class="pre">18/20</span></code>), plus <code class="docutils literal notranslate"><span class="pre">1</span></code> <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> (<code class="docutils literal notranslate"><span class="pre">seed-016</span></code>, which also exceeded <code class="docutils literal notranslate"><span class="pre">2.5</span> <span class="pre">mm</span></code> penetration at <code class="docutils literal notranslate"><span class="pre">2.621</span> <span class="pre">mm</span></code> while lifting to <code class="docutils literal notranslate"><span class="pre">232.0</span> <span class="pre">mm</span></code>).</p></li>
+<li><p><strong>Time-ordered evolution:</strong> On the identical MJCF XML and seed 0 initial state, MuJoCo <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> rendered a different turn-1 wrist JPEG (<code class="docutils literal notranslate"><span class="pre">SHA-256</span> <span class="pre">=</span> <span class="pre">4165fc0137...</span></code> vs <code class="docutils literal notranslate"><span class="pre">177153dae8...</span></code> in <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code>): <strong>19.37% of pixels differed by &gt; 5/255</strong> (mean <code class="docutils literal notranslate"><span class="pre">2.64/255</span></code>, max <code class="docutils literal notranslate"><span class="pre">38/255</span></code>). Across the 20 paired seeds, <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> lifted ≥ 40 mm on <code class="docutils literal notranslate"><span class="pre">9/20</span></code> seeds (<code class="docutils literal notranslate"><span class="pre">s01,</span> <span class="pre">s04,</span> <span class="pre">s05,</span> <span class="pre">s08,</span> <span class="pre">s09,</span> <span class="pre">s13,</span> <span class="pre">s17,</span> <span class="pre">s18,</span> <span class="pre">s19</span></code>), whereas <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> lifted ≥ 40 mm on <code class="docutils literal notranslate"><span class="pre">2/20</span></code> (<code class="docutils literal notranslate"><span class="pre">s16,</span> <span class="pre">s19</span></code>; <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.03095</span></code>), succeeding on <code class="docutils literal notranslate"><span class="pre">s03,</span> <span class="pre">s07,</span> <span class="pre">s16</span></code> where <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> missed.</p></li>
+<li><p><strong>Primary cause, amplifiers, unresolved mechanisms:</strong> Three factors are coupled in live closed-loop rollouts: (a) EGL renderer/shading changes between MuJoCo <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> and <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> altering the visual input before step 1, (b) remote VLA diffusion sampling variance (<code class="docutils literal notranslate"><span class="pre">~20–35%</span></code> turn-1 hesitation), and (c) minor MuJoCo contact-solver version changes. Their individual shares cannot be separated from live stochastic rollouts alone.</p></li>
+<li><p><strong>Decisive measurements:</strong> Turn-1 pixel diff <code class="docutils literal notranslate"><span class="pre">19.37%</span> <span class="pre">&gt;</span> <span class="pre">5/255</span></code>; lift ≥ 40 mm <code class="docutils literal notranslate"><span class="pre">9/20</span></code> vs <code class="docutils literal notranslate"><span class="pre">2/20</span></code> (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.03095</span></code>); lift ≥ 10 mm <code class="docutils literal notranslate"><span class="pre">9/20</span></code> vs <code class="docutils literal notranslate"><span class="pre">4/20</span></code> (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">0.176</span></code>).</p></li>
+<li><p><strong>Evidence boundary:</strong> Frozen EGL headless MuJoCo <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> vs <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> with one remote stochastic policy; does not establish superiority of either MuJoCo version.</p></li>
+<li><p><strong>Next discriminating check:</strong> Replay frozen recorded <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code> action trajectories open-loop in <code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> (zero API calls, zero rendering coupling) to isolate pure physics-version drift from renderer + policy stochasticity.</p></li>
+</ul>
+</section>
+<section id="dual-arm-yam-hover-clearance-10-42-step-jump-guard-track3-dual-box-lift-slice10-42-dual-cloth-fold-slice10-42">
+<h3>6. Dual-arm YAM hover clearance &amp; <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code> step-jump guard (<code class="docutils literal notranslate"><span class="pre">track3/dual_box_lift_slice10_42</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_slice10_42</span></code>)<a class="headerlink" href="#dual-arm-yam-hover-clearance-10-42-step-jump-guard-track3-dual-box-lift-slice10-42-dual-cloth-fold-slice10-42" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Earliest failing layer:</strong> <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> in <code class="docutils literal notranslate"><span class="pre">30/70</span></code> (<code class="docutils literal notranslate"><span class="pre">42.9%</span></code>) of <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code> slice runs; <code class="docutils literal notranslate"><span class="pre">task_failure</span></code> in all remaining <code class="docutils literal notranslate"><span class="pre">231/262</span></code> evaluable YAM episodes (<code class="docutils literal notranslate"><span class="pre">physics_valid</span> <span class="pre">=</span> <span class="pre">100%</span></code>).</p></li>
+<li><p><strong>Time-ordered evolution:</strong> In <code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_slice10_42</span></code>, skipping chunk indices <code class="docutils literal notranslate"><span class="pre">0..9</span></code> (<code class="docutils literal notranslate"><span class="pre">action_start_index</span> <span class="pre">=</span> <span class="pre">10</span></code>) caused row <code class="docutils literal notranslate"><span class="pre">0</span></code> of the sliced chunk (<code class="docutils literal notranslate"><span class="pre">raw_actions[10]</span></code>, <code class="docutils literal notranslate"><span class="pre">333</span> <span class="pre">ms</span></code> ahead of stationary home) to exceed the <code class="docutils literal notranslate"><span class="pre">0.60</span> <span class="pre">rad</span></code> single-step rotation limit (<code class="docutils literal notranslate"><span class="pre">0.7478–1.1087</span> <span class="pre">rad</span></code>), aborting <code class="docutils literal notranslate"><span class="pre">15/25</span></code> cloth episodes, <code class="docutils literal notranslate"><span class="pre">9/20</span></code> handoff episodes, and <code class="docutils literal notranslate"><span class="pre">6/25</span></code> box-lift episodes cleanly at <code class="docutils literal notranslate"><span class="pre">0</span></code> executed steps. In runs that executed full turns, both arms moved <code class="docutils literal notranslate"><span class="pre">75–280</span> <span class="pre">mm</span></code> smoothly yet hovered at median <code class="docutils literal notranslate"><span class="pre">min</span> <span class="pre">Z</span> <span class="pre">=</span> <span class="pre">105–233</span> <span class="pre">mm</span></code> (far above the <code class="docutils literal notranslate"><span class="pre">4–45</span> <span class="pre">mm</span></code> objects); only <code class="docutils literal notranslate"><span class="pre">8</span></code> box-lift episodes achieved right-arm contact (<code class="docutils literal notranslate"><span class="pre">dual_box_lift_slice10_42/seed-012</span></code> reached <code class="docutils literal notranslate"><span class="pre">R_Fmax</span> <span class="pre">=</span> <span class="pre">41.24</span> <span class="pre">N</span></code>, <code class="docutils literal notranslate"><span class="pre">110</span> <span class="pre">mm</span></code> box displacement, <code class="docutils literal notranslate"><span class="pre">max</span> <span class="pre">Z</span> <span class="pre">=</span> <span class="pre">119.1</span> <span class="pre">mm</span></code>, while the left arm drifted outward to <code class="docutils literal notranslate"><span class="pre">+Y</span> <span class="pre">=</span> <span class="pre">0.369</span> <span class="pre">m</span></code>).</p></li>
+<li><p><strong>Primary cause, amplifiers, unresolved mechanisms:</strong> Two distinct causes: (a) cold-start chunk slicing (<code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code>) violates single-step safety limits unless preceded by an interpolation ramp or active streaming overlap; (b) the minimalist floating-box YAM simulation lacks articulated YAM robot links, calibrated real-YAM head/wrist intrinsics, and verified per-arm base-frame conventions, causing visual domain shift and left-arm <code class="docutils literal notranslate"><span class="pre">+Y</span></code> drift.</p></li>
+<li><p><strong>Decisive measurements:</strong> <code class="docutils literal notranslate"><span class="pre">workspace_violation</span></code> <code class="docutils literal notranslate"><span class="pre">30/70</span></code> (<code class="docutils literal notranslate"><span class="pre">42.9%</span></code>) vs <code class="docutils literal notranslate"><span class="pre">0/75</span></code> (<code class="docutils literal notranslate"><span class="pre">0%</span></code>) for <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">=</span> <span class="pre">0</span></code> (<code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">&lt;</span> <span class="pre">10⁻¹¹</span></code>); median <code class="docutils literal notranslate"><span class="pre">L/R</span> <span class="pre">min</span> <span class="pre">Z</span> <span class="pre">=</span> <span class="pre">128–225</span> <span class="pre">/</span> <span class="pre">105–233</span> <span class="pre">mm</span></code>; bilateral contact <code class="docutils literal notranslate"><span class="pre">0/262</span></code>.</p></li>
+<li><p><strong>Evidence boundary:</strong> Proxy 6-DOF floating-flange YAM MJCF, not the official articulated i2rt YAM URDF/USD or real camera calibration.</p></li>
+<li><p><strong>Next discriminating check:</strong> Replace the floating-flange proxy with the articulated YAM URDF and verify head/wrist camera framing plus arm-base vs table-center frame coordinates against official YAM reference captures before running another live dual-arm batch.</p></li>
+</ul>
+</section>
+<section id="distractor-initial-spawn-overlap-track1-move-next-to-green-seed-004-track4-prompt-zh-move-green-seed-004">
+<h3>7. Distractor initial spawn overlap (<code class="docutils literal notranslate"><span class="pre">track1/move_next_to_green/seed-004</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">track4/prompt_zh_move_green/seed-004</span></code>)<a class="headerlink" href="#distractor-initial-spawn-overlap-track1-move-next-to-green-seed-004-track4-prompt-zh-move-green-seed-004" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Earliest failing layer:</strong> <code class="docutils literal notranslate"><span class="pre">physics_invalid</span></code> (<code class="docutils literal notranslate"><span class="pre">penetration_within_limit</span> <span class="pre">=</span> <span class="pre">False</span></code> at <code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">=</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0.033</span> <span class="pre">s</span></code>).</p></li>
+<li><p><strong>Time-ordered evolution:</strong> On <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">4</span></code>, the uniform XY sampler placed the red cube at <code class="docutils literal notranslate"><span class="pre">(49.2</span> <span class="pre">mm,</span> <span class="pre">-54.9</span> <span class="pre">mm)</span></code> beside the fixed green distractor at <code class="docutils literal notranslate"><span class="pre">(94.0</span> <span class="pre">mm,</span> <span class="pre">-19.1</span> <span class="pre">mm)</span></code>, producing <strong><code class="docutils literal notranslate"><span class="pre">3.167</span> <span class="pre">mm</span></code> initial corner overlap</strong> before any robot motion (<code class="docutils literal notranslate"><span class="pre">L</span> <span class="pre">=</span> <span class="pre">0.0</span> <span class="pre">N,</span> <span class="pre">R</span> <span class="pre">=</span> <span class="pre">0.0</span> <span class="pre">N</span></code>).</p></li>
+<li><p><strong>Primary cause, amplifiers, unresolved mechanisms:</strong> Missing minimum-clearance check in <code class="docutils literal notranslate"><span class="pre">MuJoCoGraspHoldEnv.__init__</span></code> when <code class="docutils literal notranslate"><span class="pre">distractor_green_cube</span> <span class="pre">=</span> <span class="pre">True</span></code>. No amplifier; fully deterministic at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span></code>.</p></li>
+<li><p><strong>Decisive measurements:</strong> <code class="docutils literal notranslate"><span class="pre">max_penetration_m[0]</span> <span class="pre">=</span> <span class="pre">0.003167</span> <span class="pre">m</span> <span class="pre">&gt;</span> <span class="pre">0.0025</span> <span class="pre">m</span></code> identically in both English and Chinese <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">4</span></code> runs.</p></li>
+<li><p><strong>Evidence boundary:</strong> Scene-initialization bug in the historical campaign build (<code class="docutils literal notranslate"><span class="pre">fe8f8f2</span></code>), caught and excluded by DexLab’s independent physics gate rather than leaking into valid statistics.</p></li>
+<li><p><strong>Next discriminating check:</strong> Verified fixed post-campaign in <code class="docutils literal notranslate"><span class="pre">src/dexlab/roboapi_closed_loop.py</span></code> (<code class="docutils literal notranslate"><span class="pre">test_tilted_table_contact_not_hidden_support_and_distractor_clearance</span></code> asserts <code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">=</span> <span class="pre">4</span></code> initial penetration <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">0.5</span> <span class="pre">mm</span></code>).</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="reproduction-and-offline-rescoring">
+<h2>Reproduction and offline rescoring<a class="headerlink" href="#reproduction-and-offline-rescoring" title="Link to this heading">#</a></h2>
+<p>The complete campaign summary and figure generator runs offline from saved records without network access or API keys:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>scripts/analyze_roboapi_campaign.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--campaign-root<span class="w"> </span>/path/to/campaign-root<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out-dir<span class="w"> </span>docs/evidence/roboapi-campaign
+</pre></div>
+</div>
+<p>To run a fresh campaign against a live endpoint with user-supplied credentials (never stored in the repository):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">POKE_ROBOAPI_KEY</span><span class="o">=</span><span class="s2">"sk-..."</span>
+python<span class="w"> </span>scripts/run_roboapi_campaign.py<span class="w"> </span>--output-dir<span class="w"> </span>./roboapi-campaign-run<span class="w"> </span>--workers<span class="w"> </span><span class="m">4</span><span class="w"> </span>--max-calls<span class="w"> </span><span class="m">100</span>
+</pre></div>
+</div>
+</section>
+<section id="limits-and-follow-up">
+<h2>Limits and follow-up<a class="headerlink" href="#limits-and-follow-up" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Zero hardware experiments:</strong> Every metric belongs strictly to headless MuJoCo <code class="docutils literal notranslate"><span class="pre">3.11.0</span></code>/<code class="docutils literal notranslate"><span class="pre">3.17.0</span></code> with synthetic contacts and simulated EGL cameras.</p></li>
+<li><p><strong>Not an official leaderboard entry:</strong> Local quota-exhaustion campaign results cannot be compared as official DexLab leaderboard scores (<code class="docutils literal notranslate"><span class="pre">local</span> <span class="pre">/</span> <span class="pre">unverified</span></code>).</p></li>
+<li><p><strong>Remote stochasticity:</strong> Live diffusion/flow-matching VLAs require paired seeds, Wilson confidence intervals, exact tests, and open-loop replay controls when isolating pure simulator physics differences.</p></li>
+<li><p><strong>Offline dataset retention:</strong> All <code class="docutils literal notranslate"><span class="pre">1,063</span></code> closed-loop episode records (RGB observations, 30 Hz action chunks, native contact forces, and scores) remain archived offline for future deterministic open-loop cross-engine replay (MuJoCo / SuperDex / Newton / PhysX) and OVRTX rendering without consuming further API quota.</p></li>
+</ul>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="model-evaluation.html"><small>Previous</small>Simulator and model co-evolution</a>
+        
+        
+        <a class="next" href="complementarity-contact-models.html"><small>Next</small>Why can a converged contact solver lift a block off the table? <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">Poke RoboAPI closed-loop campaign (10,867 live calls)</a><ul>
+<li><a class="reference internal" href="#executive-summary">Executive summary</a></li>
+<li><a class="reference internal" href="#accounting-protocol-scoring-audit">Accounting, protocol &amp; scoring audit</a><ul>
+<li><a class="reference internal" href="#offline-rescoring-audit-and-scene-bug-retention">Offline rescoring audit and scene bug retention</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#visual-evidence-linked-to-native-readbacks">Visual evidence linked to native readbacks</a></li>
+<li><a class="reference internal" href="#track-1-visual-camera-sim-to-model-ablation">Track 1 · Visual &amp; camera sim-to-model ablation</a></li>
+<li><a class="reference internal" href="#track-2-contact-physics-control-horizon-cross-engine-ablation">Track 2 · Contact physics, control, horizon &amp; cross-engine ablation</a></li>
+<li><a class="reference internal" href="#track-3-dual-arm-yam-suite-poke-aurora-dual">Track 3 · Dual-arm YAM suite (<code class="docutils literal notranslate"><span class="pre">poke-aurora-dual</span></code>)</a></li>
+<li><a class="reference internal" href="#track-4-language-grounding-preview-transfer-physics-gate-counterexamples">Track 4 · Language grounding, <code class="docutils literal notranslate"><span class="pre">preview</span></code> transfer &amp; physics-gate counterexamples</a></li>
+<li><a class="reference internal" href="#equal-depth-failure-case-diagnosis">Equal-depth failure case diagnosis</a><ul>
+<li><a class="reference internal" href="#rectilinear-pinhole-domain-gap-track1-cam-narrow-pinhole-seed-018-cam-wide-pinhole-seed-018">1. Rectilinear pinhole domain gap (<code class="docutils literal notranslate"><span class="pre">track1/cam_narrow_pinhole/seed-018</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">cam_wide_pinhole/seed-018</span></code>)</a></li>
+<li><a class="reference internal" href="#low-friction-slip-during-clamped-lift-track2-friction-low-02-seed-018">2. Low-friction slip during clamped lift (<code class="docutils literal notranslate"><span class="pre">track2/friction_low_02/seed-018</span></code>)</a></li>
+<li><a class="reference internal" href="#two-step-67-ms-control-latency-knock-away-track2-delay-2steps-seed-018">3. Two-step (<code class="docutils literal notranslate"><span class="pre">67</span> <span class="pre">ms</span></code>) control latency knock-away (<code class="docutils literal notranslate"><span class="pre">track2/delay_2steps/seed-018</span></code>)</a></li>
+<li><a class="reference internal" href="#soft-contact-penetration-counterexample-track4-counterexample-soft-penetration-seed-013-preview-wide-pinhole-seed-005">4. Soft-contact penetration counterexample (<code class="docutils literal notranslate"><span class="pre">track4/counterexample_soft_penetration/seed-013</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">preview_wide_pinhole/seed-005</span></code>)</a></li>
+<li><a class="reference internal" href="#cross-engine-mujoco-3-11-0-vs-3-17-0-divergence-track2-engine-mujoco-317">5. Cross-engine MuJoCo 3.11.0 vs 3.17.0 divergence (<code class="docutils literal notranslate"><span class="pre">track2/engine_mujoco_317</span></code>)</a></li>
+<li><a class="reference internal" href="#dual-arm-yam-hover-clearance-10-42-step-jump-guard-track3-dual-box-lift-slice10-42-dual-cloth-fold-slice10-42">6. Dual-arm YAM hover clearance &amp; <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">42)</span></code> step-jump guard (<code class="docutils literal notranslate"><span class="pre">track3/dual_box_lift_slice10_42</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">dual_cloth_fold_slice10_42</span></code>)</a></li>
+<li><a class="reference internal" href="#distractor-initial-spawn-overlap-track1-move-next-to-green-seed-004-track4-prompt-zh-move-green-seed-004">7. Distractor initial spawn overlap (<code class="docutils literal notranslate"><span class="pre">track1/move_next_to_green/seed-004</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">track4/prompt_zh_move_green/seed-004</span></code>)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#reproduction-and-offline-rescoring">Reproduction and offline rescoring</a></li>
+<li><a class="reference internal" href="#limits-and-follow-up">Limits and follow-up</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html#experiments">Findings</a>
+        <a href="contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

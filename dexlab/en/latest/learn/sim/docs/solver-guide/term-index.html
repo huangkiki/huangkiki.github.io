@@ -1,0 +1,666 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全部登记术语：角色、章节与原生来源 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/sim/docs/solver-guide/term-index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../../_static/site-search.css">
+<script src="../../../../_static/language_data.js"></script>
+<script src="../../../../_static/searchtools.js"></script>
+<script src="../../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/sim/docs/solver-guide/term-index">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../../../concepts/index.html">Concepts</a>
+  <a href="../../../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../../../about.html">Project and architecture</a></li>
+            <li><a href="../../../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../../zh-cn/latest/learn/sim/docs/solver-guide/term-index.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>全部登记术语：角色、章节与原生来源<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="../../README.html"><span class="std std-doc">Sim Learning contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p><a class="reference internal" href="README.html"><span class="std std-doc">教程目录</span></a> · <a class="reference internal" href="09-engine-configurations.html"><span class="std std-doc">六引擎配置卡</span></a> · <a class="reference internal" href="source-versions.html"><span class="std std-doc">版本与证据边界</span></a></p>
+<p>清单冻结于 <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/7e4a0774efb4f8b332e866e1495e032b4969c8aa/docs/solver-taxonomy.json">DexLab 7e4a077 的角色词表</a>。共 <strong>63 个按引擎登记的 token</strong>；Newton 的 <code class="docutils literal notranslate"><span class="pre">semiimplicit</span></code> / <code class="docutils literal notranslate"><span class="pre">semi_implicit</span></code> 是同一展示名称的两个别名，合并这个别名后为 62 项。计数是教学覆盖分母，不是独立算法数、已运行配置数或任务覆盖数。</p>
+<p>每项链接共同解释与固定版本原生导读；原生导读进一步给出官方源码、字段、限制及历史证据。名称已经解释不表示所有组合都可用或已资格。</p>
+<section id="mujoco-7-token">
+<h2>MuJoCo · 7 个 token<a class="headerlink" href="#mujoco-7-token" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>登记 token / 展示名称</p></th>
+<th class="head"><p>角色</p></th>
+<th class="head"><p>共同解释</p></th>
+<th class="head"><p>固定原生来源与限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">newton</span></code> / Newton</p></td>
+<td><p>约束求解</p></td>
+<td><p><a class="reference internal" href="04-constraints.html"><span class="std std-doc">第 4 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/1082e1281acbf405f3483a79576cde4d755dc87a/docs/solver-reading-guide.md">MuJoCo 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cg</span></code> / CG (nonlinear)</p></td>
+<td><p>约束求解</p></td>
+<td><p><a class="reference internal" href="04-constraints.html"><span class="std std-doc">第 4 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/1082e1281acbf405f3483a79576cde4d755dc87a/docs/solver-reading-guide.md">MuJoCo 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pgs</span></code> / PGS</p></td>
+<td><p>约束求解</p></td>
+<td><p><a class="reference internal" href="04-constraints.html"><span class="std std-doc">第 4 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/1082e1281acbf405f3483a79576cde4d755dc87a/docs/solver-reading-guide.md">MuJoCo 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">elliptic</span></code> / elliptic</p></td>
+<td><p>摩擦锥</p></td>
+<td><p><a class="reference internal" href="03-friction.html"><span class="std std-doc">第 3 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/1082e1281acbf405f3483a79576cde4d755dc87a/docs/solver-reading-guide.md">MuJoCo 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pyramidal</span></code> / pyramidal</p></td>
+<td><p>摩擦锥</p></td>
+<td><p><a class="reference internal" href="03-friction.html"><span class="std std-doc">第 3 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/1082e1281acbf405f3483a79576cde4d755dc87a/docs/solver-reading-guide.md">MuJoCo 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">euler</span></code> / Euler</p></td>
+<td><p>积分配置</p></td>
+<td><p><a class="reference internal" href="06-time-and-budget.html"><span class="std std-doc">第 6 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/1082e1281acbf405f3483a79576cde4d755dc87a/docs/solver-reading-guide.md">MuJoCo 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">implicitfast</span></code> / implicitfast</p></td>
+<td><p>积分配置</p></td>
+<td><p><a class="reference internal" href="06-time-and-budget.html"><span class="std std-doc">第 6 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/1082e1281acbf405f3483a79576cde4d755dc87a/docs/solver-reading-guide.md">MuJoCo 导读</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="superdex-21-token">
+<h2>SuperDex · 21 个 token<a class="headerlink" href="#superdex-21-token" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>登记 token / 展示名称</p></th>
+<th class="head"><p>角色</p></th>
+<th class="head"><p>共同解释</p></th>
+<th class="head"><p>固定原生来源与限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">newton</span></code> / Newton</p></td>
+<td><p>外层非线性</p></td>
+<td><p><a class="reference internal" href="05-nonlinear-and-linear.html"><span class="std std-doc">第 5 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bfgs</span></code> / BFGS</p></td>
+<td><p>外层非线性</p></td>
+<td><p><a class="reference internal" href="05-nonlinear-and-linear.html"><span class="std std-doc">第 5 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sr1</span></code> / SR1</p></td>
+<td><p>外层非线性</p></td>
+<td><p><a class="reference internal" href="05-nonlinear-and-linear.html"><span class="std std-doc">第 5 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cg</span></code> / CG</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="05-nonlinear-and-linear.html"><span class="std std-doc">第 5 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmres</span></code> / GMRES</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="05-nonlinear-and-linear.html"><span class="std std-doc">第 5 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ldlt</span></code> / LDLT</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="05-nonlinear-and-linear.html"><span class="std std-doc">第 5 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lu</span></code> / LU</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="05-nonlinear-and-linear.html"><span class="std std-doc">第 5 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">minres</span></code> / MINRES</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="05-nonlinear-and-linear.html"><span class="std std-doc">第 5 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">async_cg</span></code> / ASYNC_CG</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">augmented_cg</span></code> / AUGMENTED_CG</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">parallel_cg</span></code> / PARALLEL_CG</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cuda_cg</span></code> / CUDA_CG</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cuda_gmres</span></code> / CUDA_GMRES</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">experimental_cuda_sparse_cholesky</span></code> / EXPERIMENTAL_CUDA_SPARSE_CHOLESKY</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">experimental_cuda_sparse_ldlt</span></code> / EXPERIMENTAL_CUDA_SPARSE_LDLT</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">experimental_cuda_sparse_lu</span></code> / EXPERIMENTAL_CUDA_SPARSE_LU</p></td>
+<td><p>线性子求解</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code> / AUTO</p></td>
+<td><p>线性分支选择</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">c1_regularized</span></code> / C1_REGULARIZED</p></td>
+<td><p>摩擦正则化/模型</p></td>
+<td><p><a class="reference internal" href="03-friction.html"><span class="std std-doc">第 3 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cinf_regularized</span></code> / CINF_REGULARIZED</p></td>
+<td><p>摩擦正则化/模型</p></td>
+<td><p><a class="reference internal" href="03-friction.html"><span class="std std-doc">第 3 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">experimental-shell</span></code> / experimental-shell</p></td>
+<td><p>柔性实现</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fp64</span></code> / FP64</p></td>
+<td><p>标签中的精度</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/3ea8d7e2d057052892917daf4bad9838e4b5c08b/docs/solver-reading-guide.md">SuperDex 导读</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="genesis-9-token">
+<h2>Genesis · 9 个 token<a class="headerlink" href="#genesis-9-token" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>登记 token / 展示名称</p></th>
+<th class="head"><p>角色</p></th>
+<th class="head"><p>共同解释</p></th>
+<th class="head"><p>固定原生来源与限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">newton</span></code> / Newton</p></td>
+<td><p>约束求解</p></td>
+<td><p><a class="reference internal" href="04-constraints.html"><span class="std std-doc">第 4 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/93fef2af89ad43788a534f38b603b552e9dd9aa2/docs/solver-reading-guide.md">Genesis 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cg</span></code> / CG (nonlinear)</p></td>
+<td><p>约束求解</p></td>
+<td><p><a class="reference internal" href="04-constraints.html"><span class="std std-doc">第 4 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/93fef2af89ad43788a534f38b603b552e9dd9aa2/docs/solver-reading-guide.md">Genesis 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pbd</span></code> / PBD</p></td>
+<td><p>柔性实现</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/93fef2af89ad43788a534f38b603b552e9dd9aa2/docs/solver-reading-guide.md">Genesis 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rigid</span> <span class="pre">coupling</span></code> / rigid coupling</p></td>
+<td><p>耦合路径</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/93fef2af89ad43788a534f38b603b552e9dd9aa2/docs/solver-reading-guide.md">Genesis 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">elliptic</span></code> / elliptic</p></td>
+<td><p>摩擦锥</p></td>
+<td><p><a class="reference internal" href="03-friction.html"><span class="std std-doc">第 3 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/93fef2af89ad43788a534f38b603b552e9dd9aa2/docs/solver-reading-guide.md">Genesis 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pyramidal</span></code> / pyramidal</p></td>
+<td><p>摩擦锥</p></td>
+<td><p><a class="reference internal" href="03-friction.html"><span class="std std-doc">第 3 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/93fef2af89ad43788a534f38b603b552e9dd9aa2/docs/solver-reading-guide.md">Genesis 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">convex</span></code> / convex</p></td>
+<td><p>接触模型</p></td>
+<td><p><a class="reference internal" href="02-contact.html"><span class="std std-doc">第 2 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/93fef2af89ad43788a534f38b603b552e9dd9aa2/docs/solver-reading-guide.md">Genesis 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">signorini</span></code> / Signorini</p></td>
+<td><p>接触模型</p></td>
+<td><p><a class="reference internal" href="02-contact.html"><span class="std std-doc">第 2 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/93fef2af89ad43788a534f38b603b552e9dd9aa2/docs/solver-reading-guide.md">Genesis 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">approximate_implicitfast</span></code> / approximate_implicitfast</p></td>
+<td><p>积分配置</p></td>
+<td><p><a class="reference internal" href="06-time-and-budget.html"><span class="std std-doc">第 6 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/genesis-learning/blob/93fef2af89ad43788a534f38b603b552e9dd9aa2/docs/solver-reading-guide.md">Genesis 导读</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="newton-physics-14-token">
+<h2>Newton Physics · 14 个 token<a class="headerlink" href="#newton-physics-14-token" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>登记 token / 展示名称</p></th>
+<th class="head"><p>角色</p></th>
+<th class="head"><p>共同解释</p></th>
+<th class="head"><p>固定原生来源与限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">xpbd</span></code> / XPBD</p></td>
+<td><p>实现/系统</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vbd</span></code> / VBD</p></td>
+<td><p>实现/系统</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vbd</span> <span class="pre">legacy</span></code> / VBD legacy</p></td>
+<td><p>实现/系统</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vbd</span> <span class="pre">compliant</span></code> / VBD compliant</p></td>
+<td><p>实现/系统</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">semiimplicit</span></code> / SemiImplicit</p></td>
+<td><p>实现/系统</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">semi_implicit</span></code> / SemiImplicit</p></td>
+<td><p>实现/系统</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">featherstone</span></code> / Featherstone</p></td>
+<td><p>实现/系统</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kamino</span></code> / Kamino</p></td>
+<td><p>实现/系统</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">style3d</span></code> / Style3D</p></td>
+<td><p>柔性实现</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">implicitmpm</span></code> / ImplicitMPM</p></td>
+<td><p>柔性实现</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">padmm</span></code> / PADMM</p></td>
+<td><p>动力学求解后端</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dvi</span></code> / DVI</p></td>
+<td><p>动力学求解后端</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">第 8 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">euler</span></code> / Euler</p></td>
+<td><p>积分配置</p></td>
+<td><p><a class="reference internal" href="06-time-and-budget.html"><span class="std std-doc">第 6 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">100</span> <span class="pre">sweeps</span></code> / 100 sweeps</p></td>
+<td><p>更新/预算选项</p></td>
+<td><p><a class="reference internal" href="06-time-and-budget.html"><span class="std std-doc">第 6 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/newton-learning/blob/68bee77269d2f63c458bb2ece11de77ec08b4b77/docs/solver-reading-guide.md">Newton Physics 导读</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="physx-6-token">
+<h2>PhysX · 6 个 token<a class="headerlink" href="#physx-6-token" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>登记 token / 展示名称</p></th>
+<th class="head"><p>角色</p></th>
+<th class="head"><p>共同解释</p></th>
+<th class="head"><p>固定原生来源与限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pgs</span></code> / PGS</p></td>
+<td><p>约束求解</p></td>
+<td><p><a class="reference internal" href="04-constraints.html"><span class="std std-doc">第 4 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/c9effd1ecfd5ff6d6ad12c5f65318574a6940803/docs/solver-reading-guide.md">PhysX 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tgs</span></code> / TGS</p></td>
+<td><p>约束求解</p></td>
+<td><p><a class="reference internal" href="04-constraints.html"><span class="std std-doc">第 4 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/c9effd1ecfd5ff6d6ad12c5f65318574a6940803/docs/solver-reading-guide.md">PhysX 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">surface</span> <span class="pre">cloth</span></code> / surface cloth</p></td>
+<td><p>柔性实现</p></td>
+<td><p><a class="reference internal" href="07-representations.html"><span class="std std-doc">第 7 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/c9effd1ecfd5ff6d6ad12c5f65318574a6940803/docs/solver-reading-guide.md">PhysX 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">patch</span> <span class="pre">friction</span></code> / patch friction</p></td>
+<td><p>摩擦正则化/模型</p></td>
+<td><p><a class="reference internal" href="03-friction.html"><span class="std std-doc">第 3 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/c9effd1ecfd5ff6d6ad12c5f65318574a6940803/docs/solver-reading-guide.md">PhysX 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">external</span> <span class="pre">forces</span> <span class="pre">every</span> <span class="pre">iteration</span></code> / external forces every iteration</p></td>
+<td><p>更新/预算选项</p></td>
+<td><p><a class="reference internal" href="06-time-and-budget.html"><span class="std std-doc">第 6 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/c9effd1ecfd5ff6d6ad12c5f65318574a6940803/docs/solver-reading-guide.md">PhysX 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">friction</span> <span class="pre">every</span> <span class="pre">iteration</span></code> / friction every iteration</p></td>
+<td><p>更新/预算选项</p></td>
+<td><p><a class="reference internal" href="06-time-and-budget.html"><span class="std std-doc">第 6 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/physx-learning/blob/c9effd1ecfd5ff6d6ad12c5f65318574a6940803/docs/solver-reading-guide.md">PhysX 导读</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="drake-6-token">
+<h2>Drake · 6 个 token<a class="headerlink" href="#drake-6-token" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>登记 token / 展示名称</p></th>
+<th class="head"><p>角色</p></th>
+<th class="head"><p>共同解释</p></th>
+<th class="head"><p>固定原生来源与限制</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sap</span></code> / SAP</p></td>
+<td><p>约束求解</p></td>
+<td><p><a class="reference internal" href="04-constraints.html"><span class="std std-doc">第 4 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/fbbe13644896862b4d6516b0ee8085292ec6159f/docs/solver-reading-guide.md">Drake 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">klagged</span></code> / kLagged</p></td>
+<td><p>离散接触近似</p></td>
+<td><p><a class="reference internal" href="09-engine-configurations.html"><span class="std std-doc">第 9 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/fbbe13644896862b4d6516b0ee8085292ec6159f/docs/solver-reading-guide.md">Drake 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ksap</span></code> / kSap</p></td>
+<td><p>离散接触近似</p></td>
+<td><p><a class="reference internal" href="09-engine-configurations.html"><span class="std std-doc">第 9 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/fbbe13644896862b4d6516b0ee8085292ec6159f/docs/solver-reading-guide.md">Drake 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ksimilar</span></code> / kSimilar</p></td>
+<td><p>离散接触近似</p></td>
+<td><p><a class="reference internal" href="09-engine-configurations.html"><span class="std std-doc">第 9 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/fbbe13644896862b4d6516b0ee8085292ec6159f/docs/solver-reading-guide.md">Drake 导读</a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hydroelastic</span></code> / hydroelastic</p></td>
+<td><p>接触模型</p></td>
+<td><p><a class="reference internal" href="02-contact.html"><span class="std std-doc">第 2 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/fbbe13644896862b4d6516b0ee8085292ec6159f/docs/solver-reading-guide.md">Drake 导读</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">point</span></code> / point</p></td>
+<td><p>接触模型</p></td>
+<td><p><a class="reference internal" href="02-contact.html"><span class="std std-doc">第 2 单元</span></a></p></td>
+<td><p><a class="reference external" href="https://github.com/huangkiki/drake-learning/blob/fbbe13644896862b4d6516b0ee8085292ec6159f/docs/solver-reading-guide.md">Drake 导读</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id2">
+<h2>表格中的五项身份与资格说明<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>以下状态或包装名称来自冻结首页及用户提供的表，不伪装成已确认的算法角色。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>名称</p></th>
+<th class="head"><p>所属记录</p></th>
+<th class="head"><p>解释入口与保留边界</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SolverMuJoCo</p></td>
+<td><p>MuJoCo 相关包装/后端路径</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">后端与身份</span></a>：实际 core、路径和算法继续核对</p></td>
+</tr>
+<tr class="row-odd"><td><p>algorithm unqualified</p></td>
+<td><p>MuJoCo 相关记录</p></td>
+<td><p><a class="reference internal" href="source-versions.html"><span class="std std-doc">版本与证据</span></a>：未满足对应算法资格，不是算法名称</p></td>
+</tr>
+<tr class="row-even"><td><p>historical readback incomplete (#126)</p></td>
+<td><p>PhysX 历史路径</p></td>
+<td><p><a class="reference internal" href="09-engine-configurations.html"><span class="std std-doc">PhysX 配置卡</span></a>：保留缺失，当前默认值不能补历史观测</p></td>
+</tr>
+<tr class="row-odd"><td><p>pending qualification</p></td>
+<td><p>PhysX 记录</p></td>
+<td><p><a class="reference internal" href="08-backends-and-identity.html"><span class="std std-doc">后端与身份</span></a>：资格依任务、配置、路径和协议确定</p></td>
+</tr>
+<tr class="row-even"><td><p>not qualified</p></td>
+<td><p>Drake 记录</p></td>
+<td><p><a class="reference internal" href="09-engine-configurations.html"><span class="std std-doc">六引擎解读</span></a>：已有运行/失败与完整覆盖资格分别解释</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="english-summary">
+<h2>English summary<a class="headerlink" href="#english-summary" title="Link to this heading">#</a></h2>
+<p>All 63 engine-specific tokens in the frozen vocabulary have a role, shared lesson and pinned native guide. One Newton alias yields 62 distinct per-engine display entries. Five additional identity/qualification labels are explained separately. These counts describe educational coverage, not executed algorithms, valid combinations or physical task qualification.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-learning/blob/3946909f95067b95756ae53f364c372aaa44639e/docs/solver-guide/term-index.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../../../_downloads/bb5273d40b61249994e896896bed46b6/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="../dexlab.html"><small>Previous</small>用 DexLab 案例检验自己的理解</a>
+        
+        
+        <a class="next" href="../learning-migration-acceptance.html"><small>Next</small>Learning 迁移、教材先修与九单元教程：验收范围 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">全部登记术语：角色、章节与原生来源</a><ul>
+<li><a class="reference internal" href="#mujoco-7-token">MuJoCo · 7 个 token</a></li>
+<li><a class="reference internal" href="#superdex-21-token">SuperDex · 21 个 token</a></li>
+<li><a class="reference internal" href="#genesis-9-token">Genesis · 9 个 token</a></li>
+<li><a class="reference internal" href="#newton-physics-14-token">Newton Physics · 14 个 token</a></li>
+<li><a class="reference internal" href="#physx-6-token">PhysX · 6 个 token</a></li>
+<li><a class="reference internal" href="#drake-6-token">Drake · 6 个 token</a></li>
+<li><a class="reference internal" href="#id2">表格中的五项身份与资格说明</a></li>
+<li><a class="reference internal" href="#english-summary">English summary</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../../../index.html#experiments">Findings</a>
+        <a href="../../../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

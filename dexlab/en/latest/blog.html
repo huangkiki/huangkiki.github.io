@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Content has moved · DexLab</title>
+</head>
+<body>
+  <main>
+    <h1>Content has moved</h1>
+    <ul>
+      <li><a id="solver-fundamentals" href="learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+      <li><a id="experimental-findings" href="results.html#experimental-findings">Experimental findings</a></li>
+      <li><a id="distillation" href="distillation.html">Research distillation</a></li>
+      <li><a id="overview" href="index.html">Research overview</a></li>
+    </ul>
+  </main>
+  <script>
+    const fragment = location.hash.slice(1);
+    const links = {
+      'solver-fundamentals': 'solver-fundamentals',
+      'solver-and-simulation-fundamentals': 'solver-fundamentals',
+      'experimental-findings': 'experimental-findings',
+      'distillation': 'distillation',
+      'research-distillation': 'distillation',
+    };
+    const target = Object.hasOwn(links, fragment) ? links[fragment] : 'overview';
+    location.replace(document.getElementById(target).href);
+  </script>
+</body>
+</html>

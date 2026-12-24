@@ -1,0 +1,360 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>运行并检查 CHORD 原生任务 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chord-native';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="chord-native">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/chord-native.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="chord">
+<h1>运行并检查 CHORD 原生任务<a class="headerlink" href="#chord" title="链接到此标题。">#</a></h1>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/chord/NATIVE.md">English</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/chord/README.zh-CN.md">任务准备</a> · <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/285">原生迁移 Issue</a></p>
+<p>首个纸巾盒策略已完成 <strong>32 环境 × 50 迭代 × 24 rollout 步 = 38,400 个样本</strong>，随后在独立进程中加载 checkpoint 并运行 600 步。全部 21 组 Adam 参数状态均执行了 1,000 次更新，动量有限且非零。这证明训练和重载路径实际执行，不代表操作任务成功。</p>
+<p><strong>真实示范任务训练与原生重载：1/3；该纸巾盒运行的同一进程记录一致性通过，跨进程重复性仍失败；完整迁移：0/3。</strong> 程序合成的 synthbox 单独计数：1 环境、1 迭代、8 个样本、20 次优化器更新，也完成了 600 步重载。ARCTIC 抓盒、搅拌器任务仍缺合法数据及匹配资产。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/chord/results/native-20261102.json">实测结果清单</a>记录 checkpoint 身份、原生设置、产物哈希和失败尝试。原始尝试保留在本地；此精简清单不是公开原始数据包。本轮没有录制原生任务画面。</p>
+<section id="id1">
+<h2>记录检查发现了什么<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<p>纸巾盒记录器写出了 600 条控制步前记录、600 条<strong>自动重置前</strong>的控制步后记录，以及 3,000 条物理子步的 VOC（虚拟物体控制）施加命令。记录中的辅助比例和施加命令分量均为零。这是控制器输出，不是接触力实测；接触传感器缓冲单独记录，并明确标记无效接触位置。</p>
+<p>固定版本的上游命令在重置时把逐环境 VOC 比例设为 1，即使评估配置已指定辅助目标为 0、衰减步数为 0，也要等物理步之后才更新。DexLab 评估器保留这个初始读数，在<strong>第一次策略动作之前</strong>将比例清零，不额外推进预热物理步，也不改原始源码；后续动作前若读到非零辅助则拒绝继续。synthbox 首次成功重载早于此修正，不计作无辅助评估资格。</p>
+<p>预先固定的一致性容差为 <code class="docutils literal notranslate"><span class="pre">1e-6</span></code>，覆盖全部 600 步返回的动作、观测、奖励、done 和物体状态。本轮未通过：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>独立原生进程对照</p></th>
+<th class="head text-right"><p>最大绝对差异</p></th>
+<th class="head"><p>解释</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GPU 记录器关/开</p></td>
+<td class="text-right"><p>12.6922106743</p></td>
+<td><p>记录器一致性失败。</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU 记录器关/关重复</p></td>
+<td class="text-right"><p>16.6666135788</p></td>
+<td><p>原始闭环运行也不满足此重复性标准，不能将原因只归给记录器。</p></td>
+</tr>
+<tr class="row-even"><td><p>默认 CPU 记录器关/开</p></td>
+<td class="text-right"><p>15.9844508171</p></td>
+<td><p>切换设备也未获得一致性资格。</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>比较字段的单位不同，这些最大值<strong>不是位置误差</strong>。GPU 关/开和关/关都在第 28 个控制步首次超出容差。另一个 CPU 增强确定性、单线程诊断在初始化阶段停住，保存原生调用栈后停止；它不属于支持的评估配置。CPU 路径还报告了接触碰撞组支持限制，因此不对其过滤接触力矩阵作资格认定。</p>
+<p><code class="docutils literal notranslate"><span class="pre">score.py</span> <span class="pre">parity</span></code> 与 <code class="docutils literal notranslate"><span class="pre">score.py</span> <span class="pre">repeat</span></code> 保留这些跨进程失败。它们检验的是闭环轨迹可重复性，不等于单个记录器是否忠实保存本进程返回的轨迹；下节将两项分开。本轮不提供由奖励推断的成功率、保持/滑移结论或完整参考完成声明。原容差和全部失败均保留在 <a class="reference external" href="https://github.com/huangkiki/Dexlab/issues/285">#285</a>。</p>
+<section id="id2">
+<h3>增强确定性重复性检查<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h3>
+<p>2026-12-07 的后续检查以相同 checkpoint、seed、源码和 PhysX <code class="docutils literal notranslate"><span class="pre">enable_enhanced_determinism=true</span></code> 运行了两次 recorder-off 与一次 recorder-on 过程。每次均完成 600 步，<code class="docutils literal notranslate"><span class="pre">1e-6</span></code> 容差保持不变：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>对照</p></th>
+<th class="head text-right"><p>首次超过容差</p></th>
+<th class="head text-right"><p>最大绝对差异</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>记录器关／关</p></td>
+<td class="text-right"><p>第 50 步，<code class="docutils literal notranslate"><span class="pre">8.06e-6</span></code></p></td>
+<td class="text-right"><p>第 127 步为 3.7585</p></td>
+</tr>
+<tr class="row-odd"><td><p>记录器关／开</p></td>
+<td class="text-right"><p>第 51 步，<code class="docutils literal notranslate"><span class="pre">1.49e-6</span></code></p></td>
+<td class="text-right"><p>第 575 步为 4.4853</p></td>
+</tr>
+<tr class="row-even"><td><p>记录器关重复／同一开启运行</p></td>
+<td class="text-right"><p>第 50 步，<code class="docutils literal notranslate"><span class="pre">0.07417</span></code></p></td>
+<td class="text-right"><p>第 575 步为 4.4941</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>两份 recorder-off 的 invocation 文件逐字节一致，但返回轨迹在前 49 个控制步相同后开始分歧。因此第二组关／开的首个分歧已经存在于关／关对照中。这排除了记录器从第一步起作为唯一原因的可能；它不证明记录器没有调度影响，也不构成闭环重复性或物理保持／滑移资格。</p>
+<p>三次成功运行使用 8 GiB／4 核／2048 tasks 限额。256-task 尝试在首个策略动作前触达 <code class="docutils literal notranslate"><span class="pre">pids.events</span> <span class="pre">max</span> <span class="pre">1</span></code>，因此记录运行时必需上限，不把线程创建失败误报为物理失败。三次运行的内核与抽样内存峰值均缺失，保留为 null。<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/demos/chord/results/recorder-determinism-20261207.json">结构化结果</a>。</p>
+</section>
+<section id="id3">
+<h3>同进程记录一致性与跟踪诊断<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">score.py</span> <span class="pre">consistency</span></code> 将 recorder-on 的原生 hook 行与同一进程的轻量轨迹逐字段比较。全部对齐值满足冻结的 <code class="docutils literal notranslate"><span class="pre">1e-6</span></code>：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head text-right"><p>比较值数量</p></th>
+<th class="head text-right"><p>最大绝对误差</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>动作</p></td>
+<td class="text-right"><p>600</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>上一步策略观测</p></td>
+<td class="text-right"><p>599</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>奖励</p></td>
+<td class="text-right"><p>600</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>reset 之外的物体位置</p></td>
+<td class="text-right"><p>599</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p>reset 之外的物体四元数</p></td>
+<td class="text-right"><p>599</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>第 517 个控制步触发自动 reset，因此其 reset 前原生物体位姿不参与 reset 后返回轨迹的比较。<code class="docutils literal notranslate"><span class="pre">score.py</span> <span class="pre">tracking</span></code> 现在以这项同进程检查判断记录器捕获资格，并在跨进程 parity 失败时仍输出非成功的参考跟踪诊断：</p>
+<ul class="simple">
+<li><p>位置 RMSE <strong>73.475 mm</strong>、最大偏差 <strong>163.575 mm</strong>；</p></li>
+<li><p>姿态 RMSE <strong>43.968 mrad</strong>；</p></li>
+<li><p>观察到 <strong>518/518</strong> 个参考帧；</p></li>
+<li><p>原生 normal termination 为 0、timeout 为 1，VOC 辅助为 0；</p></li>
+<li><p>不使用 reward 推断任务成功，也不从参考跟踪推断物理滑移。</p></li>
+</ul>
+<p>这证明该次运行的记录捕获一致；它不证明闭环轨迹可重复或策略已经学会任务。</p>
+</section>
+</section>
+<section id="id4">
+<h2>本轮运行环境<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>CHORD 原始 checkout 固定为 <code class="docutils literal notranslate"><span class="pre">0530204f3a085fb9ba9cc41b771fc4c853edeab8</span></code>，官方镜像为 <code class="docutils literal notranslate"><span class="pre">nvcr.io/nvidia/isaac-lab&#64;sha256:f07c37e3f0c9f58f7febd0aa9a425523d282be623c0db81ac61006d0e24be07f</span></code>。</p>
+<p>发布版本与 Python 包版本不同：镜像中 Isaac Lab 的 <code class="docutils literal notranslate"><span class="pre">VERSION</span></code> 为 <strong>2.3.2</strong>，<code class="docutils literal notranslate"><span class="pre">isaaclab</span></code> distribution 为 <strong>0.54.2</strong>；独立安装的 Isaac Sim <code class="docutils literal notranslate"><span class="pre">VERSION</span></code> 为 <strong>5.1.0-rc.19+release.26219.9c81211b.gl</strong>，没有 <code class="docutils literal notranslate"><span class="pre">isaacsim</span></code> distribution 元数据。<code class="docutils literal notranslate"><span class="pre">runtime.py</span></code> 分别保留这两类身份，且不启动模拟器。</p>
+<p>运行环境使用 Python 3.11.13、PyTorch 2.7.0+cu128、RSL-RL 3.1.2、NumPy 1.26.0。隔离补充的包为 pyarrow 17.0.0、tensordict 0.8.3、wandb 0.22.2、onnxruntime 1.23.2、pytorch-ignite 0.5.3、coloredlogs 15.0.1 和 humanfriendly 10.0。即使运行 Sharpa，全身任务的自动导入也需要 ONNX/Ignite 依赖。首次下载的官方 URDF importer 固定为 2.4.31，后续运行关闭了 registry 更新。</p>
+<p>原生读回为 <code class="docutils literal notranslate"><span class="pre">omni.physx-107.3.26</span></code>、TGS、GPU dynamics 与 broad phase、patch friction、PCM 碰撞处理、100 Hz 物理和 20 Hz 控制。<strong>扩展版本不等于 PhysX 原生核心版本；后者仍未解析。</strong> 本轮不构成跨引擎或材料等效性结论。</p>
+<p>在独立运行环境中遵循<a class="reference external" href="https://github.com/nvidia-isaac/video_to_data/blob/0530204f3a085fb9ba9cc41b771fc4c853edeab8/robotic_grounding/docs/SETUP.md">固定版本上游安装说明</a>，通过自己的授权流程接受适用许可。官方容器需要可写的 Kit <code class="docutils literal notranslate"><span class="pre">cache</span></code>、<code class="docutils literal notranslate"><span class="pre">data</span></code>、<code class="docutils literal notranslate"><span class="pre">logs</span></code>、持久化运行用户目录及时区数据。只读 checkout 还需安装和配置 Git LFS clean filter，并将 <code class="docutils literal notranslate"><span class="pre">lfs.storage</span></code> 放在可写的<strong>外部</strong>目录，否则正确物化的资产也可能无法通过源码检查。这不免除任何哈希核验。</p>
+</section>
+<section id="id5">
+<h2>复现执行检查<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">prepare.py</span></code> 仍然只生成命令；Hydra 输出现在放入新的 attempt。<code class="docutils literal notranslate"><span class="pre">motion.py</span></code> 核验此双手任务实际使用的旧版 <code class="docutils literal notranslate"><span class="pre">ManoSharpaData</span></code> loader，不套用全身任务的 <code class="docutils literal notranslate"><span class="pre">motion_v1</span></code> reader。纸巾盒含 390 帧、30 Hz 原始参考；原生半速插值产生 518 个 20 Hz 参考帧。600 步评估可以反复重置，不代表走完了全部参考帧。</p>
+<p>执行任何原生命令前，使用<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/main/docs/task-coverage.zh-CN.md#%E8%B5%84%E6%BA%90%E4%B8%8E%E6%81%A2%E5%A4%8D">实测资源限额和研究锁</a>。首次复杂模型试跑采用 24 GiB、4 CPU 核、256 tasks；约 5 GiB 的实测峰值按 1.5 倍余量选出 8 GiB 限额。完整训练峰值约 6 GiB，未超该限额；新的训练批次须重新计算余量。所有尝试均禁止 cgroup swap，并保留至少 8 GiB 桌面内存余量。全 GPU 显存采样停止阈值为 20,480 MiB，不是硬分配配额。每次原生尝试上限 900 秒，累计原生预算 7,200 秒。</p>
+<p>容器运行时，<code class="docutils literal notranslate"><span class="pre">bounded_run.py</span> <span class="pre">--delegate-containers</span></code> 提供 <code class="docutils literal notranslate"><span class="pre">DEXLAB_BOUNDED_CGROUP</span></code>；容器须将该实际祖先作为 <code class="docutils literal notranslate"><span class="pre">--cgroup-parent</span></code>，并核验其宿主 PID 的真实归属。Docker 启动成功本身不能证明隔离生效。环境安装、压缩和大批量哈希不与计时原生运行并行。</p>
+<p>以下命令是<strong>已合格资源限额内的子命令</strong>，其命名空间须能访问源码、运行环境、checkpoint 和输出路径：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 检查本次本地产出的 checkpoint，不据此声称完成原生重载。</span>
+<span class="s2">"</span><span class="nv">$CHORD_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/checkpoint.py<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_CHECKPOINT</span><span class="s2">"</span>
+
+<span class="c1"># 两个独立进程，固定源码、checkpoint、seed 和有限步数。</span>
+<span class="s2">"</span><span class="nv">$CHORD_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/evaluate.py<span class="w"> </span>--task<span class="w"> </span>tissue-box<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_SOURCE</span><span class="s2">"</span><span class="w"> </span>--checkpoint<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_CHECKPOINT</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--attempt<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-off"</span><span class="w"> </span>--seed<span class="w"> </span><span class="m">24</span><span class="w"> </span>--steps<span class="w"> </span><span class="m">600</span><span class="w"> </span>--headless
+
+<span class="s2">"</span><span class="nv">$CHORD_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/evaluate.py<span class="w"> </span>--task<span class="w"> </span>tissue-box<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--source<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_SOURCE</span><span class="s2">"</span><span class="w"> </span>--checkpoint<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_CHECKPOINT</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--attempt<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-on"</span><span class="w"> </span>--seed<span class="w"> </span><span class="m">24</span><span class="w"> </span>--steps<span class="w"> </span><span class="m">600</span><span class="w"> </span>--headless<span class="w"> </span>--record
+
+<span class="c1"># 离线 NumPy 评分；比较保留产物之前先核对哈希。</span>
+<span class="s2">"</span><span class="nv">$DEXLAB_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/score.py<span class="w"> </span>parity<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-off"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-on"</span>
+<span class="s2">"</span><span class="nv">$DEXLAB_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/score.py<span class="w"> </span>consistency<span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-on"</span>
+<span class="s2">"</span><span class="nv">$DEXLAB_PYTHON</span><span class="s2">"</span><span class="w"> </span>demos/chord/score.py<span class="w"> </span>tracking<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-on"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$CHORD_RUNS</span><span class="s2">/eval-off"</span>
+</pre></div>
+</div>
+<p>评估器为每次尝试复制并核对 checkpoint、验证源码身份、保存环境/agent 配置及运行时身份和调用状态；拒绝复用已有目录。<code class="docutils literal notranslate"><span class="pre">parity</span></code> 与 <code class="docutils literal notranslate"><span class="pre">repeat</span></code> 在跨进程不一致时返回退出码 2；<code class="docutils literal notranslate"><span class="pre">consistency</span></code> 检查单进程内的记录忠实度；<code class="docutils literal notranslate"><span class="pre">tracking</span></code> 以后者为资格条件，并把失败的跨进程对照作为单独诊断保留，绝不把 reward 提升为任务成功。模拟器即使初始化出错也可能以 0 退出，因此必须检查完整调用记录和真实优化器/checkpoint 证据，不能只看进程退出码。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="research-ledger.html"><small>上一篇</small>灵巧操作研究证据账本</a>
+        
+        
+        <a class="next" href="engines.html"><small>下一篇</small>引擎、求解器与建模假设 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">运行并检查 CHORD 原生任务</a><ul>
+<li><a class="reference internal" href="#id1">记录检查发现了什么</a><ul>
+<li><a class="reference internal" href="#id2">增强确定性重复性检查</a></li>
+<li><a class="reference internal" href="#id3">同进程记录一致性与跟踪诊断</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">本轮运行环境</a></li>
+<li><a class="reference internal" href="#id5">复现执行检查</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

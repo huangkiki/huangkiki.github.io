@@ -1,0 +1,38 @@
+# Contact force
+
+<p class="concept-page-summary">Contact force is the force exchanged at contact points by the contact model at the current solve epoch.</p>
+<p class="concept-page-meta">Contact and constraints · Core · Also: normal force / friction force</p>
+
+Per-contact records also need identity, position, normal, time window and sign convention.
+
+## A concrete distinction
+
+The peak normal force within ten physics substeps does not represent the average contact force over the full 40 ms sample.
+
+## Common confusion
+
+- A positive contact count does not establish correct direction or that the intended surface carries the load.
+
+## Relations
+
+- **Depends on** · [Contact](contact.md)
+- **Related** · [Contact normal](contact-normal.md)
+- **Related** · [Impulse](impulse.md)
+- **Related** · [Why can a converged contact solver lift a block off the table?](../complementarity-contact-models.md)
+- **Related** · [NeuralActuator: model actuator error separately; keep contact in physics](../neural-actuator.md)
+- **Related** · <a href="../_static/research/dexterous-simulation.html">What do we mean when we discuss dexterous simulation?</a>
+- **Related** · [How do solvers synchronize, and what does preCICE do?](../solver-coupling.md)
+- **Related** · [Can a DONIC tracking score tell whether a handoff succeeded?](../donic-bimanual-tracking.md)
+- **Related** · [Where does mjbench’s 9.34× MuJoCo speedup come from?](../mjbench-step-timing.md)
+- **Related** · [CFC: how characters and fluid interact, and what the 3× and 8× speedups measure](../cfc-character-fluid-coupling.md)
+- **Related** · [RoboSimStudio: trace scene edits to contact outcomes](../robosimstudio-real2sim.md)
+- **Related** · [How can we tell if a simulated cut fully separates tofu or banana?](../cut-push.md)
+- **Related** · [Contact](contact.md)
+
+## Sources and further reading
+
+- [DexLab contact response](../contact-response.md)
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+- [MuJoCo numerical integration and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← Back to concept atlas](index.md)

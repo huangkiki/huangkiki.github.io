@@ -1,0 +1,278 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>机器人仿真物理引擎对比：中文阅读导引 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="_static/site-chrome.css?v=9fd579fd" />
+    <script src="_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=540d3cec"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'manda-physics-engines';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="_static/site-search.css">
+<script src="_static/language_data.js"></script>
+<script src="_static/searchtools.js"></script>
+<script src="_static/site-search.js"></script>
+</head>
+<body data-reader-page="manda-physics-engines">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="concepts/index.html">概念</a>
+  <a href="results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="about.html">项目与系统架构</a></li>
+            <li><a href="quickstart.html">安装与复现</a></li>
+            <li><a href="experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="_static/site-navigation.js" defer></script>
+    <form class="site-search" action="search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../en/latest/manda-physics-engines.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>机器人仿真物理引擎对比：中文阅读导引<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p>这份参考资料帮助读者理解跨引擎比较需要控制哪些条件、应观察哪些指标，以及实验结论的适用范围。它是 DexLab 的原创摘要与阅读导航，不是原文的逐段翻译，也不是 DexLab 自行复现的实验报告。</p>
+<ul class="simple">
+<li><p>原文：<a class="reference external" href="https://mandarobotics.com/blog/comparing-physics-engines/index.html">Comparing physics engines for robotics simulation</a></p></li>
+<li><p>发布方：Manda Robotics；文章未列出个人作者。</p></li>
+<li><p>原文发布日期：2026-10-05；本导读核查日期：2026-10-08。</p></li>
+<li><p>配套背景：<a class="reference external" href="https://mandarobotics.com/blog/comparing-physics-engines/primer.html">仿真框架与物理引擎概览（英文）</a>。</p></li>
+</ul>
+<section id="id2">
+<h2>先明确比较的对象<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>这里的对象是四套具体执行配置，不能仅凭产品名称把结果推广到其所有后端、版本或默认参数。以下版本按原文记录，并不表示当前最新版本。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>比较路线</p></th>
+<th class="head"><p>原文记录的版本</p></th>
+<th class="head"><p>刚体实验执行方式</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PhysX</p></td>
+<td><p>宿主 Isaac Sim 6.1.0.0；未单独给出 PhysX 核心版本</p></td>
+<td><p>CPU TGS，float32</p></td>
+</tr>
+<tr class="row-odd"><td><p>Newton / MuJoCo-Warp</p></td>
+<td><p>Newton 1.5.2、MuJoCo-Warp 3.11.0、Warp 1.16.0</p></td>
+<td><p>GPU，float32</p></td>
+</tr>
+<tr class="row-even"><td><p>MuJoCo CPU</p></td>
+<td><p>MuJoCo 3.11.0</p></td>
+<td><p>CPU，float64</p></td>
+</tr>
+<tr class="row-odd"><td><p>Genesis</p></td>
+<td><p>Genesis 1.4.1</p></td>
+<td><p>GPU，float64</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>表格对应刚体比较。进入软体章节后，求解器组合发生变化：PhysX 使用 GPU 路线，原生 MuJoCo-Warp 与 Newton 的 MuJoCo-Warp + VBD 耦合路线也分开讨论。阅读软体结果时，应回到该节确认材料、网格、耦合方式和步长。</p>
+</section>
+<section id="id3">
+<h2>最值得带走的一个例子<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>在原文的<a class="reference external" href="https://mandarobotics.com/blog/comparing-physics-engines/index.html#scenario-01">滑块试验</a>中，在 2 ms 步长下，各引擎的停止位置仅相差约 0.05 mm，接触合力峰值却相差接近十倍。这提示我们：终点接近，仍可能存在不同的接触过程。</p>
+<p>阅读这个例子时，要区分接触合力、单个接触点的力和冲量；峰值还依赖采样与物理步长。比较图像时，也应同时检查坐标轴、单位、记录频率和统计窗口。仅凭轨迹重合或一项成功判据，无法判断完整动力学过程是否一致。</p>
+</section>
+<section id="id4">
+<h2>按问题进入原文<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<ul class="simple">
+<li><p>想检查比较是否公平：先读<a class="reference external" href="https://mandarobotics.com/blog/comparing-physics-engines/index.html#method">方法</a>，查看导入后的几何、质量、质心、惯量和关节参数如何核对。建议把“源文件相同”和“引擎内部模型相同”列成两个独立问题。</p></li>
+<li><p>想理解控制器与引擎的关系：读<a class="reference external" href="https://mandarobotics.com/blog/comparing-physics-engines/index.html#step-robot">机器人试验</a>和<a class="reference external" href="https://mandarobotics.com/blog/comparing-physics-engines/index.html#controller-transfer">控制器调参</a>。共享控制器指相同控制方程、增益、目标与更新节奏；反馈读取不同状态时，输出力矩可以不同。</p></li>
+<li><p>关注抓取或精密接触：从<a class="reference external" href="https://mandarobotics.com/blog/comparing-physics-engines/index.html#scenario-insertion">插入</a>和<a class="reference external" href="https://mandarobotics.com/blog/comparing-physics-engines/index.html#scenario-deformable">软体</a>进入。先确认失败发生在模型导入、数值有效性、接触反馈还是任务执行阶段，再解释结果。</p></li>
+<li><p>想选择运行后端：读<a class="reference external" href="https://mandarobotics.com/blog/comparing-physics-engines/index.html#runtime">性能</a>，同时查看精度、并行环境数、硬件和计时范围。单环境延迟与批量总吞吐回答的是不同问题。</p></li>
+</ul>
+</section>
+<section id="id5">
+<h2>使用这些结论的边界<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p>原文没有实机测量真值；MuJoCo CPU 和解析参考也不能替代硬件验证。网页中的动画是在统一渲染器里回放已记录姿态，不是在浏览器重新运行各引擎。多数配置只有一次试验，局部重复和减半步长检查不能直接当作统计置信区间或完整收敛研究。</p>
+<p>尤其应保留软体章节的限定：PhysX 的初始化与接触设置尚未验证，不能把所展示的失败解释成 PhysX 不具备软体抓取能力。不同路线使用相同名义材料参数，也不意味着内部材料模型已经校准等价。更多限制见<a class="reference external" href="https://mandarobotics.com/blog/comparing-physics-engines/index.html#limitations">原文局限</a>；数据与审计入口见<a class="reference external" href="https://mandarobotics.com/blog/comparing-physics-engines/index.html#reproducibility">复现说明</a>。</p>
+<p>对 DexLab 的后续实验，一个可执行的阅读产物是比较记录表：分别填写模型导入检查、控制输入语义、接触配置、记录指标与失败判据，并标注哪些项目尚未验证。这样能把文献观察转成可检查的问题，而不是提前给引擎排位。</p>
+<p>记录时可以把结果拆成三个层次：任务是否完成、状态轨迹如何变化、力与数值诊断是否可信。三者应分别定义，不能用“成功”替代后两项。若发现差异，建议先用简化场景固定初始状态、输入序列和记录时刻，排查导入与测量，再逐步恢复闭环控制和复杂接触。这个顺序是本导读建议的复现思路，不表示 DexLab 已完成验证。</p>
+</section>
+<section id="id6">
+<h2>来源与使用说明<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p>在本次核查范围内，未找到适用于该文章全文翻译及图表、脚本再发布的明确许可。因此本页采用独立表述的摘要与阅读导航，仅链接原站，不收录原文全文、图表、回放数据或网页脚本。后续若取得明确授权，可再制作相应译本；当前页面不代表原作者认可或背书。</p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="newton-publications.html"><small>上一篇</small>使用 Newton 的研究论文</a>
+        
+        
+        <a class="next" href="unicross.html"><small>下一篇</small>UniCross：参考调研与 DexLab 的增量问题 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">机器人仿真物理引擎对比：中文阅读导引</a><ul>
+<li><a class="reference internal" href="#id2">先明确比较的对象</a></li>
+<li><a class="reference internal" href="#id3">最值得带走的一个例子</a></li>
+<li><a class="reference internal" href="#id4">按问题进入原文</a></li>
+<li><a class="reference internal" href="#id5">使用这些结论的边界</a></li>
+<li><a class="reference internal" href="#id6">来源与使用说明</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="index.html#experiments">实验结论</a>
+        <a href="contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

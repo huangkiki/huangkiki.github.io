@@ -1,0 +1,441 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>相机与几何查询：像素、射线和接触各问什么 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/cameras-and-geometry-queries';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/cameras-and-geometry-queries">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/mujoco/docs/cameras-and-geometry-queries.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>相机与几何查询：像素、射线和接触各问什么<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo 目录</span></a></p>
+<p>本课属于 A6，先修<a class="reference internal" href="modeling-and-frames.html"><span class="std std-doc">建模与坐标</span></a>、<a class="reference internal" href="sensors-and-sampling.html"><span class="std std-doc">传感与采样</span></a>。固定 MuJoCo 3.15.0 源码；公式默认 m–kg–s、列向量。目标是分清模型相机、可视化相机、投影 sensor、ray sensor 和渲染深度的空间契约，避免把同名 depth 当作相同测量。</p>
+<section id="id2">
+<h2>1. 相机有三个对象层次<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mjModel</span></code> 中 camera 是 MJCF 编译结果，拥有 body/target/mode、pos/quat、fovy、projection、resolution、intrinsic 等参数；<code class="docutils literal notranslate"><span class="pre">mjData.cam_xpos/cam_xmat</span></code> 是该状态下的世界 pose。camera 可以随 body、跟踪 body/CoM 或朝向目标，不能永远把声明的局部 quaternion 当最终外参。物理位置计算更新这些 pose。</p>
+<p><code class="docutils literal notranslate"><span class="pre">mjvCamera</span></code> 是可视化的抽象选择器：FREE、TRACKING、FIXED、USER。FIXED 的 fixedcamid 选择模型 camera；FREE/可视化 TRACKING 在模型 camera 数组之外。<code class="docutils literal notranslate"><span class="pre">mjvGLCamera</span></code> 才是渲染低层 pose/frustum，场景内含左右眼两个，非立体模式会合成中间视点。因而“viewer 当前相机”和名为 top 的模型 camera 不必相同。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjmodel.h#L497-L513">模型字段</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/visualization.rst#L123-L166">可视化相机层次</a>。</p>
+<p>MuJoCo camera 的 <strong>−Z 向前、+Y 向上、+X 向右</strong>；site rangefinder 却沿 site <strong>+Z</strong>。设 R 为 <code class="docutils literal notranslate"><span class="pre">cam_xmat.reshape(3,3)</span></code>、C 为 cam_xpos，世界点 P 的相机坐标为：</p>
+<div class="math notranslate nohighlight">
+\[
+P_c=R^T(P-C)=(X,Y,Z)^T,\qquad z=-Z.
+\]</div>
+<p>在前方需要 z&gt;0。这是 MuJoCo 相机坐标，不能直接贴上视觉库的 +Z forward/+Y down 标签；转换外参时必须转换轴，而不只是转置矩阵。相机到世界是 R，世界到相机才是 Rᵀ。</p>
+</section>
+<section id="id3">
+<h2>2. 居中透视相机的像素与长度<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>先限定 <strong>perspective、fovy、无显式 sensorsize/intrinsic、居中主点</strong>。W/H 是模型 camera.resolution，用于原生相机传感器。fovy 总以度给出，不受 compiler.angle 影响；投影像素原点在左上，u 向右、v 向下。方形像素下：</p>
+<div class="math notranslate nohighlight">
+\[
+f_x=f_y={H\over 2\tan(\mathrm{fovy}\,\pi/360)},\quad
+u=f_x{X\over z}+{W\over2},\quad
+v=-f_y{Y\over z}+{H\over2}.
+\]</div>
+<p>fx/fy 单位 pixel，X/z 无量纲；(col,row) 像素中心对应 <code class="docutils literal notranslate"><span class="pre">(col+.5,row+.5)</span></code>。反投影的未归一化局部方向是：</p>
+<div class="math notranslate nohighlight">
+\[
+\tilde d_c=\left({col+.5-W/2\over f_x},\ -{row+.5-H/2\over f_y},\ -1\right),
+\quad d_w={R\tilde d_c\over\|\tilde d_c\|}.
+\]</div>
+<p>射线为 C+ρd_w，ρ 是距离/range；轴向深度 z=ρ·(−d_c,z)（此处 d_c 是归一化方向）。离光轴越远，相同 z 的 range 越大。对于此居中透视模型：</p>
+<div class="math notranslate nohighlight">
+\[
+\rho=z\sqrt{1+((u-W/2)/f_x)^2+((v-H/2)/f_y)^2}.
+\]</div>
+<p>不满足这些相机假设时应重建实际 frustum/射线，不应机械使用这个公式。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_util_misc.c#L499-L539">像素射线实现</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_support.c#L902-L939">fovy/内参分支</a>。</p>
+</section>
+<section id="resolutionoutputintrinsic">
+<h2>3. resolution、output、intrinsic 的不同职责<a class="headerlink" href="#resolutionoutputintrinsic" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>参数/数组</p></th>
+<th class="head"><p>本版意义</p></th>
+<th class="head"><p>不能推出的结论</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">camera.resolution=&quot;W</span> <span class="pre">H&quot;</span></code></p></td>
+<td><p>模型记录的像素分辨率；camprojection 和 camera rangefinder 使用它</p></td>
+<td><p>不会自动把 <code class="docutils literal notranslate"><span class="pre">Renderer(height,width)</span></code> 改为这个尺寸</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera.output</span></code></p></td>
+<td><p>支持图像类型的元数据位标志</p></td>
+<td><p>不调用 renderer、不自动填 sensordata、不是后台采集任务</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">camera.fovy</span></code></p></td>
+<td><p>perspective 为度；orthographic 为全高长度</p></td>
+<td><p>orthographic 的45默认长度通常不适合小场景</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sensorsize</span></code></p></td>
+<td><p>开启物理长度内参，fovy 被内参路径取代</p></td>
+<td><p>长度单位不能混 mm 和 m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">focal/focalpixel</span></code></p></td>
+<td><p>两轴焦距，长度或 pixel</p></td>
+<td><p>像素值优先的具体编译处理见源码，不在读数时二次缩放</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">principal/principalpixel</span></code></p></td>
+<td><p>相对图像中心的偏移</p></td>
+<td><p>不要直接把它当传统 K 的绝对 cx/cy</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vis.global.offwidth/offheight</span></code></p></td>
+<td><p>classic offscreen framebuffer 容量</p></td>
+<td><p>与 camera.resolution 是不同存储/生命周期</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>规范及默认值见 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L3153-L3214">XML camera</a>，原生编译见 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_objects.cc#L4436-L4489">camera intrinsic</a>。渲染容量见下一课。</p>
+<section id="id4">
+<h3>固定版本里三个相机路径不完全一致<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h3>
+<p>这不是可以忽略的“数值误差”：</p>
+<ul class="simple">
+<li><p><strong>camprojection</strong> 的 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_sensor.c#L280-L314">cam_project</a>只用 focal/sensorsize 或 fovy，固定加 W/2,H/2；没有读 principal 偏移，也没有 projection 类型参数，因此不能视为任意正交/偏心相机的通用投影函数。</p></li>
+<li><p><strong>camera rangefinder</strong> 的 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_support.c#L902-L937">mju_camIntrinsics</a>在显式 sensorsize 分支中，把 intrinsic[2:4] 缩放后直接作为 cx/cy 传给像素射线函数，而编译器储存的是主点偏移，未在此分支加 W/2,H/2。本课不替上游代码补这个中心偏移，也不声称它与渲染自动像素对齐。</p></li>
+<li><p><strong>orthographic rangefinder</strong> 的 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_util_misc.c#L520-L539">mju_camPixelRay</a>在两个轴都用 <code class="docutils literal notranslate"><span class="pre">fovy/2</span></code> 乘归一化像素偏移；渲染 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_vis_visualize.c#L564-L580">frustum 构造</a>保留竖直 fovy，横向由<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/render/classic/render_gl3.c#L780-L822">视口比例</a>决定。因此非方形视口也不应默认两条路径范围一致。</p></li>
+</ul>
+<p>classic 渲染的 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_vis_visualize.c#L442-L451">getFrustum</a>实际使用 principal 构造左右/上下范围。应用若依赖相机间像素严格对应，需要明确选择路径、尺寸和内参，并在以后获得运行授权时专门核验。本文只确认上述源码分支，未运行成像标定，也没有给上游提交 bug 修复。</p>
+</section>
+</section>
+<section id="camprojection-rangefinder">
+<h2>4. camprojection 与 rangefinder<a class="headerlink" href="#camprojection-rangefinder" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">camprojection</span></code> 输出指定 site 的2个像素坐标，POS阶段计算。它没有遮挡检测，不裁到图像矩形，镜头后方点也会被除法投影；z≈0 时还有防止极小除数的分支。任务中至少区分前方、画幅内、无遮挡三件事；2D 坐标落在图内只解决其中一项。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L7497-L7534">文档</a>和<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_sensor.c#L280-L314">实现</a>。</p>
+<p>rangefinder 必须选择 site 或 camera。site只有一条+Z射线；camera 按 row 外循环、col 内循环排列 H×W 条。默认 <code class="docutils literal notranslate"><span class="pre">data=&quot;dist&quot;</span></code>，可按 <code class="docutils literal notranslate"><span class="pre">dist</span> <span class="pre">dir</span> <span class="pre">origin</span> <span class="pre">point</span> <span class="pre">normal</span> <span class="pre">depth</span></code> 固定顺序组合。每像素字段连续，sensor_dim=WH×字段总宽；site令WH=1。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L7414-L7495">MJCF契约</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_sensor.c#L545-L638">运行分支</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/user/user_api.cc#L1901-L1913">编译维度</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>宽度 / 单位</p></th>
+<th class="head"><p>命中</p></th>
+<th class="head"><p>未命中</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>dist</p></td>
+<td><p>1 / m</p></td>
+<td><p>从射线原点沿单位方向的距离</p></td>
+<td><p>−1</p></td>
+</tr>
+<tr class="row-odd"><td><p>dir</p></td>
+<td><p>3 / 无量纲</p></td>
+<td><p>世界单位方向</p></td>
+<td><p>(0,0,0)，不能据此恢复未命中射线</p></td>
+</tr>
+<tr class="row-even"><td><p>origin</p></td>
+<td><p>3 / m</p></td>
+<td><p>世界射线原点</p></td>
+<td><p>仍写真实原点</p></td>
+</tr>
+<tr class="row-odd"><td><p>point</p></td>
+<td><p>3 / m</p></td>
+<td><p>世界交点</p></td>
+<td><p>(0,0,0)</p></td>
+</tr>
+<tr class="row-even"><td><p>normal</p></td>
+<td><p>3 / 无量纲</p></td>
+<td><p>世界表面向外法向</p></td>
+<td><p>(0,0,0)</p></td>
+</tr>
+<tr class="row-odd"><td><p>depth</p></td>
+<td><p>1 / m</p></td>
+<td><p>camera 为 <code class="docutils literal notranslate"><span class="pre">−(P−C)·R[:,2]</span></code>；site 为 dist</p></td>
+<td><p>−1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>只有有效标记/距离判断后才能使用交点；零坐标本身不是无效哨兵，因为真实世界原点也可被击中。正交 camera 的各射线原点不同，不能从相机中心与交点直接求 dist。上述字段由 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_sensor.c#L468-L516">fill_raydata</a>写入。</p>
+<p>原生 rangefinder 对 geom 查询，并排除所属 <strong>body id</strong> 的 geom，不是整个机器人或整个 weld subtree。camera/site若直接属于 world，会排除 world 上的地面；将它装在明确的 mount body 上会改变这一筛选。rangefinder 传 <code class="docutils literal notranslate"><span class="pre">geomgroup=NULL</span></code>，所以 viewer 里关掉某一组显示不使该组从读数消失。透明排除按 material 存在与否选用其 alpha 或 geom alpha，不是两个 alpha 无条件相乘；详见下一节。</p>
+</section>
+<section id="id5">
+<h2>5. 直接几何查询的过滤和算法边界<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mj_ray(model,data,pnt,vec,geomgroup,flg_static,bodyexclude,geomid,normal)</span></code> 在本版末尾可返回 geom id 与法向。输入点/方向在世界轴，返回射线参数 x 满足 <code class="docutils literal notranslate"><span class="pre">pnt+x*vec</span></code>。若 vec 不是单位向量，x <strong>不是米制距离</strong>；接口只检查方向非零，不替调用者归一化。没有交点则返回−1、geomid−1。<code class="docutils literal notranslate"><span class="pre">mj_multiRay</span></code> 共享原点、批量方向并有 cutoff；正交相机因原点不同没有简单复用同一原点假设。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mujoco.h#L692-L708">签名</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ray.c#L1305-L1351">逐 geom 实现</a>。</p>
+<p>射线<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ray.c#L68-L99">排除顺序</a>是 body id、透明度、是否包含与世界焊接的静态体、可选 geomgroup。没有 material 时看 geom alpha==0，有 material 时看 material alpha==0。<code class="docutils literal notranslate"><span class="pre">contype/conaffinity</span></code> 是接触配对过滤，不能直接作为射线的可见性掩码。ray dispatch 对 mesh、hfield、SDF、primitive 分别查询；mesh 进入 <a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_ray.c#L952-L970">ray tree</a>，不等价于动力学凸包接触。</p>
+<p><code class="docutils literal notranslate"><span class="pre">mj_geomDistance</span></code> 则询问两个 geom 的 signed distance/见证点，输入 <code class="docutils literal notranslate"><span class="pre">distmax</span></code> 限制搜索范围，返回值可能被钳为 distmax；fromto 是世界轴两端点。它直接分派 collision function/native CCD，并不通过整套动态碰撞过滤，也不创建接触力。如果该配对没有实现函数，也可返回 distmax。因此 <code class="docutils literal notranslate"><span class="pre">distance==distmax</span></code> 不能无条件理解为真实距离恰好等于上限。接触力必须经过 E3 的装配/求解链。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_support.c#L520-L614">实现</a>。</p>
+<p>原生 <code class="docutils literal notranslate"><span class="pre">distance/normal/fromto</span></code> collision sensor 对 geom/body 组合做查询；body 枚举其直接附着 geom，不自动递归整个 subtree；<code class="docutils literal notranslate"><span class="pre">cutoff</span></code> 作为最大距离，不是一般 amplitude clamp。fromto 未找到有效更近结果时为0；normal 从见证点差得到，深穿透/退化下不宜把它当稳定 tracking feature。<code class="docutils literal notranslate"><span class="pre">insidesite</span></code> 还可查询点/对象位于 site 区域的关系，它不是渲染可见性或接触判据。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_sensor.c#L726-L843">collision sensor</a>。</p>
+</section>
+<section id="rangefinder">
+<h2>6. 深度图不是 rangefinder 的替代名字<a class="headerlink" href="#rangefinder" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>区别</p></th>
+<th class="head"><p>原生 camera rangefinder</p></th>
+<th class="head"><p>classic Renderer depth</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>生命周期</p></td>
+<td><p>原生POS sensor，可受 history/disable/sleep 影响</p></td>
+<td><p>场景更新及 render 时读取图像</p></td>
+</tr>
+<tr class="row-odd"><td><p>shape</p></td>
+<td><p>sensordata平面块，按(H,W,fields)解释</p></td>
+<td><p>(H,W) float32</p></td>
+</tr>
+<tr class="row-even"><td><p>空间几何</p></td>
+<td><p>geom射线、所属body排除、原生ray过滤</p></td>
+<td><p>visual scene，可包含装饰geom/site/视觉选项</p></td>
+</tr>
+<tr class="row-odd"><td><p>裁剪与无命中</p></td>
+<td><p>射线无命中−1，不使用经典渲染near/far可见区间</p></td>
+<td><p>near/far裁剪；背景深度到far，不能按−1判断</p></td>
+</tr>
+<tr class="row-even"><td><p>距离定义</p></td>
+<td><p>dist是射线距离，depth是相机轴向</p></td>
+<td><p>wrapper返回轴向深度；低层readPixels先给归一化缓冲值</p></td>
+</tr>
+<tr class="row-odd"><td><p>尺寸与内参</p></td>
+<td><p>使用模型camera.resolution及前述版本分支</p></td>
+<td><p>viewport/Renderer尺寸与实际frustum</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>即使都选择 depth，过滤、时点、内参或装饰不同也会有差异；本课没有建立它们数值相等的回归结论。<a class="reference internal" href="rendering-and-viewer.html"><span class="std std-doc">渲染课</span></a>给出深度缓冲反变换。以后复用 DexLab 图像或读数时也须保留对应路径，而不是只记录“depth”。</p>
+</section>
+<section id="id6">
+<h2>7. 原创阅读片段和练习<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="../examples/sensing-rendering/README.html"><span class="std std-doc">单状态观测片段</span></a>使用居中透视相机，把 gyro/accelerometer、相机 rangefinder、camprojection 与三类渲染数组放在同一处读。它有意不引入采集器框架；本轮仅 AST/XML 结构检查，未做模型编译或成像。</p>
+<ol class="arabic simple">
+<li><p><strong>相机局部点(1,0,−2)，fx=100、W=200、H=100，居中透视投影是多少？range与depth是多少？</strong></p></li>
+</ol>
+<p>答：u=150、v=50；depth=2，range=√5。这里是连续像素坐标，不是取整后的数组索引。</p>
+<ol class="arabic simple" start="2">
+<li><p><strong>把 camera quat 原样复制给 site，二者射线同向吗？</strong></p></li>
+</ol>
+<p>答：默认不，camera看−Z，site rangefinder射+Z。需要有意旋转，而非只改类型名。</p>
+<ol class="arabic simple" start="3">
+<li><p><strong>camprojection在画面中央能否断言无遮挡？</strong></p></li>
+</ol>
+<p>答：不能；它不做遮挡测试，背后点也能投影。还需前方深度判断、边界判断及适当几何/渲染可见性查询。</p>
+<ol class="arabic simple" start="4">
+<li><p><strong>camera.resolution=640×480，Renderer(height=240,width=320)，哪幅是640×480？</strong></p></li>
+</ol>
+<p>答：原生camera rangefinder按模型640×480；Renderer输出240×320。camera.output不改变任何一个分配。</p>
+<ol class="arabic simple" start="5">
+<li><p><strong>world camera照向world plane，图像看得到地面而rangefinder为−1，一定是故障吗？</strong></p></li>
+</ol>
+<p>答：不是必然，rangefinder排除所属body的geom，world plane被排除。还要检查其他过滤与射线方向。</p>
+<ol class="arabic simple" start="6">
+<li><p><strong>ray vec=(0,0,2)，返回x=3；路程是3 m吗？</strong></p></li>
+</ol>
+<p>答：不是，在一致单位下路程为x‖vec‖=6 m。ray参数只有单位方向时才直接是距离。</p>
+<ol class="arabic simple" start="7">
+<li><p><strong>显式principalpixel=0时能否用camprojection确认所有渲染/range像素对齐？</strong></p></li>
+</ol>
+<p>答：不能。固定版本三个路径对主点及正交投影的分支不同；应先限定居中fovy透视路径和尺寸，运行对齐验证仍未进行。</p>
+<ol class="arabic simple" start="8">
+<li><p><strong>geomDistance返回distmax且fromto全零，是否能把0作为最近接触点？</strong></p></li>
+</ol>
+<p>答：不能；它可能表示超过上限或该配对缺少算法。零fromto不是有力接触记录，也没有经过求解器。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/cameras-and-geometry-queries.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="sensors-and-sampling.html"><small>上一篇</small>传感器与采样：一个 sensordata 不等于一个时刻</a>
+        
+        
+        <a class="next" href="rendering-and-viewer.html"><small>下一篇</small>渲染与 viewer：从物理缓存到像素和窗口 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">相机与几何查询：像素、射线和接触各问什么</a><ul>
+<li><a class="reference internal" href="#id2">1. 相机有三个对象层次</a></li>
+<li><a class="reference internal" href="#id3">2. 居中透视相机的像素与长度</a></li>
+<li><a class="reference internal" href="#resolutionoutputintrinsic">3. resolution、output、intrinsic 的不同职责</a><ul>
+<li><a class="reference internal" href="#id4">固定版本里三个相机路径不完全一致</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#camprojection-rangefinder">4. camprojection 与 rangefinder</a></li>
+<li><a class="reference internal" href="#id5">5. 直接几何查询的过滤和算法边界</a></li>
+<li><a class="reference internal" href="#rangefinder">6. 深度图不是 rangefinder 的替代名字</a></li>
+<li><a class="reference internal" href="#id6">7. 原创阅读片段和练习</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,383 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1 · 从策略动作到接触响应：仿真一步发生什么 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/sim/docs/solver-guide/01-simulation-step';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../../_static/site-search.css">
+<script src="../../../../_static/language_data.js"></script>
+<script src="../../../../_static/searchtools.js"></script>
+<script src="../../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/sim/docs/solver-guide/01-simulation-step">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../../concepts/index.html">概念</a>
+  <a href="../../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../../en/latest/learn/sim/docs/solver-guide/01-simulation-step.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>1 · 从策略动作到接触响应：仿真一步发生什么<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="../../README.html"><span class="std std-doc">Sim Learning 目录</span></a></p>
+<p><a class="reference internal" href="README.html"><span class="std std-doc">教程目录</span></a> · <a class="reference internal" href="05-nonlinear-and-linear.html"><span class="std std-doc">下一篇样章：外层与内层</span></a> · <a class="reference internal" href="source-versions.html"><span class="std std-doc">版本与来源</span></a></p>
+<p><strong>先修：</strong> 知道机器人状态、动作和矩阵乘法的含义。<strong>读完目标：</strong> 面对物体滑落或穿透，能把可能原因定位到输入、模型、求解、时间更新或观测层，并提出下一步证据检查。</p>
+<p><strong>教材衔接：</strong> 先读 <a class="reference internal" href="../physics-based-simulation.html"><span class="std std-doc">Physics-Based Simulation 第 1–2 章</span></a>，再用本章区分机器人动作、驱动和物理响应；第 4 章的小型实现帮助追踪完整一步。</p>
+<section id="id2">
+<h2>从一个常见误判开始<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p>策略给出“夹紧”，画面中的手指也闭合了，物体却下落。此时直接把摩擦系数调大，可能碰巧改善轨迹，但尚未解释原问题：动作是否经过缩放？位置目标对应的驱动力是否饱和？手指真正接触的是哪块碰撞几何？记录的“力”究竟是控制输入还是接触反力？</p>
+<p>先把一次步进画成一张职责图。它是阅读地图，不规定六个引擎使用完全相同的调用顺序；隐式方法可能在一次时间步内多次装配力和导数。</p>
+<pre class="mermaid">flowchart LR
+  A[策略动作] --&gt; B[控制与驱动]
+  B --&gt; D[动力学问题]
+  C[状态与碰撞几何] --&gt; E[候选接触]
+  E --&gt; F[接触与摩擦模型]
+  F --&gt; D
+  D --&gt; G[数值求解]
+  G --&gt; H[积分与状态更新]
+  H --&gt; I[指定时刻的观测]
+  I --&gt; A
+</pre><div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层次</p></th>
+<th class="head"><p>它回答的问题</p></th>
+<th class="head"><p>先看什么</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>策略与控制</p></td>
+<td><p>命令怎样变成实际输入？</p></td>
+<td><p>action scale、目标/力矩语义、控制周期、饱和</p></td>
+</tr>
+<tr class="row-odd"><td><p>几何与接触生成</p></td>
+<td><p>哪些表面可能相互作用？</p></td>
+<td><p>碰撞形状、变换、距离、过滤、采样</p></td>
+</tr>
+<tr class="row-even"><td><p>接触与摩擦模型</p></td>
+<td><p>相互作用满足什么关系？</p></td>
+<td><p>法向柔顺性、摩擦表示、材料组合、近似</p></td>
+</tr>
+<tr class="row-odd"><td><p>动力学与约束</p></td>
+<td><p>哪些未知量必须一起确定？</p></td>
+<td><p>质量/惯量、关节约束、力或冲量、状态</p></td>
+</tr>
+<tr class="row-even"><td><p>求解方法</p></td>
+<td><p>怎样近似满足该数学问题？</p></td>
+<td><p>迭代、残差、停止原因、实际算法分支</p></td>
+</tr>
+<tr class="row-odd"><td><p>积分</p></td>
+<td><p>怎样从当前状态推进时间？</p></td>
+<td><p>物理步长、离散方法、内部 stage/子步</p></td>
+</tr>
+<tr class="row-even"><td><p>观测</p></td>
+<td><p>输出描述哪个时刻的什么量？</p></td>
+<td><p>力/冲量、坐标、采样阶段、缓存有效性</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id3">
+<h2>最小动力学地图<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>只看刚体的广义速度，连续动力学可写作</p>
+<div class="math notranslate nohighlight">
+\[M(q)\dot v+c(q,v)=\tau+J(q)^T f.\]</div>
+<p>这里 <span class="math notranslate nohighlight">\(q\)</span> 是配置，<span class="math notranslate nohighlight">\(v\)</span> 是广义速度；<span class="math notranslate nohighlight">\(M\)</span> 是质量/惯量矩阵；<span class="math notranslate nohighlight">\(c\)</span> 含所选约定下的重力与速度偏置；<span class="math notranslate nohighlight">\(\tau\)</span> 是其他广义输入；<span class="math notranslate nohighlight">\(f\)</span> 是约束空间的力，<span class="math notranslate nohighlight">\(J\)</span> 把广义速度映射到相应约束速度。平移力分量单位为 N、关节力矩为 N·m，不能把不同量纲的分量直接当成同一种“力”。</p>
+<p><span class="math notranslate nohighlight">\(J^T f\)</span> 表示接触会通过机构影响多个关节。已知策略输出并不等于已知 <span class="math notranslate nohighlight">\(f\)</span>。如果采用离散冲量形式，未知量可能是 <span class="math notranslate nohighlight">\(p\approx h f\)</span>，其单位是 N·s；只有明确离散约定和时长后才能转换。上式提供概念坐标，具体引擎可能采用不同状态、约束或变分形式。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/computation/index.rst#L217-L240">MuJoCo 的固定源码说明</a>给出一个原生对应。</p>
+<p>对一维平移的简单半隐式更新，可以用</p>
+<div class="math notranslate nohighlight">
+\[v_{n+1}=v_n+h a_n,\qquad x_{n+1}=x_n+h v_{n+1}\]</div>
+<p>理解“求运动变化”和“推进时间”的区别。这是教学离散式，不是所有引擎名为 Euler 的选项的完整实现；MuJoCo Euler 还可包含阻尼的隐式处理。四元数姿态必须使用相应流形更新，不能照搬标量加法。对应实现继续读<a class="reference internal" href="../../../mujoco/docs/solvers-and-integration.html"><span class="std std-doc">MuJoCo 求解与积分</span></a>。</p>
+</section>
+<section id="id4">
+<h2>同一场景中的三个时钟<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>假设策略每 20 ms 给出一个动作，物理步长是 2 ms，显示器每秒刷新 60 次。这是教学配置，尚未运行任何引擎。</p>
+<ul class="simple">
+<li><p>若每个动作保持 10 个物理步，则控制频率为 50 Hz，物理频率为 500 Hz。</p></li>
+<li><p>每个物理步内部的 20 次 solver 迭代不把仿真时间推进 20 次；它们是在求同一步的未知量。</p></li>
+<li><p>显示 60 FPS 不证明物理只跑了 60 Hz，也不证明系统实时；wall-clock 成本还受记录、渲染和同步影响。</p></li>
+</ul>
+<p>如果把物理步长减为 1 ms 而动作仍保持 10 步，控制周期就变成 10 ms。你同时改变了积分离散和控制时序，不能把策略效果变化全部归因于更小步长。保持 20 ms 控制周期需要相应核对动作保持逻辑，而不是只改一个 XML/配置字段。</p>
+</section>
+<section id="id5">
+<h2>怎样读一条配置<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<p>以 <code class="docutils literal notranslate"><span class="pre">MuJoCo</span> <span class="pre">/</span> <span class="pre">Newton</span> <span class="pre">/</span> <span class="pre">elliptic</span> <span class="pre">/</span> <span class="pre">implicitfast</span></code> 为例：</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>名称</p></th>
+<th class="head"><p>解释</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MuJoCo</p></td>
+<td><p>物理引擎；继续记录核心版本与实际运行路径</p></td>
+</tr>
+<tr class="row-odd"><td><p>Newton</p></td>
+<td><p>此处用于约束问题的求解方法</p></td>
+</tr>
+<tr class="row-even"><td><p>elliptic</p></td>
+<td><p>接触摩擦锥的表示；不是第二个求解器</p></td>
+</tr>
+<tr class="row-odd"><td><p>implicitfast</p></td>
+<td><p>时间积分选项；不是增加 Newton 迭代</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这仍不是完整可复现配置。至少还需模型、质量/惯量、接触参数、时间步长、控制、solver 预算/容差与有效观测。不同版本的同名设置也应分别核对。</p>
+<p>再看 <code class="docutils literal notranslate"><span class="pre">Newton</span> <span class="pre">Physics</span> <span class="pre">/</span> <span class="pre">Kamino</span> <span class="pre">/</span> <span class="pre">PADMM</span></code>：第一项是项目，第二项是系统实现，第三项是动力学求解后端。不能因为都出现 Newton，就认为它和上面的 Newton 约束方法是同一个比较对象。<a class="reference external" href="https://github.com/huangkiki/Dexlab/blob/7e4a0774efb4f8b332e866e1495e032b4969c8aa/docs/solver-taxonomy.zh-CN.md">DexLab 角色说明</a>保留了这些层次。</p>
+</section>
+<section id="id6">
+<h2>诊断：夹持滑落，先收集哪些证据<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p>先声明物理参照和任务条件，再逐层核对。下表不声称有一个适用于所有引擎的固定调参顺序。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>假设</p></th>
+<th class="head"><p>能检验它的观测</p></th>
+<th class="head"><p>仅凭什么还不能确认</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>驱动不足或提前饱和</p></td>
+<td><p>实际目标、输入/输出、限幅、闭合时刻</p></td>
+<td><p>“策略发了夹紧动作”</p></td>
+</tr>
+<tr class="row-odd"><td><p>碰撞输入有误</p></td>
+<td><p>有效碰撞几何、坐标、过滤和接触对象身份</p></td>
+<td><p>渲染 mesh 看起来接触</p></td>
+</tr>
+<tr class="row-even"><td><p>摩擦或接触模型不适用</p></td>
+<td><p>有效材料参数、法向载荷、切向运动与模型假设</p></td>
+<td><p>μ 的配置数字相同</p></td>
+</tr>
+<tr class="row-odd"><td><p>当前数值问题没有充分求解</p></td>
+<td><p>停止原因、残差定义、迭代变化与其他条件固定的对照</p></td>
+<td><p>单次失败或迭代次数小</p></td>
+</tr>
+<tr class="row-even"><td><p>观测陈旧或语义错误</p></td>
+<td><p>采样阶段、frame、量纲、缓存刷新、对象归属</p></td>
+<td><p>日志字段名中含 force</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>数值残差变小，说明某个已定义数学问题求得更充分；它仍可能对应错误几何、错误参数或不合适的物理模型。任务成功也只是指定策略和成功判据下的结果。</p>
+</section>
+<section id="id7">
+<h2>练习与答案<a class="headerlink" href="#id7" title="链接到此标题。">#</a></h2>
+<p><strong>配置题：</strong> 把 <code class="docutils literal notranslate"><span class="pre">implicitfast</span></code> 改成 <code class="docutils literal notranslate"><span class="pre">Euler</span></code>，其余字段未动，可以称为“换了约束 solver”吗？</p>
+<details><summary>答案</summary>
+<p>不可以。它改变时间离散；约束 solver 字段仍需单独查看。积分变化可能影响求解问题和轨迹，但名称所属角色不同。实际兼容性与生效字段需按版本核对。</p>
+</details>
+<p><strong>诊断题：</strong> 日志中关节驱动力为 0.8 N，能直接把它当成每个指面法向接触力，代入 <span class="math notranslate nohighlight">\(2\mu N\ge mg\)</span> 判断夹持必定成功吗？</p>
+<details><summary>答案</summary>
+<p>不能。先确认输入是平移关节力还是转动关节力矩，检查传动、几何、惯性和接触反力读回。<span class="math notranslate nohighlight">\(2\mu N\ge mg\)</span> 仅是双面对称、准静态、理想库仑摩擦等假设下的必要支撑能力判断，不能处理任意姿态、加速度和扭转滑移，更不能把控制输入直接当作接触 <span class="math notranslate nohighlight">\(N\)</span>。</p>
+</details>
+<p><strong>时间题：</strong> 20 ms 控制周期、2 ms 物理步长改为 1 ms，怎样让“只改物理离散”的对照更接近成立？</p>
+<details><summary>答案</summary>
+<p>将动作保持从 10 步调整为 20 步，核对控制器内部更新、终止判据、观测采样和总模拟时长。即使控制周期保持，接触发生相位和数值结果仍会改变；记录这些变化，不能承诺轨迹相同。</p>
+</details>
+</section>
+<section id="english-summary">
+<h2>深入阅读与 English summary<a class="headerlink" href="#english-summary" title="链接到此标题。">#</a></h2>
+<p><a class="reference internal" href="../../../mujoco/docs/dynamics-and-pipeline.html"><span class="std std-doc">MuJoCo 动力学流水线</span></a> · <a class="reference internal" href="../../../genesis/docs/contact-solvers-forces.html"><span class="std std-doc">Genesis 接触到力观测</span></a> · <a class="reference external" href="https://github.com/huangkiki/robot-learning/blob/main/comparisons/lifecycle.md">Robot Learning 生命周期</a></p>
+<p>A policy action, actuator output and contact reaction are different quantities. Separate geometry, physical contact laws, numerical solving, integration and observation timing before attributing a failure to a solver. The numerical examples here are constructed teaching cases. This lesson provides source-based interpretation and static review, not newly executed physical validation.</p>
+<p><a class="reference external" href="https://github.com/huangkiki/sim-learning/blob/3946909f95067b95756ae53f364c372aaa44639e/docs/solver-guide/01-simulation-step.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../../_downloads/bb5273d40b61249994e896896bed46b6/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="../learning-migration.html"><small>上一篇</small>Learning 名称与引用迁移记录</a>
+        
+        
+        <a class="next" href="02-contact.html"><small>下一篇</small>2. 接触几何怎样变成物理响应 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">1 · 从策略动作到接触响应：仿真一步发生什么</a><ul>
+<li><a class="reference internal" href="#id2">从一个常见误判开始</a></li>
+<li><a class="reference internal" href="#id3">最小动力学地图</a></li>
+<li><a class="reference internal" href="#id4">同一场景中的三个时钟</a></li>
+<li><a class="reference internal" href="#id5">怎样读一条配置</a></li>
+<li><a class="reference internal" href="#id6">诊断：夹持滑落，先收集哪些证据</a></li>
+<li><a class="reference internal" href="#id7">练习与答案</a></li>
+<li><a class="reference internal" href="#english-summary">深入阅读与 English summary</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../../index.html#experiments">实验结论</a>
+        <a href="../../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Work
+
+<p class="concept-page-summary">Work is energy transfer accumulated from force or torque along displacement.</p>
+<p class="concept-page-meta">Dynamics and conservation · Advanced · Also: drive work</p>
+
+An active actuator is itself an energy source; not every anomalous speed belongs to the passive solver.
+
+## A concrete distinction
+
+After a jam, continued pressing requires drive work, gravity work and contact impulse in one ledger.
+
+## Common confusion
+
+- High terminal speed does not prove the solver injected all energy.
+
+## Relations
+
+- **Related** · [Force](force.md)
+- **Related** · [Energy exchange](energy-exchange.md)
+- **Related** · [Potential energy](potential-energy.md)
+
+## Sources and further reading
+
+- [DexLab: What do we mean by the Sim-to-Real Gap?](../failure-root-cause-atlas.md)
+
+[← Back to concept atlas](index.md)

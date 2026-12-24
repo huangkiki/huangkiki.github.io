@@ -1,0 +1,220 @@
+
+
+<!doctype html>
+<html lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SuperDex Atlas · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../_static/documentation_options.js?v=a5c2ae8b"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/superdex/README.en';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../_static/site-search.css">
+<script src="../../_static/language_data.js"></script>
+<script src="../../_static/searchtools.js"></script>
+<script src="../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/superdex/README.en">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html" aria-label="DexLab home">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="Site navigation">
+  
+  <a href="../../dexterous-hand-simulation.html">Guide</a>
+  <a href="../../concepts/index.html">Concepts</a>
+  <a href="../../results.html">Experiments</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>Distillation</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../distillation.html">All distillations</a></li>
+          
+          <li><a href="../../distillation.html#distill-solvers-runtime">Solvers & Runtime</a></li>
+          
+          <li><a href="../../distillation.html#distill-skills-evaluation">Skills & Evaluation</a></li>
+          
+          <li><a href="../../distillation.html#distill-physics-contact">Physics & Contact</a></li>
+          
+          <li><a href="../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">Contact modeling</h2>
+          <ul>
+            <li><a href="../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">A Tutorial on Complementarity-Based Contact Models for Robotics</a></li>
+            <li><a href="../../paper-sharing.html#contact-friction-siggraph-2022">Contact and Friction Simulation for Computer Graphics</a></li>
+          </ul>
+          <p>Collision detection, friction models and numerical solvers</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">Cutting simulation</h2>
+          <ul>
+            <li><a href="../../paper-sharing.html#blademaster-paper">BladeMaster: Real-Time Robotic Cutting Simulation</a></li>
+          </ul>
+          <p>Bilingual full text on keeping cut surfaces separated</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../paper-sharing.html">All papers</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Learn & Docs</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">Learn simulation</h2>
+          <ul>
+            <li><a href="../../learning.html">MuJoCo learning path</a></li>
+            <li><a href="../../learning.html#solver-fundamentals">Solver and simulation fundamentals</a></li>
+            <li><a href="../../mujoco-learning/contact.html">Contact, friction and solving</a></li>
+            <li><a href="../../learning.html#all-courses">All engine courses</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">Project documentation</h2>
+          <ul>
+            <li><a href="../../about.html">Project and architecture</a></li>
+            <li><a href="../../quickstart.html">Installation and reproduction</a></li>
+            <li><a href="../../experiments.html">Experiment index and records</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">Search DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="Search site" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">Search</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../zh-cn/latest/learn/superdex/README.en.html" lang="zh-CN">简体中文</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub repository for DexLab">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="superdex-atlas">
+<h1>SuperDex Atlas<a class="headerlink" href="#superdex-atlas" title="Link to this heading">#</a></h1>
+<p><a class="reference internal" href="../../learning.html"><span class="std std-doc">Learning home</span></a> · <a class="reference internal" href="docs/curriculum.html"><span class="std std-doc">SuperDex contents</span></a></p>
+<p><em>Course text is primarily Chinese, with English terminology and summaries. The original content is preserved.</em></p>
+<p>Understand SuperDex through native APIs, physics concepts and versioned source code.</p>
+<p><a class="reference internal" href="README.html"><span class="std std-doc">中文</span></a> · <a class="reference internal" href="docs/guide.html"><span class="std std-doc">Introductory guide</span></a> · <a class="reference internal" href="docs/curriculum.html"><span class="std std-doc">Curriculum</span></a> · <a class="reference internal" href="docs/source-map.html"><span class="std std-doc">Source map</span></a> · <a class="reference internal" href="docs/versions.html"><span class="std std-doc">Versions</span></a> · <a class="reference internal" href="docs/roadmap.html"><span class="std std-doc">Roadmap</span></a> · <a class="reference external" href="https://github.com/users/huangkiki/projects/2">Project tracker</a> · <a class="reference external" href="https://github.com/huangkiki/sim-atlas">Series home</a></p>
+<p>Part of <strong><a class="reference external" href="https://github.com/huangkiki/sim-atlas">Sim Atlas</a></strong>, an independent community learning series with two complete planned tracks: applications (modeling, control, robotics, sensing and data) and principles/source (dynamics, contact, solvers, integration and extensions).</p>
+<p>The initial guide, pinned source map, and <a class="reference internal" href="docs/modeling-state-time.html"><span class="std std-doc">E1 modeling, coordinates, state and time chapter</span></a> are available in Chinese. E1 covers native frames/inertia, URDF import limits, state dimensions and ownership, snapshots, stepping and integration foundations; it includes answered reading exercises and an unexecuted native API snippet. See <a class="reference internal" href="docs/validation-e1.html"><span class="std std-doc">validation and limitations</span></a>. A1/A2 are documented; B0/B4 foundations are documented, with dynamics assembly and numerical solving developed further in E3 below.</p>
+<p>The <a class="reference internal" href="docs/control-robotics.html"><span class="std std-doc">E2 control, robotics and task-interface chapter</span></a> now covers A3/A5/A7: native DoF mapping, JSC/OSC, implicit pose tracking, transmissions, FK/IK, limits, callbacks and application-owned task scheduling. Its native command snippet remains unexecuted; see <a class="reference internal" href="docs/validation-e2.html"><span class="std std-doc">E2 validation</span></a>. Batch and data interfaces are developed in E5 below; detailed engine extensions are developed in E6 below.</p>
+<p>The <a class="reference internal" href="docs/contact-solvers-forces.html"><span class="std std-doc">E3 contact, solvers and force-observation chapter</span></a> documents A4 and B1–B5, extending B0 with dynamics assembly. It explains directional contact geometry, field-specific geometric-mean material rules and static-collider exceptions, penalty and regularized friction equations, Backward Euler assumptions, island/stage execution, nonlinear and linear solvers, convergence modes, and force/query timing. It includes 16 answered exercises and an unexecuted native reader; see <a class="reference internal" href="docs/validation-e3.html"><span class="std std-doc">E3 validation</span></a>. This fixed source does not establish the binary or solver configuration of historical DexLab runs. Deformable/differentiable extensions are developed in E6 below.</p>
+<p>The <a class="reference internal" href="docs/sensors-rendering.html"><span class="std std-doc">E4 sensors, rendering and visualization chapter</span></a> documents A6: CameraSensor metadata versus image production, distance/ray/force/tactile boundaries, RGB/RGBA and missing depth/segmentation contracts, native projection and distortion, frame delays, and GUI/headless ownership. It traces Polyscope, Mochi renderer, UnrealCV and Studio separately, including a pinned Polyscope 2.5.0 reference for its actual RGBA screenshot contract. Sixteen answered exercises, a native metadata reader and a render-readback snippet are source/syntax checked only; no native imports, rendering or simulation were performed. See <a class="reference internal" href="docs/validation-e4.html"><span class="std std-doc">E4 validation</span></a>. UE/plugin server identity and depth/mask semantics remain explicit gaps, not invented native capabilities.</p>
+<p>The <a class="reference internal" href="docs/batch-learning-data.html"><span class="std std-doc">E5 batching, learning and data chapter</span></a> covers A8/A9 and B6: independent versus snapshot-shared scenes, process/serial hybrid vectorization, explicit per-environment seeds, NEXT_STEP transition masks, Dict flatten order, CPU shared buffers and CUDA solver transfers, native differentiation versus external learning, randomization, HDF events, snapshots and policy checkpoints. Gymnasium 1.3.0 is pinned separately to explain the external seed/autoreset contract. Twenty answered exercises, a minimal native vector snippet and a cached-step reader are source/syntax checked only; no native imports, stepping, rendering, training or performance runs were performed. See <a class="reference internal" href="docs/validation-e5.html"><span class="std std-doc">E5 validation</span></a>. Adjoint internals and specialized engine extensions are developed in E6 below.</p>
+<p>The <a class="reference internal" href="docs/extensions-boundaries.html"><span class="std std-doc">E6 specialized actors, differentiation and extension-boundaries chapter</span></a> deepens B4 with differentiability internals, extends B6, and provides B7 source traces. It explains volumetric FEM, shell/rod units and state, skinning, ROM/hyper-reduction/Deep Flow gates, missing Python ROM fields, implicit adjoints with finite-difference Hessian-vector products, Krylov/Newton branches, Lie gradients, contact-force VJPs and the rigid-only full-Jacobian implementation. Twenty answered exercises and a one-step native backward example are source/syntax checked only; no numerical backward solve or native execution occurred. See <a class="reference internal" href="docs/validation-e6.html"><span class="std std-doc">E6 validation</span></a>. A0 installation coverage and the final two-track course audit remain E7 work.</p>
+<p>This phase prioritizes understanding engine subsystems. Minimal snippets support explanation and are explicitly marked when unexecuted. No new simulation campaigns, benchmarks, training or scoring are included; later experimental material will reuse <a class="reference internal" href="../../index.html"><span class="std std-doc">DexLab</span></a> with its original version and workload boundaries.</p>
+<p><a class="reference external" href="https://github.com/facebookresearch/project_superdex/tree/1d7150946fa3f3d3fb09c2bff07eaa138cbfdee6">Pinned upstream source</a> · <a class="reference internal" href="THIRD_PARTY.html"><span class="std std-doc">Attribution</span></a></p>
+<p><a class="reference external" href="https://github.com/huangkiki/superdex-learning/blob/767bd8e00374f810029baa94370b381f3fee1861/README.en.md">Course source · GitHub</a> · <a class="reference download internal" download="" href="../../_downloads/e6014f64107f006d0a61aade22d9886d/LICENSE"><span class="xref download myst">License</span></a></p>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="Adjacent pages">
+        
+        <a href="CONTRIBUTING.html"><small>Previous</small>贡献与维护</a>
+        
+        
+        <a class="next" href="README.html"><small>Next</small>SuperDex Atlas <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../index.html">DexLab</a>
+        <p>Expose problems through experiments; bound conclusions with evidence.</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="On this page"><ul>
+<li><a class="reference internal" href="#">SuperDex Atlas</a></li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / AUTHOR</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab is my personal research project.</strong>
+            It explores how Agent Skills and simulation can improve each other through experiments.
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">Contact</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../index.html#experiments">Findings</a>
+        <a href="../../contributing.html">Contribute</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../about.html#documentation-and-citation">Citation & license</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

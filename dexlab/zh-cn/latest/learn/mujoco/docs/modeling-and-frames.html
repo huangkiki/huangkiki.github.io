@@ -1,0 +1,446 @@
+
+
+<!doctype html>
+<html lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E1 · 从 MJCF 到模型、坐标与惯量 · DexLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dexlab.css?v=da27710e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/simulation-learning.css?v=bfcaf043" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/reader-page.css?v=99bbb00f" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/concept-atlas.css?v=6e8ff248" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/site-chrome.css?v=9fd579fd" />
+    <script src="../../../_static/documentation_options.js?v=a4f1a326"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/translations.js?v=540d3cec"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'learn/mujoco/docs/modeling-and-frames';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script defer="defer" src="../../../_static/cutting.js?v=c1cc753c"></script>
+    <script defer="defer" src="../../../_static/live-lab.js?v=273b4570"></script>
+    <script type="module" src="../../../_static/learning-diagrams.js?v=d9149206"></script>
+    <script defer="defer" src="../../../_static/reader-page.js?v=6243cfcb"></script>
+  <link rel="stylesheet" href="../../../_static/site-search.css">
+<script src="../../../_static/language_data.js"></script>
+<script src="../../../_static/searchtools.js"></script>
+<script src="../../../_static/site-search.js"></script>
+</head>
+<body data-reader-page="learn/mujoco/docs/modeling-and-frames">
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../../index.html" aria-label="DexLab 首页">Dex<span>Lab</span></a>
+    
+<nav class="site-nav" aria-label="网站导航">
+  
+  <a href="../../../_static/research/dexterous-simulation.html">研究导读</a>
+  <a href="../../../concepts/index.html">概念</a>
+  <a href="../../../results.html">实验</a>
+
+  <details class="site-nav-compact" name="site-nav">
+    <summary>蒸馏</summary>
+    <div class="site-nav-panel site-nav-panel-compact">
+      <div class="site-nav-section">
+        <ul>
+          <li><a href="../../../distillation.html">全部蒸馏</a></li>
+          
+          <li><a href="../../../distillation.html#distill-solvers-runtime">求解器与运行路径</a></li>
+          
+          <li><a href="../../../distillation.html#distill-skills-evaluation">技能与评测</a></li>
+          
+          <li><a href="../../../distillation.html#distill-physics-contact">物理与接触</a></li>
+          
+          <li><a href="../../../distillation.html#distill-sim2real">Sim-to-Real</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>Paper Sharing</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-papers-contact">
+          <h2 id="nav-papers-contact">接触建模</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#a-tutorial-on-complementarity-based-contact-models-for-robotics">机器人学中的互补接触模型教程</a></li>
+            <li><a href="../../../paper-sharing.html#contact-friction-siggraph-2022">计算机图形学中的接触与摩擦仿真</a></li>
+          </ul>
+          <p>碰撞检测、摩擦模型与求解方法</p>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-papers-cutting">
+          <h2 id="nav-papers-cutting">切割仿真</h2>
+          <ul>
+            <li><a href="../../../paper-sharing.html#blademaster-paper">BladeMaster：实时机器人切割仿真</a></li>
+          </ul>
+          <p>中英对照 · 切开后的材料如何保持分离</p>
+        </section>
+      </div>
+      <div class="site-nav-more"><a href="../../../paper-sharing.html">查看全部论文</a></div>
+    </div>
+  </details>
+
+  <details name="site-nav">
+    <summary>学习与文档</summary>
+    <div class="site-nav-panel">
+      <div class="site-nav-columns">
+        <section class="site-nav-section" aria-labelledby="nav-docs-learning">
+          <h2 id="nav-docs-learning">仿真学习</h2>
+          <ul>
+            <li><a href="../../../learning.html">MuJoCo 学习路线</a></li>
+            <li><a href="../../../learning.html#solver-fundamentals">求解器与仿真基础</a></li>
+            <li><a href="../../../mujoco-learning/contact.html">接触、摩擦与求解</a></li>
+            <li><a href="../../../learning.html#all-courses">全部引擎课程</a></li>
+          </ul>
+        </section>
+        <section class="site-nav-section" aria-labelledby="nav-docs-project">
+          <h2 id="nav-docs-project">项目文档</h2>
+          <ul>
+            <li><a href="../../../about.html">项目与系统架构</a></li>
+            <li><a href="../../../quickstart.html">安装与复现</a></li>
+            <li><a href="../../../experiments.html">实验目录与原始记录</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </details>
+</nav>
+<script src="../../../_static/site-navigation.js" defer></script>
+    <form class="site-search" action="../../../search.html" method="get" role="search" data-site-search>
+  <label class="visually-hidden" for="site-search-input">搜索 DexLab</label>
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.4 15.4 5.1 5.1"></path></svg>
+  <input id="site-search-input" type="search" aria-controls="site-search-results" name="q" placeholder="搜索全站" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  <button type="submit">搜索</button>
+  <div class="site-search-results" id="site-search-results" hidden>
+    <p role="status"></p>
+    <ul></ul>
+  </div>
+</form>
+    <div class="header-links">
+      <a href="../../../../../en/latest/learn/mujoco/docs/modeling-and-frames.html" lang="en">English</a>
+      <a class="github-link" href="https://github.com/huangkiki/Dexlab" aria-label="GitHub 上的 DexLab 仓库">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</header>
+  <div class="learn-layout reader-layout">
+    <main id="main-content" role="main" class="lesson-article bd-article">
+      
+      
+      <section class="tex2jax_ignore mathjax_ignore" id="e1-mjcf">
+<h1>E1 · 从 MJCF 到模型、坐标与惯量<a class="headerlink" href="#e1-mjcf" title="链接到此标题。">#</a></h1>
+<p><a class="reference internal" href="../../../learning.html"><span class="std std-doc">学习首页</span></a> · <a class="reference internal" href="curriculum.html"><span class="std std-doc">MuJoCo 目录</span></a></p>
+<p>阅读基线为 <strong>MuJoCo 3.15.0 原生 C 核心与官方 Python 绑定</strong>，固定提交 <code class="docutils literal notranslate"><span class="pre">9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5</span></code>。本文覆盖应用路线 A1，以及 B0 的配置空间、刚体惯量与字段布局基础。先读<a class="reference internal" href="guide.html"><span class="std std-doc">对象导读</span></a>，具备矩阵乘法、旋转与牛顿力学基础即可；下一篇是<a class="reference internal" href="state-and-time.html"><span class="std std-doc">状态与时间</span></a>。</p>
+<p>完成后应能把一个资产的单位、body 原点、质心、碰撞几何和关节自由度分别说清，并从 XML 追到编译数组。本阶段交付是源码课程，示例仅做静态检查，未进行 MuJoCo 模型编译或仿真。MJX、MuJoCo-Warp、viewer 等后端/宿主不在本篇行为保证之内；同名模型字段不证明后端实现相同。</p>
+<section id="id1">
+<h2>1. 模型描述、编译产物和运行状态<a class="headerlink" href="#id1" title="链接到此标题。">#</a></h2>
+<pre class="mermaid">flowchart LR
+    A[MJCF / URDF 与资产] --&gt; B[mjSpec / MjSpec]
+    B --&gt;|compile| C[mjModel / MjModel]
+    C --&gt;|makeData / MjData| D[mjData / MjData]
+    B --&gt;|编辑后重新编译| C
+    C --&gt;|只读模型参数| E[forward / step]
+    D --&gt;|可变状态与缓冲| E
+    E --&gt; D
+</pre><div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>层</p></th>
+<th class="head"><p>负责什么</p></th>
+<th class="head"><p>Python 入口</p></th>
+<th class="head"><p>容易误认的地方</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MJCF 与资产</p></td>
+<td><p>原始建模意图、默认类、网格和纹理引用</p></td>
+<td><p>文件，或 XML 字符串与 assets 字典</p></td>
+<td><p>XML 的文本顺序/数值不等于最终数组布局</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mjSpec</span></code></p></td>
+<td><p>可编辑对象树；解析与编译的分界</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mujoco.MjSpec.from_file(...)</span></code>、<code class="docutils literal notranslate"><span class="pre">spec.compile()</span></code></p></td>
+<td><p>编辑 spec 不会自动改变已编译的 model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mjModel</span></code></p></td>
+<td><p>编译后的拓扑、参数、索引、预计算常量</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MjModel.from_xml_path(...)</span></code> 合并解析与编译</p></td>
+<td><p>不是任意增删关节的动态容器；改值可能还需重算常量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mjData</span></code></p></td>
+<td><p>某一实例的状态、派生量、求解工作区</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mujoco.MjData(model)</span></code></p></td>
+<td><p>拥有 <code class="docutils literal notranslate"><span class="pre">qpos</span></code> 不意味着 <code class="docutils literal notranslate"><span class="pre">xpos</span></code> 已与它同步</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>解析检查结构；编译检查语义、处理资产、生成自由度和惯量布局，还可能执行内部测试步。因此“没有显式 <code class="docutils literal notranslate"><span class="pre">mj_step</span></code>”不能描述为“编译器没有任何动力学计算”。本课不调用编译器；示例的加载成功仍未验证。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/modeledit.rst#L12">模型编辑与编译</a>。</p>
+<p>改变拓扑时回到 spec 再编译，并重新建立名字到 ID/地址的映射。Python 的 <code class="docutils literal notranslate"><span class="pre">recompile</span></code> 返回新的 model/data 对象以避免悬空引用；不要沿用旧 NumPy 视图或 ID。参数原位修改只适用于官方允许的字段及更新步骤，<code class="docutils literal notranslate"><span class="pre">mj_setConst</span></code> 也不是能修复所有拓扑变更的万能接口。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/python.rst#L766">Python 重编译语义</a>。</p>
+<p>MJB 是版本相关的编译模型，不等于可编辑源文件或运行快照；MJZ 可以打包描述与资产，仍须保留资产许可。提交可复现课程时保留 MJCF、资产来源、编译选项与版本，不只保存 MJB。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/programming/modeledit.rst#L69">编码格式</a>。</p>
+</section>
+<section id="id2">
+<h2>2. 运动学树不是外观层级<a class="headerlink" href="#id2" title="链接到此标题。">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">worldbody</span></code> 是固定世界根节点。嵌套 body 决定父子关系；body 内的 joint 引入该 body 相对父 body 的自由度。没有 joint 的 body 固连到父 body，添加一个子 body 或 geom 不会自动增加独立刚体运动。一个 body 可以有多个基本 joint；例如 slide、slide、hinge 可表达平面运动，不必人为插入多个无质量中间 body。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/modeling.rst#L46">MJCF 运动学树</a>。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">geom</span></code> 给出形状，可参与碰撞、显示及惯量推断；同一 body 的多个 geom 随同一个刚体运动。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">site</span></code> 是附着坐标/参考区域，常用于传感器和传动，不因显示出小球就变成碰撞刚体。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">joint</span></code> 给出运动自由度与轴/锚点；不承担刚体几何或质量。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">inertial</span></code> 给出质心与惯性主轴；其位置可以不同于 body 原点与每个 geom 的中心。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">frame</span></code> 是建模变换组织方式，编译时变换传递给子元素；不要把它当成新增自由度。</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">default</span></code>/<code class="docutils literal notranslate"><span class="pre">class</span></code>/<code class="docutils literal notranslate"><span class="pre">childclass</span></code> 是建模属性继承。显式值、默认类和推断值可能来自三处：调试先找最终有效设置，不能只看当前一行 XML。特别是 <code class="docutils literal notranslate"><span class="pre">&lt;freejoint&gt;</span></code> 不继承普通 joint 的 stiffness/damping/frictionloss/armature 默认值；用 <code class="docutils literal notranslate"><span class="pre">&lt;joint</span> <span class="pre">type=&quot;free&quot;&gt;</span></code> 时则可能继承到不想要的参数。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L2520">freejoint 的语义</a>。</p>
+</section>
+<section id="id3">
+<h2>3. 单位、姿态和坐标变换<a class="headerlink" href="#id3" title="链接到此标题。">#</a></h2>
+<p>本课程统一采用 SI：长度 m、质量 kg、时间 s、力 N、力矩 N·m、惯量 kg·m²。几何单位并不会由“文件来自 CAD”自动识别；若选用另一套一致单位，重力、密度、力矩、刚度等都必须相应转换。模型默认密度 1000 的解释依赖 SI，不能一边保留默认密度一边把毫米坐标当米。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L2781">geom 密度定义</a>。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>量</p></th>
+<th class="head"><p>本课程单位/约定</p></th>
+<th class="head"><p>原生字段或输入</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>位置、尺寸、滑动关节位移</p></td>
+<td><p>m；box <code class="docutils literal notranslate"><span class="pre">size</span></code> 是三个半尺寸</p></td>
+<td><p>XML <code class="docutils literal notranslate"><span class="pre">pos/size</span></code>、<code class="docutils literal notranslate"><span class="pre">qpos</span></code> 的 slide 部分</p></td>
+</tr>
+<tr class="row-odd"><td><p>转角、角速度</p></td>
+<td><p>编译后 rad、rad/s</p></td>
+<td><p>hinge <code class="docutils literal notranslate"><span class="pre">qpos/qvel</span></code>；ball/free 旋转另用四元数</p></td>
+</tr>
+<tr class="row-even"><td><p>姿态</p></td>
+<td><p>右手系、<code class="docutils literal notranslate"><span class="pre">(w,x,y,z)</span></code>、单位四元数</p></td>
+<td><p>XML <code class="docutils literal notranslate"><span class="pre">quat</span></code>、<code class="docutils literal notranslate"><span class="pre">body_quat</span></code>、<code class="docutils literal notranslate"><span class="pre">xquat</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>重力</p></td>
+<td><p>m/s²，方向由向量指定</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">model.opt.gravity</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>质量、质心惯量</p></td>
+<td><p>kg、kg·m²</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body_mass</span></code>、<code class="docutils literal notranslate"><span class="pre">body_inertia</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>广义力</p></td>
+<td><p>slide 对应 N，hinge 对应 N·m；按自由度解释</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qfrc_*</span></code> 长度 <code class="docutils literal notranslate"><span class="pre">nv</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>MJCF 的 <code class="docutils literal notranslate"><span class="pre">compiler</span> <span class="pre">angle</span></code> 默认是 degree，编译后 model 使用 radian；URDF 被解析器强制为 radian。教程显式写 <code class="docutils literal notranslate"><span class="pre">angle=&quot;radian&quot;</span></code>。这个开关并非给所有裸数字统一换单位：四元数本来就不是角度值，某些 actuator 范围也有自己的原生单位，控制专题会单独解释。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L831">angle 与 eulerseq</a>。</p>
+<p>定义 <span class="math notranslate nohighlight">\(R_{WB}\)</span> 为将 body 坐标向量转到世界坐标的旋转，<span class="math notranslate nohighlight">\(p_{WB}\)</span> 为 body 原点在世界中的位置。body 中一点 <span class="math notranslate nohighlight">\(r_B\)</span> 的世界位置是</p>
+<div class="math notranslate nohighlight">
+\[p_W=p_{WB}+R_{WB}r_B.\]</div>
+<p>父子 pose 的组合为 <span class="math notranslate nohighlight">\(R_{WC}=R_{WB}R_{BC}\)</span>、<span class="math notranslate nohighlight">\(p_{WC}=p_{WB}+R_{WB}p_{BC}\)</span>。这些式子假设右手正交旋转、列向量及主动的坐标映射；矩阵乘法的顺序不能调换。XML 子 body 的 pose 相对父 body；geom/site/inertial 相对其所属 body。关节运动会在参考 pose 之上改变实际 pose，因此不能在运动后只连乘静态 XML body pose 来替代 FK。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/modeling.rst#L145">建模坐标约定</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/src/engine/engine_core_smooth.c#L83">mj_kinematics 的组合与关节变换</a>。</p>
+<p>轴角 <span class="math notranslate nohighlight">\((a,\theta)\)</span> 对应 <span class="math notranslate nohighlight">\(Q=(\cos(\theta/2),a\sin(\theta/2))\)</span>，其中 <span class="math notranslate nohighlight">\(\|a\|=1\)</span>。<span class="math notranslate nohighlight">\(Q\)</span> 与 <span class="math notranslate nohighlight">\(-Q\)</span> 表示同一旋转；不要用四元数逐元素差来评价姿态误差。<code class="docutils literal notranslate"><span class="pre">euler</span></code> 使用全局 <code class="docutils literal notranslate"><span class="pre">eulerseq</span></code>：小写轴为随动轴，大写轴为固定父坐标轴，URDF 的 rpy 对应 MJCF 的 <code class="docutils literal notranslate"><span class="pre">XYZ</span></code>。把别的软件的 xyzw 或欧拉角直接贴入 <code class="docutils literal notranslate"><span class="pre">quat</span></code> 是常见的无报错错误。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/modeling.rst#L165">姿态机制</a>。</p>
+</section>
+<section id="body">
+<h2>4. body 原点、质心和惯性主轴必须分开<a class="headerlink" href="#body" title="链接到此标题。">#</a></h2>
+<p>令质心相对 body 原点为 <span class="math notranslate nohighlight">\(r_B\)</span>，惯性主轴相对 body 的旋转为 <span class="math notranslate nohighlight">\(R_{BI}\)</span>，主惯量为 <span class="math notranslate nohighlight">\((I_1,I_2,I_3)\)</span>。在 body 轴表达的<strong>质心惯量</strong>为</p>
+<div class="math notranslate nohighlight">
+\[I_{C,B}=R_{BI}\,\mathrm{diag}(I_1,I_2,I_3)\,R_{BI}^{T}.\]</div>
+<p>如果外部 CAD 给的是绕 body 原点的惯量，则有平行轴关系</p>
+<div class="math notranslate nohighlight">
+\[I_{O,B}=I_{C,B}+m\big((r_B^Tr_B)\mathbf{1}-r_Br_B^T\big).\]</div>
+<p>两边必须在同一坐标轴表达；从原点惯量得到质心惯量应减去平行轴项。不能把绕关节原点的 CAD 惯量直接写进 <code class="docutils literal notranslate"><span class="pre">diaginertia</span></code>，也不能只旋转一个惯量对角数组而忽略非对角项。</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>XML</p></th>
+<th class="head"><p>编译字段</p></th>
+<th class="head"><p>物理含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inertial</span> <span class="pre">pos</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body_ipos</span></code></p></td>
+<td><p>质心相对 body 原点的位置</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inertial</span> <span class="pre">quat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body_iquat</span></code></p></td>
+<td><p>惯性主轴坐标相对 body 的旋转</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inertial</span> <span class="pre">mass</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body_mass</span></code></p></td>
+<td><p>刚体质量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inertial</span> <span class="pre">diaginertia</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body_inertia</span></code></p></td>
+<td><p>质心处、惯性主轴下的三个主惯量</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inertial</span> <span class="pre">fullinertia</span></code></p></td>
+<td><p>编译成主轴与主惯量</p></td>
+<td><p>质心处对称张量，顺序 <code class="docutils literal notranslate"><span class="pre">Ixx</span> <span class="pre">Iyy</span> <span class="pre">Izz</span> <span class="pre">Ixy</span> <span class="pre">Ixz</span> <span class="pre">Iyz</span></code>，编译器做特征分解</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>完整惯量必须正定，主惯量还应满足任两项之和不小于第三项的物理约束。<code class="docutils literal notranslate"><span class="pre">balanceinertia=true</span></code> 会在违规时把三个主惯量改成平均值；它改变了模型，不能把“编译通过”当作修好了原始测量。<code class="docutils literal notranslate"><span class="pre">boundmass/boundinertia</span></code> 也必须作为建模修改记录。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L2237">inertial</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L789">编译器质量/惯量修正</a>。</p>
+<p>惯量也可由 geom 推断。<code class="docutils literal notranslate"><span class="pre">inertiafromgeom=&quot;auto&quot;</span></code> 下，缺失 inertial 时才推断；<code class="docutils literal notranslate"><span class="pre">true</span></code> 强制由 geom 推断，<code class="docutils literal notranslate"><span class="pre">false</span></code> 要求另有惯性信息。只让指定 <code class="docutils literal notranslate"><span class="pre">inertiagrouprange</span></code> 内的几何参与，避免视觉网格和碰撞近似重复计入质量。碰撞关闭并不自动意味着该 geom 不参与惯量推断；<code class="docutils literal notranslate"><span class="pre">group</span></code> 的渲染可见性也不是碰撞开关。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L920">惯量推断与 group 范围</a>。</p>
+<p>原创示例 <a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/examples/modeling-state-time/frames.xml">frames.xml</a> 中，free box 的 body 原点与质心相差 0.02 m，长方体全尺寸为 0.20 × 0.10 × 0.10 m、质量为 1 kg。均匀实心长方体绕质心的惯量 <span class="math notranslate nohighlight">\(I_x=m(b^2+c^2)/12\)</span> 等循环得到 <code class="docutils literal notranslate"><span class="pre">(0.0016666667,</span> <span class="pre">0.0041666667,</span> <span class="pre">0.0041666667)</span></code> kg·m²。这里显式惯量与视觉 shape 一致只是作者的建模选择；真实机器人需由 CAD/测量说明质量分布。</p>
+<p>free body 的 <code class="docutils literal notranslate"><span class="pre">alignfree</span></code> / <code class="docutils literal notranslate"><span class="pre">freejoint</span> <span class="pre">align</span></code> 优化可能将 body frame 对齐到惯性 frame，从而改变 qpos/qvel 的含义。旧 keyframe 数字不能未经核对跨编译选项复用。本例明确 <code class="docutils literal notranslate"><span class="pre">align=&quot;false&quot;</span></code> 以保留教学中的原点偏移。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L2549">freejoint align</a>。</p>
+</section>
+<section id="id4">
+<h2>5. 视觉资产、碰撞资产与导入<a class="headerlink" href="#id4" title="链接到此标题。">#</a></h2>
+<p>常规 mesh geom 的显示表面可以凹，但碰撞使用其凸化表示；一个杯子看起来有内腔不代表碰撞体保留内腔。需要明确设计多凸体分解、原生几何或适用的其他机制；不要为了图像好看就认定接触拓扑正确。flex/SDF 等路线有不同适用条件，放到 E3/E6 展开。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/modeling.rst#L1373">mesh 碰撞边界</a>。</p>
+<p>网格缩放由 mesh 顶点与 <code class="docutils literal notranslate"><span class="pre">mesh</span> <span class="pre">scale</span></code> 决定，引用该 mesh 的 geom <code class="docutils literal notranslate"><span class="pre">size</span></code> 不能充当通用缩放器。编译器还会对 mesh 居中和对齐主轴，相关偏移保存在 <code class="docutils literal notranslate"><span class="pre">mesh_pos/mesh_quat/mesh_scale</span></code>，并与引用 geom 的 pose 组合。读取编译后的顶点、原始文件顶点和 <code class="docutils literal notranslate"><span class="pre">geom_xpos</span></code> 时要注明各自处于哪个变换阶段；不要把偏移应用两遍。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L1283">mesh 预处理</a>。</p>
+<p>mesh 的 <code class="docutils literal notranslate"><span class="pre">inertia</span></code> 模式又独立于显示与碰撞：本版本默认 <code class="docutils literal notranslate"><span class="pre">legacy</span></code>，对非凸网格可能多算体积；<code class="docutils literal notranslate"><span class="pre">convex</span></code> 用凸包，<code class="docutils literal notranslate"><span class="pre">exact</span></code> 要求正确定向、封闭的网格，<code class="docutils literal notranslate"><span class="pre">shell</span></code> 表达薄壳假设。精确体积惯量不会自动让碰撞也变为非凸。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L1385">mesh 惯量模式</a>。</p>
+<p>一个可维护的资产条目至少保留：原作者/下载页、许可证、原文件校验值、原单位、转换比例、轴系、视觉/碰撞/惯量用途、修改记录。代码的许可证不自动覆盖下载的网格与纹理。本课使用原创 primitives，无第三方网格。</p>
+<p>导入 URDF 时按下面顺序审查，不能只问“能否加载”：</p>
+<ol class="arabic simple">
+<li><p>核实 link/joint 名称、根是否浮动、轴方向、reference pose 与限位。URDF 只覆盖 MuJoCo 功能的一部分，控制传动等高级语义不能由导入成功推定。</p></li>
+<li><p>核实 inertia 的单位、质心偏移、张量参考轴及正定性；记录修正，不静默扩大质量下限。</p></li>
+<li><p>核实 mesh 路径/缩放。<code class="docutils literal notranslate"><span class="pre">meshdir</span></code> 相对主模型文件解析；保存到新位置后重新核对依赖。</p></li>
+<li><p>核实编译选项差异：URDF 默认 <code class="docutils literal notranslate"><span class="pre">discardvisual=true</span></code>、<code class="docutils literal notranslate"><span class="pre">fusestatic=true</span></code>，MJCF 均默认 false；URDF 的角度固定 radian。视觉丢失、body ID 变化可能来自这些步骤。</p></li>
+<li><p>导出 MJCF 留作可审查的原生版本，记录转换来源和后续增强。URDF 解析不做完整 MJCF schema 检查，拼错扩展属性可能被忽略；需读回编译字段。</p></li>
+</ol>
+<p>来源：<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/modeling.rst#L1495">URDF 支持与限制</a>、<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/doc/XMLreference.rst#L883">discardvisual/fusestatic</a>。</p>
+</section>
+<section id="id5">
+<h2>6. 从作者字段追到运行字段<a class="headerlink" href="#id5" title="链接到此标题。">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>想查什么</p></th>
+<th class="head"><p>静态描述/编译字段</p></th>
+<th class="head"><p>当前状态/派生字段</p></th>
+<th class="head"><p>何时有效</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>body 参考 pose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body_pos/body_quat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xpos/xquat/xmat</span></code></p></td>
+<td><p>当前 qpos 的运动学计算之后</p></td>
+</tr>
+<tr class="row-odd"><td><p>质心和主轴</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">body_ipos/body_iquat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xipos/ximat</span></code></p></td>
+<td><p>当前 qpos 的位置阶段之后</p></td>
+</tr>
+<tr class="row-even"><td><p>geom 的局部 pose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geom_pos/geom_quat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">geom_xpos/geom_xmat</span></code></p></td>
+<td><p>同上，注意 mesh 编译变换</p></td>
+</tr>
+<tr class="row-odd"><td><p>site 的局部 pose</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">site_pos/site_quat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">site_xpos/site_xmat</span></code></p></td>
+<td><p>同上</p></td>
+</tr>
+<tr class="row-even"><td><p>joint 地址</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jnt_qposadr/jnt_dofadr</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qpos/qvel</span></code> 对应切片</p></td>
+<td><p>输入本身有效，派生量须重新计算</p></td>
+</tr>
+<tr class="row-odd"><td><p>joint 参考锚点与轴</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jnt_pos/jnt_axis</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">xanchor/xaxis</span></code></p></td>
+<td><p>当前 qpos 的位置阶段之后</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mjData</span></code> 中这些 <code class="docutils literal notranslate"><span class="pre">x*</span></code> 是世界坐标派生量；<code class="docutils literal notranslate"><span class="pre">xmat/ximat</span></code> 为展平的 3×3 矩阵，Python 使用时按行主序恢复矩阵并明确向量约定。改 <code class="docutils literal notranslate"><span class="pre">data.xpos</span></code> 不是改变关节配置，下一次前向计算会重新覆盖。真正设置配置应改原生 qpos 或相应 mocap 输入，然后更新所需派生阶段。<a class="reference external" href="https://github.com/google-deepmind/mujoco/blob/9ea3cdfcae93bf2cc4dc0e1a1627c5a39a1e06e5/include/mujoco/mjdata.h#L212">字段定义</a>。</p>
+</section>
+<section id="id6">
+<h2>7. 阅读练习与答案<a class="headerlink" href="#id6" title="链接到此标题。">#</a></h2>
+<p><strong>练习 1：</strong> 质量 2 kg、全尺寸 0.2 × 0.1 × 0.1 m 的实心盒子，XML 的 <code class="docutils literal notranslate"><span class="pre">size</span></code> 与主惯量分别是什么？如果整体长度缩小为原来的 1/10、质量保持不变，惯量怎样变？</p>
+<p>答案：<code class="docutils literal notranslate"><span class="pre">size=&quot;0.1</span> <span class="pre">0.05</span> <span class="pre">0.05&quot;</span></code>；质心主惯量约 <code class="docutils literal notranslate"><span class="pre">(0.0033333,</span> <span class="pre">0.0083333,</span> <span class="pre">0.0083333)</span></code> kg·m²。质量不变时惯量缩小为 1/100；若保持密度不变则质量也缩为 1/1000，惯量缩为 1/100000。这两种假设不能混用。</p>
+<p><strong>练习 2：</strong> 父 body 绕世界 Z 轴转 90°，原点为 <code class="docutils literal notranslate"><span class="pre">(1,0,0)</span></code>；子点在父坐标为 <code class="docutils literal notranslate"><span class="pre">(1,0,0)</span></code>。其世界位置是什么？</p>
+<p>答案：<code class="docutils literal notranslate"><span class="pre">(1,1,0)</span></code>。先旋转局部位移，再加父原点。若算出 <code class="docutils literal notranslate"><span class="pre">(2,0,0)</span></code>，漏掉了旋转。</p>
+<p><strong>练习 3：</strong> 在自由物体内部加两个无 joint 的 body，各加一个 geom，<code class="docutils literal notranslate"><span class="pre">nv</span></code> 是否增加？关闭这些 geom 的碰撞是否保证质量不变？</p>
+<p>答案：不增加独立自由度；它们固连于父 body。质量是否改变取决于惯量声明与推断设置，<code class="docutils literal notranslate"><span class="pre">contype=conaffinity=0</span></code> 不能替代惯量配置。检查编译出的 <code class="docutils literal notranslate"><span class="pre">body_mass/body_inertia</span></code> 及焊接/静态融合规则。</p>
+<p><strong>练习 4：</strong> URDF 导入后相机画面里模型消失，body 名称/ID 也变少，应先检查什么？</p>
+<p>答案：先核对 <code class="docutils literal notranslate"><span class="pre">discardvisual</span></code> 与 <code class="docutils literal notranslate"><span class="pre">fusestatic</span></code>、geom group 和资产路径，再核对相机/渲染。成功解析和碰撞仍在不证明视觉资产保留。重编译后旧 ID 不能复用。</p>
+<p><strong>练习 5：</strong> <code class="docutils literal notranslate"><span class="pre">data.xpos[b]</span></code> 和 <code class="docutils literal notranslate"><span class="pre">data.xipos[b]</span></code> 不同能否断言 FK 错误？</p>
+<p>答案：不能。前者是 body 原点，后者是质心；应以当前 <code class="docutils literal notranslate"><span class="pre">xmat</span></code> 旋转 <code class="docutils literal notranslate"><span class="pre">body_ipos</span></code> 后加到 <code class="docutils literal notranslate"><span class="pre">xpos</span></code>，核对是否等于 <code class="docutils literal notranslate"><span class="pre">xipos</span></code>。必须先确保这些数组对应同一配置和更新阶段。</p>
+<p>本篇的静态验收、来源覆盖和未运行边界见 <a class="reference internal" href="validation/e1.html"><span class="std std-doc">E1 验证记录</span></a>。接着阅读<a class="reference internal" href="state-and-time.html"><span class="std std-doc">状态与时间</span></a>，把模型的物理含义连接到状态内存与一步仿真。</p>
+<p><a class="reference external" href="https://github.com/huangkiki/mujoco-learning/blob/067f2e3f409410ea505d0d3b92f693f46d5560ce/docs/modeling-and-frames.md">课程来源 · GitHub</a> · <a class="reference download internal" download="" href="../../../_downloads/16c100cb488710b3b4b498fb34d47476/LICENSE"><span class="xref download myst">许可</span></a></p>
+</section>
+</section>
+
+      
+      
+      <nav class="lesson-pagination" aria-label="前后文章">
+        
+        <a href="source-map.html"><small>上一篇</small>mujoco-atlas 固定版本源码入口</a>
+        
+        
+        <a class="next" href="state-and-time.html"><small>下一篇</small>E1 · 状态、所有权、快照与一步时间 <span aria-hidden="true">→</span></a>
+        
+      </nav>
+      
+      
+      <footer class="lesson-footer">
+        <a href="../../../index.html">DexLab</a>
+        <p>以实验暴露问题，以证据限定结论。</p>
+      </footer>
+      
+    </main>
+    <aside class="section-rail" aria-label="本页内容"><ul>
+<li><a class="reference internal" href="#">E1 · 从 MJCF 到模型、坐标与惯量</a><ul>
+<li><a class="reference internal" href="#id1">1. 模型描述、编译产物和运行状态</a></li>
+<li><a class="reference internal" href="#id2">2. 运动学树不是外观层级</a></li>
+<li><a class="reference internal" href="#id3">3. 单位、姿态和坐标变换</a></li>
+<li><a class="reference internal" href="#body">4. body 原点、质心和惯性主轴必须分开</a></li>
+<li><a class="reference internal" href="#id4">5. 视觉资产、碰撞资产与导入</a></li>
+<li><a class="reference internal" href="#id5">6. 从作者字段追到运行字段</a></li>
+<li><a class="reference internal" href="#id6">7. 阅读练习与答案</a></li>
+</ul>
+</li>
+</ul>
+</aside>
+  </div>
+  <footer class="global-site-footer" aria-labelledby="site-author-name">
+  <div class="global-site-footer-inner">
+    <section class="author-card">
+      <div class="author-card-profile">
+        <span class="author-monogram" aria-hidden="true">KK</span>
+        <div class="author-card-copy">
+          <p class="author-kicker">DEXLAB / 作者</p>
+          <p class="author-name" id="site-author-name"><a href="https://github.com/huangkiki" rel="me">Kiki Huang</a></p>
+          <p class="author-project">
+            <strong>DexLab 是我的个人研究项目。</strong>
+            它探索智能体技能与仿真如何通过实验相互促进。
+            
+          </p>
+        </div>
+      </div>
+      <address class="author-card-contact">
+        <p class="author-contact-label">联系作者</p>
+        <a href="mailto:huangyue0719@outlook.com">
+          <span>Email</span>
+          <strong>huangyue0719@outlook.com</strong>
+        </a>
+        <a href="https://github.com/huangkiki">
+          <span>GitHub</span>
+          <strong>@huangkiki <i aria-hidden="true">↗</i></strong>
+        </a>
+      </address>
+    </section>
+    <div class="global-site-footer-meta">
+      <p>© 2026 Kiki Huang</p>
+      <nav aria-label="站尾导航">
+        <a href="../../../index.html#experiments">实验结论</a>
+        <a href="../../../contributing.html">参与研究</a>
+        <a href="https://github.com/huangkiki/Dexlab">DexLab GitHub</a>
+        <a href="../../../about.html#documentation-and-citation">引用与许可</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

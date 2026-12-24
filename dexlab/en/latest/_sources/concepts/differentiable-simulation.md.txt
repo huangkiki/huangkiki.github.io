@@ -1,0 +1,29 @@
+# Differentiable simulation
+
+<p class="concept-page-summary">Differentiable simulation differentiates through the physics solve to pass gradients back to material, control or scene parameters.</p>
+<p class="concept-page-meta">Numerical stepping · Advanced · Also: differentiable physics / differentiable simulator</p>
+
+Gradient accuracy depends on the adjoint equations, preconditioner and stopping criterion; treating an approximate inverse as the one-step tangent introduces large bias even when the forward trajectory looks right.
+
+## A concrete distinction
+
+DiffPD reused the forward A_PD^{-1} as an adjoint PCG preconditioner for about 1.09e-8 relative gradient error; a one-step surrogate instead produced 73.4% bias.
+
+## Common confusion
+
+- Differentiable simulation is not differentiable rendering; gradient validity must be checked against finite differences or an analytical solution.
+- A falling forward loss does not prove the gradient direction is correct.
+
+## Relations
+
+- **Related** · [Sensitivity](sensitivity.md)
+- **Related** · [Solver iteration](solver-iteration.md)
+- **Related** · [Convergence](convergence.md)
+- **Related** · [Projective Dynamics](projective-dynamics.md)
+- **Related** · [Projective Dynamics for soft materials: survey and controlled experiments](../pd-soft-materials.md)
+
+## Sources and further reading
+
+- [DexLab Projective Dynamics soft-material survey and five experiments](../pd-soft-materials.md)
+
+[← Back to concept atlas](index.md)

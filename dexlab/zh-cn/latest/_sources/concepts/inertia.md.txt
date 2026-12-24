@@ -1,0 +1,28 @@
+# 惯量
+
+<p class="concept-page-summary">惯量描述物体或多体系统对加速度的阻力。</p>
+<p class="concept-page-meta">动力学与守恒 · 核心 · 别名：转动惯量</p>
+
+闭链、gear 与执行器阻尼会改变控制端看到的有效惯量。
+
+## 看一个具体差别
+
+脚踝输出关节自身惯量小，抗扭主要来自闭链另一侧的电机。
+
+## 容易混淆
+
+- 惯量不是只有体质量；还包含质心、方向与 armature。
+
+## 概念关系
+
+- **相关** · [有效惯量](effective-inertia.md)
+- **相关** · [电枢惯量](armature.md)
+- **相关** · [质量](mass.md)
+- **相关** · [质量矩阵](mass-matrix.md)
+
+## 依据与继续阅读
+
+- [Closing the Loop](https://kzakka.com/closing-the-loop/)
+- [MuJoCo 数值积分与约束](https://mujoco.readthedocs.io/en/stable/computation/index.html)
+
+[← 返回概念星图](index.md)
